@@ -39,6 +39,7 @@ const TEXT_PAIRS: Array<[string, string]> = [
   ['text-muted', 'surface-2'],
   ['accent-strong', 'page'],
   ['accent-strong', 'surface'],
+  ['accent-strong', 'accent-soft'],
   ['on-accent', 'accent-strong'],
   ['danger', 'page'],
   ['danger', 'surface'],

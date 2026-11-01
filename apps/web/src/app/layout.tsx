@@ -31,10 +31,15 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SiteHeader />
         <div id="content">{children}</div>
-        <footer className="mx-auto flex w-full max-w-6xl flex-wrap gap-x-4 gap-y-2 px-4 py-8 text-sm text-muted">
-          <span>Kitolune</span>
-          <a href="/privacy/">Privacy</a>
-          <a href="/offline/">Offline</a>
+        <footer className="site-container site-footer">
+          <div>
+            <span className="footer-wordmark">Kitolune</span>
+            <span className="footer-note">Built for your browser.</span>
+          </div>
+          <nav aria-label="Information">
+            <a href="/privacy/">Privacy</a>
+            <a href="/offline/">Offline setup</a>
+          </nav>
         </footer>
         <ServiceWorkerRegistration />
       </body>

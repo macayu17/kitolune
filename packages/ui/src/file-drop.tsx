@@ -1,4 +1,4 @@
-import { useId, useState, type DragEvent } from 'react';
+import { useId, useState, type DragEvent, type ReactNode } from 'react';
 
 export function FileDropzone({
   label,
@@ -7,6 +7,7 @@ export function FileDropzone({
   multiple = false,
   disabled = false,
   onFiles,
+  icon,
 }: {
   label: string;
   description: string;
@@ -14,6 +15,7 @@ export function FileDropzone({
   multiple?: boolean;
   disabled?: boolean;
   onFiles: (files: File[]) => void;
+  icon?: ReactNode;
 }) {
   const inputId = useId();
   const [active, setActive] = useState(false);
@@ -39,12 +41,15 @@ export function FileDropzone({
       }}
       onDragLeave={() => setActive(false)}
       onDrop={onDrop}
-      className={`flex min-h-36 cursor-pointer flex-col items-start justify-center rounded-control border border-dashed px-5 py-6 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent-strong ${
-        active ? 'border-accent-strong bg-surface-2' : 'border-line bg-surface'
-      } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
+      className={`file-drop ${active ? 'file-drop-active' : ''} ${disabled ? 'file-drop-disabled' : ''}`}
     >
-      <span className="text-base font-medium text-ink">{label}</span>
-      <span className="mt-1 max-w-xl text-sm text-muted">{description}</span>
+      {icon ? (
+        <span className="file-drop-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      <span className="file-drop-action">{label}</span>
+      <span className="file-drop-description">{description}</span>
       <input
         id={inputId}
         className="visually-hidden"

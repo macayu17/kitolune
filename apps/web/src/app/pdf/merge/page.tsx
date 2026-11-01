@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTool } from '@kitolune/tool-registry';
 import { MergeTool } from '@/components/merge-tool';
+import { ChevronRight, Laptop } from 'lucide-react';
 
 const tool = getTool('merge-pdf');
 
@@ -12,14 +13,22 @@ export const metadata: Metadata = {
 
 export default function MergePage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10">
-      <p className="text-sm font-medium text-muted">PDF · On this device</p>
-      <h1 className="mt-2 text-4xl font-semibold">Merge PDF</h1>
-      <p className="mt-3 max-w-2xl text-lg">
-        Add two or more PDFs, put them in the order you want, and download one PDF. The originals
-        stay where they are.
-      </p>
-      <div className="mt-8">
+    <main className="site-container merge-page">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <ChevronRight size={13} aria-hidden="true" />
+        <span aria-current="page">Merge PDF</span>
+      </nav>
+      <div className="tool-page-heading">
+        <div>
+          <h1>Merge PDF</h1>
+          <p>Bring your PDFs together, in the order that works for you.</p>
+        </div>
+        <a className="offline-label" href="/offline/">
+          <Laptop size={15} aria-hidden="true" /> Offline after setup
+        </a>
+      </div>
+      <div>
         <MergeTool limitations={tool?.limitations ?? []} />
       </div>
     </main>

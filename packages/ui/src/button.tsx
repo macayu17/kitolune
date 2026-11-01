@@ -17,7 +17,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-11 items-center justify-center rounded-control px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${classes[variant]} ${className}`}
+      className={`kit-button inline-flex min-h-11 items-center justify-center gap-2 rounded-control px-4 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${classes[variant]} ${className}`}
       {...props}
     />
   );

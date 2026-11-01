@@ -1,5 +1,11 @@
 # M0 status — 2026-11-01
 
+Latest UI work: [M0_DESIGN_PASS.md](M0_DESIGN_PASS.md). Reference-based home and
+Merge workspace, mobile navigation and theme controls are available locally.
+Chrome/WebKit regression run: 53 passed, 7 service-worker skips, no failures;
+21 focused Edge checks passed. This presentation work does not close the release
+gates below or start M1.
+
 Latest investigation: [M0_STABILIZATION.md](M0_STABILIZATION.md). Ten repeated
 Chromium scroll runs and 18 Chrome/Edge checks passed; the intermittent viewer
 failure remains unresolved. Firefox fails in compositor startup, real-device

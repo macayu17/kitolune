@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { Monitor, Sun, Moon } from 'lucide-react';
 import {
   normalizePreferences,
   readPreferences,
@@ -50,21 +51,43 @@ export function ThemeToggle() {
   };
 
   return (
-    <fieldset className="m-0 flex min-h-11 items-center gap-1 border-0 p-0">
-      <legend className="visually-hidden">Theme</legend>
-      {(['system', 'light', 'dark'] as const).map((option) => (
-        <label key={option} className="inline-flex min-h-11 items-center px-1 text-sm">
-          <input
-            className="mr-1"
-            type="radio"
-            name="theme"
-            value={option}
-            checked={theme === option}
-            onChange={() => choose(option)}
-          />
-          {option}
-        </label>
-      ))}
-    </fieldset>
+    <>
+      <fieldset className="theme-switch">
+        <legend className="visually-hidden">Theme</legend>
+        {(['system', 'light', 'dark'] as const).map((option) => (
+          <label key={option} title={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
+            <input
+              className="visually-hidden"
+              type="radio"
+              name="theme"
+              value={option}
+              checked={theme === option}
+              onChange={() => choose(option)}
+            />
+            <span className="visually-hidden">{option}</span>
+            {option === 'system' ? (
+              <Monitor size={16} aria-hidden="true" />
+            ) : option === 'light' ? (
+              <Sun size={16} aria-hidden="true" />
+            ) : (
+              <Moon size={16} aria-hidden="true" />
+            )}
+          </label>
+        ))}
+      </fieldset>
+      <label className="mobile-theme">
+        <span className="visually-hidden">Theme</span>
+        <select
+          value={theme}
+          onChange={(event) =>
+            choose(normalizePreferences({ version: 1, theme: event.target.value }).theme)
+          }
+        >
+          <option value="system">System</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+    </>
   );
 }

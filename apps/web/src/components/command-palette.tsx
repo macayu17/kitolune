@@ -2,6 +2,7 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useState } from 'react';
+import { Search, X } from 'lucide-react';
 
 export function CommandPalette({
   tools,
@@ -35,15 +36,26 @@ export function CommandPalette({
 
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
-      <Dialog.Trigger className="inline-flex min-h-11 items-center rounded-control border border-line bg-page px-3 text-sm text-muted">
-        Search
-      </Dialog.Trigger>
+      <div className="search-control">
+        <Dialog.Trigger
+          className="search-trigger"
+          aria-label="Search tools"
+          aria-keyshortcuts="Control+k Meta+k"
+        >
+          <Search size={17} aria-hidden="true" />
+          <span>Search tools</span>
+        </Dialog.Trigger>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </div>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/40" />
-        <Dialog.Content className="fixed left-1/2 top-24 w-[min(32rem,calc(100%-2rem))] -translate-x-1/2 rounded-control border border-line bg-surface p-4 shadow-none">
+        <Dialog.Overlay className="dialog-overlay" />
+        <Dialog.Content className="dialog-content search-dialog">
           <Dialog.Title className="text-base font-semibold">Find a tool</Dialog.Title>
+          <Dialog.Close className="dialog-close" aria-label="Close search">
+            <X size={18} aria-hidden="true" />
+          </Dialog.Close>
           <Dialog.Description className="mt-1 text-sm text-muted">
-            Search stays in this browser. Only tools in this build are listed.
+            Find a tool or a page. Your search stays on this device.
           </Dialog.Description>
           <input
             className="mt-4 min-h-11 w-full rounded-control border border-line bg-page px-3"
@@ -55,7 +67,7 @@ export function CommandPalette({
           <ul className="mt-3 space-y-2">
             {matches.map((page) => (
               <li key={page.id}>
-                <a href={page.route} onClick={() => setOpen(false)}>
+                <a className="search-result" href={page.route} onClick={() => setOpen(false)}>
                   {page.title}
                 </a>
               </li>

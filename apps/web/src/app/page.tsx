@@ -1,49 +1,104 @@
 import type { Metadata } from 'next';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { HomeDrop } from '@/components/home-drop';
+import { ArrowRight, ArrowUpRight, Files, BookOpen, ShieldCheck, Search } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'Local PDF tools',
   description:
-    'Merge a PDF on this device. Kitolune does not upload files, and this build does not publish unfinished tools.',
+    'Merge PDFs and read documents on this device. Work locally, without an account or document uploads.',
   robots: { index: false, follow: false },
 };
 
 export default function HomePage() {
   const tools = toolsWithRoutes();
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-10">
-      <p className="text-sm font-medium text-muted">Kitolune</p>
-      <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-        PDF tools that stay on this device
-      </h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">
-        Your private digital toolkit. This build can merge PDFs locally. Files, page text, and
-        filenames are not uploaded.
-      </p>
-      <div className="mt-8">
-        <HomeDrop />
-      </div>
-      <section className="mt-10" aria-labelledby="ready-tools">
-        <h2 id="ready-tools" className="text-xl font-semibold">
-          Tools
-        </h2>
-        <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+    <main className="site-container home-page">
+      <section className="home-hero" aria-labelledby="home-title">
+        <div>
+          <p className="eyebrow">The browser toolkit</p>
+          <h1 id="home-title">
+            Your PDFs. <span>Your workspace.</span>
+          </h1>
+        </div>
+        <div className="home-intro">
+          <p className="home-description">
+            Merge your PDFs. Read a document. Get things done without handing your files over.
+          </p>
+          <p className="hero-local">
+            <ShieldCheck size={17} aria-hidden="true" /> On your device. On your terms.
+          </p>
+        </div>
+      </section>
+      <HomeDrop />
+      <section className="home-tools" aria-labelledby="ready-tools">
+        <div className="section-heading">
+          <h2 id="ready-tools">What are we working on?</h2>
+          <span>Pick a tool and get started.</span>
+        </div>
+        <ul className="tool-list">
           {tools.map((tool) => (
-            <li key={tool.id} className="rounded-control border border-line bg-surface p-4">
-              <h3 className="text-lg font-medium">
-                <a href={tool.route}>{tool.title}</a>
-              </h3>
-              <p className="mt-1 text-sm text-muted">{tool.seo.description}</p>
-              <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted">
-                {tool.status === 'spike' ? 'Experimental' : 'Working'} ·{' '}
-                {tool.offlineAfterInstall
-                  ? 'Offline after install'
-                  : 'Online assets may be required'}
-              </p>
+            <li key={tool.id}>
+              <a
+                className={`tool-tile ${tool.id === 'merge-pdf' ? 'merge-tile' : 'viewer-tile'}`}
+                href={tool.route}
+              >
+                <span className="tool-tile-top">
+                  <span className="tool-symbol" aria-hidden="true">
+                    {tool.id === 'merge-pdf' ? (
+                      <Files size={22} strokeWidth={1.7} />
+                    ) : (
+                      <BookOpen size={22} strokeWidth={1.7} />
+                    )}
+                  </span>
+                  {tool.status === 'spike' ? (
+                    <span className="status-badge">Experimental</span>
+                  ) : null}
+                  <ArrowUpRight size={21} aria-hidden="true" />
+                </span>
+                {tool.id === 'merge-pdf' ? (
+                  <span className="paper-art" aria-hidden="true">
+                    <span className="paper-sheet sheet-back" />
+                    <span className="paper-sheet sheet-front" />
+                    <span className="paper-sheet sheet-result" />
+                    <span className="paper-plus">+</span>
+                  </span>
+                ) : (
+                  <span className="viewer-art" aria-hidden="true">
+                    <span className="viewer-page">
+                      <span />
+                    </span>
+                    <span className="viewer-lens">
+                      <Search size={29} strokeWidth={1.4} />
+                    </span>
+                  </span>
+                )}
+                <span className="tool-tile-copy">
+                  <span className="tool-link-title">{tool.title}</span>
+                  <span className="tool-link-description">
+                    {tool.id === 'merge-pdf'
+                      ? 'Bring separate files together. Keep every page in the order you choose.'
+                      : 'Open, zoom and search a PDF. A read-only viewer, right here.'}
+                  </span>
+                  <span className="tool-tile-action">
+                    {tool.id === 'merge-pdf' ? 'Combine your files' : 'Open the viewer'}
+                    <ArrowRight size={17} aria-hidden="true" />
+                  </span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
+      </section>
+      <section className="privacy-strip" aria-labelledby="privacy-title">
+        <ShieldCheck size={24} strokeWidth={1.6} aria-hidden="true" />
+        <div>
+          <h2 id="privacy-title">Your files stay with you.</h2>
+          <p>No document uploads. No account needed. Save your result when you’re ready.</p>
+        </div>
+        <a href="/privacy/">
+          How it works <ArrowRight size={15} aria-hidden="true" />
+        </a>
       </section>
     </main>
   );

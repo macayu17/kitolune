@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 import { watchNetwork } from './support';
 
 const PAGES = [
-  { path: '/', heading: 'PDF tools that stay on this device' },
+  { path: '/', heading: 'Your PDFs. Your workspace.' },
   { path: '/pdf/merge/', heading: 'Merge PDF' },
   { path: '/pdf/studio/', heading: 'PDF Studio' },
   { path: '/privacy/', heading: undefined },

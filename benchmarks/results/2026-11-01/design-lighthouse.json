@@ -1,0 +1,139 @@
+{
+  "labOnly": true,
+  "preset": "desktop",
+  "throttling": "simulated",
+  "routes": [
+    {
+      "route": "home",
+      "url": "http://127.0.0.1:4185/",
+      "date": "2026-11-01T15:45:31.978Z",
+      "lighthouse": "13.6.0",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.63,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 299.4044,
+          "display": "0.3 s"
+        },
+        "largest-contentful-paint": {
+          "value": 299.4044,
+          "display": "0.3 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 303.39563233323327,
+          "display": "0.3 s"
+        }
+      },
+      "failedAudits": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "display": "Est savings of 53 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "display": "Est savings of 80 ms"
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "route": "merge",
+      "url": "http://127.0.0.1:4185/pdf/merge/",
+      "date": "2026-11-01T15:45:45.075Z",
+      "lighthouse": "13.6.0",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 0.63,
+        "agentic-browsing": 1
+      },
+      "metrics": {
+        "first-contentful-paint": {
+          "value": 296.3408,
+          "display": "0.3 s"
+        },
+        "largest-contentful-paint": {
+          "value": 296.3408,
+          "display": "0.3 s"
+        },
+        "total-blocking-time": {
+          "value": 0,
+          "display": "0 ms"
+        },
+        "cumulative-layout-shift": {
+          "value": 0,
+          "display": "0"
+        },
+        "speed-index": {
+          "value": 296.3408,
+          "display": "0.3 s"
+        }
+      },
+      "failedAudits": [
+        {
+          "id": "unused-javascript",
+          "title": "Reduce unused JavaScript",
+          "score": 0.5,
+          "display": "Est savings of 80 KiB"
+        },
+        {
+          "id": "is-crawlable",
+          "title": "Page is blocked from indexing",
+          "score": 0
+        },
+        {
+          "id": "legacy-javascript-insight",
+          "title": "Legacy JavaScript",
+          "score": 0.5,
+          "display": "Est savings of 14 KiB"
+        },
+        {
+          "id": "network-dependency-tree-insight",
+          "title": "Network dependency tree",
+          "score": 0
+        },
+        {
+          "id": "render-blocking-insight",
+          "title": "Render-blocking requests",
+          "score": 0,
+          "display": "Est savings of 80 ms"
+        }
+      ],
+      "warnings": []
+    }
+  ]
+}

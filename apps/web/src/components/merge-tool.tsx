@@ -3,6 +3,19 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
 import {
+  ArrowUp,
+  ArrowDown,
+  ArrowRight,
+  Upload,
+  FileText,
+  Files,
+  FileCheck2,
+  Download,
+  LockKeyhole,
+  LoaderCircle,
+  Check,
+} from 'lucide-react';
+import {
   JobError,
   createMergeRunner,
   type InspectOutcome,
@@ -134,7 +147,14 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           signal: controller.signal,
           onProgress(update) {
             if (update.phase === 'done') setStatus('Merged PDF is ready.');
-            else setStatus(`Merging (${update.phase}).`);
+            else
+              setStatus(
+                update.phase === 'validating'
+                  ? 'Checking your PDFs.'
+                  : update.phase === 'writing'
+                    ? 'Preparing your download.'
+                    : 'Bringing your pages together.',
+              );
           },
         },
       );
@@ -178,138 +198,202 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   };
 
   const blocked = files.some((item) => item.problem);
+  const totalPages = files.reduce((sum, item) => sum + (item.pageCount ?? 0), 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
-      <section aria-labelledby="merge-files">
-        <h2 id="merge-files" className="text-xl font-semibold">
-          Files
-        </h2>
-        <div className="mt-3">
+    <>
+      <div className="merge-workspace">
+        <section className="files-panel" aria-labelledby="merge-files">
+          <div className="files-heading">
+            <h2 id="merge-files">Your files</h2>
+            {files.length > 0 ? <span>{files.length} selected</span> : null}
+          </div>
           <FileDropzone
             label="Choose PDF files"
-            description="PDF files only. You can add more than one. Dragging is optional; the button works the same way."
+            description="or drag and drop them here"
+            icon={<Upload size={24} strokeWidth={1.6} />}
             accept="application/pdf,.pdf"
             multiple
             disabled={running || reading}
             onFiles={(picked) => void addFiles(picked)}
           />
-        </div>
-        {files.length === 0 ? (
-          <p className="mt-4 text-sm text-muted">
-            No files yet. The original files are never changed.
+          <p className="file-limits">
+            Up to 20 files · 32 MiB per file · 64 MiB total · 1,000 pages
           </p>
-        ) : (
-          <ol className="mt-4 space-y-3">
-            {files.map((item, index) => (
-              <li key={item.id} className="rounded-control border border-line bg-surface p-3">
-                <div className="flex flex-wrap items-start justify-between gap-3">
-                  <div>
-                    <p className="font-medium break-all">{item.file.name}</p>
-                    <p className="text-sm text-muted">
-                      {formatBytes(item.file.size)}
-                      {item.pageCount === null && !item.problem ? ' · counting pages' : ''}
-                      {item.pageCount !== null
-                        ? ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`
-                        : ''}
-                    </p>
-                    {item.problem ? (
-                      <p className="text-sm text-danger" role="alert">
-                        {item.problem}
+          {files.length === 0 ? (
+            <div className="files-empty">
+              <Files size={20} strokeWidth={1.5} aria-hidden="true" />
+              <p>
+                Start with two or more PDFs.<span>They’ll appear here, ready to put in order.</span>
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="file-order-hint">Top to bottom is the order in your new PDF.</p>
+              <ol className="merge-file-list">
+                {files.map((item, index) => (
+                  <li key={item.id}>
+                    <span className="file-order-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span className="file-type-symbol" aria-hidden="true">
+                      <FileText size={21} strokeWidth={1.5} />
+                    </span>
+                    <div className="file-info">
+                      <p className="file-name">{item.file.name}</p>
+                      <p className="file-meta">
+                        {formatBytes(item.file.size)}
+                        {item.pageCount === null && !item.problem ? ' · counting pages' : ''}
+                        {item.pageCount !== null
+                          ? ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`
+                          : ''}
                       </p>
-                    ) : null}
-                  </div>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="quiet"
-                      disabled={running || reading || index === 0}
-                      onClick={() => move(index, -1)}
-                    >
-                      Move file {index + 1} up
-                    </Button>
-                    <Button
-                      variant="quiet"
-                      disabled={running || reading || index === files.length - 1}
-                      onClick={() => move(index, 1)}
-                    >
-                      Move file {index + 1} down
-                    </Button>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ol>
-        )}
-      </section>
-      <section
-        className="rounded-control border border-line bg-surface p-4"
-        aria-labelledby="merge-action"
-      >
-        <h2 id="merge-action" className="text-xl font-semibold">
-          Result
-        </h2>
-        <p className="mt-2 text-sm text-muted" role="status">
-          {status}
-        </p>
-        {error ? (
-          <p className="mt-3 text-sm text-danger" role="alert">
-            {error}
+                      {item.problem ? (
+                        <p className="file-problem" role="alert">
+                          {item.problem}
+                        </p>
+                      ) : null}
+                    </div>
+                    <div className="file-order-controls">
+                      <Button
+                        variant="quiet"
+                        className="file-order-button"
+                        aria-label={`Move file ${index + 1} up`}
+                        disabled={running || reading || index === 0}
+                        onClick={() => move(index, -1)}
+                      >
+                        <ArrowUp size={16} aria-hidden="true" />
+                      </Button>
+                      <Button
+                        variant="quiet"
+                        className="file-order-button"
+                        aria-label={`Move file ${index + 1} down`}
+                        disabled={running || reading || index === files.length - 1}
+                        onClick={() => move(index, 1)}
+                      >
+                        <ArrowDown size={16} aria-hidden="true" />
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          <p className="local-note">
+            <LockKeyhole size={14} aria-hidden="true" /> Local processing. Your originals stay
+            untouched.
           </p>
-        ) : null}
-        <div className="mt-4 flex flex-wrap gap-2">
+        </section>
+        <section
+          className={`merge-result ${result ? 'merge-result-ready' : ''}`}
+          aria-labelledby="merge-action"
+        >
+          <div className="result-heading">
+            <h2 id="merge-action">{result ? 'Ready to download' : 'Your merged PDF'}</h2>
+            {result ? <Check size={18} aria-hidden="true" /> : null}
+          </div>
+          {result ? (
+            <div className="result-file">
+              <span className="result-file-symbol">
+                <FileCheck2 size={32} strokeWidth={1.4} aria-hidden="true" />
+              </span>
+              <p>
+                {result.name}
+                <span>
+                  {result.pageCount} pages · {formatBytes(result.byteLength)}
+                </span>
+              </p>
+            </div>
+          ) : (
+            <div className="result-empty">
+              <Files size={33} strokeWidth={1.2} aria-hidden="true" />
+              <p>One PDF. Everything in order.</p>
+              <span>Choose your files, then merge them here.</span>
+            </div>
+          )}
+          {files.length > 0 ? (
+            <dl className="merge-summary">
+              <div>
+                <dt>Files</dt>
+                <dd>{files.length}</dd>
+              </div>
+              <div>
+                <dt>Pages</dt>
+                <dd>{totalPages}</dd>
+              </div>
+            </dl>
+          ) : null}
+          <p className="merge-status" role="status">
+            {status}
+          </p>
+          {error ? (
+            <p className="merge-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+          {reading || running ? (
+            <progress
+              className="merge-progress"
+              aria-label={running ? 'Merging PDFs' : 'Reading PDFs'}
+            />
+          ) : null}
+          {result ? (
+            <a className="download-button" href={result.url} download={result.name}>
+              <Download size={17} aria-hidden="true" /> Download merged PDF
+            </a>
+          ) : null}
           <Button
+            className="merge-submit"
+            variant={result ? 'quiet' : 'primary'}
             disabled={running || reading || files.length < 2 || blocked}
             onClick={() => void merge()}
           >
-            Merge PDFs
+            {running || reading ? (
+              <LoaderCircle size={17} className="processing-spinner" aria-hidden="true" />
+            ) : null}
+            Merge PDFs{!running && !reading ? <ArrowRight size={17} aria-hidden="true" /> : null}
           </Button>
           {running || reading ? (
-            <Button variant="danger" onClick={() => abortRef.current?.abort()}>
+            <Button
+              variant="danger"
+              className="merge-submit"
+              onClick={() => abortRef.current?.abort()}
+            >
               {running ? 'Cancel merge' : 'Cancel reading'}
             </Button>
           ) : null}
           <Button
             variant="quiet"
+            className="clear-files"
             disabled={running || reading || (files.length === 0 && !result)}
             onClick={() => (result ? setConfirmClear(true) : clear())}
           >
             Remove from list
           </Button>
-        </div>
-        {result ? (
-          <div className="mt-4">
-            <p className="text-sm">
-              {result.pageCount} pages · {formatBytes(result.byteLength)}
-            </p>
-            <a
-              className="mt-3 inline-flex min-h-11 items-center font-medium"
-              href={result.url}
-              download={result.name}
-            >
-              Download merged PDF
-            </a>
-          </div>
-        ) : (
-          <p className="mt-4 text-sm text-muted">
-            The download appears here after a merge. Nothing is saved automatically.
+          <p className="save-note">
+            {result
+              ? 'Save when you’re ready. Nothing downloads automatically.'
+              : 'Your download will appear here. Nothing is saved automatically.'}
           </p>
-        )}
-        <h3 className="mt-6 text-base font-semibold">Limits of this build</h3>
-        <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">
+        </section>
+      </div>
+      <details className="merge-notes">
+        <summary>File limits and compatibility</summary>
+        <ul>
           {limitations.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </section>
+      </details>
       <Dialog.Root open={confirmClear} onOpenChange={setConfirmClear}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 bg-black/40" />
-          <Dialog.Content className="fixed left-1/2 top-24 w-[min(28rem,calc(100%-2rem))] -translate-x-1/2 rounded-control border border-line bg-surface p-4">
+          <Dialog.Overlay className="dialog-overlay" />
+          <Dialog.Content className="dialog-content">
             <Dialog.Title className="text-lg font-semibold">Remove the merged result?</Dialog.Title>
             <Dialog.Description className="mt-2 text-sm text-muted">
               This forgets the download link in the page. It does not delete the original files.
             </Dialog.Description>
-            <div className="mt-4 flex gap-2">
+            <div className="mt-5 flex gap-2">
               <Button variant="danger" onClick={clear}>
                 Remove
               </Button>
@@ -320,7 +404,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
-    </div>
+    </>
   );
 }
 
@@ -332,6 +416,6 @@ function decorate(item: ListedFile, outcome: InspectOutcome | undefined): Listed
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KiB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
 }

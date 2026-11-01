@@ -2,19 +2,21 @@
 
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { Upload } from 'lucide-react';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { FileDropzone } from '@kitolune/ui';
 import { stagePdfFiles } from '@/lib/pending-files';
 
 export function HomeDrop() {
   const router = useRouter();
-  const [message, setMessage] = useState('Drop a PDF, or choose Merge PDF.');
+  const [message, setMessage] = useState('Choose two or more PDFs to get started.');
 
   return (
-    <div>
+    <div className="home-drop-panel">
       <FileDropzone
-        label="Drop a PDF to merge"
-        description="The file is checked on this device. It is not uploaded. Images and other tools are not in this build."
+        label="Choose PDF files"
+        description="Drop your PDFs here to start a merge"
+        icon={<Upload size={24} strokeWidth={1.6} />}
         accept="application/pdf"
         multiple
         onFiles={(files) => {
@@ -33,7 +35,7 @@ export function HomeDrop() {
           })().catch(() => setMessage('Those files could not be read. Choose them again.'));
         }}
       />
-      <p className="mt-3 text-sm text-muted" role="status">
+      <p className="home-drop-status" role="status">
         {message}
       </p>
     </div>

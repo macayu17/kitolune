@@ -1,39 +1,55 @@
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { WorkspaceNavigation } from '@/components/workspace-navigation';
+import { LockKeyhole } from 'lucide-react';
 
 export function SiteHeader() {
   const tools = toolsWithRoutes();
+  const navigationTools = tools.map(({ id, route, title, status }) => ({
+    id,
+    route,
+    title,
+    status,
+  }));
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
-        <a href="/" className="text-base font-semibold text-ink no-underline">
-          Kitolune
+    <>
+      <aside className="workspace-sidebar">
+        <a href="/" className="wordmark">
+          Kitolune<span className="wordmark-caption">Your private digital toolkit.</span>
         </a>
-        <nav
-          aria-label="Primary"
-          className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2 text-sm"
-        >
-          <a href="/">Home</a>
-          {tools.map((tool) => (
-            <a key={tool.id} href={tool.route}>
-              {tool.title}
-              {tool.status === 'spike' ? ' (experimental)' : ''}
+        <WorkspaceNavigation tools={navigationTools} />
+        <div className="sidebar-note">
+          <LockKeyhole size={18} strokeWidth={1.6} aria-hidden="true" />
+          <p>
+            Yours stays yours.<span>Documents are processed on this device.</span>
+          </p>
+        </div>
+      </aside>
+      <header className="site-header">
+        <div className="site-container header-inner">
+          <div className="mobile-brand">
+            <WorkspaceNavigation mobile tools={navigationTools} />
+            <a href="/" className="wordmark">
+              Kitolune
             </a>
-          ))}
-          <a href="/offline/">Offline</a>
-          <a href="/privacy/">Privacy</a>
-        </nav>
-        <ThemeToggle />
-        <CommandPalette
-          tools={tools.map((tool) => ({
-            id: tool.id,
-            title: tool.title,
-            route: tool.route,
-            status: tool.status,
-          }))}
-        />
-      </div>
-    </header>
+          </div>
+          <CommandPalette
+            tools={tools.map((tool) => ({
+              id: tool.id,
+              title: tool.title,
+              route: tool.route,
+              status: tool.status,
+            }))}
+          />
+          <div className="header-actions">
+            <span className="header-local">
+              <LockKeyhole size={14} aria-hidden="true" /> On-device
+            </span>
+            <ThemeToggle />
+          </div>
+        </div>
+      </header>
+    </>
   );
 }
