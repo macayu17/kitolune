@@ -1,8 +1,7 @@
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { WorkspaceNavigation } from '@/components/workspace-navigation';
-import { LockKeyhole } from 'lucide-react';
+import { WorkspaceLocation, WorkspaceNavigation } from '@/components/workspace-navigation';
 
 export function SiteHeader() {
   const tools = toolsWithRoutes();
@@ -14,25 +13,17 @@ export function SiteHeader() {
   }));
   return (
     <>
-      <aside className="workspace-sidebar">
-        <a href="/" className="wordmark">
-          Kitolune<span className="wordmark-caption">Your private digital toolkit.</span>
-        </a>
-        <WorkspaceNavigation tools={navigationTools} />
-        <div className="sidebar-note">
-          <LockKeyhole size={18} strokeWidth={1.6} aria-hidden="true" />
-          <p>
-            Yours stays yours.<span>Documents are processed on this device.</span>
-          </p>
-        </div>
-      </aside>
+      <WorkspaceNavigation tools={navigationTools} />
       <header className="site-header">
         <div className="site-container header-inner">
-          <div className="mobile-brand">
-            <WorkspaceNavigation mobile tools={navigationTools} />
+          <div className="header-brand">
+            <div className="mobile-brand">
+              <WorkspaceNavigation mobile tools={navigationTools} />
+            </div>
             <a href="/" className="wordmark">
               Kitolune
             </a>
+            <WorkspaceLocation tools={navigationTools} />
           </div>
           <CommandPalette
             tools={tools.map((tool) => ({
@@ -43,9 +34,6 @@ export function SiteHeader() {
             }))}
           />
           <div className="header-actions">
-            <span className="header-local">
-              <LockKeyhole size={14} aria-hidden="true" /> On-device
-            </span>
             <ThemeToggle />
           </div>
         </div>

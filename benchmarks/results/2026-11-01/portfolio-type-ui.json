@@ -1,0 +1,80 @@
+{
+  "date": "2026-11-01T16:36:12.258Z",
+  "browser": "156.0.8078.74",
+  "captures": [
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/home-desktop.png",
+      "url": "http://127.0.0.1:4186/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/merge-empty.png",
+      "url": "http://127.0.0.1:4186/pdf/merge/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/merge-selected.png",
+      "url": "http://127.0.0.1:4186/pdf/merge/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/merge-result.png",
+      "url": "http://127.0.0.1:4186/pdf/merge/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/merge-mobile.png",
+      "url": "http://127.0.0.1:4186/pdf/merge/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/home-mobile.png",
+      "url": "http://127.0.0.1:4186/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/home-dark.png",
+      "url": "http://127.0.0.1:4186/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    },
+    {
+      "file": "benchmarks/results/2026-11-01/screenshots/portfolio-type/merge-dark.png",
+      "url": "http://127.0.0.1:4186/pdf/merge/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      }
+    }
+  ],
+  "fixtures": "Synthetic PDFs only",
+  "responsiveWidths": [
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "deviceScaleFactor": 1,
+  "physicalDevice": false
+}

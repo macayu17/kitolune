@@ -13,6 +13,9 @@ export function HomeDrop() {
 
   return (
     <div className="home-drop-panel">
+      <h2 className="home-picker-heading">
+        Start with your files <span>PDF / LOCAL</span>
+      </h2>
       <FileDropzone
         label="Choose PDF files"
         description="Drop your PDFs here to start a merge"

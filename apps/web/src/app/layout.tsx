@@ -1,11 +1,23 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { GeistMono } from 'geist/font/mono';
-import { GeistSans } from 'geist/font/sans';
+import localFont from 'next/font/local';
 import { SiteHeader } from '@/components/site-header';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
 import { site } from '@/lib/site';
 import './globals.css';
+
+const paperMono = localFont({
+  src: '../fonts/PaperMono-Variable.woff2',
+  variable: '--font-paper-mono',
+  weight: '100 800',
+  display: 'swap',
+});
+const doto = localFont({
+  src: '../fonts/Doto-Variable.woff2',
+  variable: '--font-doto',
+  weight: '100 900',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -21,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${paperMono.variable} ${doto.variable}`}>
       <head>
         <script src="/theme-init.js" />
       </head>

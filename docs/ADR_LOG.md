@@ -115,3 +115,28 @@ schema construction, using the installed package's supported configuration.
 Keep strict script CSP and worker isolation unchanged. A browser regression
 records violations from initial navigation through a real merge and download;
 it failed before this change with `script-src: eval`. Validation is retained.
+
+### ADR 021 — Owner-directed portfolio typography, locally bundled
+
+The owner requested the fonts from their portfolio after rejecting the Geist
+visual pass. Current `F:/Portfolio/src/index.css` uses Paper Mono for interface
+text and Doto for display headings. Copy the original variable WOFF2 files and
+their SIL OFL 1.1 notices into `apps/web/src/fonts`; load via `next/font/local`.
+The generated notice includes both font licenses, and the static export's
+integrity-checked offline shell includes the emitted font assets. No external
+font service or network exception is introduced. Keep dotted display lettering
+out of file names and core controls. Font use does not establish trademark or
+domain clearance. See M0_PORTFOLIO_TYPE.md for validation and measurements.
+
+### ADR 022 — Compact navigation adapted from component references
+
+Owner feedback rejected the full-height sidebar and previous toolbar. Inspect
+Aceternity's compact sidebar, shadcn sidebar-08 and Origin UI comp-580 source.
+Adapt their rail/inset-header/brand-and-actions composition to existing React,
+Radix Dialog and Lucide components. Retain shadcn/Origin MIT notices; do not run
+remote registry installers or add Motion/Base UI providers for this small slice.
+The rail starts at 64px, expands by explicit button/keyboard to 224px, and reserves
+desktop content space when expanded. It does not rely on hover or persist state.
+Mobile retains a labeled, focus-trapped drawer. Keep registry-derived real links,
+current-route indication and keyboard search. Component references and observed
+screenshots are documented in DESIGN.md; no sample accounts/counts are adopted.

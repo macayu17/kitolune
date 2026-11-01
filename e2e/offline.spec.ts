@@ -27,6 +27,14 @@ test.describe('offline shell', () => {
     try {
       await page.goto('/pdf/merge/');
       await expect(page.getByRole('heading', { level: 1, name: 'Merge PDF' })).toBeVisible();
+      const offlineFonts = await page.evaluate(async () => {
+        await document.fonts.ready;
+        return [...document.fonts]
+          .filter((font) => font.status === 'loaded')
+          .map((font) => font.family);
+      });
+      expect(offlineFonts.some((family) => /paperMono/i.test(family))).toBe(true);
+      expect(offlineFonts.some((family) => /doto/i.test(family))).toBe(true);
       await addFilesToMerge(page, [
         pdfFile('one.pdf', await createTextPdf(['OFFLINE-ONE'])),
         pdfFile('two.pdf', await createTextPdf(['OFFLINE-TWO'])),

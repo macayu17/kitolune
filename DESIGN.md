@@ -4,6 +4,12 @@ Owner steering: the first airy landing-page pass was rejected. Use ihatepdf,
 Hell Yeah PDF, Jellykit and Smallpdf as quality references. Keep M0 features and
 privacy boundaries; do not copy branding, counts, unsupported tools or claims.
 
+Further owner feedback rejected the subsequent Geist workspace as too plain.
+Use the owner's portfolio fonts: Paper Mono for the interface, Doto for display
+type. These are verified against the current source in `F:/Portfolio`, not
+inferred from the old CSS variable names (both `--font-geist` and
+`--font-jetbrains` there resolve to Paper Mono).
+
 ## Inspected live references
 
 Firecrawl screenshot and branding captures inspected at desktop 1920×1080.
@@ -27,18 +33,43 @@ typography, logos, illustrations and color identities are not imported.
 
 ## Implementation choices
 
-Use existing local Geist, original periwinkle/ink accents, warm neutral surfaces,
-and a darker counterpart. Desktop rail is 224px; a real accessible navigation
-dialog replaces it on small screens. Main type is larger than the rejected
-pass: 16px explanatory copy, 15px navigation, 40px tool heading and a responsive
-56–68px home heading. Keep secondary text readable at 13–14px.
+Use local Paper Mono variable (100–800) for the interface and Doto variable
+(100–900) for the display line and typographic wordmark. Keep Doto out of file
+names and processing controls. Both fonts are copied unmodified with SIL OFL
+notices and bundled through `next/font/local`; no runtime font provider.
+Use stronger ink rules, warm paper surfaces, periwinkle actions, tighter corners
+and small offset shadows. The desktop rail is 64px, expandable to 224px; accessible mobile navigation
+and theme controls remain. Typographic sizes are responsive and verified at
+360/390/768/1024/1440px; monospaced file names can wrap safely.
 
-Home is a tool workspace: concise introduction, direct file action and two
-illustrated task tiles. Decorative paper shapes are original CSS artwork, not
-fake document previews. Merge retains file ordering, real progress/cancel,
+Home is an asymmetric workspace: display typography and concise introduction
+beside a framed file action, followed by two illustrated task tiles. Decorative
+paper shapes are original CSS artwork, not fake document previews. Merge retains
+file ordering, real progress/cancel,
 manual download and safe clearing. Preserve semantic controls, local processing,
 registry statuses, noindex and keyboard/reduced-motion behavior.
 
 No invented categories, fake history, usage numbers, uploads, cloud features,
 new tool implementations, external fonts or new libraries. Physical devices and
 the existing Studio/qpdf release gates remain outside this visual pass.
+
+## Navigation component references
+
+Owner steering also rejected the full-height sidebar and wide search toolbar.
+Inspected actual screenshots and source registries on 2026-11-01:
+
+- [Aceternity sidebar](https://ui.aceternity.com/components/sidebar): compact rail,
+  expandable labels, separate mobile presentation. Adapt the compact layout;
+  use explicit click/keyboard expansion rather than hover-only navigation.
+- [shadcn sidebar blocks](https://ui.shadcn.com/blocks/sidebar), especially
+  [sidebar-08 source](https://ui.shadcn.com/r/styles/new-york-v4/sidebar-08.json):
+  separate navigation groups and inset content/header composition.
+- [Origin UI navbar examples](https://coss.com/origin/navbar),
+  [comp-580 source](https://coss.com/origin/r/comp-580.json): brand/current context
+  on the left, compact search and controls on the right, mobile menu trigger.
+
+Existing Radix Dialog supplies the mobile drawer and command palette. No remote
+registry command is executed and no framework/provider is added. Source patterns
+are adapted into the existing components; shadcn and Origin MIT notices are
+retained in `apps/web/src/licenses` and the generated public notice. No sample
+accounts, placeholder destinations or decorative notification counts are used.

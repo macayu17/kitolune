@@ -1,6 +1,13 @@
 # M0 status — 2026-11-01
 
-Latest UI work: [M0_DESIGN_PASS.md](M0_DESIGN_PASS.md). Reference-based home and
+Latest visual revision: [M0_PORTFOLIO_TYPE.md](M0_PORTFOLIO_TYPE.md), using the
+owner's Paper Mono/Doto portfolio fonts and component-referenced navigation.
+Final checks: 55 Chrome/WebKit passes, 7 WebKit service-worker skips, 18 focused
+Edge passes, 68 unit tests, static build/export/routing and privacy/offline checks
+passed. This supersedes the previous Geist visual pass; M0 release gates remain
+open.
+
+Previous UI work: [M0_DESIGN_PASS.md](M0_DESIGN_PASS.md). Reference-based home and
 Merge workspace, mobile navigation and theme controls are available locally.
 Chrome/WebKit regression run: 53 passed, 7 service-worker skips, no failures;
 21 focused Edge checks passed. This presentation work does not close the release

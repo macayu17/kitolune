@@ -20,17 +20,17 @@ export default function HomePage() {
           <h1 id="home-title">
             Your PDFs. <span>Your workspace.</span>
           </h1>
+          <div className="home-intro">
+            <p className="home-description">
+              Merge your PDFs. Read a document. Get things done without handing your files over.
+            </p>
+            <p className="hero-local">
+              <ShieldCheck size={17} aria-hidden="true" /> On your device. On your terms.
+            </p>
+          </div>
         </div>
-        <div className="home-intro">
-          <p className="home-description">
-            Merge your PDFs. Read a document. Get things done without handing your files over.
-          </p>
-          <p className="hero-local">
-            <ShieldCheck size={17} aria-hidden="true" /> On your device. On your terms.
-          </p>
-        </div>
+        <HomeDrop />
       </section>
-      <HomeDrop />
       <section className="home-tools" aria-labelledby="ready-tools">
         <div className="section-heading">
           <h2 id="ready-tools">What are we working on?</h2>

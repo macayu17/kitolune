@@ -31,7 +31,10 @@ await writeFile(path.join(web, 'public/engine-assets.json'), JSON.stringify({ wa
 const notices = [
   ['EmbedPDF PDFium binding (MIT)', path.join(web, 'node_modules/@embedpdf/pdfium/LICENSE')],
   ['PDFium and bundled components', path.join(web, 'node_modules/@embedpdf/pdfium/LICENSE.pdfium')],
-  ['Geist font (SIL Open Font License)', path.join(web, 'node_modules/geist/LICENSE.txt')],
+  ['Paper Mono font (SIL Open Font License)', path.join(web, 'src/fonts/PaperMono-OFL.txt')],
+  ['Doto font (SIL Open Font License)', path.join(web, 'src/fonts/Doto-OFL.txt')],
+  ['shadcn/ui navigation patterns (MIT)', path.join(web, 'src/licenses/shadcn-MIT.txt')],
+  ['Origin UI navbar composition (MIT)', path.join(web, 'src/licenses/origin-MIT.txt')],
   ['pdf-lib (MIT)', path.join(path.dirname(require.resolve('pdf-lib/package.json')), 'LICENSE.md')],
 ];
 await mkdir(path.join(web, 'public/licenses'), { recursive: true });

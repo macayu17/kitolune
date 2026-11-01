@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-01T16:56:22.915Z",
+  "entries": [
+    {
+      "name": "Paper Mono",
+      "source": "F:/Portfolio/public/fonts/paper-mono/PaperMono-Variable.woff2",
+      "repo": "apps/web/src/fonts/PaperMono-Variable.woff2",
+      "bytes": 53276,
+      "sha256": "57b28aaaffc46f85ed5b5adeda22bc7bce0fcdbf3e6f84850c327765fe6fdc6b",
+      "license": "SIL OFL 1.1",
+      "unmodified": true
+    },
+    {
+      "name": "Doto",
+      "source": "F:/Portfolio/public/fonts/doto/Doto-Variable.woff2",
+      "repo": "apps/web/src/fonts/Doto-Variable.woff2",
+      "bytes": 5364,
+      "sha256": "0e1a84240f323bafc2db7540d303ba17ace1daa8bde2936a76be82d24a7a271b",
+      "license": "SIL OFL 1.1",
+      "unmodified": true
+    }
+  ]
+}

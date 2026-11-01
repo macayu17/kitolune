@@ -12,7 +12,7 @@ Quiet professional tool, not a crowded SaaS template. The first two interactions
 :root { --page:#F7F8FA; --surface:#FFFFFF; --surface-2:#F0F2F6; --text:#222733; --text-muted:#667080; --border:#DDE1E7; --accent:#687DB5; --success:#28765A; --danger:#C34B54; --radius:12px; }
 [data-theme='dark'] { --page:#111319; --surface:#1B1E25; --surface-2:#252932; --text:#EDEFF5; --text-muted:#A4AAB8; --border:#343946; --accent:#9AABDB; --success:#6CC69D; --danger:#E58E97; }
 ```
-Use semantic tokens, not raw hex in components. Contrast requirement WCAG 2.2 AA for text and controls; adjust proposed colors as needed. Prefer local Inter or Geist variable font: 400/500/600/700; body 14–16 px; section 18–24; hero 36–48 responsive. Limit typefaces to one primary family plus monospace for code. Crisp icons 16–20 px, no oversized icon forests.
+Use semantic tokens, not raw hex in components. Contrast requirement WCAG 2.2 AA for text and controls; adjust proposed colors as needed. Owner-directed typography (ADR 021): locally bundled Paper Mono for the interface and Doto for display headings/wordmark, matching the portfolio. Preserve their SIL OFL notices. Keep file names, controls and explanatory text in Paper Mono; reserve dotted Doto lettering for large display text. Sizes must remain readable and reflow at mobile widths. Crisp icons 16–20 px, no oversized icon forests.
 
 ## Information architecture
 Desktop: understated collapsible left nav (Home, PDF, Images, Developer, Data, All Tools, Workflows, Favorites, Offline), compact sticky top bar (search, theme, offline state). Mobile: narrow header and bottom/flyout navigation, full-width file picker, gestures supplemented with visible controls. Core tools must be accessible without signing in.

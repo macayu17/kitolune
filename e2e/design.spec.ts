@@ -3,6 +3,35 @@ import { createTextPdf, pdfFile } from './support';
 
 test.use({ serviceWorkers: 'block' });
 
+test('desktop rail expands by keyboard and preserves the current route indication', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const rail = page.getByRole('complementary', { name: 'Workspace', exact: true });
+  const expand = rail.getByRole('button', { name: 'Expand sidebar', exact: true });
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expand.focus();
+  await page.keyboard.press('Enter');
+  const collapse = rail.getByRole('button', { name: 'Collapse sidebar', exact: true });
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(rail.getByText('Merge PDF', { exact: true })).toBeVisible();
+  const navigationBounds = await rail.boundingBox();
+  const headingBounds = await page.getByRole('heading', { level: 1 }).boundingBox();
+  expect(navigationBounds!.x + navigationBounds!.width).toBeLessThanOrEqual(headingBounds!.x);
+  await page.keyboard.press('Escape');
+  await expect(expand).toHaveAttribute('aria-expanded', 'false');
+  await expect(expand).toBeFocused();
+  await expand.click();
+  await rail.getByRole('link', { name: 'Merge PDF', exact: true }).click();
+  await expect(page).toHaveURL(/\/pdf\/merge\/$/);
+  await expect(rail.getByRole('link', { name: 'Merge PDF', exact: true })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
 test('mobile navigation restores focus and the theme control remains usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -30,6 +59,20 @@ test('mobile navigation restores focus and the theme control remains usable', as
 
 test('the workspace search is keyboard accessible and opens a working tool', async ({ page }) => {
   await page.goto('/');
+  const fonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return {
+      body: getComputedStyle(document.body).fontFamily,
+      display: getComputedStyle(document.querySelector('#home-title span')!).fontFamily,
+      loaded: [...document.fonts]
+        .filter((font) => font.status === 'loaded')
+        .map((font) => font.family),
+    };
+  });
+  expect(fonts.body).toMatch(/paperMono/i);
+  expect(fonts.display).toMatch(/doto/i);
+  expect(fonts.loaded.some((family) => /paperMono/i.test(family))).toBe(true);
+  expect(fonts.loaded.some((family) => /doto/i.test(family))).toBe(true);
   await page.waitForLoadState('networkidle');
   await page.keyboard.press('Control+k');
   const search = page.getByRole('dialog', { name: 'Find a tool', exact: true });
