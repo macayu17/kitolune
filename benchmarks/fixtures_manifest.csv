@@ -1,0 +1,20 @@
+id,type,pages_or_count,contents,used_for,generated_sha256,fixture_path
+simple_one_page,PDF,1,text-vector,P0 page tests,TBD_AT_TEST,TBD_AT_TEST
+mixed_20_pages,PDF,20,text+vector+images,scroll+merge/split,TBD_AT_TEST,TBD_AT_TEST
+large_250_pages,PDF,250,mixed,virtual scroll/memory,TBD_AT_TEST,TBD_AT_TEST
+scan_100_pages,PDF,100,scanned images,render/OCR/compress,TBD_AT_TEST,TBD_AT_TEST
+rotated_cropboxes,PDF,4,rotations/boxes,rotate/crop,TBD_AT_TEST,TBD_AT_TEST
+embedded_fonts,PDF,6,multi-font Unicode,font/selection fidelity,TBD_AT_TEST,TBD_AT_TEST
+multilingual_rtl,PDF,8,RTL/Unicode,text order OCR,TBD_AT_TEST,TBD_AT_TEST
+acroform,PDF,3,form fields,fill/flatten,TBD_AT_TEST,TBD_AT_TEST
+annotations,PDF,3,annotations,annotation save,TBD_AT_TEST,TBD_AT_TEST
+encrypted_aes256,PDF,2,controlled test password,qpdf AES verification,TBD_AT_TEST,TBD_AT_TEST
+redaction_sentinel,PDF,2,unique fake PII/image,recoverability detection,TBD_AT_TEST,TBD_AT_TEST
+malformed_xref,PDF,2,damaged structure,repair/error,TBD_AT_TEST,TBD_AT_TEST
+huge_image,PDF,2,large decoded raster,OOM protection,TBD_AT_TEST,TBD_AT_TEST
+image_set,PNG/JPEG/WEBP,10,"varied color space, alpha",image to PDF,TBD_AT_TEST,TBD_AT_TEST
+docx_complex,DOCX,5,tables/fonts/columns,Office gating,TBD_AT_TEST,TBD_AT_TEST
+xlsx_multi,XLSX,3,formulas/charts,Office gating,TBD_AT_TEST,TBD_AT_TEST
+pptx_slides,PPTX,12,text/images/layout,Office gating,TBD_AT_TEST,TBD_AT_TEST
+csv_injection,CSV,1,cells beginning with formula chars,export security,TBD_AT_TEST,TBD_AT_TEST
+zip_bomb_synthetic,ZIP,1,safe generated bomb simulation,archive limits,TBD_AT_TEST,TBD_AT_TEST

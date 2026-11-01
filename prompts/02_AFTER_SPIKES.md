@@ -1,0 +1,3 @@
+# Codex — use only after successful M0 gates
+
+Read AGENTS.md and updated ADRs/benchmark reports. Implement M1 essential verified PDF tools in dependency order using shared adapters, local workers, the tool registry and public statically generated pages. Each new released tool requires independent output tests, offline/egress tests, accessible UI, correct metadata and documented limitations. Implement no more than 3–5 related tools per PR. Keep incomplete pages non-indexed. Report actual bundle/memory/latency changes and respect design tokens. Do not implement security-sensitive operations until G2 independent verification.

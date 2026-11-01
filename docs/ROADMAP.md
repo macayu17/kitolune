@@ -1,0 +1,43 @@
+# Roadmap and Execution Work Breakdown
+
+## Milestone structure
+**M0 / Gate G0–G3 — Foundation + spikes**
+- pnpm monorepo, Next static export, UI tokens, registry schema, state and worker/job contracts, offline PWA skeleton, privacy harness.
+- Working `/pdf/merge/` vertical slice; benchmark PDFium vs PDF.js; qpdf WASM proof; static route and offline smoke. No broad feature coding until results documented.
+- Output: reproducible reports, ADRs, foundation tests, first working tool.
+
+**M1 / P0 — Complete essential PDF**
+- Viewer + page thumbnail virtualization, merge/split/rotate/reorder/extract/delete/duplicate/reverse, PDF↔images, watermark, page numbers, text extraction, metadata viewer.
+- Implement shared shell, preferences, downloads, local progress, mobile responsive interactions.
+- Deliver unique indexable pages only for verified tools, first ten real guides, public privacy architecture.
+- Exit: all released tools offline verified, no data egress, independently tested outputs.
+
+**M2 / P1 — PDF Studio and trust-critical tools**
+- Annotations, signatures (visual only), forms, thumbnails, UI history; evaluate secure redaction; test qpdf-backed encryption/unlock/structural changes and remove metadata.
+- Compression stage A lossless then gated stage B lossy with image-aware engine; OCR language pack + searchable output.
+- Exit: sensitive tools independently validated or excluded from release; no fake security claims.
+
+**M3 / P1-P2 — Conversions, scan, analysis**
+- Text/Markdown/HTML/CSV conversions, scanning and deskew, size analyzer, comparison, advanced page layout. Office conversion remains gate-driven and labeled best-effort if released.
+- Exit: support matrix, visual diff/regression on representative corpus, documented unsupported cases.
+
+**M4 / P2 — Shared utility ecosystem**
+- Images, developer, data, text, files, design/security utility modules in batches: 5–15 coherent tools per PR, each with one shared engine and true page value.
+- Local workflow runner first, React Flow graph editor second; no HTTP nodes.
+- Exit: registry and SEO generated correctly; all tools real, offline pack support.
+
+**M5 / P2-P3 — Media, business, advanced AI, online extras**
+- Opt-in large media engine packs; calculators and local business templates; optional local on-device AI with memory/download warnings; online P2P isolated behind separate network consent and architecture.
+- Exit: independent policy/license/UX review per area.
+
+## Workstream and ownership contracts
+Each milestone comprises: `design -> implementation -> test evidence -> benchmark -> privacy review -> SEO/editorial -> release`. Codex can work on parallel independent tool families only after interface and engine contracts are stable. Avoid multiple agents editing the same module concurrently without coordination.
+
+## Feature priority rule
+Priority order from user demand plus feasibility/security: P0 PDF essential, P1 trustworthy advanced PDF and top utilities, P2 wide backlog, P3 high-cost/uncertain AI/Office/collaboration. `data/tool_catalog.csv` is initial queue, updated after spike results.
+
+## Release management
+Staging through Cloudflare static assets, per-tool feature flags, manual approval, progressive launch. Rollback to previous static build on validation failure. Publish changelog and candid limitations. Configure CI on PR with no secrets; production credentials managed in Cloudflare after review.
+
+## Document updates
+Update `ADR_LOG.md` when engineering results change a choice; update catalog status only when tests executed; preserve provenance. Sources checked 2026-11-01; review upstream docs before implementing later milestones.

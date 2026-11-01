@@ -1,0 +1,3 @@
+# Codex — module expansion after M1
+
+Read current feature catalog and roadmap, then select one coherent engine family per iteration (image, developer, data, files, text, etc.). Reuse existing worker protocol, tool shell, offline packs and validated component library. Do not auto-generate empty SEO routes. Implement and test each tool using its acceptance template; report actual browser compatibility, privacy, correctness and performance. Submit a PR per feature family, update canonical tool registry and sitemap only for verified tools, and keep AGPL/commercial dependency changes behind reviewed ADRs.

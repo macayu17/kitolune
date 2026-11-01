@@ -1,0 +1,127 @@
+competitor,observed_url,observation,evidence_type,verified_working
+ihatepdf.cv,https://www.ihatepdf.cv/merge-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/compress-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/split-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/organize-pages,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/rotate-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/crop-resize-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-zip,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/edit-pdf-text,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/sign-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/workflow,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/redact-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/add-watermark,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/page-numbers,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/headers-footers,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/flatten-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/invert-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/encrypt-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/remove-password,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/fill-pdf-form,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/auto-redact-pii,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/privacy-scanner,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/fingerprint-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/chat-with-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/summarize-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/ocr-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/compare-pdfs,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/repair-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/word-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/images-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/excel-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pptx-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/html-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/create-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/markdown-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/csv-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/audio-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/ebook-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-word,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-jpg,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/extract-images,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/edit-pdf-metadata,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/bates-numbering,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/multiple-pages-per-sheet,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/flip-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/alternate-mix-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/split-pdf-by-size,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/split-pdf-in-half,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/split-pdf-by-bookmarks,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/split-pdf-by-text,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-excel,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-pptx,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/extract-text,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-html,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-audio,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-epub,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/scan-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-size-analyzer,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/redaction-checker,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/delete-pdf-pages,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/extract-pdf-pages,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/txt-to-pdf,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-tiff,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-png,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pdf-to-csv,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/gst-invoice,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/gst-filing-prep,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/pos-billing,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/p2p-share,Discovered public route; tool operation not independently tested,firecrawl_map,no
+ihatepdf.cv,https://www.ihatepdf.cv/collab-whiteboard,Discovered public route; tool operation not independently tested,firecrawl_map,no
+jellykit.site,https://jellykit.site/tools/pdf-studio/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-compress/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-merge/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-split/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-unlock/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-to-images/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-redact/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/images-to-pdf/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-viewer/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-extract/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-delete-pages/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-reorder/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-rotate/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-duplicate/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-reverse/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-organizer/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-annotate/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-sign/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-to-text/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-inspector/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-remove-metadata/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-size-analyzer/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-watermark/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-page-numbers/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-images/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-screenshot/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/json-formatter/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/json-studio/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/csv-studio/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/csv-cleaner/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/regex-tester/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/uuid-generator/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/jwt-decoder/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/image-resize/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/image-rotate/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/image-compress/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/image-convert/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/image-optimizer/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/remove-metadata/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/screenshot-studio/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/pdf-rotate/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/word-counter/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/markdown-editor/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/file-inspector/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/zip-tool/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/sip-calculator/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/qr-generator/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/audio-inspector/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/video-frames/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+jellykit.site,https://jellykit.site/tools/social-image-maker/,Discovered route or category listing; operation not independently tested,firecrawl_map_or_category,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/merge-pdfs,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/images-to-pdf,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/organize-pages,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/pos-billing,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/security-privacy,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/ai-tools,Discovered public route; operation not independently tested,firecrawl_map,no
+hellyeahpdf.vercel.app,https://hellyeahpdf.vercel.app/tools/collaborate-share,Discovered public route; operation not independently tested,firecrawl_map,no
