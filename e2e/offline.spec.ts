@@ -35,6 +35,15 @@ test.describe('offline shell', () => {
       });
       expect(offlineFonts.some((family) => /paperMono/i.test(family))).toBe(true);
       expect(offlineFonts.some((family) => /doto/i.test(family))).toBe(true);
+      const notice = await page.evaluate(async () => {
+        const response = await fetch('/licenses/THIRD_PARTY.txt');
+        return { status: response.status, text: await response.text() };
+      });
+      expect(notice.status).toBe(200);
+      expect(notice.text).toContain(
+        'react-remove-scroll-bar@2.3.8 (MIT) — retained upstream notice',
+      );
+      expect(notice.text).toContain('Copyright (c) 2025 Anton Korzunov');
       await addFilesToMerge(page, [
         pdfFile('one.pdf', await createTextPdf(['OFFLINE-ONE'])),
         pdfFile('two.pdf', await createTextPdf(['OFFLINE-TWO'])),

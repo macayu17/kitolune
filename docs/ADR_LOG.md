@@ -140,3 +140,20 @@ desktop content space when expanded. It does not rely on hover or persist state.
 Mobile retains a labeled, focus-trapped drawer. Keep registry-derived real links,
 current-route indication and keyboard search. Component references and observed
 screenshots are documented in DESIGN.md; no sample accounts/counts are adopted.
+
+### ADR 023 — Retained notice with verified distribution/source provenance
+
+The `react-remove-scroll-bar@2.3.8` npm gitHead is unavailable. Verify both npm
+archive integrities, the lockfile and installed files; 26 files are byte-identical
+to 2.3.7 and only package version/dependency metadata differs. The 2.3.7 published
+commit and the maintainer's later licensed commit differ only by the added
+LICENSE. Retain that exact upstream text, preserving its original copyright.
+Record the full chain and immutable source hashes in M0_NOTICE_PROVENANCE.md.
+Do not substitute an unrelated package's license or infer that unknown source
+changes are covered by this evidence.
+
+Use exact package/version keys and checked local notice hashes. License mismatch,
+path escape, incomplete text or tampering fails validation. Force retained text
+to LF across platforms. Builds do not fetch notices. Keep 19 package-local
+omissions distinct from 18 remaining unresolved notices, and keep the public
+release gate open. This is notice retention evidence, not legal clearance.

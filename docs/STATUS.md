@@ -1,4 +1,13 @@
-# M0 status — 2026-11-01
+# M0 status — 2026-11-02
+
+Latest gate work: [M0_NOTICE_PROVENANCE.md](M0_NOTICE_PROVENANCE.md) retains the
+browser-shipped react-remove-scroll-bar notice after archive/source provenance
+verification. Nineteen packages still omit package-local license text; one now
+has a verified retained upstream notice, leaving **18 unresolved notices**.
+No dependency, renderer, tool status or visual design changed in this slice.
+License scan/self-checks, lint/type checks, 68 unit tests, build/export/routing and
+14 focused Chrome processing/privacy/offline checks passed. Other M0 gates remain
+open; no M1 work or deployment was started.
 
 Latest visual revision: [M0_PORTFOLIO_TYPE.md](M0_PORTFOLIO_TYPE.md), using the
 owner's Paper Mono/Doto portfolio fonts and component-referenced navigation.

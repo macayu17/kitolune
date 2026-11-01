@@ -4,6 +4,10 @@ Follow-up: [M0_STABILIZATION.md](M0_STABILIZATION.md) records further tests,
 the Firefox compositor diagnosis and notice review reduced to 19 entries.
 Original failed-suite results below remain historical evidence.
 
+The [2026-11-02 notice follow-up](M0_NOTICE_PROVENANCE.md) retains one verified
+browser dependency notice, leaving 18 unresolved, and records 14 passing Chrome
+processing/privacy/offline checks. Earlier counts below are historical snapshots.
+
 ## Milestone
 
 M0 only: `prompts/01_START_CODEX.md` and `CODEX_START_HERE.md`. Implementation

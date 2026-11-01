@@ -3,6 +3,12 @@ import { execSync } from 'node:child_process';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+
+const resultsDirectory =
+  process.argv[2] ??
+  path.join('benchmarks/results', new Date().toISOString().replace(/[:.]/g, '-'));
+const retainedNotices = JSON.parse(await readFile('data/dependency_notices.json', 'utf8'));
 
 // Some pinned packages distribute their full license in README rather than LICENSE.
 function hasFullLicense(text) {
@@ -14,6 +20,38 @@ function hasFullLicense(text) {
 }
 assert(!hasFullLicense('Copyright example. License: MIT.'));
 assert(hasFullLicense(await readFile('apps/web/node_modules/next/license.md', 'utf8')));
+
+function validateRetainedNotice(entry, declaredLicense, text) {
+  assert.equal(
+    entry.license,
+    declaredLicense,
+    'Retained notice license differs from package metadata.',
+  );
+  assert(/^[a-zA-Z0-9._-]+\.txt$/.test(entry.file), 'Invalid retained notice filename.');
+  assert.equal(
+    createHash('sha256').update(text).digest('hex'),
+    entry.sha256,
+    'Retained notice integrity mismatch.',
+  );
+  assert(hasFullLicense(text), 'Retained notice must contain the complete grant and disclaimer.');
+}
+
+const sampleLicense = await readFile('apps/web/node_modules/next/license.md', 'utf8');
+const sampleEntry = {
+  license: 'MIT',
+  file: 'sample.txt',
+  sha256: createHash('sha256').update(sampleLicense).digest('hex'),
+};
+assert.doesNotThrow(() => validateRetainedNotice(sampleEntry, 'MIT', sampleLicense));
+assert.throws(
+  () => validateRetainedNotice(sampleEntry, 'MIT', sampleLicense + 'changed'),
+  /integrity/,
+);
+assert.throws(() => validateRetainedNotice(sampleEntry, 'Apache-2.0', sampleLicense), /metadata/);
+assert.throws(
+  () => validateRetainedNotice({ ...sampleEntry, file: '../sample.txt' }, 'MIT', sampleLicense),
+  /filename/,
+);
 
 const raw = execSync('pnpm licenses list --json', {
   encoding: 'utf8',
@@ -30,6 +68,8 @@ let total = 0;
 const components = [];
 const notices = [];
 const missingNoticeFiles = [];
+const unresolvedNotices = [];
+const retainedUpstreamNotices = [];
 
 for (const [license, packages] of Object.entries(byLicense)) {
   for (const item of packages) {
@@ -65,7 +105,27 @@ for (const [license, packages] of Object.entries(byLicense)) {
         }
       }
     }
-    if (!found) missingNoticeFiles.push(id);
+    if (!found) {
+      missingNoticeFiles.push(id);
+      let complete = item.versions.length > 0;
+      for (const version of item.versions) {
+        const packageVersion = `${item.name}@${version}`;
+        const entry = retainedNotices[packageVersion];
+        if (!entry) {
+          complete = false;
+          continue;
+        }
+        assert(/^[a-zA-Z0-9._-]+\.txt$/.test(entry.file), 'Invalid retained notice filename.');
+        const text = await readFile(path.join('apps/web/src/licenses', entry.file), 'utf8');
+        validateRetainedNotice(entry, license, text);
+        notices.push(
+          `${packageVersion} (${license}) — retained upstream notice\n${entry.source}\n\n${text}`,
+        );
+        retainedUpstreamNotices.push({ package: packageVersion, ...entry });
+      }
+      found = complete;
+    }
+    if (!found) unresolvedNotices.push(id);
     if (strong.test(license.replace(/LGPL/g, ''))) blocked.push(id);
     else if (review.test(license)) flagged.push(id);
   }
@@ -81,9 +141,10 @@ if (blocked.length > 0) {
   process.exit(1);
 }
 console.log('AGPL/GPL packages found: 0');
-await mkdir('benchmarks/results/2026-11-01', { recursive: true });
+await mkdir(resultsDirectory, { recursive: true });
+console.log(`License/SBOM reports: ${resultsDirectory}`);
 await writeFile(
-  'benchmarks/results/2026-11-01/sbom.json',
+  path.join(resultsDirectory, 'sbom.json'),
   `${JSON.stringify({ bomFormat: 'CycloneDX', specVersion: '1.6', version: 1, components }, null, 2)}\n`,
 );
 await mkdir('apps/web/public/licenses', { recursive: true });
@@ -92,18 +153,20 @@ await writeFile(
   'Resolved dependency license texts (including build/test dependencies).\n\n' +
     notices.join('\n\n----------------\n\n'),
 );
-console.log(
-  `Packages without a license file or complete README license: ${missingNoticeFiles.length}`,
-);
-for (const id of missingNoticeFiles) console.log(`  ${id}`);
+console.log(`Packages missing package-local license text: ${missingNoticeFiles.length}`);
+console.log(`Verified retained upstream notices: ${retainedUpstreamNotices.length}`);
+console.log(`Unresolved notices: ${unresolvedNotices.length}`);
+for (const id of unresolvedNotices) console.log(`  ${id}`);
 await writeFile(
-  'benchmarks/results/2026-11-01/license-review.json',
+  path.join(resultsDirectory, 'license-review.json'),
   JSON.stringify(
     {
       packagesScanned: total,
       strongCopyleft: blocked,
       review: flagged,
       missingRootLicenseFiles: missingNoticeFiles,
+      retainedUpstreamNotices,
+      unresolvedNotices,
     },
     null,
     2,

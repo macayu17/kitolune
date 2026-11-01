@@ -38,6 +38,12 @@ those browsers separately where absent. This machine's test run used a local
 navigation on this host; WebKit lacks worker canvas and service-worker test
 support here. These are recorded gaps, not skipped release requirements.
 
+License scans write timestamped report directories by default. For a named run,
+use `pnpm check:licenses benchmarks/results/2026-11-02`. Reviewed supplemental
+notices are bound to exact versions and text hashes in
+`data/dependency_notices.json`; their provenance and remaining release blockers
+are documented in `docs/M0_NOTICE_PROVENANCE.md`.
+
 `pnpm bench`, `pnpm spike:qpdf`, `node scripts/merge-limits.mjs` and
 `python scripts/verify-rendering.py` reproduce the isolated engine/output checks.
 The independent checks need native Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`),
