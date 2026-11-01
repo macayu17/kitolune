@@ -1,8 +1,16 @@
 import { expect, test } from '@playwright/test';
 import { createTextPdf, expectPageCounts, pdfFile, waitForOfflineCore } from './support';
 
-test('home picker hands local files to merge without losing them', async ({ page }) => {
+test('home picker hands local files to merge offline where supported', async ({
+  page,
+  context,
+  browserName,
+}) => {
   await page.goto('/');
+  if (browserName !== 'webkit') {
+    await waitForOfflineCore(page);
+    await context.setOffline(true);
+  }
   await page
     .locator('input[type=file]')
     .setInputFiles([

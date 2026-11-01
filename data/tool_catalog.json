@@ -20,12 +20,12 @@
     "route": "/pdf/studio/",
     "priority": "P0",
     "engine_candidate": "pdfium",
-    "status": "planned",
+    "status": "spike",
     "indexable": "false",
-    "offline_after_pack": "yes-after-verified-install",
+    "offline_after_pack": "supported-desktop-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "G1",
-    "notes": "Requested backlog capability; test before release"
+    "notes": "M0 read-only EmbedPDF v2 spike; G1 partial; no text selection; worker canvas required; no editing"
   },
   {
     "id": "merge-pdf",
@@ -34,12 +34,12 @@
     "route": "/pdf/merge/",
     "priority": "P0",
     "engine_candidate": "pdf-lib",
-    "status": "planned",
+    "status": "implemented",
     "indexable": "false",
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "tool-specific",
-    "notes": "Requested backlog capability; test before release"
+    "notes": "M0 worker merge verified; unencrypted PDFs only; desktop limits and gaps in docs/M0_REPORT.md"
   },
   {
     "id": "split-pdf",
@@ -552,12 +552,12 @@
     "route": "/pdf/encrypt-pdf/",
     "priority": "P1",
     "engine_candidate": "qpdf",
-    "status": "planned",
+    "status": "blocked",
     "indexable": "false",
-    "offline_after_pack": "yes-after-verified-install",
+    "offline_after_pack": "no-until-g2",
     "source_type": "scope_backlog",
     "gate": "G2",
-    "notes": "Requires independent engine/security/fidelity gate"
+    "notes": "M0 AES-256 runtime spike passed; reproducible source build and security corpus blocked; no route shipped"
   },
   {
     "id": "decrypt-pdf",
@@ -5760,12 +5760,12 @@
     "route": "/offline/",
     "priority": "P0",
     "engine_candidate": "offline",
-    "status": "planned",
+    "status": "implemented",
     "indexable": "false",
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "tool-specific",
-    "notes": "Requested backlog capability; test before release"
+    "notes": "M0 hash-verified shell and merge pack; optional Studio pack; Chromium-family offline verified; device gaps documented"
   },
   {
     "id": "local-workspace",

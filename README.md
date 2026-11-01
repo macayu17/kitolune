@@ -1,6 +1,49 @@
 # Kitolune — Codex Handoff
 
-**Status:** implementation specification, not a finished codebase. **Research freeze:** 2026-11-01. **Product name:** **Kitolune** (selected by project owner, 2026-11-01; domain and trademark clearance pending). **Audience:** Codex, engineering collaborators, and the project owner.
+**Status:** M0 foundation and spikes implemented locally; release gates remain open. Read [the M0 report](docs/M0_REPORT.md) before continuing. **Research freeze:** 2026-11-01. **Product name:** **Kitolune** (selected by project owner, 2026-11-01; domain and trademark clearance pending).
+
+## Run the M0 foundation
+
+Use Node 24 (verified with 24.16.0) and pnpm 11.22.0. Versions are pinned in the
+lockfile; the system Node setting need not change. In Windows PowerShell:
+
+```powershell
+$env:Path = 'D:\nvm\v24.16.0;' + $env:Path # if this is your local Node installation
+pnpm install --frozen-lockfile
+pnpm build
+pnpm dev
+```
+
+`pnpm dev` rebuilds the static export and serves it with local Wrangler on port
+4183, including offline assets and response headers. Source changes need a
+rebuild; this command does not provide Next hot reload. No Cloudflare account or
+deployment is required. Core processing stays in the browser.
+
+```powershell
+pnpm format:check
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm check:export
+pnpm check:licenses
+pnpm check:routing
+pnpm exec playwright install chromium firefox webkit
+pnpm test:e2e
+```
+
+The E2E configuration also includes installed Chrome and Edge channels. Install
+those browsers separately where absent. This machine's test run used a local
+`PLAYWRIGHT_BROWSERS_PATH`; see the report. Firefox currently crashes before
+navigation on this host; WebKit lacks worker canvas and service-worker test
+support here. These are recorded gaps, not skipped release requirements.
+
+`pnpm bench`, `pnpm spike:qpdf`, `node scripts/merge-limits.mjs` and
+`python scripts/verify-rendering.py` reproduce the isolated engine/output checks.
+The independent checks need native Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`),
+Python with Pillow, and psutil for process-memory sampling. All fixtures are
+synthetic. Heavy benchmark files and screenshots are generated locally and
+excluded from Git. Formatting preserves the original research documents.
 
 ## Brand
 **Public-facing name:** Kitolune. **Provisional tagline:** *Your private digital toolkit.* The name applies to the PDF workspace and all utility categories; do not use PDF-only branding. The exact domain remains undecided. See `docs/BRAND_IDENTITY.md`.

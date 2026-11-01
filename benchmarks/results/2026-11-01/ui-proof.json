@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-01T09:58:48.415Z",
+  "browser": "156.0.8078.74",
+  "sourceCommit": "35750f6d3fa678784c82d8473be370cddc08f1e3",
+  "workingTreeModified": true,
+  "server": "Local HTTP static export; Wrangler headers verified separately.",
+  "screenshots": [
+    {
+      "path": "screenshots/home-desktop.png",
+      "url": "http://127.0.0.1:4187/",
+      "viewport": {
+        "width": 1280,
+        "height": 900
+      },
+      "dpr": 1
+    },
+    {
+      "path": "screenshots/merge-mobile-width.png",
+      "url": "http://127.0.0.1:4187/pdf/merge/",
+      "viewport": {
+        "width": 360,
+        "height": 800
+      },
+      "dpr": 1,
+      "fixture": "Two synthetic one-page PDFs; successful result shown."
+    }
+  ],
+  "physicalDevice": false,
+  "themePersistedAfterReload": true,
+  "consoleErrors": [],
+  "finalVerificationDate": "2026-11-01T10:11:43.764Z",
+  "coreVersion": "55128c5182caab40",
+  "iconResourceVerified": true
+}

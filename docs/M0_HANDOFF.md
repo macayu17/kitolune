@@ -1,5 +1,12 @@
 # M0 handoff — 2026-11-01
 
+**Historical snapshot, superseded by [M0_REPORT.md](M0_REPORT.md).** The Kitolune
+Cursor agent and its descendants were stopped with owner authorization. Its
+foundation is preserved in `a6d6b9b`; tested continuation is in `F:\kitolune` on
+`m0/foundation`. The private repository exists, but the remote `main` ref was
+empty when checked; the old "local and remote" assertion below was not verified.
+Do not treat the old process warning or test status as current.
+
 Snapshot taken at 12:57 IST from the working tree on `F:\kitolune`. A background Opus agent
 was still writing files at that time. **Stop it before you start, then re-run `git status`**:
 anything newer than 12:57 is not described here.

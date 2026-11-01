@@ -1,13 +1,18 @@
-# As-of Handoff Status — 2026-11-01
+# M0 status — 2026-11-01
 
-## Complete in this package
-Architecture direction, implementable requirements, security and offline constraints, chosen engine candidates with gate criteria, visual design tokens, SEO policy, performance and testing plans, deployment plan, milestones, Codex starter prompts, **418-entry requested tool catalog** and **126 observed competitor routes**.
+M0 implementation and technical spikes exist locally on `m0/foundation`.
+The owner-provided Cursor foundation is preserved in commit `a6d6b9b`; subsequent
+commits contain verified worker isolation, offline recovery, tests and reports.
+Private GitHub repository: <https://github.com/macayu17/kitolune>. No application
+code has been pushed or deployed by this session.
 
-## NOT complete (deliberate test gates)
-- No source code, deployment, actual PDF conversion engine benchmark, qpdf WASM build, verified redaction export, offline device tests, SEO ranking statistics, brand or domain selection. Docs are research-informed implementation specifications, not measured performance data.
-- Exact X/Twitter claim about PDFium dark mode unverified.
-- Claude not directly invoked. Parallel Search and Firecrawl used for public-source investigation.
-- Some catalog tools are future/experimental and might remain unshipped due to browser fidelity, licensing or privacy constraints.
+Implemented: static Next export; accessible local-font shell; typed registry;
+cancellable private worker jobs; real PDF merge; verified offline shell and packs;
+privacy regression harness. Studio is a read-only EmbedPDF stable-v2 spike.
+PDF.js is benchmark-only. qpdf AES-256 runtime feasibility passed independent
+output checks, while reproducible-build/security release requirements remain
+blocked. No encrypt/unlock/redaction/compression/Office tools are published.
 
-## What Codex does first
-Start only M0, then demonstrate gate evidence before M1. See `docs/CODEX_START_HERE.md` and `prompts/01_START_CODEX.md`.
+Read [M0_REPORT.md](M0_REPORT.md) for commands, raw evidence, G0–G3 findings,
+browser failures, support limitations and the proposed next action. M1 has not
+started. Owner review of these findings is the next milestone gate.

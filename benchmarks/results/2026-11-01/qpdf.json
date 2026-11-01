@@ -1,0 +1,763 @@
+{
+  "date": "2026-11-01T09:54:04.561Z",
+  "node": "v24.16.0",
+  "browser": "156.0.8078.4",
+  "package": "1.1.0",
+  "qpdfVersion": "12.4.2",
+  "sourceCommit": "f27b3f38dce148899e53efad03589060f8b15e1d",
+  "wasm": {
+    "bytes": 2226004,
+    "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+  },
+  "runs": [
+    {
+      "offline": false,
+      "qpdfVersion": "12.4.2",
+      "initMs": 27,
+      "totalMs": 146.69999999925494,
+      "wrongPasswordRejected": true,
+      "pages": 2,
+      "malformedRejected": true,
+      "encryptedSha256": "04e75571be3db168aae6f232ad6dc14c0b8a07d1189732f579f0b6e8d2086f69",
+      "decryptedSha256": "5895d0896d87855527429e91606030c486b614b00461ab5b9b6db3ace09c80fe",
+      "independent": {
+        "reader": "Poppler pdfinfo/pdftotext",
+        "aes256": true,
+        "wrongPasswordRejected": true,
+        "decryptedReopened": true,
+        "textPreserved": true
+      }
+    },
+    {
+      "offline": true,
+      "qpdfVersion": "12.4.2",
+      "initMs": 31.699999999254942,
+      "totalMs": 152.89999999850988,
+      "wrongPasswordRejected": true,
+      "pages": 2,
+      "malformedRejected": true,
+      "encryptedSha256": "767856fc9122af12abbdc22fbde9dbddb4a8bbfdead9d08e1994f3a60a246c28",
+      "decryptedSha256": "34f7b871c0b0dac29b83e7f51ca809ad2c8848ebb80afb49b72c980a5766adce",
+      "independent": {
+        "reader": "Poppler pdfinfo/pdftotext",
+        "aes256": true,
+        "wrongPasswordRejected": true,
+        "decryptedReopened": true,
+        "textPreserved": true
+      }
+    }
+  ],
+  "network": [
+    {
+      "url": "http://127.0.0.1:4185/",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/test.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/index.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/api.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/inline-executor.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-pool.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-url.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/meta.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/input.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/compress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/decrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/encrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/info.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/job.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/linearize.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/merge.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/rotate.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/select-pages.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/split.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/sw.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/input.pdf",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/api.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/api.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/index.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/index.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/inline-executor.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/inline-executor.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/input.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/input.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/compress.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/compress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/decrypt.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/decrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/encrypt.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/encrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/info.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/info.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/job.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/job.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/linearize.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/linearize.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/merge.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/merge.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/rotate.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/rotate.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/select-pages.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/select-pages.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/split.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/split.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/protocol.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/protocol.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/types.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/types.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/meta.d.mts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/meta.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.d.mts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-handler.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-handler.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-pool.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-pool.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-url.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-url.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker.d.ts",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/test.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/input.pdf",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-handler.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/test.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/index.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/api.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/inline-executor.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-pool.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-url.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/meta.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/input.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/compress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/decrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/encrypt.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/info.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/job.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/linearize.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/merge.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/rotate.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/select-pages.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/jobs/split.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/input.pdf",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-handler.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/worker-handler.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/engine.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/errors.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/transfer.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm-loader.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/progress.js",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.mjs",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/qpdf/wasm/qpdf.wasm",
+      "method": "GET",
+      "body": null
+    },
+    {
+      "url": "http://127.0.0.1:4185/input.pdf",
+      "method": "GET",
+      "body": null
+    }
+  ],
+  "limitations": [
+    "Third-party distribution pinned and source recipe inspected; source-to-binary reproducibility is not established.",
+    "Only synthetic two-page AES-256 behavior checked. Complex/encrypted corpus and memory limits are not fully validated.",
+    "Redaction is unimplemented and not independently verified.",
+    "This harness is never included in the application export."
+  ],
+  "cancellation": {
+    "cancelled": true,
+    "percent": 0
+  },
+  "sourceRebuild": {
+    "attempted": false,
+    "reason": "Docker daemon unavailable; pinned Emscripten source rebuild cannot run."
+  },
+  "gate": "blocked-for-production",
+  "nodeVersion": "qpdf version 12.4.2\nRun qpdf --copyright to see copyright and license information."
+}

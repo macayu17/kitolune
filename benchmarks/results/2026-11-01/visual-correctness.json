@@ -1,0 +1,75 @@
+{
+  "reader": "Poppler pdftoppm, 72 DPI",
+  "checks": [
+    {
+      "fixture": "simple_one_page",
+      "page": 1,
+      "engine": "pdfium",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 1.7193373000154046,
+      "nonwhitePixels": 67075
+    },
+    {
+      "fixture": "simple_one_page",
+      "page": 1,
+      "engine": "pdfjs",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 2.8734155278272926,
+      "nonwhitePixels": 62497
+    },
+    {
+      "fixture": "mixed_20_pages",
+      "page": 2,
+      "engine": "pdfium",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 1.8518669813604454,
+      "nonwhitePixels": 102536
+    },
+    {
+      "fixture": "mixed_20_pages",
+      "page": 2,
+      "engine": "pdfjs",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 2.9790408166633657,
+      "nonwhitePixels": 97872
+    },
+    {
+      "fixture": "large_250_pages",
+      "page": 3,
+      "engine": "pdfium",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 1.8693821383772367,
+      "nonwhitePixels": 102747
+    },
+    {
+      "fixture": "large_250_pages",
+      "page": 3,
+      "engine": "pdfjs",
+      "dimensions": [
+        612,
+        792
+      ],
+      "meanAbsoluteChannelErrorVsPoppler": 3.0209502431724657,
+      "nonwhitePixels": 98000
+    }
+  ],
+  "limitations": [
+    "Raster checks cover one representative text/vector/image page per required fixture, not every page or the complete fidelity corpus.",
+    "Antialiasing and font substitution differ across engines. A coarse pixel threshold is not proof of universal visual fidelity."
+  ]
+}

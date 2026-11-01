@@ -62,7 +62,7 @@ const pdfStudio: ToolDefinition = {
   seo: {
     title: 'Experimental PDF Studio | Kitolune',
     description:
-      'Open a PDF locally in an experimental PDFium viewer. This page is not a finished editor and is not indexed.',
+      'Open a PDF on this device. View pages, zoom and search text. Editing and text selection are not available in this experimental viewer.',
     canonicalPath: '/pdf/studio/',
   },
 };

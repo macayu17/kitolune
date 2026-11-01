@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-01T09:30:00.597Z",
+  "browser": "156.0.8078.74",
+  "fixture": "One uncompressed 3340x3340 RGB raster and searchable text per input.",
+  "files": 2,
+  "inputBytesEach": 33468351,
+  "totalInputBytes": 66936702,
+  "limitations": [
+    "Desktop Windows, 16 GB RAM. No low-memory or physical mobile claim.",
+    "Sampled sum of descendant Chrome process RSS counts shared pages per process; it is not a precise private-memory bound."
+  ],
+  "inspectAndTransferMs": 231.1917000000003,
+  "mergeMs": 367.6779999999999,
+  "outputBytes": 66935148,
+  "independentPageCount": 2,
+  "textPreserved": true,
+  "mainThreadJsHeapBefore": 4219337,
+  "mainThreadJsHeapAfter": 72580326,
+  "memory": {
+    "peakAggregateChromeRssBytes": 841129984,
+    "samples": 37
+  },
+  "pass": true
+}

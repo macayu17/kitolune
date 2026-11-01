@@ -1,7 +1,7 @@
 id,category,name,route,priority,engine_candidate,status,indexable,offline_after_pack,source_type,gate,notes
 pdf-viewer,pdf,PDF Viewer,/pdf/viewer/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-studio,pdf,PDF Studio,/pdf/studio/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-merge-pdf,pdf,Merge PDF,/pdf/merge/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+pdf-studio,pdf,PDF Studio,/pdf/studio/,P0,pdfium,spike,false,supported-desktop-after-verified-install,scope_backlog,G1,M0 read-only EmbedPDF v2 spike; G1 partial; no text selection; worker canvas required; no editing
+merge-pdf,pdf,Merge PDF,/pdf/merge/,P0,pdf-lib,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,M0 worker merge verified; unencrypted PDFs only; desktop limits and gaps in docs/M0_REPORT.md
 split-pdf,pdf,Split PDF,/pdf/split/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 rotate-pdf,pdf,Rotate PDF,/pdf/rotate/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 reorder-pdf,pdf,Reorder PDF Pages,/pdf/reorder/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -38,7 +38,7 @@ remove-pdf-annotations,pdf,Remove PDF Annotations,/pdf/remove-pdf-annotations/,P
 redact-pdf,pdf,Secure Redact PDF,/pdf/redact-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 redaction-checker,pdf,Redaction Checker,/pdf/redaction-checker/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 auto-redact-pii,pdf,Auto-Redact PII,/pdf/auto-redact-pii/,P3,ocr,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
-encrypt-pdf,pdf,Encrypt PDF,/pdf/encrypt-pdf/,P1,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
+encrypt-pdf,pdf,Encrypt PDF,/pdf/encrypt-pdf/,P1,qpdf,blocked,false,no-until-g2,scope_backlog,G2,M0 AES-256 runtime spike passed; reproducible source build and security corpus blocked; no route shipped
 decrypt-pdf,pdf,Remove PDF Password,/pdf/decrypt-pdf/,P1,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 change-pdf-password,pdf,Change PDF Password,/pdf/change-pdf-password/,P1,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 pdf-permissions,pdf,Inspect PDF Permissions,/pdf/pdf-permissions/,P1,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
@@ -410,7 +410,7 @@ workflow-builder,workflows,Visual Workflow Builder,/workflows/,P2,workflow,plann
 batch-pdf,workflows,Batch PDF Processor,/workflows/batch-pdf/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 workflow-templates,workflows,Saved Workflow Templates,/workflows/workflow-templates/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 workflow-import-export,workflows,Workflow Import Export,/workflows/workflow-import-export/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-offline-manager,workflows,Offline Pack Manager,/offline/,P0,offline,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+offline-manager,workflows,Offline Pack Manager,/offline/,P0,offline,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,M0 hash-verified shell and merge pack; optional Studio pack; Chromium-family offline verified; device gaps documented
 local-workspace,workflows,Local File Workspace,/workflows/local-workspace/,P2,storage,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 local-pdf-chat,workflows,On-device PDF Chat,/workflows/local-pdf-chat/,P3,ai,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 local-pdf-summary,workflows,On-device PDF Summary,/workflows/local-pdf-summary/,P3,ai,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate

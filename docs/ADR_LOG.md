@@ -21,3 +21,72 @@ Status values: Accepted (design), Provisional (must pass gate), Deferred, Reject
 
 ## Template for new ADR
 Copy `templates/ADR_TEMPLATE.md`. If a provisional decision fails, log an ADR replacement; do not change this table silently.
+
+## M0 execution decisions — 2026-11-01
+
+### ADR 015 — Private, verified worker assets (Accepted)
+
+Keep pdf-lib 1.17.1 page assembly and EmbedPDF 2.15.1 / PDFium in dedicated,
+short-lived workers. The SDK default loader exposed network-capable initialization
+and optional remote font paths. Replace that loader with the pinned SDK's
+`WebWorkerEngine` / `EngineRunner`, local integrity-checked worker and WASM bytes,
+and disabled network APIs. Supply `locateFile` explicitly: Emscripten otherwise
+tries to resolve a relative URL against a blob worker URL. Do not add a second
+renderer to evade this integration problem. PDF.js 6.4.299 remains benchmark-only.
+
+The installed EmbedPDF package licenses are MIT; PDFium carries its own bundled
+third-party notices. This corrects the earlier unverified Apache SDK assumption
+in ENGINE_DECISIONS. Retain notices at `/licenses/NOTICE.txt` and record the
+resolved dependency inventory in the M0 CycloneDX SBOM. The license scan found
+no AGPL/GPL packages; weak-copyleft/build-only dependencies are recorded in the
+report. This is an engineering inventory, not trademark or legal clearance.
+
+### ADR 016 — Versioned offline installation and static CSP (Accepted)
+
+Separate the shell, automatically installed merge worker, and opt-in Studio
+worker/WASM pack. Generate content-addressed paths and SHA-256 manifests at
+build time. Verify every asset before caching or executing it; delete incomplete
+pack installations. A cache name alone never establishes availability.
+
+The service worker may fetch only enumerated same-origin public GET assets,
+without credentials, caller bodies, query strings or redirects. Next `_rsc`
+navigation queries are normalized to the public path before network access.
+Unknown routes retain a real 404. Use hashes for Next inline scripts and local
+fonts; no runtime CDN. Do not force `skipWaiting` or delete an old version while
+existing clients may depend on it. Storage eviction and corrupt packs require
+explicit repair. See offline/recovery/privacy browser tests and M0_REPORT.
+
+### ADR 017 — qpdf runtime feasibility does not authorize shipping (Blocked)
+
+The dev-only `@mssio/qpdf-wasm` 1.1.0 distribution reports qpdf 12.4.2. Its
+2,226,004-byte WASM is pinned to SHA-256
+`b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab`.
+Distribution source commit: `f27b3f38dce148899e53efad03589060f8b15e1d`;
+qpdf source submodule: `4eba95899886e851cc41d76886483b347612f2a8`.
+Inspected build recipe: Emscripten 6.0.11 image digest
+`sha256:cdefec943f04fd4b2b2fe23b0a1a346be9fc560ef5784a83faa27dd351381372`.
+
+Browser AES-256 encrypt/decrypt, wrong-password rejection, malformed input,
+worker cancellation and fresh offline reload passed on synthetic two-page input.
+Native Poppler independently reopened the encrypted/decrypted outputs, rejected
+the wrong password and verified preserved text. Docker's daemon is unavailable
+and Emscripten is not installed, so source-to-binary reproducibility was not
+established. The source inspection is not an independent binary audit. G2 remains
+blocked: encryption, unlock, secure redaction and metadata sanitization have no
+public implementation. Do not bypass passwords with pdf-lib `ignoreEncryption`.
+
+### ADR 018 — Measured support and explicit capability failures (Provisional)
+
+Keep Studio a read-only, noindex spike. Windows Playwright WebKit 27.2 lacks
+OffscreenCanvas in its worker; show an unsupported-capability error before
+downloading the engine pack. Do not introduce a main-thread rendering fallback.
+Firefox 157 crashes at `browserContext.newPage()` even before an application
+navigation; the exact crash cause is undiagnosed. Do not weaken browser sandbox
+settings or mark those tests passed. Real macOS/iOS Safari and low-memory Android
+remain untested. A minimal WebKit keyboard probe established that an explicit
+`tabIndex=0` makes the skip link reachable; retain that accessible tab stop.
+
+The three specified comparative fixtures and independent representative raster
+checks are measured, but multilingual/embedded fonts, forms, annotations and the
+full device corpus are incomplete. No universal renderer winner or M1 approval
+follows from the measurements. See SUPPORT_MATRIX and benchmarks/results.

@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   applicationName: site.name,
   robots: { index: false, follow: false },
   manifest: '/manifest.webmanifest',
+  icons: { icon: '/icons/icon.svg' },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
