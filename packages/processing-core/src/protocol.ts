@@ -1,0 +1,169 @@
+import { z } from 'zod';
+import { JOB_ERROR_CODES, type JobErrorCode } from './errors';
+
+export const jobPhases = [
+  'queued',
+  'loading-engine',
+  'validating',
+  'processing',
+  'writing',
+  'done',
+  'cancelled',
+  'failed',
+] as const;
+
+export type JobPhase = (typeof jobPhases)[number];
+
+export const jobErrorCodeSchema = z.enum(JOB_ERROR_CODES);
+
+export const jobProgressSchema = z.object({
+  kind: z.literal('progress'),
+  jobId: z.string().min(1),
+  phase: z.enum(jobPhases),
+  completed: z.number().int().nonnegative().optional(),
+  total: z.number().int().positive().optional(),
+  message: z.string().max(300).optional(),
+});
+
+export const jobResultSchema = z.object({
+  kind: z.literal('result'),
+  jobId: z.string().min(1),
+  outputToken: z.string().min(1),
+  mime: z.string().min(1),
+  byteLength: z.number().int().nonnegative(),
+  suggestedName: z.string().min(1).max(180),
+});
+
+export const jobErrorSchema = z.object({
+  kind: z.literal('error'),
+  jobId: z.string().min(1),
+  code: jobErrorCodeSchema,
+  safeMessage: z.string().min(1).max(300),
+});
+
+export const jobMessageSchema = z.discriminatedUnion('kind', [
+  jobProgressSchema,
+  jobResultSchema,
+  jobErrorSchema,
+]);
+
+export type JobMessage = z.infer<typeof jobMessageSchema>;
+
+export interface JobRequest<T = unknown> {
+  jobId: string;
+  toolId: string;
+  inputs: Array<{ name: string; size: number; mime: string; token: string }>;
+  options: T;
+  engineVersion?: string;
+}
+
+export interface InspectItem {
+  ok: true;
+  pageCount: number;
+}
+
+export interface InspectFailure {
+  ok: false;
+  code: JobErrorCode;
+  safeMessage: string;
+}
+
+export type InspectOutcome = InspectItem | InspectFailure;
+
+export interface WorkerSuccess {
+  type: 'result';
+  jobId: string;
+  buffer: ArrayBuffer;
+  pageCount: number;
+}
+
+export interface WorkerFailure {
+  type: 'error';
+  jobId: string;
+  code: JobErrorCode;
+  safeMessage: string;
+}
+
+export interface WorkerProgress {
+  type: 'progress';
+  jobId: string;
+  phase: 'validating' | 'processing' | 'writing';
+  completed: number;
+  total: number;
+}
+
+export interface WorkerInspected {
+  type: 'inspected';
+  jobId: string;
+  items: InspectOutcome[];
+}
+
+export type WorkerOutbound = WorkerSuccess | WorkerFailure | WorkerProgress | WorkerInspected;
+
+export interface WorkerInbound {
+  type: 'inspect' | 'merge' | 'cancel';
+  jobId: string;
+  files?: ArrayBuffer[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
+  if (!isRecord(value) || typeof value.jobId !== 'string' || typeof value.type !== 'string') {
+    return null;
+  }
+  if (value.type === 'progress') {
+    if (
+      (value.phase === 'validating' || value.phase === 'processing' || value.phase === 'writing') &&
+      typeof value.completed === 'number' &&
+      typeof value.total === 'number'
+    ) {
+      return {
+        type: 'progress',
+        jobId: value.jobId,
+        phase: value.phase,
+        completed: value.completed,
+        total: value.total,
+      };
+    }
+    return null;
+  }
+  if (value.type === 'result' && value.buffer instanceof ArrayBuffer && typeof value.pageCount === 'number') {
+    return {
+      type: 'result',
+      jobId: value.jobId,
+      buffer: value.buffer,
+      pageCount: value.pageCount,
+    };
+  }
+  if (value.type === 'error' && typeof value.code === 'string' && typeof value.safeMessage === 'string') {
+    const code = jobErrorCodeSchema.safeParse(value.code);
+    if (!code.success || value.safeMessage.length === 0 || value.safeMessage.length > 300) return null;
+    return { type: 'error', jobId: value.jobId, code: code.data, safeMessage: value.safeMessage };
+  }
+  if (value.type === 'inspected' && Array.isArray(value.items)) {
+    const items: InspectOutcome[] = [];
+    for (const item of value.items) {
+      if (!isRecord(item) || typeof item.ok !== 'boolean') return null;
+      if (item.ok === true && typeof item.pageCount === 'number') {
+        items.push({ ok: true, pageCount: item.pageCount });
+        continue;
+      }
+      if (
+        item.ok === false &&
+        typeof item.code === 'string' &&
+        typeof item.safeMessage === 'string'
+      ) {
+        const code = jobErrorCodeSchema.safeParse(item.code);
+        if (!code.success) return null;
+        items.push({ ok: false, code: code.data, safeMessage: item.safeMessage });
+        continue;
+      }
+      return null;
+    }
+    return { type: 'inspected', jobId: value.jobId, items };
+  }
+  return null;
+}

@@ -1,0 +1,89 @@
+// Serves apps/web/out with the local Workers static-assets runtime (wrangler dev) and checks routing.
+// This is local runtime evidence, not deployed Cloudflare behavior.
+import { spawn, execSync } from 'node:child_process';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const PORT = 8788;
+const base = `http://127.0.0.1:${PORT}`;
+
+const child = spawn(`pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --log-level warn`, {
+  cwd: root,
+  shell: true,
+  stdio: ['ignore', 'pipe', 'pipe'],
+  env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' },
+});
+let log = '';
+child.stdout.on('data', (chunk) => (log += chunk));
+child.stderr.on('data', (chunk) => (log += chunk));
+
+function stop() {
+  if (process.platform === 'win32') {
+    try {
+      execSync(`taskkill /pid ${child.pid} /T /F`, { stdio: 'ignore' });
+    } catch {
+      // already exited
+    }
+  } else child.kill('SIGTERM');
+}
+
+async function waitForServer() {
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetch(`${base}/`);
+      if (response.ok) return;
+    } catch {
+      // not listening yet
+    }
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error(`wrangler dev did not start:\n${log}`);
+}
+
+const checks = [
+  { path: '/', status: 200, type: 'text/html' },
+  { path: '/pdf/merge/', status: 200, type: 'text/html', body: 'Merge PDF' },
+  { path: '/pdf/merge', status: [307, 308], location: '/pdf/merge/' },
+  { path: '/pdf/studio/', status: 200, type: 'text/html' },
+  { path: '/privacy/', status: 200, type: 'text/html' },
+  { path: '/offline/', status: 200, type: 'text/html' },
+  { path: '/pdf/encrypt-pdf/', status: 404, body: 'Page not found' },
+  { path: '/does-not-exist/', status: 404, body: 'Page not found' },
+  { path: '/sw.js', status: 200, type: 'javascript' },
+  { path: '/workers/merge.worker.js', status: 200, type: 'javascript', header: 'content-security-policy' },
+  { path: '/pdfium/pdfium.wasm', status: 200, type: 'application/wasm' },
+  { path: '/offline-manifest.json', status: 200, type: 'application/json' },
+];
+
+const results = [];
+try {
+  await waitForServer();
+  for (const check of checks) {
+    const response = await fetch(`${base}${check.path}`, { redirect: 'manual' });
+    const text = check.body ? await response.text() : '';
+    const expected = Array.isArray(check.status) ? check.status : [check.status];
+    const problems = [];
+    if (!expected.includes(response.status)) problems.push(`status ${response.status}, expected ${expected.join('/')}`);
+    if (check.type && !(response.headers.get('content-type') ?? '').includes(check.type)) {
+      problems.push(`content-type ${response.headers.get('content-type')}`);
+    }
+    if (check.location && !(response.headers.get('location') ?? '').endsWith(check.location)) {
+      problems.push(`location ${response.headers.get('location')}`);
+    }
+    if (check.body && !text.includes(check.body)) problems.push(`body lacks "${check.body}"`);
+    if (check.header && !response.headers.get(check.header)) problems.push(`missing ${check.header} header`);
+    results.push({ path: check.path, status: response.status, ok: problems.length === 0, problems });
+  }
+  const csp = (await fetch(`${base}/`)).headers.get('content-security-policy');
+  results.push({ path: '/ (CSP from _headers)', status: csp ? 'present' : 'absent', ok: Boolean(csp), problems: csp ? [] : ['no CSP header'] });
+} finally {
+  stop();
+}
+
+for (const result of results) {
+  console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.path} -> ${result.status}${result.problems.length ? ` (${result.problems.join('; ')})` : ''}`);
+}
+if (results.some((result) => !result.ok)) process.exit(1);
+console.log('Local Workers static-assets routing check passed.');

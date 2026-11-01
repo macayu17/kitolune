@@ -1,0 +1,95 @@
+import { expect, test } from '@playwright/test';
+import {
+  addFilesToMerge,
+  corruptPdf,
+  createEncryptedMarkerPdf,
+  createTextPdf,
+  expectPageCounts,
+  installEgressTrap,
+  pdfFile,
+  readPdfText,
+  readTrap,
+  watchNetwork,
+} from './support';
+
+test.describe('merge PDF', () => {
+  test('reorders files, downloads one PDF, and the output reads back in the chosen order', async ({ page, context }) => {
+    const network = await watchNetwork(context);
+    await page.goto('/pdf/merge/');
+    await addFilesToMerge(page, [
+      pdfFile('first.pdf', await createTextPdf(['FIRST-PAGE-A', 'FIRST-PAGE-B'])),
+      pdfFile('second.pdf', await createTextPdf(['SECOND-PAGE-A'])),
+    ]);
+    await expectPageCounts(page, 2);
+    await page.getByRole('button', { name: 'Move file 2 up' }).click();
+    await expect(page.locator('ol li').first()).toContainText('second.pdf');
+    await page.getByRole('button', { name: 'Merge PDFs' }).click();
+    const link = page.getByRole('link', { name: 'Download merged PDF' });
+    await expect(link).toBeVisible();
+    await expect(page.getByText('Merged 3 pages.')).toBeVisible();
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(download.suggestedFilename()).toBe('kitolune-merged.pdf');
+    const output = await download.path();
+    expect(await readPdfText(output)).toEqual(['SECOND-PAGE-A', 'FIRST-PAGE-A', 'FIRST-PAGE-B']);
+    expect(network.requests.some((request) => request.url.includes('/pdfium/'))).toBe(false);
+    expect(network.external).toEqual([]);
+  });
+
+  test('flags a corrupt PDF and keeps merge disabled', async ({ page }) => {
+    await page.goto('/pdf/merge/');
+    const good = await createTextPdf(['GOOD']);
+    await addFilesToMerge(page, [
+      pdfFile('good.pdf', good),
+      pdfFile('broken.pdf', corruptPdf(good).slice(0, 120)),
+    ]);
+    await expect(page.locator('ol li').filter({ hasText: 'broken.pdf' }).getByRole('alert')).toBeVisible();
+    await expect(page.locator('ol li').filter({ hasText: 'good.pdf' }).getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Merge PDFs' })).toBeDisabled();
+  });
+
+  test('refuses an encrypted PDF without trying to bypass it', async ({ page }) => {
+    await page.goto('/pdf/merge/');
+    await addFilesToMerge(page, [
+      pdfFile('plain.pdf', await createTextPdf(['PLAIN'])),
+      pdfFile('locked.pdf', createEncryptedMarkerPdf()),
+    ]);
+    await expect(page.getByRole('alert').filter({ hasText: 'encrypted' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Merge PDFs' })).toBeDisabled();
+  });
+
+  test('leaves a non-PDF out of the list', async ({ page }) => {
+    await page.goto('/pdf/merge/');
+    await page.locator('input[type="file"]').setInputFiles([
+      { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('plain text, not a PDF') },
+    ]);
+    await expect(page.getByRole('alert').filter({ hasText: 'not a PDF' })).toBeVisible();
+    await expect(page.locator('input[type="file"]')).toBeEnabled();
+  });
+
+  test('privacy: file names and page text never reach the network', async ({ page, context }) => {
+    const sentinel = `KITOLUNE-SENTINEL-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+    await installEgressTrap(context);
+    const network = await watchNetwork(context);
+    await page.goto('/pdf/merge/');
+    await addFilesToMerge(page, [
+      pdfFile(`${sentinel}-a.pdf`, await createTextPdf([`${sentinel} secret page one`])),
+      pdfFile(`${sentinel}-b.pdf`, await createTextPdf([`${sentinel} secret page two`])),
+    ]);
+    await expectPageCounts(page, 2);
+    await page.getByRole('button', { name: 'Merge PDFs' }).click();
+    const link = page.getByRole('link', { name: 'Download merged PDF' });
+    await expect(link).toBeVisible();
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect((await readPdfText(await download.path())).join(' ')).toContain(sentinel);
+
+    const trap = await readTrap(page);
+    const leaks = [
+      ...network.requests.filter((request) => request.url.includes(sentinel) || request.body?.includes(sentinel)),
+      ...trap.filter((entry) => entry.detail.includes(sentinel)),
+    ];
+    expect(leaks).toEqual([]);
+    expect(network.external).toEqual([]);
+    expect(network.requests.filter((request) => request.method !== 'GET')).toEqual([]);
+    expect(trap.filter((entry) => ['beacon', 'websocket', 'eventsource', 'form', 'xhr-body'].includes(entry.kind))).toEqual([]);
+  });
+});

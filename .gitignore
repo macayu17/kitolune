@@ -10,6 +10,10 @@ coverage/
 *.tsbuildinfo
 .env*
 !.env.example
+apps/web/public/pdfium/
+apps/web/public/workers/
+benchmarks/tools/
+benchmarks/harness/out/
 apps/web/public/packs/
 apps/web/public/fonts/
 apps/web/public/offline-manifest.json

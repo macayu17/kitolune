@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test';
+import {
+  addFilesToMerge,
+  createTextPdf,
+  expectPageCounts,
+  pdfFile,
+  readPdfText,
+  studioFileInput,
+  waitForOfflineCore,
+  watchNetwork,
+} from './support';
+
+test.describe('offline shell', () => {
+  test('after one online visit, a deep link to merge opens and merges offline', async ({ page, context, browserName }) => {
+    test.skip(browserName === 'webkit', 'Playwright WebKit on Windows does not run service workers; recorded as a gap.');
+    await page.goto('/');
+    const coreVersion = await waitForOfflineCore(page);
+    expect(coreVersion).toMatch(/^[0-9a-f]{16}$/);
+
+    await context.setOffline(true);
+    try {
+      await page.goto('/pdf/merge/');
+      await expect(page.getByRole('heading', { level: 1, name: 'Merge PDF' })).toBeVisible();
+      await addFilesToMerge(page, [
+        pdfFile('one.pdf', await createTextPdf(['OFFLINE-ONE'])),
+        pdfFile('two.pdf', await createTextPdf(['OFFLINE-TWO'])),
+      ]);
+      await expectPageCounts(page, 2);
+      await page.getByRole('button', { name: 'Merge PDFs' }).click();
+      const link = page.getByRole('link', { name: 'Download merged PDF' });
+      await expect(link).toBeVisible();
+      const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+      expect(await readPdfText(await download.path())).toEqual(['OFFLINE-ONE', 'OFFLINE-TWO']);
+
+      await page.reload();
+      await expect(page.getByRole('heading', { level: 1, name: 'Merge PDF' })).toBeVisible();
+
+      const missing = await page.goto('/not-a-real-tool/');
+      expect(missing?.status()).toBe(404);
+      await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+    } finally {
+      await context.setOffline(false);
+    }
+  });
+
+  test('online navigation with an active service worker keeps real 404 status', async ({ page, browserName }) => {
+    test.skip(browserName === 'webkit', 'Playwright WebKit on Windows does not run service workers; recorded as a gap.');
+    await page.goto('/');
+    await waitForOfflineCore(page);
+    const response = await page.goto('/pdf/encrypt-pdf/');
+    expect(response?.status()).toBe(404);
+    expect(response?.fromServiceWorker()).toBe(true);
+  });
+
+  test('studio offline without the pack says so instead of fetching', async ({ page, context, browserName }) => {
+    test.skip(browserName === 'webkit', 'Playwright WebKit on Windows does not run service workers; recorded as a gap.');
+    const network = await watchNetwork(context);
+    await page.goto('/');
+    await waitForOfflineCore(page);
+    await context.setOffline(true);
+    try {
+      await page.goto('/pdf/studio/');
+      await expect(page.getByRole('alert').filter({ hasText: 'PDF Studio pack not installed' })).toBeVisible();
+    } finally {
+      await context.setOffline(false);
+    }
+    expect(network.external).toEqual([]);
+  });
+
+  test('installed studio pack is hash-verified and renders offline', async ({ page, context, browserName }) => {
+    test.skip(browserName === 'webkit', 'Playwright WebKit on Windows does not run service workers; recorded as a gap.');
+    await page.goto('/offline/');
+    await waitForOfflineCore(page);
+    await page.getByRole('button', { name: 'Install PDF Studio pack' }).click();
+    await expect(page.getByText('PDF Studio pack verified and saved on this device.')).toBeVisible({ timeout: 60_000 });
+
+    await context.setOffline(true);
+    try {
+      await page.goto('/pdf/studio/');
+      const input = studioFileInput(page);
+      await expect(input).toBeEnabled({ timeout: 60_000 });
+      await input.setInputFiles(pdfFile('offline-studio.pdf', await createTextPdf(['STUDIO-OFFLINE'])));
+      await expect(page.locator('[data-engine-source="device"]')).toBeVisible({ timeout: 60_000 });
+      await expect(page.getByRole('img', { name: 'Page 1' })).toBeVisible({ timeout: 60_000 });
+    } finally {
+      await context.setOffline(false);
+    }
+  });
+});

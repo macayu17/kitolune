@@ -1,0 +1,86 @@
+// Static export audit: routes, metadata, file sizes, shipped engines, external references.
+import { readdir, readFile, stat } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const out = path.join(root, 'apps/web/out');
+const MAX_FILE_BYTES = 25 * 1024 * 1024;
+const ROUTES = ['index.html', 'pdf/merge/index.html', 'pdf/studio/index.html', 'privacy/index.html', 'offline/index.html'];
+const UNPUBLISHED = ['pdf/encrypt-pdf/index.html', 'pdf/viewer/index.html'];
+const failures = [];
+
+async function walk(dir) {
+  const files = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) files.push(...(await walk(full)));
+    else files.push(full);
+  }
+  return files;
+}
+
+const files = await walk(out);
+const rel = (full) => path.relative(out, full).split(path.sep).join('/');
+
+let totalBytes = 0;
+let largest = { file: '', bytes: 0 };
+for (const file of files) {
+  const { size } = await stat(file);
+  totalBytes += size;
+  if (size > largest.bytes) largest = { file: rel(file), bytes: size };
+  if (size > MAX_FILE_BYTES) failures.push(`${rel(file)} is ${size} bytes, above the 25 MiB asset limit`);
+}
+
+const titles = new Map();
+for (const route of [...ROUTES, '404.html']) {
+  const html = await readFile(path.join(out, route), 'utf8').catch(() => null);
+  if (html === null) {
+    failures.push(`missing ${route}`);
+    continue;
+  }
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
+  if (!title) failures.push(`${route} has no title`);
+  if (!description) failures.push(`${route} has no description`);
+  if (!/<meta name="robots" content="noindex, nofollow"/.test(html)) failures.push(`${route} is not noindex`);
+  if (!/<h1[^>]*>/.test(html)) failures.push(`${route} has no h1 in static HTML`);
+  if (/rel="canonical"/.test(html)) failures.push(`${route} declares a canonical URL; no domain is approved`);
+  if (title) {
+    if (titles.has(title)) failures.push(`${route} reuses the title of ${titles.get(title)}`);
+    titles.set(title, route);
+  }
+  for (const match of html.matchAll(/<(?:script|link|img|iframe)[^>]+(?:src|href)="(https?:)?\/\/[^"]+"/g)) {
+    failures.push(`${route} loads an external resource: ${match[0].slice(0, 120)}`);
+  }
+}
+for (const route of UNPUBLISHED) {
+  if (files.some((file) => rel(file) === route)) failures.push(`${route} must not be published in M0`);
+}
+
+const PDFJS_MARKERS = ['GlobalWorkerOptions', 'pdfjs-dist', 'pdf.worker'];
+const externalStrings = new Map();
+for (const file of files.filter((item) => /\.(js|css|html)$/.test(item))) {
+  const text = await readFile(file, 'utf8');
+  for (const marker of PDFJS_MARKERS) {
+    if (text.includes(marker)) failures.push(`${rel(file)} contains PDF.js marker "${marker}"`);
+  }
+  if (file.endsWith('.css') && /url\(\s*['"]?https?:/.test(text)) failures.push(`${rel(file)} references a remote CSS asset`);
+  for (const match of text.matchAll(/https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi)) {
+    const host = match[1].toLowerCase();
+    externalStrings.set(host, (externalStrings.get(host) ?? 0) + 1);
+  }
+}
+
+console.log(`Exported files: ${files.length}, total ${totalBytes} bytes`);
+console.log(`Largest file: ${largest.file} (${largest.bytes} bytes; limit ${MAX_FILE_BYTES})`);
+console.log(`Unique titles: ${titles.size}`);
+console.log('External host strings in shipped text (not requests; runtime privacy tests check requests):');
+for (const [host, count] of [...externalStrings].sort((a, b) => b[1] - a[1])) console.log(`  ${host}: ${count}`);
+
+if (failures.length > 0) {
+  console.error(`Export check failed (${failures.length}):`);
+  for (const failure of failures) console.error(`  ${failure}`);
+  process.exit(1);
+}
+console.log('Export check passed.');

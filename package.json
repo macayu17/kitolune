@@ -1,0 +1,44 @@
+{
+  "name": "kitolune",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Kitolune local-first toolkit. Milestone M0 foundation.",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @kitolune/web dev",
+    "build": "pnpm --filter @kitolune/web build",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --if-present typecheck && tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "bench": "node scripts/benchmark-viewers.mjs",
+    "spike:qpdf": "node scripts/qpdf-spike.mjs",
+    "check:export": "node scripts/check-export.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:routing": "node scripts/check-cloudflare-routing.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "9.39.5",
+    "@mssio/qpdf-wasm": "1.1.0",
+    "@playwright/test": "1.64.1",
+    "@types/node": "24.10.1",
+    "esbuild": "0.28.2",
+    "pdf-lib": "1.17.1",
+    "eslint": "9.39.5",
+    "globals": "17.13.0",
+    "pdfjs-dist": "6.4.299",
+    "prettier": "3.9.10",
+    "serve": "14.2.6",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.72.1",
+    "vitest": "5.0.5",
+    "wrangler": "4.156.0"
+  }
+}

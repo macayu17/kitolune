@@ -1,0 +1,34 @@
+import { describe, expect, it } from 'vitest';
+import { jobMessageSchema, parseWorkerOutbound } from './protocol';
+
+describe('job protocol', () => {
+  it('accepts a progress message and rejects document text stuffed into an error', () => {
+    expect(
+      jobMessageSchema.safeParse({
+        kind: 'progress',
+        jobId: 'job-1',
+        phase: 'processing',
+        completed: 1,
+        total: 2,
+      }).success,
+    ).toBe(true);
+
+    const leaked = jobMessageSchema.safeParse({
+      kind: 'error',
+      jobId: 'job-1',
+      code: 'invalid-input',
+      safeMessage: `KITOLUNE_SENTINEL ${'x'.repeat(400)}`,
+    });
+    expect(leaked.success).toBe(false);
+  });
+
+  it('drops a worker payload that is not one of the known messages', () => {
+    expect(parseWorkerOutbound({ type: 'result', jobId: 'job-1', buffer: new ArrayBuffer(0), pageCount: 1 })).toEqual({
+      type: 'result',
+      jobId: 'job-1',
+      buffer: expect.any(ArrayBuffer),
+      pageCount: 1,
+    });
+    expect(parseWorkerOutbound({ type: 'result', jobId: 'job-1', pageCount: 1, text: 'secret' })).toBeNull();
+  });
+});

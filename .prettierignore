@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+pnpm-lock.yaml
+coverage
+test-results
+playwright-report
+benchmarks/results
+benchmarks/fixtures/generated
+apps/web/public/pdfium
+apps/web/public/workers
+apps/web/public/icons

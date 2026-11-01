@@ -1,0 +1,22 @@
+{
+  "name": "@kitolune/pdf-engine",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./signature": "./src/signature.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@kitolune/processing-core": "workspace:*",
+    "pdf-lib": "1.17.1"
+  },
+  "devDependencies": {
+    "@kitolune/testing-fixtures": "workspace:*",
+    "pdfjs-dist": "6.4.299"
+  }
+}
