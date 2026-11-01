@@ -1,0 +1,261 @@
+{
+  "metadataReviewed": [
+    {
+      "name": "@next/swc-win32-x64-msvc",
+      "version": "16.4.3",
+      "status": 200,
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/vercel/next.js.git",
+        "type": "git",
+        "directory": "crates/next-napi-bindings/npm/win32-x64-msvc"
+      },
+      "bytes": 110272005
+    },
+    {
+      "name": "@napi-rs/canvas-win32-x64-msvc",
+      "version": "1.1.0",
+      "status": 200,
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/Brooooooklyn/canvas.git",
+        "type": "git"
+      },
+      "bytes": 39783710
+    },
+    {
+      "name": "@next/env",
+      "version": "16.4.3",
+      "status": 200,
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/vercel/next.js.git",
+        "type": "git",
+        "directory": "packages/next-env"
+      },
+      "bytes": 11895
+    },
+    {
+      "name": "@esbuild/win32-x64",
+      "version": "0.28.2",
+      "status": 200,
+      "license": "MIT",
+      "gitHead": "609683d892977362a0f99026cb74b96263d728a9",
+      "repository": {
+        "url": "git+https://github.com/evanw/esbuild.git",
+        "type": "git"
+      },
+      "bytes": 11695109
+    },
+    {
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.2.16",
+      "status": 200,
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/rolldown/rolldown.git",
+        "type": "git",
+        "directory": "packages/rolldown"
+      },
+      "bytes": 23134150
+    },
+    {
+      "name": "client-only",
+      "version": "0.0.1",
+      "status": 200,
+      "license": "MIT",
+      "bytes": 611
+    },
+    {
+      "name": "eastasianwidth",
+      "version": "0.2.0",
+      "status": 200,
+      "license": "MIT",
+      "gitHead": "b89f04d44dc786885615e94cd6e2ba1ef7866fa4",
+      "repository": {
+        "url": "git://github.com/komagata/eastasianwidth.git",
+        "type": "git"
+      }
+    },
+    {
+      "name": "is-reference",
+      "version": "3.0.3",
+      "status": 200,
+      "license": "MIT",
+      "gitHead": "8bb053129bfabe2f6a7d7ed050159d67ebe82829",
+      "repository": {
+        "url": "git+https://github.com/Rich-Harris/is-reference.git",
+        "type": "git"
+      },
+      "bytes": 3953
+    },
+    {
+      "name": "locate-character",
+      "version": "3.0.0",
+      "status": 200,
+      "license": "MIT",
+      "gitHead": "4f08a59ec248121f7002abd02ee7b94e8eda06bc",
+      "repository": {
+        "url": "git+https://gitlab.com/Rich-Harris/locate-character.git",
+        "type": "git"
+      },
+      "bytes": 5325
+    },
+    {
+      "name": "miniflare",
+      "version": "5.20261023.3-beta",
+      "status": 200,
+      "license": "MIT",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workers-sdk.git",
+        "type": "git",
+        "directory": "packages/miniflare"
+      },
+      "bytes": 12252216
+    },
+    {
+      "name": "@cloudflare/kv-asset-handler",
+      "version": "0.5.0",
+      "status": 200,
+      "license": "MIT OR Apache-2.0",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workers-sdk.git",
+        "type": "git",
+        "directory": "packages/kv-asset-handler"
+      },
+      "bytes": 182501
+    },
+    {
+      "name": "natural-compare",
+      "version": "1.4.0",
+      "status": 200,
+      "license": "MIT",
+      "gitHead": "eec83eee67cfac84d6db30cdd65363f155673770",
+      "repository": {
+        "url": "git://github.com/litejs/natural-compare-lite.git",
+        "type": "git"
+      }
+    },
+    {
+      "name": "wrangler",
+      "version": "4.156.0",
+      "status": 200,
+      "license": "MIT OR Apache-2.0",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workers-sdk.git",
+        "type": "git",
+        "directory": "packages/wrangler"
+      },
+      "bytes": 15794028
+    },
+    {
+      "name": "@humanfs/types",
+      "version": "0.15.0",
+      "status": 200,
+      "license": "Apache-2.0",
+      "gitHead": "85069f193cbacc371c3beb649ce746f8c5a493be",
+      "repository": {
+        "url": "git+https://github.com/humanwhocodes/humanfs.git",
+        "type": "git"
+      },
+      "bytes": 15241
+    },
+    {
+      "name": "@cloudflare/unenv-preset",
+      "version": "2.16.2",
+      "status": 200,
+      "license": "MIT OR Apache-2.0",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workers-sdk.git",
+        "type": "git",
+        "directory": "packages/unenv-preset"
+      },
+      "bytes": 31620
+    },
+    {
+      "name": "@cloudflare/workerd-windows-64",
+      "version": "1.20261023.1",
+      "status": 200,
+      "license": "Apache-2.0",
+      "gitHead": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workerd.git",
+        "type": "git"
+      },
+      "bytes": 101251187
+    },
+    {
+      "name": "workerd",
+      "version": "1.20261023.1",
+      "status": 200,
+      "license": "Apache-2.0",
+      "gitHead": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+      "repository": {
+        "url": "git+https://github.com/cloudflare/workerd.git",
+        "type": "git"
+      },
+      "bytes": 5013288
+    },
+    {
+      "name": "type-fest",
+      "version": "2.19.0",
+      "status": 200,
+      "license": "(MIT OR CC0-1.0)",
+      "gitHead": "d07df21f8b79e35ad8411cb9ceb8b5cb8f40f9d4",
+      "repository": {
+        "url": "git+https://github.com/sindresorhus/type-fest.git",
+        "type": "git"
+      },
+      "bytes": 201534
+    }
+  ],
+  "licenseCandidates": [
+    {
+      "name": "type-fest",
+      "url": "https://raw.githubusercontent.com/sindresorhus/type-fest/d07df21f8b79e35ad8411cb9ceb8b5cb8f40f9d4/license-mit",
+      "status": 200,
+      "bytes": 1117
+    },
+    {
+      "name": "eastasianwidth",
+      "url": "https://raw.githubusercontent.com/komagata/eastasianwidth/b89f04d44dc786885615e94cd6e2ba1ef7866fa4/MIT-LICENSE.txt",
+      "status": 404,
+      "bytes": 14
+    },
+    {
+      "name": "natural-compare",
+      "url": "https://raw.githubusercontent.com/litejs/natural-compare-lite/eec83eee67cfac84d6db30cdd65363f155673770/LICENSE",
+      "status": 404,
+      "bytes": 14
+    },
+    {
+      "name": "is-reference",
+      "url": "https://raw.githubusercontent.com/Rich-Harris/is-reference/8bb053129bfabe2f6a7d7ed050159d67ebe82829/LICENSE",
+      "status": 404,
+      "bytes": 14
+    },
+    {
+      "name": "esbuild",
+      "url": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md",
+      "status": 200,
+      "bytes": 1069
+    },
+    {
+      "name": "locate-character",
+      "url": "https://gitlab.com/Rich-Harris/locate-character/-/raw/4f08a59ec248121f7002abd02ee7b94e8eda06bc/LICENSE",
+      "status": 404,
+      "bytes": 2679
+    },
+    {
+      "name": "humanfs",
+      "url": "https://raw.githubusercontent.com/humanwhocodes/humanfs/85069f193cbacc371c3beb649ce746f8c5a493be/LICENSE",
+      "status": 404,
+      "bytes": 14
+    }
+  ],
+  "adopted": [
+    "type-fest@2.19.0",
+    "@esbuild/win32-x64@0.28.2"
+  ],
+  "checkedAt": "2026-11-01T21:24:45.366578+00:00"
+}

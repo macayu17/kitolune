@@ -157,3 +157,9 @@ path escape, incomplete text or tampering fails validation. Force retained text
 to LF across platforms. Builds do not fetch notices. Keep 19 package-local
 omissions distinct from 18 remaining unresolved notices, and keep the public
 release gate open. This is notice retention evidence, not legal clearance.
+
+The next batch applies this same mechanism to type-fest 2.19.0 (MIT branch of
+its declared OR expression) and @esbuild/win32-x64 0.28.2. Their npm gitHeads,
+source versions, complete notices and installed archive contents are verified.
+Three retained notices leave 16 unresolved; native binary/transitive clearance
+is not implied by a retained project notice. See M0_NOTICE_BATCH.md.

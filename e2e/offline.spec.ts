@@ -44,6 +44,10 @@ test.describe('offline shell', () => {
         'react-remove-scroll-bar@2.3.8 (MIT) — retained upstream notice',
       );
       expect(notice.text).toContain('Copyright (c) 2025 Anton Korzunov');
+      expect(notice.text).toContain('@esbuild/win32-x64@0.28.2 (MIT) — retained upstream notice');
+      expect(notice.text).toContain(
+        'type-fest@2.19.0 ((MIT OR CC0-1.0)) — retained upstream notice',
+      );
       await addFilesToMerge(page, [
         pdfFile('one.pdf', await createTextPdf(['OFFLINE-ONE'])),
         pdfFile('two.pdf', await createTextPdf(['OFFLINE-TWO'])),

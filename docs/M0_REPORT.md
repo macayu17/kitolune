@@ -8,6 +8,9 @@ The [2026-11-02 notice follow-up](M0_NOTICE_PROVENANCE.md) retains one verified
 browser dependency notice, leaving 18 unresolved, and records 14 passing Chrome
 processing/privacy/offline checks. Earlier counts below are historical snapshots.
 
+The [next exact-version notice batch](M0_NOTICE_BATCH.md) retains two more source
+notices, leaving 16 unresolved. It does not close the public-release gate.
+
 ## Milestone
 
 M0 only: `prompts/01_START_CODEX.md` and `CODEX_START_HERE.md`. Implementation

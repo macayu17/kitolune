@@ -1,0 +1,34 @@
+{
+  "package": "@esbuild/win32-x64",
+  "version": "0.28.2",
+  "metadataUrl": "https://registry.npmjs.org/@esbuild/win32-x64/0.28.2",
+  "declaredLicense": "MIT",
+  "selectedLicense": "MIT",
+  "publishedGitHead": "609683d892977362a0f99026cb74b96263d728a9",
+  "sourceVersion": "0.28.2",
+  "tarball": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+  "tarballIntegrity": "sha512-5ebpxr3nWMzrL/rnUI755Jkuee0bHL/Gq0WTF9lvcpv73wAp5eu8MfBUgWK9bhWvZjj7yX8etf/8tI8Ney695g==",
+  "tarballSha256": "7286c3611b6f1f4c4d9ec90adcbc478407ff0d28ead96567f361d53e67613e19",
+  "lockIntegrityMatched": true,
+  "allInstalledFilesMatched": 3,
+  "installedFiles": [
+    {
+      "path": "package/README.md",
+      "sha256": "29cf512fa580b72392176bf694933ae0decaf18116fdeee917511b445411ce16"
+    },
+    {
+      "path": "package/esbuild.exe",
+      "sha256": "c7bee37877d0aa6a046e52783fa0a2cf1a9ce5579d68bb3083bda99d4bff18ef"
+    },
+    {
+      "path": "package/package.json",
+      "sha256": "89382df45735edcd917c492a810ab514920fa07d36c653cdc122bdfd8f526964"
+    }
+  ],
+  "license": {
+    "source": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md",
+    "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+    "bytes": 1069
+  },
+  "limitations": "Notice provenance only; no native source rebuild or complete legal/transitive binary review."
+}

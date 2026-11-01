@@ -1,6 +1,14 @@
 # M0 status — 2026-11-02
 
-Latest gate work: [M0_NOTICE_PROVENANCE.md](M0_NOTICE_PROVENANCE.md) retains the
+Latest notice batch: [M0_NOTICE_BATCH.md](M0_NOTICE_BATCH.md) retains exact-version
+MIT notices for type-fest and the Windows esbuild package. There are now three
+verified retained notices and **16 unresolved notices**; 19 packages still omit
+package-local texts. The six review flags and all other M0 release gates remain
+open. Dependencies, PDF engines, design and registry statuses are unchanged.
+Scan/self-checks, 68 unit tests, lint/type checks, build/export/routing and 14
+focused Chrome offline/private processing checks passed for this batch.
+
+Previous gate work: [M0_NOTICE_PROVENANCE.md](M0_NOTICE_PROVENANCE.md) retains the
 browser-shipped react-remove-scroll-bar notice after archive/source provenance
 verification. Nineteen packages still omit package-local license text; one now
 has a verified retained upstream notice, leaving **18 unresolved notices**.
