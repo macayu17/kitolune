@@ -4,15 +4,16 @@ import { GeistMono } from 'geist/font/mono';
 import { GeistSans } from 'geist/font/sans';
 import { SiteHeader } from '@/components/site-header';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { site } from '@/lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: {
-    default: 'Kitolune',
+    default: site.name,
     template: '%s | Kitolune',
   },
   description: 'Local document tools that keep files on this device.',
-  applicationName: 'Kitolune',
+  applicationName: site.name,
   robots: { index: false, follow: false },
   manifest: '/manifest.webmanifest',
 };
@@ -24,7 +25,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script src="/theme-init.js" />
       </head>
       <body className="font-sans antialiased">
-        <a className="skip-link" href="#content">
+        <a className="skip-link" href="#content" tabIndex={0}>
           Skip to content
         </a>
         <SiteHeader />
@@ -33,7 +34,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <span>Kitolune</span>
           <a href="/privacy/">Privacy</a>
           <a href="/offline/">Offline</a>
-          <span>No public domain is configured for this build.</span>
         </footer>
         <ServiceWorkerRegistration />
       </body>

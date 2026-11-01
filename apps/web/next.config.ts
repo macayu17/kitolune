@@ -6,11 +6,6 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   reactStrictMode: true,
   poweredByHeader: false,
-  turbopack: {
-    resolveAlias: {
-      '@embedpdf/engines/pdfium-direct-engine': './src/lib/no-direct-engine.ts',
-    },
-  },
   transpilePackages: [
     '@kitolune/ui',
     '@kitolune/tool-registry',

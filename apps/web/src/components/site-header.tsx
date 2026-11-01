@@ -10,7 +10,10 @@ export function SiteHeader() {
         <a href="/" className="text-base font-semibold text-ink no-underline">
           Kitolune
         </a>
-        <nav aria-label="Primary" className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <nav
+          aria-label="Primary"
+          className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-2 text-sm"
+        >
           <a href="/">Home</a>
           {tools.map((tool) => (
             <a key={tool.id} href={tool.route}>
@@ -22,7 +25,14 @@ export function SiteHeader() {
           <a href="/privacy/">Privacy</a>
         </nav>
         <ThemeToggle />
-        <CommandPalette tools={tools.map((tool) => ({ id: tool.id, title: tool.title, route: tool.route, status: tool.status }))} />
+        <CommandPalette
+          tools={tools.map((tool) => ({
+            id: tool.id,
+            title: tool.title,
+            route: tool.route,
+            status: tool.status,
+          }))}
+        />
       </div>
     </header>
   );

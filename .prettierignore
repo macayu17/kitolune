@@ -10,3 +10,11 @@ benchmarks/fixtures/generated
 apps/web/public/pdfium
 apps/web/public/workers
 apps/web/public/icons
+# Preserve the supplied specification and research formatting.
+AGENTS.md
+README.md
+docs/
+prompts/
+templates/
+data/
+benchmarks/*.md

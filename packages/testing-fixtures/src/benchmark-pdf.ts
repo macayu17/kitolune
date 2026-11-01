@@ -94,7 +94,11 @@ export interface BenchmarkPdfOptions {
 }
 
 /** Synthetic text, vector and raster pages. Every page states its number and fixture id. */
-export async function createBenchmarkPdf({ id, pages, imageEvery = 0 }: BenchmarkPdfOptions): Promise<Uint8Array> {
+export async function createBenchmarkPdf({
+  id,
+  pages,
+  imageEvery = 0,
+}: BenchmarkPdfOptions): Promise<Uint8Array> {
   const document = await PDFDocument.create();
   document.setTitle(`Kitolune synthetic fixture ${id}`);
   document.setProducer('Kitolune testing-fixtures');
@@ -112,7 +116,13 @@ export async function createBenchmarkPdf({ id, pages, imageEvery = 0 }: Benchmar
     for (let line = 0; line < 18; line += 1) {
       page.drawText(
         `Line ${line + 1}: synthetic benchmark sentence ${number}-${line + 1}. No private content is used.`,
-        { x: 54, y: 700 - line * 16, size: 10, font: line % 5 === 0 ? mono : regular, color: rgb(0.13, 0.15, 0.2) },
+        {
+          x: 54,
+          y: 700 - line * 16,
+          size: 10,
+          font: line % 5 === 0 ? mono : regular,
+          color: rgb(0.13, 0.15, 0.2),
+        },
       );
     }
     for (let shape = 0; shape < 12; shape += 1) {
@@ -128,10 +138,23 @@ export async function createBenchmarkPdf({ id, pages, imageEvery = 0 }: Benchmar
         rotate: degrees(shape * 3),
       });
     }
-    page.drawEllipse({ x: 480, y: 120, xScale: 60, yScale: 40, borderColor: rgb(0.56, 0.14, 0.19), borderWidth: 2 });
-    page.drawLine({ start: { x: 54, y: 90 }, end: { x: 558, y: 90 }, thickness: 1, color: rgb(0.4, 0.4, 0.45) });
+    page.drawEllipse({
+      x: 480,
+      y: 120,
+      xScale: 60,
+      yScale: 40,
+      borderColor: rgb(0.56, 0.14, 0.19),
+      borderWidth: 2,
+    });
+    page.drawLine({
+      start: { x: 54, y: 90 },
+      end: { x: 558, y: 90 },
+      thickness: 1,
+      color: rgb(0.4, 0.4, 0.45),
+    });
     const image = images[0];
-    if (image && number % imageEvery === 0) page.drawImage(image, { x: 54, y: 40, width: 240, height: 150 });
+    if (image && number % imageEvery === 0)
+      page.drawImage(image, { x: 54, y: 40, width: 240, height: 150 });
   }
   return document.save({ useObjectStreams: false });
 }

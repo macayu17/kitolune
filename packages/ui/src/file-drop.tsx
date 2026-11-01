@@ -39,7 +39,7 @@ export function FileDropzone({
       }}
       onDragLeave={() => setActive(false)}
       onDrop={onDrop}
-      className={`flex min-h-36 cursor-pointer flex-col items-start justify-center rounded-control border border-dashed px-5 py-6 ${
+      className={`flex min-h-36 cursor-pointer flex-col items-start justify-center rounded-control border border-dashed px-5 py-6 focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent-strong ${
         active ? 'border-accent-strong bg-surface-2' : 'border-line bg-surface'
       } ${disabled ? 'cursor-not-allowed opacity-60' : ''}`}
     >

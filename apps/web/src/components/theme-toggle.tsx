@@ -1,23 +1,38 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { normalizePreferences, readPreferences, writePreferences, type Preferences } from '@kitolune/local-storage';
+import {
+  normalizePreferences,
+  readPreferences,
+  writePreferences,
+  type Preferences,
+} from '@kitolune/local-storage';
 
 const STORAGE_KEY = 'kitolune.theme';
 
 function applyTheme(theme: Preferences['theme']): void {
   if (theme === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
-  localStorage.setItem(STORAGE_KEY, theme);
+  try {
+    localStorage.setItem(STORAGE_KEY, theme);
+  } catch {
+    /* Theme still applies without persistence. */
+  }
 }
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<Preferences['theme']>('system');
 
   useEffect(() => {
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      /* Use the system preference. */
+    }
     const stored = normalizePreferences({
       version: 1,
-      theme: localStorage.getItem(STORAGE_KEY),
+      theme: saved,
     }).theme;
     setTheme(stored);
     void readPreferences()

@@ -43,7 +43,10 @@ export async function readPreferences(): Promise<Preferences> {
   const database = await openDatabase();
   try {
     const stored = await requestToPromise(
-      database.transaction(PREFERENCE_STORE, 'readonly').objectStore(PREFERENCE_STORE).get(PREFERENCE_KEY),
+      database
+        .transaction(PREFERENCE_STORE, 'readonly')
+        .objectStore(PREFERENCE_STORE)
+        .get(PREFERENCE_KEY),
     );
     return normalizePreferences(stored);
   } finally {

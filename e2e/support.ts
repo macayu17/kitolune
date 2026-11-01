@@ -4,7 +4,11 @@ import path from 'node:path';
 import { expect, type BrowserContext, type Page } from '@playwright/test';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
-export { corruptPdf, createEncryptedMarkerPdf, createTextPdf } from '../packages/testing-fixtures/src/index';
+export {
+  corruptPdf,
+  createEncryptedMarkerPdf,
+  createTextPdf,
+} from '../packages/testing-fixtures/src/index';
 
 const require = createRequire(import.meta.url);
 const standardFontDataUrl = `${path
@@ -12,7 +16,7 @@ const standardFontDataUrl = `${path
   .split(path.sep)
   .join('/')}/`;
 
-export const ORIGIN = process.env.KITOLUNE_E2E_ORIGIN ?? 'http://127.0.0.1:4173';
+export const ORIGIN = 'http://127.0.0.1:4183';
 
 export function pdfFile(name: string, bytes: Uint8Array) {
   return { name, mimeType: 'application/pdf', buffer: Buffer.from(bytes) };
@@ -25,7 +29,12 @@ export async function readPdfText(filePath: string): Promise<string[]> {
   const pages: string[] = [];
   for (let number = 1; number <= document.numPages; number += 1) {
     const content = await (await document.getPage(number)).getTextContent();
-    pages.push(content.items.map((item) => ('str' in item ? item.str : '')).join(' ').trim());
+    pages.push(
+      content.items
+        .map((item) => ('str' in item ? item.str : ''))
+        .join(' ')
+        .trim(),
+    );
   }
   await task.destroy();
   return pages;
@@ -33,18 +42,28 @@ export async function readPdfText(filePath: string): Promise<string[]> {
 
 export interface NetworkLog {
   external: string[];
-  requests: Array<{ url: string; method: string; body: string | null }>;
+  requests: Array<{
+    url: string;
+    method: string;
+    body: string | null;
+    headers: Record<string, string>;
+  }>;
 }
 
 /** Records every request the context sees and aborts anything that is not this origin. */
 export async function watchNetwork(context: BrowserContext): Promise<NetworkLog> {
   const log: NetworkLog = { external: [], requests: [] };
   context.on('request', (request) => {
-    log.requests.push({ url: request.url(), method: request.method(), body: request.postData() });
+    log.requests.push({
+      url: request.url(),
+      method: request.method(),
+      body: request.postData(),
+      headers: request.headers(),
+    });
   });
   await context.route('**/*', async (route) => {
     const url = route.request().url();
-    if (url.startsWith(ORIGIN) || url.startsWith('blob:') || url.startsWith('data:')) {
+    if (new URL(url).origin === ORIGIN || url.startsWith('blob:') || url.startsWith('data:')) {
       await route.continue();
       return;
     }
@@ -61,23 +80,36 @@ export async function watchNetwork(context: BrowserContext): Promise<NetworkLog>
 export async function installEgressTrap(context: BrowserContext): Promise<void> {
   await context.addInitScript(() => {
     const record = (kind: string, detail: string) => {
-      const store = ((window as unknown as { __egress?: Array<{ kind: string; detail: string }> }).__egress ??= []);
+      const store = ((
+        window as unknown as { __egress?: Array<{ kind: string; detail: string }> }
+      ).__egress ??= []);
       store.push({ kind, detail: detail.slice(0, 500) });
     };
     const originalFetch = window.fetch.bind(window);
     window.fetch = (input: RequestInfo | URL, init?: RequestInit) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
       const method = init?.method ?? (input instanceof Request ? input.method : 'GET');
-      record('fetch', `${method} ${url} ${typeof init?.body === 'string' ? init.body : init?.body ? '[body]' : ''}`);
+      record(
+        'fetch',
+        `${method} ${url} ${typeof init?.body === 'string' ? init.body : init?.body ? '[body]' : ''}`,
+      );
       return originalFetch(input, init);
     };
     const open = XMLHttpRequest.prototype.open;
-    XMLHttpRequest.prototype.open = function (this: XMLHttpRequest, method: string, url: string | URL, ...rest: unknown[]) {
+    XMLHttpRequest.prototype.open = function (
+      this: XMLHttpRequest,
+      method: string,
+      url: string | URL,
+      ...rest: unknown[]
+    ) {
       record('xhr', `${method} ${String(url)}`);
       return (open as (...args: unknown[]) => void).call(this, method, url, ...rest);
     } as typeof XMLHttpRequest.prototype.open;
     const send = XMLHttpRequest.prototype.send;
-    XMLHttpRequest.prototype.send = function (this: XMLHttpRequest, body?: Document | XMLHttpRequestBodyInit | null) {
+    XMLHttpRequest.prototype.send = function (
+      this: XMLHttpRequest,
+      body?: Document | XMLHttpRequestBodyInit | null,
+    ) {
       if (body) record('xhr-body', typeof body === 'string' ? body : '[body]');
       return send.call(this, body);
     };
@@ -116,33 +148,44 @@ export async function installEgressTrap(context: BrowserContext): Promise<void> 
 }
 
 export async function readTrap(page: Page): Promise<Array<{ kind: string; detail: string }>> {
-  return page.evaluate(() => (window as unknown as { __egress?: Array<{ kind: string; detail: string }> }).__egress ?? []);
+  return page.evaluate(
+    () =>
+      (window as unknown as { __egress?: Array<{ kind: string; detail: string }> }).__egress ?? [],
+  );
 }
 
-/** Polls until the service worker is active, controls the page, and its verified core cache exists. */
 export async function waitForOfflineCore(page: Page): Promise<string> {
-  const deadline = Date.now() + 60_000;
-  while (Date.now() < deadline) {
-    const version = await page.evaluate(async () => {
-      const registration = await navigator.serviceWorker.getRegistration();
-      if (!navigator.serviceWorker.controller || registration?.active?.state !== 'activated') return null;
-      const manifest = await (await fetch('/offline-manifest.json', { cache: 'no-store' })).json();
-      const name = `kitolune-core-${manifest.coreVersion}`;
-      if (!(await caches.keys()).includes(name)) return null;
-      const stored = (await (await caches.open(name)).keys()).length;
-      return stored === manifest.coreAssets.length ? (manifest.coreVersion as string) : null;
-    });
-    if (version) return version;
-    await page.waitForTimeout(500);
-  }
-  throw new Error('The service worker did not install the offline core within 60 seconds.');
+  let version = '';
+  await expect
+    .poll(
+      async () =>
+        page
+          .evaluate(async () => {
+            const registration = await navigator.serviceWorker.getRegistration();
+            if (
+              navigator.serviceWorker.controller?.state !== 'activated' ||
+              registration?.active?.state !== 'activated'
+            )
+              return '';
+            const manifest = await (await fetch('/offline-manifest.json')).json();
+            const stored = (
+              await (await caches.open(`kitolune-core-${manifest.coreVersion}`)).keys()
+            ).length;
+            return stored === manifest.coreAssets.length ? (manifest.coreVersion as string) : '';
+          })
+          .then((value) => (version = value)),
+      { timeout: 60_000 },
+    )
+    .not.toBe('');
+  const controlled = await page.reload();
+  expect(controlled?.fromServiceWorker()).toBe(true);
+  return version;
 }
 
-export function studioFileInput(page: Page) {
-  return page.getByLabel('Open a PDF in Studio');
-}
-
-export async function addFilesToMerge(page: Page, files: Array<ReturnType<typeof pdfFile>>): Promise<void> {
+export async function addFilesToMerge(
+  page: Page,
+  files: Array<ReturnType<typeof pdfFile>>,
+): Promise<void> {
   await page.locator('input[type="file"]').setInputFiles(files);
 }
 

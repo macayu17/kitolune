@@ -69,6 +69,8 @@ export async function inspectPdf(input: Uint8Array): Promise<{ pageCount: number
   const document = await loadPdf(input);
   const pageCount = document.getPageCount();
   if (pageCount < 1) throw new JobError('invalid-input', 'A PDF has no pages.');
+  if (pageCount > MERGE_LIMITS.maxPages)
+    throw new JobError('invalid-input', 'This build accepts at most 1,000 pages.');
   return { pageCount };
 }
 

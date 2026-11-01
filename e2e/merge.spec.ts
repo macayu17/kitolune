@@ -13,7 +13,38 @@ import {
 } from './support';
 
 test.describe('merge PDF', () => {
-  test('reorders files, downloads one PDF, and the output reads back in the chosen order', async ({ page, context }) => {
+  test('accepts dropped files and preserves their page content in the download', async ({
+    page,
+  }) => {
+    await page.goto('/pdf/merge/');
+    const files = [
+      { name: 'dropped-a.pdf', bytes: [...(await createTextPdf(['DROPPED-A']))] },
+      { name: 'dropped-b.pdf', bytes: [...(await createTextPdf(['DROPPED-B']))] },
+    ];
+    const transfer = await page.evaluateHandle((inputs) => {
+      const data = new DataTransfer();
+      for (const input of inputs)
+        data.items.add(
+          new File([new Uint8Array(input.bytes)], input.name, { type: 'application/pdf' }),
+        );
+      return data;
+    }, files);
+    await page
+      .locator('label')
+      .filter({ has: page.locator('input[type=file]') })
+      .dispatchEvent('drop', { dataTransfer: transfer });
+    await transfer.dispose();
+    await expectPageCounts(page, 2);
+    await page.getByRole('button', { name: 'Merge PDFs', exact: true }).click();
+    const link = page.getByRole('link', { name: 'Download merged PDF' });
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(await readPdfText(await download.path())).toEqual(['DROPPED-A', 'DROPPED-B']);
+  });
+
+  test('reorders files, downloads one PDF, and the output reads back in the chosen order', async ({
+    page,
+    context,
+  }) => {
     const network = await watchNetwork(context);
     await page.goto('/pdf/merge/');
     await addFilesToMerge(page, [
@@ -42,8 +73,12 @@ test.describe('merge PDF', () => {
       pdfFile('good.pdf', good),
       pdfFile('broken.pdf', corruptPdf(good).slice(0, 120)),
     ]);
-    await expect(page.locator('ol li').filter({ hasText: 'broken.pdf' }).getByRole('alert')).toBeVisible();
-    await expect(page.locator('ol li').filter({ hasText: 'good.pdf' }).getByRole('alert')).toHaveCount(0);
+    await expect(
+      page.locator('ol li').filter({ hasText: 'broken.pdf' }).getByRole('alert'),
+    ).toBeVisible();
+    await expect(
+      page.locator('ol li').filter({ hasText: 'good.pdf' }).getByRole('alert'),
+    ).toHaveCount(0);
     await expect(page.getByRole('button', { name: 'Merge PDFs' })).toBeDisabled();
   });
 
@@ -59,9 +94,11 @@ test.describe('merge PDF', () => {
 
   test('leaves a non-PDF out of the list', async ({ page }) => {
     await page.goto('/pdf/merge/');
-    await page.locator('input[type="file"]').setInputFiles([
-      { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('plain text, not a PDF') },
-    ]);
+    await page
+      .locator('input[type="file"]')
+      .setInputFiles([
+        { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('plain text, not a PDF') },
+      ]);
     await expect(page.getByRole('alert').filter({ hasText: 'not a PDF' })).toBeVisible();
     await expect(page.locator('input[type="file"]')).toBeEnabled();
   });
@@ -83,13 +120,25 @@ test.describe('merge PDF', () => {
     expect((await readPdfText(await download.path())).join(' ')).toContain(sentinel);
 
     const trap = await readTrap(page);
+    const variants = [
+      sentinel,
+      encodeURIComponent(sentinel),
+      Buffer.from(sentinel).toString('base64'),
+      Buffer.from(sentinel).toString('hex'),
+    ];
     const leaks = [
-      ...network.requests.filter((request) => request.url.includes(sentinel) || request.body?.includes(sentinel)),
+      ...network.requests.filter((request) =>
+        variants.some((marker) => JSON.stringify(request).includes(marker)),
+      ),
       ...trap.filter((entry) => entry.detail.includes(sentinel)),
     ];
     expect(leaks).toEqual([]);
     expect(network.external).toEqual([]);
     expect(network.requests.filter((request) => request.method !== 'GET')).toEqual([]);
-    expect(trap.filter((entry) => ['beacon', 'websocket', 'eventsource', 'form', 'xhr-body'].includes(entry.kind))).toEqual([]);
+    expect(
+      trap.filter((entry) =>
+        ['beacon', 'websocket', 'eventsource', 'form', 'xhr-body'].includes(entry.kind),
+      ),
+    ).toEqual([]);
   });
 });

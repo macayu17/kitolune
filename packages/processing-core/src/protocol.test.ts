@@ -23,12 +23,38 @@ describe('job protocol', () => {
   });
 
   it('drops a worker payload that is not one of the known messages', () => {
-    expect(parseWorkerOutbound({ type: 'result', jobId: 'job-1', buffer: new ArrayBuffer(0), pageCount: 1 })).toEqual({
+    expect(
+      parseWorkerOutbound({
+        type: 'result',
+        jobId: 'job-1',
+        buffer: new ArrayBuffer(8),
+        pageCount: 1,
+      }),
+    ).toEqual({
       type: 'result',
       jobId: 'job-1',
       buffer: expect.any(ArrayBuffer),
       pageCount: 1,
     });
-    expect(parseWorkerOutbound({ type: 'result', jobId: 'job-1', pageCount: 1, text: 'secret' })).toBeNull();
+    expect(
+      parseWorkerOutbound({ type: 'result', jobId: 'job-1', pageCount: 1, text: 'secret' }),
+    ).toBeNull();
+    expect(
+      parseWorkerOutbound({
+        type: 'result',
+        jobId: 'job-1',
+        buffer: new ArrayBuffer(0),
+        pageCount: 1,
+      }),
+    ).toBeNull();
+    expect(
+      parseWorkerOutbound({
+        type: 'progress',
+        jobId: 'job-1',
+        phase: 'processing',
+        completed: NaN,
+        total: 2,
+      }),
+    ).toBeNull();
   });
 });

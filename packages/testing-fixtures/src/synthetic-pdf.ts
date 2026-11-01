@@ -1,4 +1,12 @@
-import { PDFDocument, StandardFonts, rgb } from 'pdf-lib';
+import {
+  PDFDocument,
+  StandardFonts,
+  rgb,
+  pushGraphicsState,
+  concatTransformationMatrix,
+  drawObject,
+  popGraphicsState,
+} from 'pdf-lib';
 
 export async function createTextPdf(pageTexts: readonly string[]): Promise<Uint8Array> {
   const document = await PDFDocument.create();
@@ -24,4 +32,28 @@ export function corruptPdf(bytes: Uint8Array): Uint8Array {
   copy[start] = 0x00;
   copy[start + 1] = 0xff;
   return copy;
+}
+
+export async function createLargeRasterPdf(): Promise<Uint8Array> {
+  const document = await PDFDocument.create();
+  const page = document.addPage([612, 792]);
+  const image = document.context.register(
+    document.context.stream(new Uint8Array(3340 * 3340 * 3).fill(160), {
+      Type: 'XObject',
+      Subtype: 'Image',
+      Width: 3340,
+      Height: 3340,
+      ColorSpace: 'DeviceRGB',
+      BitsPerComponent: 8,
+    }),
+  );
+  const name = page.node.newXObject('FixtureImage', image);
+  page.pushOperators(
+    pushGraphicsState(),
+    concatTransformationMatrix(450, 0, 0, 450, 54, 180),
+    drawObject(name),
+    popGraphicsState(),
+  );
+  page.drawText('KITOLUNE-LARGE-RASTER-SYNTHETIC', { x: 54, y: 740, size: 16 });
+  return document.save({ useObjectStreams: false });
 }

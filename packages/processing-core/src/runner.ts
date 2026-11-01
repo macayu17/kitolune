@@ -8,8 +8,14 @@ export interface WorkerMessageEvent {
 
 export interface WorkerLike {
   postMessage(message: unknown, transfer?: Transferable[]): void;
-  addEventListener(type: 'message', listener: (event: WorkerMessageEvent) => void): void;
-  removeEventListener(type: 'message', listener: (event: WorkerMessageEvent) => void): void;
+  addEventListener(
+    type: 'message' | 'error' | 'messageerror',
+    listener: (event: WorkerMessageEvent) => void,
+  ): void;
+  removeEventListener(
+    type: 'message' | 'error' | 'messageerror',
+    listener: (event: WorkerMessageEvent) => void,
+  ): void;
   terminate(): void;
 }
 
@@ -34,19 +40,16 @@ export interface MergeRunner {
 const SUGGESTED_NAME = 'kitolune-merged.pdf';
 const JOB_TIMEOUT_MS = 120_000;
 
-export function createMergeRunner(createWorker: () => WorkerLike): MergeRunner {
+export function createMergeRunner(
+  createWorker: (signal: AbortSignal) => WorkerLike | Promise<WorkerLike>,
+): MergeRunner {
   let worker: WorkerLike | null = null;
-  let activeJobId: string | null = null;
-
-  const ensureWorker = () => {
-    if (!worker) worker = createWorker();
-    return worker;
-  };
+  let cancelActive: (() => void) | null = null;
+  let disposed = false;
 
   const releaseWorker = () => {
     worker?.terminate();
     worker = null;
-    activeJobId = null;
   };
 
   const runJob = async <T>(
@@ -59,35 +62,24 @@ export function createMergeRunner(createWorker: () => WorkerLike): MergeRunner {
       fail: (error: JobError) => void,
     ) => void,
   ): Promise<T> => {
+    if (disposed) throw new JobError('cancelled', 'This PDF session is closed.');
     if (signal.aborted) throw new JobError('cancelled', 'The action was cancelled.');
-    if (activeJobId) throw new JobError('engine-error', 'Another PDF action is still running.');
+    if (cancelActive) throw new JobError('engine-error', 'Another PDF action is still running.');
     const jobId = crypto.randomUUID();
-    activeJobId = jobId;
-    const current = ensureWorker();
-    let buffers: ArrayBuffer[];
-    try {
-      buffers = [];
-      for (const file of files) {
-        if (signal.aborted) throw new JobError('cancelled', 'The action was cancelled.');
-        buffers.push(await file.arrayBuffer());
-      }
-    } catch (error) {
-      activeJobId = null;
-      throw isJobError(error)
-        ? error
-        : new JobError('engine-error', 'A selected file could not be read.');
-    }
-
     return new Promise<T>((resolve, reject) => {
       let settled = false;
+      let current: WorkerLike | null = null;
 
       const settle = (action: () => void) => {
         if (settled) return;
         settled = true;
         clearTimeout(timer);
-        if (activeJobId === jobId) activeJobId = null;
-        current.removeEventListener('message', handle);
+        cancelActive = null;
+        current?.removeEventListener('message', handle);
+        current?.removeEventListener('error', crashed);
+        current?.removeEventListener('messageerror', crashed);
         signal.removeEventListener('abort', abort);
+        releaseWorker();
         action();
       };
       const finish = (value: T) => {
@@ -97,52 +89,65 @@ export function createMergeRunner(createWorker: () => WorkerLike): MergeRunner {
         settle(() => reject(error));
       };
       const abort = () => {
-        if (settled || activeJobId !== jobId) return;
-        try {
-          current.postMessage({ type: 'cancel', jobId });
-        } catch {
-          // The worker may already be gone.
-        }
-        releaseWorker();
-        settled = true;
-        clearTimeout(timer);
-        signal.removeEventListener('abort', abort);
-        reject(new JobError('cancelled', 'The action was cancelled.'));
+        fail(new JobError('cancelled', 'The action was cancelled.'));
       };
+      const crashed = () =>
+        fail(new JobError('engine-error', 'The PDF worker stopped. Try fewer or smaller files.'));
       const handle = (event: WorkerMessageEvent) => {
-        if (settled || activeJobId !== jobId) return;
+        if (settled) return;
         const message = parseWorkerOutbound(event.data);
         if (!message || message.jobId !== jobId) {
           if (message && message.jobId !== jobId) return;
-          fail(new JobError('engine-error', 'The PDF worker returned a result this page could not read.'));
+          fail(
+            new JobError(
+              'engine-error',
+              'The PDF worker returned a result this page could not read.',
+            ),
+          );
           return;
         }
         if (message.type === 'error') {
           fail(new JobError(message.code, message.safeMessage));
           return;
         }
-        onMessage(message, finish, fail);
+        try {
+          onMessage(message, finish, fail);
+        } catch {
+          fail(new JobError('engine-error', 'The PDF result could not be prepared.'));
+        }
       };
 
       const timer = setTimeout(() => {
-        if (settled) return;
-        releaseWorker();
-        settled = true;
-        signal.removeEventListener('abort', abort);
-        reject(new JobError('engine-error', 'The PDF action took too long and was stopped.'));
+        fail(new JobError('engine-error', 'The PDF action took too long and was stopped.'));
       }, JOB_TIMEOUT_MS);
 
       signal.addEventListener('abort', abort);
-      current.addEventListener('message', handle);
-      try {
-        current.postMessage({ type, jobId, files: buffers }, buffers);
-      } catch (error) {
+      cancelActive = abort;
+      // Install cancellation before reading files: File.arrayBuffer() cannot itself be aborted.
+      void (async () => {
+        const created = await createWorker(signal);
+        if (settled) {
+          created.terminate();
+          return;
+        }
+        current = created;
+        worker = created;
+        current.addEventListener('message', handle);
+        current.addEventListener('error', crashed);
+        current.addEventListener('messageerror', crashed);
+        const buffers: ArrayBuffer[] = [];
+        for (const file of files) {
+          if (settled) return;
+          buffers.push(await file.arrayBuffer());
+        }
+        if (!settled) current.postMessage({ type, jobId, files: buffers }, buffers);
+      })().catch((error: unknown) => {
         fail(
           isJobError(error)
             ? error
-            : new JobError('engine-error', 'The PDF worker could not be started.'),
+            : new JobError('engine-error', 'A selected file could not be read.'),
         );
-      }
+      });
     });
   };
 
@@ -151,7 +156,12 @@ export function createMergeRunner(createWorker: () => WorkerLike): MergeRunner {
       return runJob('inspect', files, signal, (message, finish, fail) => {
         if (message.type === 'inspected') finish(message.items);
         else if (message.type !== 'progress') {
-          fail(new JobError('engine-error', 'The PDF worker returned a result this page could not read.'));
+          fail(
+            new JobError(
+              'engine-error',
+              'The PDF worker returned a result this page could not read.',
+            ),
+          );
         }
       });
     },
@@ -184,10 +194,17 @@ export function createMergeRunner(createWorker: () => WorkerLike): MergeRunner {
           });
           return;
         }
-        fail(new JobError('engine-error', 'The PDF worker returned a result this page could not read.'));
+        fail(
+          new JobError(
+            'engine-error',
+            'The PDF worker returned a result this page could not read.',
+          ),
+        );
       });
     },
     dispose() {
+      disposed = true;
+      cancelActive?.();
       releaseWorker();
     },
   };

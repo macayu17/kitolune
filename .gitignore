@@ -18,6 +18,7 @@ apps/web/public/packs/
 apps/web/public/fonts/
 apps/web/public/offline-manifest.json
 apps/web/public/sw.js
+apps/web/public/engine-assets.json
 benchmarks/fixtures/generated/
 benchmarks/results/**/artifacts/
 benchmarks/results/**/screenshots/

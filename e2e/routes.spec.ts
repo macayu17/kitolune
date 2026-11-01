@@ -12,17 +12,25 @@ const PAGES = [
 
 test.describe('routes', () => {
   for (const route of PAGES) {
-    test(`${route.path} is static, noindex, accessible, and loads nothing external`, async ({ page, context }) => {
+    test(`${route.path} is static, noindex, accessible, and loads nothing external`, async ({
+      page,
+      context,
+    }) => {
       const network = await watchNetwork(context);
       const response = await page.goto(route.path);
       expect(response?.status()).toBe(200);
       const html = await response!.text();
       expect(html).toContain('<h1');
       expect(html).toContain('<meta name="robots" content="noindex, nofollow"/>');
-      if (route.heading) await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
+      if (route.heading)
+        await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
       await page.waitForLoadState('networkidle');
-      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-      expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.length}`)).toEqual([]);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(
+        results.violations.map((violation) => `${violation.id}: ${violation.nodes.length}`),
+      ).toEqual([]);
       expect(network.external).toEqual([]);
     });
   }
@@ -33,7 +41,9 @@ test.describe('routes', () => {
       expect(response?.status()).toBe(404);
       await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
     }
-    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+      .analyze();
     expect(results.violations.map((violation) => violation.id)).toEqual([]);
   });
 
@@ -41,16 +51,19 @@ test.describe('routes', () => {
     await page.emulateMedia({ colorScheme: 'dark' });
     await page.goto('/pdf/merge/');
     const results = await new AxeBuilder({ page }).withTags(['wcag2aa']).analyze();
-    expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.length}`)).toEqual([]);
+    expect(
+      results.violations.map((violation) => `${violation.id}: ${violation.nodes.length}`),
+    ).toEqual([]);
   });
 
   test('merge page is keyboard reachable', async ({ page }) => {
     await page.goto('/pdf/merge/');
-    await page.keyboard.press('Tab');
+    const tab = 'Tab';
+    await page.keyboard.press(tab);
     await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     const input = page.locator('input[type="file"]');
     for (let presses = 0; presses < 30; presses += 1) {
-      await page.keyboard.press('Tab');
+      await page.keyboard.press(tab);
       if (await input.evaluate((element) => element === document.activeElement)) break;
     }
     await expect(input).toBeFocused();

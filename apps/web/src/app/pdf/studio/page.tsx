@@ -11,11 +11,15 @@ export const metadata: Metadata = {
 export default function StudioPage() {
   return (
     <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <p className="text-sm font-medium text-danger">Experimental · not a release · noindex</p>
+      <p className="text-sm font-medium text-danger">Experimental viewer · read only</p>
       <h1 className="mt-2 text-4xl font-semibold">PDF Studio</h1>
       <p className="mt-3 max-w-2xl">
-        This spike opens a local PDF with EmbedPDF stable v2 and PDFium. It does not fall back to
-        PDF.js. Annotation, redaction, forms, and encryption are absent on purpose.
+        Open a PDF on this device. Navigate pages, zoom, and search its text without changing the
+        original. Editing, forms, redaction, and encryption are unavailable.
+      </p>
+      <p className="mt-3 max-w-2xl text-sm text-muted">
+        This experimental viewer requires worker canvas support. Selecting and copying page text is
+        not available; complex fonts and encrypted PDFs have limited support.
       </p>
       <StudioLoader />
     </main>

@@ -3,10 +3,12 @@
 import { spawn, execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFile } from 'node:fs/promises';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 8788;
+const PORT = 8798;
 const base = `http://127.0.0.1:${PORT}`;
+const engineAssets = JSON.parse(await readFile(path.join(root, 'apps/web/out/engine-assets.json')));
 
 const child = spawn(`pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --log-level warn`, {
   cwd: root,
@@ -52,8 +54,19 @@ const checks = [
   { path: '/pdf/encrypt-pdf/', status: 404, body: 'Page not found' },
   { path: '/does-not-exist/', status: 404, body: 'Page not found' },
   { path: '/sw.js', status: 200, type: 'javascript' },
-  { path: '/workers/merge.worker.js', status: 200, type: 'javascript', header: 'content-security-policy' },
-  { path: '/pdfium/pdfium.wasm', status: 200, type: 'application/wasm' },
+  {
+    path: engineAssets.mergeWorker,
+    status: 200,
+    type: 'javascript',
+    header: 'content-security-policy',
+  },
+  {
+    path: engineAssets.studioWorker,
+    status: 200,
+    type: 'javascript',
+    header: 'content-security-policy',
+  },
+  { path: engineAssets.wasm, status: 200, type: 'application/wasm' },
   { path: '/offline-manifest.json', status: 200, type: 'application/json' },
 ];
 
@@ -65,7 +78,8 @@ try {
     const text = check.body ? await response.text() : '';
     const expected = Array.isArray(check.status) ? check.status : [check.status];
     const problems = [];
-    if (!expected.includes(response.status)) problems.push(`status ${response.status}, expected ${expected.join('/')}`);
+    if (!expected.includes(response.status))
+      problems.push(`status ${response.status}, expected ${expected.join('/')}`);
     if (check.type && !(response.headers.get('content-type') ?? '').includes(check.type)) {
       problems.push(`content-type ${response.headers.get('content-type')}`);
     }
@@ -73,17 +87,30 @@ try {
       problems.push(`location ${response.headers.get('location')}`);
     }
     if (check.body && !text.includes(check.body)) problems.push(`body lacks "${check.body}"`);
-    if (check.header && !response.headers.get(check.header)) problems.push(`missing ${check.header} header`);
-    results.push({ path: check.path, status: response.status, ok: problems.length === 0, problems });
+    if (check.header && !response.headers.get(check.header))
+      problems.push(`missing ${check.header} header`);
+    results.push({
+      path: check.path,
+      status: response.status,
+      ok: problems.length === 0,
+      problems,
+    });
   }
   const csp = (await fetch(`${base}/`)).headers.get('content-security-policy');
-  results.push({ path: '/ (CSP from _headers)', status: csp ? 'present' : 'absent', ok: Boolean(csp), problems: csp ? [] : ['no CSP header'] });
+  results.push({
+    path: '/ (CSP from _headers)',
+    status: csp ? 'present' : 'absent',
+    ok: Boolean(csp),
+    problems: csp ? [] : ['no CSP header'],
+  });
 } finally {
   stop();
 }
 
 for (const result of results) {
-  console.log(`${result.ok ? 'PASS' : 'FAIL'} ${result.path} -> ${result.status}${result.problems.length ? ` (${result.problems.join('; ')})` : ''}`);
+  console.log(
+    `${result.ok ? 'PASS' : 'FAIL'} ${result.path} -> ${result.status}${result.problems.length ? ` (${result.problems.join('; ')})` : ''}`,
+  );
 }
 if (results.some((result) => !result.ok)) process.exit(1);
 console.log('Local Workers static-assets routing check passed.');

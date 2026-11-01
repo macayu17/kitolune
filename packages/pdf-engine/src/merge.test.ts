@@ -2,6 +2,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { describe, expect, it } from 'vitest';
+import { PDFDocument } from 'pdf-lib';
 import { JobError } from '@kitolune/processing-core';
 import { corruptPdf, createEncryptedMarkerPdf, createTextPdf } from '@kitolune/testing-fixtures';
 import { inspectPdf, mergePdfDocuments } from './merge';
@@ -22,7 +23,12 @@ async function pageTexts(bytes: Uint8Array): Promise<string[]> {
   const texts: string[] = [];
   for (let number = 1; number <= document.numPages; number += 1) {
     const content = await (await document.getPage(number)).getTextContent();
-    texts.push(content.items.map((item) => ('str' in item ? item.str : '')).join(' ').trim());
+    texts.push(
+      content.items
+        .map((item) => ('str' in item ? item.str : ''))
+        .join(' ')
+        .trim(),
+    );
   }
   await task.destroy();
   return texts;
@@ -63,7 +69,10 @@ describe('mergePdfDocuments', () => {
 
   it('rejects files without a PDF signature and corrupt PDFs with safe errors', async () => {
     const plain = await createTextPdf(['PLAIN']);
-    await expectJobError(mergePdfDocuments([plain, new TextEncoder().encode('not a pdf')]), 'invalid-input');
+    await expectJobError(
+      mergePdfDocuments([plain, new TextEncoder().encode('not a pdf')]),
+      'invalid-input',
+    );
     const broken = corruptPdf(plain).slice(0, 120);
     await expectJobError(inspectPdf(broken), 'invalid-input');
   });
@@ -73,6 +82,26 @@ describe('mergePdfDocuments', () => {
     await expectJobError(mergePdfDocuments([plain]), 'invalid-input');
     const controller = new AbortController();
     controller.abort();
-    await expectJobError(mergePdfDocuments([plain, plain], { signal: controller.signal }), 'cancelled');
+    await expectJobError(
+      mergePdfDocuments([plain, plain], { signal: controller.signal }),
+      'cancelled',
+    );
+  });
+
+  it('rejects empty documents, excessive pages and file limits before exporting', async () => {
+    const empty = await PDFDocument.create();
+    await expectJobError(inspectPdf(await empty.save({ addDefaultPage: false })), 'invalid-input');
+    for (let index = 0; index < 1001; index++) empty.addPage([72, 72]);
+    await expectJobError(inspectPdf(await empty.save()), 'invalid-input');
+    const small = await createTextPdf(['BOUNDARY']);
+    await expectJobError(
+      mergePdfDocuments(Array.from({ length: 21 }, () => small)),
+      'invalid-input',
+    );
+    await expect(mergePdfDocuments([small, new Uint8Array(32 * 1024 * 1024 + 1)])).rejects.toThrow(
+      'per-file limit',
+    );
+    const buffer = new Uint8Array(23 * 1024 * 1024);
+    await expect(mergePdfDocuments([buffer, buffer, buffer])).rejects.toThrow('total limit');
   });
 });

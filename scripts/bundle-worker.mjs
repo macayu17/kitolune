@@ -1,6 +1,7 @@
 // Bundles the private merge worker into a single same-origin module file.
 import { build } from 'esbuild';
-import { stat } from 'node:fs/promises';
+import { readFile, rename, stat, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,3 +35,30 @@ for (const [input, info] of Object.entries(Object.values(result.metafile.outputs
 const largest = [...byPackage].sort((a, b) => b[1] - a[1]).slice(0, 5);
 console.log(`merge.worker.js bundled: ${size} bytes`);
 console.log(largest.map(([name, bytes]) => `  ${name}: ${bytes}`).join('\n'));
+
+await build({
+  absWorkingDir: web,
+  entryPoints: [path.join(web, 'src/workers/studio.worker.ts')],
+  outfile: path.join(web, 'public/workers/studio.worker.js'),
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  legalComments: 'eof',
+  logLevel: 'warning',
+});
+console.log(
+  `studio.worker.js bundled: ${(await stat(path.join(web, 'public/workers/studio.worker.js'))).size} bytes`,
+);
+const assets = JSON.parse(await readFile(path.join(web, 'public/engine-assets.json'), 'utf8'));
+for (const name of ['merge', 'studio']) {
+  const file = path.join(web, `public/workers/${name}.worker.js`);
+  const hash = createHash('sha256')
+    .update(await readFile(file))
+    .digest('hex')
+    .slice(0, 16);
+  assets[`${name}Worker`] = `/workers/${name}.${hash}.worker.js`;
+  await rename(file, path.join(web, 'public', assets[`${name}Worker`]));
+}
+await writeFile(path.join(web, 'public/engine-assets.json'), JSON.stringify(assets));

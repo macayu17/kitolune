@@ -10,6 +10,7 @@ const mergePdf: ToolDefinition = {
   inputMime: ['application/pdf'],
   outputMime: ['application/pdf'],
   engineId: 'pdf-lib',
+  requiredPack: 'merge-pdf',
   requiresNetwork: false,
   offlineAfterInstall: true,
   fidelity: 'structure-preserving',
@@ -22,6 +23,8 @@ const mergePdf: ToolDefinition = {
     'Whole files are merged in the listed order. Choosing individual pages is a later tool.',
     'This build accepts up to 20 files, 32 MB each, 64 MB together, and 1,000 pages.',
     'The result is assembled, not recompressed or re-rendered.',
+    'Document-level bookmarks, forms, attachments, and digital signature validity are not preserved as a complete workspace.',
+    'These limits are tested on desktop browsers; physical mobile memory behavior is still unverified.',
   ],
   seo: {
     title: 'Merge PDF Files Privately | Kitolune',
@@ -52,6 +55,7 @@ const pdfStudio: ToolDefinition = {
   ],
   limitations: [
     'This is a measured viewer spike, not the finished PDF Studio editor.',
+    'Requires OffscreenCanvas with 2D support in a worker. Windows Playwright WebKit lacks this capability; real Safari remains unverified.',
     'Annotation, redaction, forms, and export editing are not part of this build.',
     'The PDFium pack is downloaded from this site only when the viewer is opened.',
   ],
@@ -89,14 +93,19 @@ const encryptPdf: ToolDefinition = {
   },
 };
 
-export const tools = [mergePdf, pdfStudio, encryptPdf].map((tool) => toolDefinitionSchema.parse(tool));
+export const tools = [mergePdf, pdfStudio, encryptPdf].map((tool) =>
+  toolDefinitionSchema.parse(tool),
+);
 
 export function getTool(id: string): ToolDefinition | undefined {
   return tools.find((tool) => tool.id === id);
 }
 
 export function toolsWithRoutes(): ToolDefinition[] {
-  return tools.filter((tool) => tool.status === 'implemented' || tool.status === 'verified' || tool.status === 'spike');
+  return tools.filter(
+    (tool) =>
+      tool.status === 'implemented' || tool.status === 'verified' || tool.status === 'spike',
+  );
 }
 
 export function releasedTools(): ToolDefinition[] {

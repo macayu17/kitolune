@@ -2,7 +2,6 @@
 
 import { createPluginRegistration } from '@embedpdf/core';
 import { EmbedPDF } from '@embedpdf/core/react';
-import { usePdfiumEngine } from '@embedpdf/engines/react';
 import {
   DocumentContent,
   DocumentManagerPluginPackage,
@@ -13,10 +12,11 @@ import { Scroller, ScrollPluginPackage, useScroll } from '@embedpdf/plugin-scrol
 import { SearchLayer, SearchPluginPackage, useSearch } from '@embedpdf/plugin-search/react';
 import { Viewport, ViewportPluginPackage } from '@embedpdf/plugin-viewport/react';
 import { useZoom, ZoomMode, ZoomPluginPackage } from '@embedpdf/plugin-zoom/react';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { Button, FileDropzone } from '@kitolune/ui';
 import { PackError, loadStudioWasm, type LoadedWasm } from '@/lib/studio-pack';
+import { createStudioEngine, type StudioEngine } from '@/lib/studio-engine';
 
 const MAX_STUDIO_BYTES = 64 * 1024 * 1024;
 
@@ -34,9 +34,16 @@ export function StudioViewer() {
   const [problem, setProblem] = useState<string | null>(null);
 
   useEffect(() => {
+    if (typeof OffscreenCanvas === 'undefined') {
+      setProblem(
+        'PDF Studio requires worker canvas support (OffscreenCanvas). This browser cannot run the experimental viewer. Merge PDF is still available.',
+      );
+      return;
+    }
+    const controller = new AbortController();
     let loaded: LoadedWasm | null = null;
     let cancelled = false;
-    loadStudioWasm()
+    loadStudioWasm(controller.signal)
       .then((result) => {
         if (cancelled) {
           result.revoke();
@@ -47,11 +54,16 @@ export function StudioViewer() {
       })
       .catch((caught: unknown) => {
         if (!cancelled) {
-          setProblem(caught instanceof PackError ? caught.safeMessage : 'The PDFium engine could not be loaded.');
+          setProblem(
+            caught instanceof PackError
+              ? caught.safeMessage
+              : 'The PDFium engine could not be loaded.',
+          );
         }
       });
     return () => {
       cancelled = true;
+      controller.abort();
       loaded?.revoke();
     };
   }, []);
@@ -74,20 +86,35 @@ export function StudioViewer() {
 }
 
 function EngineHost({ wasm }: { wasm: LoadedWasm }) {
-  const { engine, isLoading, error } = usePdfiumEngine({
-    wasmUrl: wasm.url,
-    worker: true,
-    fontFallback: null,
-  });
+  const [session, setSession] = useState<StudioEngine | null>(null);
+  const [error, setError] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    let current: StudioEngine | undefined;
+    void createStudioEngine(wasm, controller.signal)
+      .then((next) => {
+        current = next;
+        if (controller.signal.aborted) next.dispose();
+        else setSession(next);
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setError(true);
+      });
+    return () => {
+      controller.abort();
+      current?.dispose();
+    };
+  }, [wasm]);
 
   if (error) {
     return (
       <p className="mt-8 text-danger" role="alert">
-        PDFium could not start in this browser.
+        PDF Studio requires WebAssembly and worker canvas support. This browser could not start the
+        experimental viewer.
       </p>
     );
   }
-  if (isLoading || !engine) {
+  if (!session) {
     return (
       <p className="mt-8 text-muted" role="status">
         Starting PDFium on this device.
@@ -96,7 +123,7 @@ function EngineHost({ wasm }: { wasm: LoadedWasm }) {
   }
   return (
     <div className="mt-6" data-engine-source={wasm.source}>
-      <EmbedPDF engine={engine} plugins={plugins}>
+      <EmbedPDF engine={session.engine} plugins={plugins}>
         {({ activeDocumentId }) => <StudioShell documentId={activeDocumentId} />}
       </EmbedPDF>
     </div>
@@ -105,27 +132,39 @@ function EngineHost({ wasm }: { wasm: LoadedWasm }) {
 
 function StudioShell({ documentId }: { documentId: string | null }) {
   const { provides: manager } = useDocumentManagerCapability();
-  const [message, setMessage] = useState('Choose a PDF. It is opened from memory and not uploaded.');
+  const [message, setMessage] = useState(
+    'Choose a PDF. It is opened from memory and not uploaded.',
+  );
+  const [opening, setOpening] = useState(false);
+  const openingRef = useRef(false);
 
   async function open(files: File[]): Promise<void> {
     const file = files[0];
-    if (!file || !manager) return;
+    if (!file || !manager || openingRef.current) return;
     if (file.size > MAX_STUDIO_BYTES) {
       setMessage('This experimental viewer opens files up to 64 MB.');
       return;
     }
-    const buffer = await file.arrayBuffer();
-    if (!isPdfBytes(new Uint8Array(buffer, 0, Math.min(5, buffer.byteLength)))) {
-      setMessage('That file does not start with a PDF signature.');
-      return;
-    }
-    await manager.closeAllDocuments().toPromise().catch(() => undefined);
-    setMessage('Opening the PDF.');
+    openingRef.current = true;
+    setOpening(true);
     try {
+      const buffer = await file.arrayBuffer();
+      if (!isPdfBytes(new Uint8Array(buffer, 0, Math.min(5, buffer.byteLength)))) {
+        setMessage('That file does not start with a PDF signature.');
+        return;
+      }
+      await manager
+        .closeAllDocuments()
+        .toPromise()
+        .catch(() => undefined);
+      setMessage('Opening the PDF.');
       await manager.openDocumentBuffer({ buffer, name: file.name }).toPromise();
       setMessage('PDF opened on this device.');
     } catch {
       setMessage('PDFium could not open this file. It may be corrupt or encrypted.');
+    } finally {
+      openingRef.current = false;
+      setOpening(false);
     }
   }
 
@@ -135,12 +174,17 @@ function StudioShell({ documentId }: { documentId: string | null }) {
         label="Open a PDF in Studio"
         description="One PDF at a time, up to 64 MB. Viewing only: nothing is edited or saved."
         accept="application/pdf,.pdf"
-        disabled={!manager}
+        disabled={!manager || opening}
         onFiles={(files) => void open(files)}
       />
       <p className="text-sm text-muted" role="status">
         {message}
       </p>
+      {documentId ? (
+        <Button variant="quiet" onClick={() => void manager?.closeAllDocuments().toPromise()}>
+          Close PDF
+        </Button>
+      ) : null}
       {documentId ? (
         <DocumentContent documentId={documentId}>
           {({ isLoaded, isError, isLoading }) => {
@@ -176,7 +220,11 @@ function LoadedDocument({ documentId }: { documentId: string }) {
         <Button variant="quiet" onClick={() => zoom?.zoomIn()} disabled={!zoom}>
           Zoom in
         </Button>
-        <Button variant="quiet" onClick={() => zoom?.requestZoom(ZoomMode.FitWidth)} disabled={!zoom}>
+        <Button
+          variant="quiet"
+          onClick={() => zoom?.requestZoom(ZoomMode.FitWidth)}
+          disabled={!zoom}
+        >
           Fit width
         </Button>
         <span className="text-sm text-muted" data-testid="studio-page-status">
@@ -184,19 +232,27 @@ function LoadedDocument({ documentId }: { documentId: string }) {
         </span>
         <SearchBox documentId={documentId} />
       </div>
-      <div className="h-[70vh]">
-        <Viewport documentId={documentId} className="bg-surface-2" tabIndex={0} aria-label="Page viewport">
-          <Scroller
-            documentId={documentId}
-            renderPage={({ width, height, pageIndex }) => (
-              <div style={{ width, height, position: 'relative' }} data-page-index={pageIndex}>
-                <RenderLayer documentId={documentId} pageIndex={pageIndex} aria-label={`Page ${pageIndex + 1}`} />
-                <SearchLayer documentId={documentId} pageIndex={pageIndex} />
-              </div>
-            )}
-          />
-        </Viewport>
-      </div>
+      <Viewport
+        documentId={documentId}
+        style={{ height: '70vh' }}
+        className="bg-surface-2"
+        tabIndex={0}
+        aria-label="Page viewport"
+      >
+        <Scroller
+          documentId={documentId}
+          renderPage={({ width, height, pageIndex }) => (
+            <div style={{ width, height, position: 'relative' }} data-page-index={pageIndex}>
+              <RenderLayer
+                documentId={documentId}
+                pageIndex={pageIndex}
+                aria-label={`Page ${pageIndex + 1}`}
+              />
+              <SearchLayer documentId={documentId} pageIndex={pageIndex} />
+            </div>
+          )}
+        />
+      </Viewport>
     </section>
   );
 }
@@ -230,10 +286,18 @@ function SearchBox({ documentId }: { documentId: string }) {
       <Button variant="quiet" type="submit" disabled={!search}>
         Search
       </Button>
-      <Button variant="quiet" onClick={() => search?.previousResult()} disabled={!search || state.total === 0}>
+      <Button
+        variant="quiet"
+        onClick={() => search?.previousResult()}
+        disabled={!search || state.total === 0}
+      >
         Previous
       </Button>
-      <Button variant="quiet" onClick={() => search?.nextResult()} disabled={!search || state.total === 0}>
+      <Button
+        variant="quiet"
+        onClick={() => search?.nextResult()}
+        disabled={!search || state.total === 0}
+      >
         Next
       </Button>
       <span className="text-sm text-muted" aria-live="polite" data-testid="studio-search-count">

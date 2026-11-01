@@ -30,7 +30,7 @@ export function HomeDrop() {
             }
             stagePdfFiles(pdfs);
             router.push('/pdf/merge/');
-          })();
+          })().catch(() => setMessage('Those files could not be read. Choose them again.'));
         }}
       />
       <p className="mt-3 text-sm text-muted" role="status">

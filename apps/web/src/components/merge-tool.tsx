@@ -2,8 +2,14 @@
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
-import { JobError, createMergeRunner, type InspectOutcome, type MergeRunner } from '@kitolune/processing-core';
+import {
+  JobError,
+  createMergeRunner,
+  type InspectOutcome,
+  type MergeRunner,
+} from '@kitolune/processing-core';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
+import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { Button, FileDropzone } from '@kitolune/ui';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { takePdfFiles } from '@/lib/pending-files';
@@ -24,16 +30,25 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   const [running, setRunning] = useState(false);
   const [reading, setReading] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [result, setResult] = useState<{ url: string; pageCount: number; byteLength: number; name: string } | null>(
-    null,
-  );
+  const [result, setResult] = useState<{
+    url: string;
+    pageCount: number;
+    byteLength: number;
+    name: string;
+  } | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const busy = useRef(false);
 
   useEffect(() => {
     runner.current = createMergeRunner(createMergeWorker);
-    const staged = takePdfFiles();
-    if (staged.length > 0) void addFiles(staged);
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const staged = takePdfFiles();
+      if (staged.length > 0) void addFiles(staged);
+    });
     return () => {
+      active = false;
       abortRef.current?.abort();
       resultRevoke.current?.();
       runner.current?.dispose();
@@ -47,51 +62,66 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   };
 
   async function addFiles(incoming: File[]): Promise<void> {
-    setReading(true);
-    setError(null);
-    const accepted: ListedFile[] = [];
-    for (const file of incoming) {
-      const header = new Uint8Array(await file.slice(0, 5).arrayBuffer());
-      if (!isPdfBytes(header)) {
-        setError('One file is not a PDF. It was left out of the list.');
-        continue;
-      }
-      accepted.push({ id: crypto.randomUUID(), file, pageCount: null, problem: null });
-    }
-    if (accepted.length === 0) {
-      setReading(false);
+    if (busy.current || !runner.current) return;
+    if (incoming.length + files.length > MERGE_LIMITS.maxFiles) {
+      setError('Choose up to 20 PDF files.');
       return;
     }
-    const next = [...files, ...accepted];
-    setFiles(next);
-    setStatus('Reading page counts.');
-    await inspect(next);
-  }
-
-  async function inspect(list: ListedFile[]): Promise<void> {
-    const current = runner.current;
-    if (!current) return;
+    if (incoming.some((file) => file.size > MERGE_LIMITS.maxFileBytes)) {
+      setError('A file exceeds the 32 MB limit.');
+      return;
+    }
+    if (
+      [...files.map((item) => item.file), ...incoming].reduce((sum, file) => sum + file.size, 0) >
+      MERGE_LIMITS.maxTotalBytes
+    ) {
+      setError('The selected files exceed 64 MB together.');
+      return;
+    }
+    busy.current = true;
+    setReading(true);
+    setError(null);
     const controller = new AbortController();
+    abortRef.current = controller;
     try {
-      const outcomes = await current.inspect(
-        list.map((item) => item.file),
+      const accepted: ListedFile[] = [];
+      for (const file of incoming) {
+        const header = new Uint8Array(await file.slice(0, 5).arrayBuffer());
+        if (controller.signal.aborted) return;
+        if (!isPdfBytes(header)) {
+          setError('One file is not a PDF. It was left out of the list.');
+          continue;
+        }
+        accepted.push({ id: crypto.randomUUID(), file, pageCount: null, problem: null });
+      }
+      if (accepted.length === 0) {
+        return;
+      }
+      setStatus('Reading page counts.');
+      const outcomes = await runner.current.inspect(
+        accepted.map((item) => item.file),
         controller.signal,
       );
-      setFiles((existing) =>
-        existing.map((item, index) => decorate(item, outcomes[index])),
-      );
+      setFiles((existing) => [
+        ...existing,
+        ...accepted.map((item, index) => decorate(item, outcomes[index])),
+      ]);
       setStatus('Order the files, then merge.');
     } catch (caught) {
-      if (caught instanceof JobError && caught.code === 'cancelled') return;
-      setError(caught instanceof JobError ? caught.safeMessage : 'The page count could not be read.');
+      setError(
+        caught instanceof JobError ? caught.safeMessage : 'The page count could not be read.',
+      );
     } finally {
+      busy.current = false;
+      abortRef.current = null;
       setReading(false);
     }
   }
 
   async function merge(): Promise<void> {
     const current = runner.current;
-    if (!current || files.length < 2 || files.some((item) => item.problem)) return;
+    if (busy.current || !current || files.length < 2 || files.some((item) => item.problem)) return;
+    busy.current = true;
     setRunning(true);
     setError(null);
     replaceResult(null);
@@ -123,6 +153,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
       setError(message);
       setStatus(message);
     } finally {
+      busy.current = false;
       setRunning(false);
       abortRef.current = null;
     }
@@ -165,7 +196,9 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           />
         </div>
         {files.length === 0 ? (
-          <p className="mt-4 text-sm text-muted">No files yet. The original files are never changed.</p>
+          <p className="mt-4 text-sm text-muted">
+            No files yet. The original files are never changed.
+          </p>
         ) : (
           <ol className="mt-4 space-y-3">
             {files.map((item, index) => (
@@ -176,7 +209,9 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                     <p className="text-sm text-muted">
                       {formatBytes(item.file.size)}
                       {item.pageCount === null && !item.problem ? ' · counting pages' : ''}
-                      {item.pageCount !== null ? ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}` : ''}
+                      {item.pageCount !== null
+                        ? ` · ${item.pageCount} ${item.pageCount === 1 ? 'page' : 'pages'}`
+                        : ''}
                     </p>
                     {item.problem ? (
                       <p className="text-sm text-danger" role="alert">
@@ -185,7 +220,11 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                     ) : null}
                   </div>
                   <div className="flex gap-2">
-                    <Button variant="quiet" disabled={running || reading || index === 0} onClick={() => move(index, -1)}>
+                    <Button
+                      variant="quiet"
+                      disabled={running || reading || index === 0}
+                      onClick={() => move(index, -1)}
+                    >
                       Move file {index + 1} up
                     </Button>
                     <Button
@@ -202,7 +241,10 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           </ol>
         )}
       </section>
-      <section className="rounded-control border border-line bg-surface p-4" aria-labelledby="merge-action">
+      <section
+        className="rounded-control border border-line bg-surface p-4"
+        aria-labelledby="merge-action"
+      >
         <h2 id="merge-action" className="text-xl font-semibold">
           Result
         </h2>
@@ -215,20 +257,20 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           </p>
         ) : null}
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button disabled={running || reading || files.length < 2 || blocked} onClick={() => void merge()}>
+          <Button
+            disabled={running || reading || files.length < 2 || blocked}
+            onClick={() => void merge()}
+          >
             Merge PDFs
           </Button>
-          {running ? (
-            <Button
-              variant="danger"
-              onClick={() => abortRef.current?.abort()}
-            >
-              Cancel merge
+          {running || reading ? (
+            <Button variant="danger" onClick={() => abortRef.current?.abort()}>
+              {running ? 'Cancel merge' : 'Cancel reading'}
             </Button>
           ) : null}
           <Button
             variant="quiet"
-            disabled={files.length === 0 && !result}
+            disabled={running || reading || (files.length === 0 && !result)}
             onClick={() => (result ? setConfirmClear(true) : clear())}
           >
             Remove from list
@@ -239,12 +281,18 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
             <p className="text-sm">
               {result.pageCount} pages · {formatBytes(result.byteLength)}
             </p>
-            <a className="mt-3 inline-flex min-h-11 items-center font-medium" href={result.url} download={result.name}>
+            <a
+              className="mt-3 inline-flex min-h-11 items-center font-medium"
+              href={result.url}
+              download={result.name}
+            >
               Download merged PDF
             </a>
           </div>
         ) : (
-          <p className="mt-4 text-sm text-muted">The download appears here after a merge. Nothing is saved automatically.</p>
+          <p className="mt-4 text-sm text-muted">
+            The download appears here after a merge. Nothing is saved automatically.
+          </p>
         )}
         <h3 className="mt-6 text-base font-semibold">Limits of this build</h3>
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted">

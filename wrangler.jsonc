@@ -1,10 +1,11 @@
 {
   // Local routing checks only. No route, zone, or custom domain is configured.
   "name": "kitolune",
+  "send_metrics": false,
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./apps/web/out",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "force-trailing-slash",
+  },
 }

@@ -14,7 +14,11 @@ describe('tool registry', () => {
   it('refuses to mark an unfinished tool as indexable', () => {
     const merge = tools[0];
     expect(merge).toBeDefined();
-    const invalid = toolDefinitionSchema.safeParse({ ...merge, indexable: true, status: 'implemented' });
+    const invalid = toolDefinitionSchema.safeParse({
+      ...merge,
+      indexable: true,
+      status: 'implemented',
+    });
     expect(invalid.success).toBe(false);
   });
 });

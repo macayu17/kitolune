@@ -60,7 +60,9 @@ export function CommandPalette({
                 </a>
               </li>
             ))}
-            {matches.length === 0 ? <li className="text-sm text-muted">No matching tool.</li> : null}
+            {matches.length === 0 ? (
+              <li className="text-sm text-muted">No matching tool.</li>
+            ) : null}
           </ul>
         </Dialog.Content>
       </Dialog.Portal>

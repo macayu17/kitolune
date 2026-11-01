@@ -1,5 +1,7 @@
 // Fails on AGPL/GPL anywhere in the dependency tree; lists weak-copyleft items for review.
 import { execSync } from 'node:child_process';
+import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
 
 const raw = execSync('pnpm licenses list --json', {
   encoding: 'utf8',
@@ -13,11 +15,33 @@ const review = /\bLGPL|\bMPL|\bEPL|\bCDDL|\bCC-BY/;
 const blocked = [];
 const flagged = [];
 let total = 0;
+const components = [];
+const notices = [];
+const missingNoticeFiles = [];
 
 for (const [license, packages] of Object.entries(byLicense)) {
   for (const item of packages) {
     total += 1;
+    for (const version of item.versions)
+      components.push({
+        type: 'library',
+        name: item.name,
+        version,
+        licenses: [{ license: { name: license } }],
+      });
     const id = `${item.name}@${item.versions.join('/')} (${license})`;
+    let found = false;
+    for (const directory of item.paths ?? []) {
+      for (const file of await readdir(directory, { withFileTypes: true })) {
+        if (file.isFile() && /^(?:licen[cs]e|copying|notice)(?:[.-].*)?$/i.test(file.name)) {
+          notices.push(
+            `${id} — ${file.name}\n\n${await readFile(path.join(directory, file.name), 'utf8')}`,
+          );
+          found = true;
+        }
+      }
+    }
+    if (!found) missingNoticeFiles.push(id);
     if (strong.test(license.replace(/LGPL/g, ''))) blocked.push(id);
     else if (review.test(license)) flagged.push(id);
   }
@@ -33,3 +57,29 @@ if (blocked.length > 0) {
   process.exit(1);
 }
 console.log('AGPL/GPL packages found: 0');
+await mkdir('benchmarks/results/2026-11-01', { recursive: true });
+await writeFile(
+  'benchmarks/results/2026-11-01/sbom.json',
+  `${JSON.stringify({ bomFormat: 'CycloneDX', specVersion: '1.6', version: 1, components }, null, 2)}\n`,
+);
+await mkdir('apps/web/public/licenses', { recursive: true });
+await writeFile(
+  'apps/web/public/licenses/THIRD_PARTY.txt',
+  'Resolved dependency license texts (including build/test dependencies).\n\n' +
+    notices.join('\n\n----------------\n\n'),
+);
+console.log(`Packages without a root license file: ${missingNoticeFiles.length}`);
+for (const id of missingNoticeFiles) console.log(`  ${id}`);
+await writeFile(
+  'benchmarks/results/2026-11-01/license-review.json',
+  JSON.stringify(
+    {
+      packagesScanned: total,
+      strongCopyleft: blocked,
+      review: flagged,
+      missingRootLicenseFiles: missingNoticeFiles,
+    },
+    null,
+    2,
+  ) + '\n',
+);

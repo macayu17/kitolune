@@ -26,12 +26,8 @@ export default function HomePage() {
       </div>
       <section className="mt-10" aria-labelledby="ready-tools">
         <h2 id="ready-tools" className="text-xl font-semibold">
-          Ready in this build
+          Tools
         </h2>
-        <p className="mt-1 text-sm text-muted">
-          {tools.length} visible tools. None are indexed for search yet. The backlog is not
-          published as empty pages.
-        </p>
         <ul className="mt-4 grid gap-3 sm:grid-cols-2">
           {tools.map((tool) => (
             <li key={tool.id} className="rounded-control border border-line bg-surface p-4">
@@ -41,7 +37,9 @@ export default function HomePage() {
               <p className="mt-1 text-sm text-muted">{tool.seo.description}</p>
               <p className="mt-3 text-xs font-medium uppercase tracking-wide text-muted">
                 {tool.status === 'spike' ? 'Experimental' : 'Working'} ·{' '}
-                {tool.offlineAfterInstall ? 'Offline after install' : 'Online assets may be required'}
+                {tool.offlineAfterInstall
+                  ? 'Offline after install'
+                  : 'Online assets may be required'}
               </p>
             </li>
           ))}

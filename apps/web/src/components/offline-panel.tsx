@@ -1,12 +1,15 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { clearPreferences } from '@kitolune/local-storage';
 import { Button } from '@kitolune/ui';
 import {
   PackError,
   findStudioPack,
   installStudioPack,
+  installAssets,
+  packCacheName,
+  verifyCache,
   isStudioPackInstalled,
   readOfflineManifest,
 } from '@/lib/studio-pack';
@@ -23,16 +26,25 @@ export function OfflinePanel() {
   const [packReady, setPackReady] = useState(false);
   const [packBytes, setPackBytes] = useState<number | null>(null);
   const [installing, setInstalling] = useState(false);
+  const [coreReady, setCoreReady] = useState(false);
+  const [supportsStudio, setSupportsStudio] = useState(false);
+  const [mergeReady, setMergeReady] = useState(false);
+  const [packVersion, setPackVersion] = useState('');
+  const installRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
+    setSupportsStudio(typeof OffscreenCanvas !== 'undefined');
     const updateOnline = () => setOnline(navigator.onLine);
     updateOnline();
     window.addEventListener('online', updateOnline);
     window.addEventListener('offline', updateOnline);
     void refresh();
+    navigator.serviceWorker?.addEventListener('controllerchange', refresh);
     return () => {
       window.removeEventListener('online', updateOnline);
       window.removeEventListener('offline', updateOnline);
+      navigator.serviceWorker?.removeEventListener('controllerchange', refresh);
+      installRef.current?.abort();
     };
   }, []);
 
@@ -40,8 +52,13 @@ export function OfflinePanel() {
     try {
       const manifest = await readOfflineManifest();
       const registration = await navigator.serviceWorker?.getRegistration();
-      const cacheNames = typeof caches === 'undefined' ? [] : await caches.keys();
-      const coreInstalled = cacheNames.includes(`kitolune-core-${manifest.coreVersion}`);
+      const coreInstalled = await verifyCache(
+        `kitolune-core-${manifest.coreVersion}`,
+        manifest.coreAssets,
+      );
+      const merge = manifest.packs.find((item) => item.id === 'merge-pdf');
+      setCoreReady(coreInstalled);
+      setMergeReady(!!merge && (await isStudioPackInstalled(merge)));
       setMessage(
         registration?.active && coreInstalled
           ? `Application cache ${manifest.coreVersion} is installed and verified.`
@@ -49,6 +66,7 @@ export function OfflinePanel() {
       );
       const pack = findStudioPack(manifest);
       setPackBytes(pack.expectedBytes);
+      setPackVersion(pack.version);
       setPackReady(await isStudioPackInstalled(pack));
     } catch (caught) {
       setMessage(
@@ -58,28 +76,77 @@ export function OfflinePanel() {
       );
     }
     if (navigator.storage?.estimate) {
-      const next = await navigator.storage.estimate();
-      setEstimate({ usage: next.usage ?? null, quota: next.quota ?? null });
+      try {
+        const next = await navigator.storage.estimate();
+        setEstimate({ usage: next.usage ?? null, quota: next.quota ?? null });
+      } catch {
+        setEstimate({ usage: null, quota: null });
+      }
     }
   }
 
   async function install(): Promise<void> {
+    const controller = new AbortController();
+    installRef.current = controller;
     setInstalling(true);
     setMessage('Downloading the PDFium pack from this site and checking its hash.');
     try {
-      await installStudioPack();
+      await installStudioPack(controller.signal, (completed, total) =>
+        setMessage(`Verified ${formatMegabytes(completed)} of ${formatMegabytes(total)}.`),
+      );
       setPackReady(true);
       setMessage('PDF Studio pack verified and saved on this device.');
     } catch (caught) {
-      setMessage(caught instanceof PackError ? caught.safeMessage : 'The PDFium pack could not be saved.');
+      setMessage(
+        caught instanceof PackError ? caught.safeMessage : 'The PDFium pack could not be saved.',
+      );
     } finally {
       setInstalling(false);
+      installRef.current = null;
     }
+  }
+
+  async function repair(): Promise<void> {
+    const controller = new AbortController();
+    installRef.current = controller;
+    setInstalling(true);
+    try {
+      const manifest = await readOfflineManifest(controller.signal);
+      await installAssets(
+        `kitolune-core-${manifest.coreVersion}`,
+        manifest.coreAssets,
+        controller.signal,
+      );
+      const merge = manifest.packs.find((item) => item.id === 'merge-pdf');
+      if (!merge) throw new PackError('The merge pack is missing from this build.');
+      await installAssets(packCacheName(merge), merge.assets, controller.signal);
+      await refresh();
+    } catch (caught) {
+      setMessage(
+        caught instanceof PackError
+          ? caught.safeMessage
+          : 'Offline repair failed. Reconnect and retry.',
+      );
+    } finally {
+      setInstalling(false);
+      installRef.current = null;
+    }
+  }
+
+  async function removeStudio(): Promise<void> {
+    const pack = findStudioPack(await readOfflineManifest());
+    await caches.delete(packCacheName(pack));
+    setPackReady(false);
+    setMessage('PDF Studio pack removed from this device.');
   }
 
   async function forgetLocalPreferences(): Promise<void> {
     await clearPreferences().catch(() => undefined);
-    localStorage.removeItem('kitolune.theme');
+    try {
+      localStorage.removeItem('kitolune.theme');
+    } catch {
+      /* Storage may be disabled. */
+    }
     delete document.documentElement.dataset.theme;
     setMessage('Saved theme preference removed. Documents were not stored by this build.');
   }
@@ -88,7 +155,8 @@ export function OfflinePanel() {
     <div className="space-y-4">
       <p role="status">{message}</p>
       <p className="text-sm text-muted">
-        Connection hint: {online ? 'online' : 'offline'}. This hint comes from the browser and can be wrong.
+        Connection hint: {online ? 'online' : 'offline'}. This hint comes from the browser and can
+        be wrong.
       </p>
       <p className="text-sm text-muted">
         Storage estimate:{' '}
@@ -100,25 +168,56 @@ export function OfflinePanel() {
       <article className="rounded-control border border-line bg-surface p-4">
         <h2 className="text-lg font-semibold">Application shell and merge</h2>
         <p className="mt-1 text-sm text-muted">
-          Installed automatically on the first online visit. Includes the merge page, its worker, and the font.
+          Installed automatically on the first online visit. Includes the merge page, its worker,
+          and the font.
         </p>
+        <p className="mt-2 text-sm">
+          {coreReady && mergeReady
+            ? 'Shell and merge pack verified on this device.'
+            : 'Some assets are missing or changed. Reconnect to repair offline installation.'}
+        </p>
+        <Button
+          variant="quiet"
+          disabled={!online || installing || (coreReady && mergeReady)}
+          onClick={() => void repair()}
+        >
+          Repair shell and merge pack
+        </Button>
       </article>
       <article className="rounded-control border border-line bg-surface p-4">
         <h2 className="text-lg font-semibold">PDF Studio pack</h2>
+        {!supportsStudio ? (
+          <p className="mt-2 text-sm">
+            This browser lacks worker canvas support. PDF Studio is unavailable here.
+          </p>
+        ) : null}
         <p className="mt-1 text-sm text-muted">
           {packReady
-            ? 'Verified on this device.'
+            ? `Verified on this device. Version ${packVersion}, ${formatMegabytes(packBytes ?? 0)}.`
             : `Not installed. Studio cannot render offline until this pack is saved${
                 packBytes ? ` (about ${formatMegabytes(packBytes)})` : ''
               }.`}
         </p>
         <div className="mt-3">
-          <Button onClick={() => void install()} disabled={!online || installing}>
+          <Button
+            onClick={() => void install()}
+            disabled={!online || installing || packReady || !supportsStudio}
+          >
             Install PDF Studio pack
           </Button>
+          {packReady ? (
+            <Button variant="quiet" onClick={() => void removeStudio()}>
+              Remove Studio pack
+            </Button>
+          ) : null}
         </div>
       </article>
       <div className="flex flex-wrap gap-2">
+        {installing ? (
+          <Button variant="quiet" onClick={() => installRef.current?.abort()}>
+            Cancel download
+          </Button>
+        ) : null}
         <Button variant="quiet" onClick={() => void refresh()}>
           Check again
         </Button>

@@ -13,6 +13,9 @@ export type {
   InspectItem,
   InspectOutcome,
   JobMessage,
+  JobProgress,
+  JobResult,
+  JobErrorMessage,
   JobPhase,
   JobRequest,
   WorkerFailure,
@@ -25,4 +28,10 @@ export type {
 export { createOutputUrl } from './output-url';
 export type { ObjectUrlApi, OutputHandle } from './output-url';
 export { createMergeRunner } from './runner';
-export type { MergeRunHandlers, MergeRunResult, MergeRunner, WorkerLike, WorkerMessageEvent } from './runner';
+export type {
+  MergeRunHandlers,
+  MergeRunResult,
+  MergeRunner,
+  WorkerLike,
+  WorkerMessageEvent,
+} from './runner';

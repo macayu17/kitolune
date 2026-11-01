@@ -48,6 +48,9 @@ export const jobMessageSchema = z.discriminatedUnion('kind', [
 ]);
 
 export type JobMessage = z.infer<typeof jobMessageSchema>;
+export type JobProgress = z.infer<typeof jobProgressSchema>;
+export type JobResult = z.infer<typeof jobResultSchema>;
+export type JobErrorMessage = z.infer<typeof jobErrorSchema>;
 
 export interface JobRequest<T = unknown> {
   jobId: string;
@@ -117,8 +120,13 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
   if (value.type === 'progress') {
     if (
       (value.phase === 'validating' || value.phase === 'processing' || value.phase === 'writing') &&
+      Number.isSafeInteger(value.completed) &&
+      Number.isSafeInteger(value.total) &&
       typeof value.completed === 'number' &&
-      typeof value.total === 'number'
+      value.completed >= 0 &&
+      typeof value.total === 'number' &&
+      value.total > 0 &&
+      value.completed <= value.total
     ) {
       return {
         type: 'progress',
@@ -130,7 +138,14 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
     }
     return null;
   }
-  if (value.type === 'result' && value.buffer instanceof ArrayBuffer && typeof value.pageCount === 'number') {
+  if (
+    value.type === 'result' &&
+    value.buffer instanceof ArrayBuffer &&
+    value.buffer.byteLength > 0 &&
+    typeof value.pageCount === 'number' &&
+    Number.isSafeInteger(value.pageCount) &&
+    value.pageCount > 0
+  ) {
     return {
       type: 'result',
       jobId: value.jobId,
@@ -138,16 +153,26 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
       pageCount: value.pageCount,
     };
   }
-  if (value.type === 'error' && typeof value.code === 'string' && typeof value.safeMessage === 'string') {
+  if (
+    value.type === 'error' &&
+    typeof value.code === 'string' &&
+    typeof value.safeMessage === 'string'
+  ) {
     const code = jobErrorCodeSchema.safeParse(value.code);
-    if (!code.success || value.safeMessage.length === 0 || value.safeMessage.length > 300) return null;
+    if (!code.success || value.safeMessage.length === 0 || value.safeMessage.length > 300)
+      return null;
     return { type: 'error', jobId: value.jobId, code: code.data, safeMessage: value.safeMessage };
   }
   if (value.type === 'inspected' && Array.isArray(value.items)) {
     const items: InspectOutcome[] = [];
     for (const item of value.items) {
       if (!isRecord(item) || typeof item.ok !== 'boolean') return null;
-      if (item.ok === true && typeof item.pageCount === 'number') {
+      if (
+        item.ok === true &&
+        typeof item.pageCount === 'number' &&
+        Number.isSafeInteger(item.pageCount) &&
+        item.pageCount > 0
+      ) {
         items.push({ ok: true, pageCount: item.pageCount });
         continue;
       }
@@ -157,7 +182,8 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
         typeof item.safeMessage === 'string'
       ) {
         const code = jobErrorCodeSchema.safeParse(item.code);
-        if (!code.success) return null;
+        if (!code.success || item.safeMessage.length < 1 || item.safeMessage.length > 300)
+          return null;
         items.push({ ok: false, code: code.data, safeMessage: item.safeMessage });
         continue;
       }

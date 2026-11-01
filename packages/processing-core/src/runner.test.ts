@@ -26,8 +26,11 @@ class ScriptedWorker implements WorkerLike {
     });
   }
 
-  addEventListener(_type: 'message', listener: (event: WorkerMessageEvent) => void): void {
-    this.listener = listener;
+  addEventListener(
+    type: 'message' | 'error' | 'messageerror',
+    listener: (event: WorkerMessageEvent) => void,
+  ): void {
+    if (type === 'message') this.listener = listener;
   }
 
   removeEventListener(): void {
@@ -46,6 +49,48 @@ function pdfFile(): File {
 }
 
 describe('merge runner', () => {
+  it('settles cancellation while a file read is pending and never posts its bytes', async () => {
+    const worker = new ScriptedWorker(() => undefined);
+    let finishRead!: (value: ArrayBuffer) => void;
+    let started!: () => void;
+    const reading = new Promise<void>((resolve) => {
+      started = resolve;
+    });
+    const file = pdfFile();
+    file.arrayBuffer = () => {
+      started();
+      return new Promise((resolve) => {
+        finishRead = resolve;
+      });
+    };
+    const runner = createMergeRunner(() => worker);
+    const controller = new AbortController();
+    const pending = runner.merge([file, file], {
+      signal: controller.signal,
+      onProgress: () => undefined,
+    });
+    await reading;
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ code: 'cancelled' });
+    finishRead(new ArrayBuffer(5));
+    await Promise.resolve();
+    expect(worker.terminated).toBe(true);
+    expect(worker.inbound).toEqual([]);
+  });
+
+  it('settles a pending job when its session is disposed', async () => {
+    const worker = new ScriptedWorker(() => undefined);
+    const runner = createMergeRunner(() => worker);
+    const pending = runner.inspect([pdfFile()], new AbortController().signal);
+    await worker.ready;
+    runner.dispose();
+    await expect(pending).rejects.toMatchObject({ code: 'cancelled' });
+    expect(worker.terminated).toBe(true);
+    await expect(runner.inspect([pdfFile()], new AbortController().signal)).rejects.toMatchObject({
+      code: 'cancelled',
+    });
+  });
+
   it('returns a revocable local result from the worker', async () => {
     const worker = new ScriptedWorker(function (this: ScriptedWorker, message) {
       this.listener?.({
@@ -125,7 +170,9 @@ describe('merge runner', () => {
 
   it('rejects a malformed worker payload without keeping the job locked', async () => {
     const worker = new ScriptedWorker(function (this: ScriptedWorker, message) {
-      this.listener?.({ data: { type: 'result', jobId: message.jobId, text: 'KITOLUNE_SENTINEL' } });
+      this.listener?.({
+        data: { type: 'result', jobId: message.jobId, text: 'KITOLUNE_SENTINEL' },
+      });
     });
     const runner = createMergeRunner(() => worker);
     await expect(

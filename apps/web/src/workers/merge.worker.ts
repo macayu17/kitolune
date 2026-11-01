@@ -1,6 +1,7 @@
 import './network-lockdown';
-import { isJobError, type JobErrorCode } from '@kitolune/processing-core';
+import { JobError, isJobError, type JobErrorCode } from '@kitolune/processing-core';
 import { inspectPdf, mergePdfDocuments } from '@kitolune/pdf-engine';
+import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 
 interface WorkerScope {
   onmessage: ((event: MessageEvent) => void) | null;
@@ -14,38 +15,60 @@ interface WorkerRequest {
 }
 
 const scope = globalThis as unknown as WorkerScope;
-let cancelledJobId: string | null = null;
+let active: { jobId: string; controller: AbortController } | null = null;
 
 function failure(error: unknown): { code: JobErrorCode; safeMessage: string } {
   if (isJobError(error)) return { code: error.code, safeMessage: error.safeMessage };
   return { code: 'engine-error', safeMessage: 'The PDF action failed.' };
 }
 
-function cancellationSignal(jobId: string): AbortSignal {
-  return {
-    get aborted() {
-      return cancelledJobId === jobId;
-    },
-  } as AbortSignal;
-}
-
 scope.onmessage = (event: MessageEvent<WorkerRequest>) => {
   const data = event.data;
   if (!data || typeof data.jobId !== 'string' || typeof data.type !== 'string') return;
   if (data.type === 'cancel') {
-    cancelledJobId = data.jobId;
+    if (active?.jobId === data.jobId) active.controller.abort();
     return;
   }
-  void run(data.jobId, data.type, data.files ?? []);
+  if (active) {
+    scope.postMessage({
+      type: 'error',
+      jobId: data.jobId,
+      code: 'engine-error',
+      safeMessage: 'Another PDF action is still running.',
+    });
+    return;
+  }
+  const controller = new AbortController();
+  active = { jobId: data.jobId, controller };
+  void run(data.jobId, data.type, data.files ?? [], controller.signal).finally(() => {
+    active = null;
+  });
 };
 
-async function run(jobId: string, type: string, files: readonly ArrayBuffer[]): Promise<void> {
+async function run(
+  jobId: string,
+  type: string,
+  files: readonly ArrayBuffer[],
+  signal: AbortSignal,
+): Promise<void> {
   try {
+    if (
+      !['inspect', 'merge'].includes(type) ||
+      !Array.isArray(files) ||
+      files.length < 1 ||
+      files.length > MERGE_LIMITS.maxFiles ||
+      files.some(
+        (file) => !(file instanceof ArrayBuffer) || file.byteLength > MERGE_LIMITS.maxFileBytes,
+      ) ||
+      files.reduce((sum, file) => sum + file.byteLength, 0) > MERGE_LIMITS.maxTotalBytes
+    ) {
+      throw new JobError('invalid-input', "The selected files exceed this build's input limits.");
+    }
     const inputs = files.map((file) => new Uint8Array(file));
     if (type === 'inspect') {
       const items = [];
       for (const input of inputs) {
-        if (cancelledJobId === jobId) {
+        if (signal.aborted) {
           scope.postMessage({
             type: 'error',
             jobId,
@@ -68,19 +91,27 @@ async function run(jobId: string, type: string, files: readonly ArrayBuffer[]): 
 
     if (type === 'merge') {
       const result = await mergePdfDocuments(inputs, {
-        signal: cancellationSignal(jobId),
+        signal,
         onProgress(progress) {
           scope.postMessage({ type: 'progress', jobId, ...progress });
         },
       });
-      const copy = new Uint8Array(result.bytes);
-      scope.postMessage(
-        { type: 'result', jobId, buffer: copy.buffer, pageCount: result.pageCount },
-        [copy.buffer],
-      );
+      const bytes = result.bytes;
+      const buffer =
+        bytes.buffer instanceof ArrayBuffer &&
+        bytes.byteOffset === 0 &&
+        bytes.byteLength === bytes.buffer.byteLength
+          ? bytes.buffer
+          : new Uint8Array(bytes).buffer;
+      scope.postMessage({ type: 'result', jobId, buffer, pageCount: result.pageCount }, [buffer]);
     }
   } catch (error) {
     const problem = failure(error);
-    scope.postMessage({ type: 'error', jobId, code: problem.code, safeMessage: problem.safeMessage });
+    scope.postMessage({
+      type: 'error',
+      jobId,
+      code: problem.code,
+      safeMessage: problem.safeMessage,
+    });
   }
 }

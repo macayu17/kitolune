@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "node ../../scripts/prepare-assets.mjs && node ../../scripts/bundle-worker.mjs && next dev",
+    "dev": "pnpm run build && pnpm exec wrangler dev --config ../../wrangler.jsonc --port 4183",
     "prebuild": "node ../../scripts/prepare-assets.mjs && node ../../scripts/bundle-worker.mjs",
     "build": "next build && node ../../scripts/write-service-worker.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json"
