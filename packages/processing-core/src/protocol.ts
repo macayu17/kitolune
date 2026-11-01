@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { JOB_ERROR_CODES, type JobErrorCode } from './errors';
 
+// Strict CSP blocks Zod's dynamic-code capability probe as well as compilation.
+z.config({ jitless: true });
+
 export const jobPhases = [
   'queued',
   'loading-engine',

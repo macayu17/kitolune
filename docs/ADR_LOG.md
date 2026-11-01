@@ -105,3 +105,13 @@ Retain complete README-embedded licenses for imurmurhash and esrecurse rather
 than reporting them missing. Nineteen provenance entries remain unresolved,
 including the browser-shipped react-remove-scroll-bar. Do not borrow a different
 package's notice. See M0_STABILIZATION.md for evidence and remaining gates.
+
+### ADR 020 — Disable protocol validator dynamic compilation under CSP
+
+The design audit exposed Zod 4.6.7's caught `Function` capability probe on the
+Merge route. It emitted `securitypolicyviolation` despite successful fallback
+parsing. Configure protocol validation with `z.config({ jitless: true })` before
+schema construction, using the installed package's supported configuration.
+Keep strict script CSP and worker isolation unchanged. A browser regression
+records violations from initial navigation through a real merge and download;
+it failed before this change with `script-src: eval`. Validation is retained.

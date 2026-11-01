@@ -16,6 +16,13 @@ test.describe('merge PDF', () => {
   test('accepts dropped files and preserves their page content in the download', async ({
     page,
   }) => {
+    await page.addInitScript(() => {
+      const violations: string[] = [];
+      (window as unknown as { cspViolations: string[] }).cspViolations = violations;
+      document.addEventListener('securitypolicyviolation', (event) => {
+        violations.push(`${event.effectiveDirective}: ${event.blockedURI}`);
+      });
+    });
     await page.goto('/pdf/merge/');
     const files = [
       { name: 'dropped-a.pdf', bytes: [...(await createTextPdf(['DROPPED-A']))] },
@@ -39,6 +46,9 @@ test.describe('merge PDF', () => {
     const link = page.getByRole('link', { name: 'Download merged PDF' });
     const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
     expect(await readPdfText(await download.path())).toEqual(['DROPPED-A', 'DROPPED-B']);
+    expect(
+      await page.evaluate(() => (window as unknown as { cspViolations: string[] }).cspViolations),
+    ).toEqual([]);
   });
 
   test('reorders files, downloads one PDF, and the output reads back in the chosen order', async ({
