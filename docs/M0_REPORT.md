@@ -1,5 +1,9 @@
 # M0 implementation and gate report — 2026-11-01
 
+Follow-up: [M0_STABILIZATION.md](M0_STABILIZATION.md) records further tests,
+the Firefox compositor diagnosis and notice review reduced to 19 entries.
+Original failed-suite results below remain historical evidence.
+
 ## Milestone
 
 M0 only: `prompts/01_START_CODEX.md` and `CODEX_START_HERE.md`. Implementation

@@ -1,5 +1,9 @@
 # Browser, Format, and Capability Support Matrix
 
+Latest follow-up: [M0_STABILIZATION.md](M0_STABILIZATION.md). Additional passing
+viewer runs do not close the intermittent G1 failure. Firefox startup now shows
+a SWGL framebuffer mapping failure before navigation; real-device gaps remain.
+
 ## M0 measured support — 2026-11-01
 
 Windows 10.0.26300 x64; Ryzen 5 4600H; 16 GB RAM. Exact suite results and

@@ -8,6 +8,19 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
   context,
 }, info) => {
   const network = await watchNetwork(context);
+  await page.addInitScript(() => {
+    const errors: unknown[] = [];
+    (window as unknown as { renderErrors: unknown[] }).renderErrors = errors;
+    const NativeWorker = window.Worker;
+    window.Worker = class extends NativeWorker {
+      constructor(url: string | URL, options?: WorkerOptions) {
+        super(url, options);
+        this.addEventListener('message', (event) => {
+          if (event.data?.data?.type === 'error') errors.push(event.data);
+        });
+      }
+    };
+  });
   await page.goto('/pdf/studio/');
   if (!(await page.evaluate(() => typeof OffscreenCanvas !== 'undefined'))) {
     info.annotations.push({
@@ -84,13 +97,27 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
     ).scrollProof;
     state.running = false;
     (window as unknown as { stopLongTaskObserver?: () => void }).stopLongTaskObserver?.();
-    return state;
+    const viewport = document.querySelector('[aria-label="Page viewport"]');
+    return {
+      ...state,
+      renderErrors: (window as unknown as { renderErrors: unknown[] }).renderErrors,
+      viewport: viewport
+        ? {
+            top: viewport.scrollTop,
+            height: viewport.clientHeight,
+            scrollHeight: viewport.scrollHeight,
+            pages: [...viewport.querySelectorAll('[data-page-index]')].map((item) =>
+              item.getAttribute('data-page-index'),
+            ),
+          }
+        : null,
+    };
   });
   await page.getByRole('button', { name: 'Close PDF', exact: true }).click();
   await expect(page.getByLabel('PDF pages')).toHaveCount(0);
   await mkdir('benchmarks/results/2026-11-01', { recursive: true });
   await writeFile(
-    `benchmarks/results/2026-11-01/studio-scroll-${info.project.name}.json`,
+    `benchmarks/results/2026-11-01/stabilization-scroll-${info.project.name}-${info.repeatEachIndex}.json`,
     JSON.stringify(
       { browser: info.project.name, pages: 250, finalPageRendered, ...metrics },
       null,

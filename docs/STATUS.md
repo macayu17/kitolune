@@ -1,5 +1,10 @@
 # M0 status — 2026-11-01
 
+Latest investigation: [M0_STABILIZATION.md](M0_STABILIZATION.md). Ten repeated
+Chromium scroll runs and 18 Chrome/Edge checks passed; the intermittent viewer
+failure remains unresolved. Firefox fails in compositor startup, real-device
+testing is unavailable, and 19 dependency notice entries remain open.
+
 M0 implementation and technical spikes exist locally on `m0/foundation`.
 The owner-provided Cursor foundation is preserved in commit `a6d6b9b`; subsequent
 commits contain verified worker isolation, offline recovery, tests and reports.

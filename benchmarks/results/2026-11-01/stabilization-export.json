@@ -1,0 +1,42 @@
+{
+  "date": "2026-11-01T10:25:47.161Z",
+  "files": 69,
+  "totalBytes": 8225194,
+  "largest": {
+    "file": "pdfium/pdfium.5e4cd023c3dad4a8.wasm",
+    "bytes": 4646932
+  },
+  "routeSizes": [
+    {
+      "route": "index.html",
+      "initialJsBytes": 615240,
+      "initialJsGzipBytes": 191416
+    },
+    {
+      "route": "pdf/merge/index.html",
+      "initialJsBytes": 737673,
+      "initialJsGzipBytes": 227325
+    },
+    {
+      "route": "pdf/studio/index.html",
+      "initialJsBytes": 617514,
+      "initialJsGzipBytes": 191935
+    },
+    {
+      "route": "privacy/index.html",
+      "initialJsBytes": 612470,
+      "initialJsGzipBytes": 190039
+    },
+    {
+      "route": "offline/index.html",
+      "initialJsBytes": 623639,
+      "initialJsGzipBytes": 194166
+    },
+    {
+      "route": "404.html",
+      "initialJsBytes": 612470,
+      "initialJsGzipBytes": 190039
+    }
+  ],
+  "pass": true
+}

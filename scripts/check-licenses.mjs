@@ -2,6 +2,18 @@
 import { execSync } from 'node:child_process';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import assert from 'node:assert/strict';
+
+// Some pinned packages distribute their full license in README rather than LICENSE.
+function hasFullLicense(text) {
+  return (
+    /copyright/i.test(text) &&
+    ((/permission is hereby granted/i.test(text) && /the software is provided/i.test(text)) ||
+      (/redistribution and use/i.test(text) && /this software is provided/i.test(text)))
+  );
+}
+assert(!hasFullLicense('Copyright example. License: MIT.'));
+assert(hasFullLicense(await readFile('apps/web/node_modules/next/license.md', 'utf8')));
 
 const raw = execSync('pnpm licenses list --json', {
   encoding: 'utf8',
@@ -40,6 +52,18 @@ for (const [license, packages] of Object.entries(byLicense)) {
           found = true;
         }
       }
+      if (!found) {
+        const readme = (await readdir(directory)).find((name) =>
+          /^readme(?:\.md|\.txt)?$/i.test(name),
+        );
+        if (readme) {
+          const text = await readFile(path.join(directory, readme), 'utf8');
+          if (hasFullLicense(text)) {
+            notices.push(`${id} — full license in ${readme}\n\n${text}`);
+            found = true;
+          }
+        }
+      }
     }
     if (!found) missingNoticeFiles.push(id);
     if (strong.test(license.replace(/LGPL/g, ''))) blocked.push(id);
@@ -68,7 +92,9 @@ await writeFile(
   'Resolved dependency license texts (including build/test dependencies).\n\n' +
     notices.join('\n\n----------------\n\n'),
 );
-console.log(`Packages without a root license file: ${missingNoticeFiles.length}`);
+console.log(
+  `Packages without a license file or complete README license: ${missingNoticeFiles.length}`,
+);
 for (const id of missingNoticeFiles) console.log(`  ${id}`);
 await writeFile(
   'benchmarks/results/2026-11-01/license-review.json',

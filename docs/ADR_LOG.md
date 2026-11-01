@@ -90,3 +90,18 @@ The three specified comparative fixtures and independent representative raster
 checks are measured, but multilingual/embedded fonts, forms, annotations and the
 full device corpus are incomplete. No universal renderer winner or M1 approval
 follows from the measurements. See SUPPORT_MATRIX and benchmarks/results.
+
+### ADR 019 — Stabilization evidence does not close an intermittent gate (Provisional)
+
+Ten Chromium scroll repetitions and 18 Chrome/Edge viewer/privacy/offline checks
+passed without reproducing the previous blank final page. Add test-only worker
+error and geometry evidence, preserve per-run files, and keep Studio a spike;
+there is no demonstrated product fix. Firefox's failure is now observed as
+`RenderCompositorSWGL failed mapping default framebuffer, no dt` before page
+navigation. A targeted graphics preference failed; no sandbox or OS workaround
+is adopted. Real Safari/mobile require unavailable hardware or another host.
+
+Retain complete README-embedded licenses for imurmurhash and esrecurse rather
+than reporting them missing. Nineteen provenance entries remain unresolved,
+including the browser-shipped react-remove-scroll-bar. Do not borrow a different
+package's notice. See M0_STABILIZATION.md for evidence and remaining gates.
