@@ -1,5 +1,13 @@
 # M0 status — 2026-11-02
 
+Latest startup fix: [M0_STUDIO_STARTUP.md](M0_STUDIO_STARTUP.md) resolves a stale
+preview asset index returning 404 for the lazy viewer script. Port 4186 was
+restarted and directly verified with an enabled picker and no request/errors.
+Missing-script/reload regressions pass in Chrome/Edge/WebKit; 9 Chrome
+viewer/privacy/offline checks and 72 unit tests pass. Build/type/lint/export and
+format checks pass. The lazy viewer now reports failure with a reload action;
+M0 release gates and registry statuses remain unchanged.
+
 Latest correctness fix: [M0_FONT_FORM_FIDELITY.md](M0_FONT_FORM_FIDELITY.md)
 enables the SDK's supported read-only form appearance rendering. Before the fix,
 populated values/checkmarks were missing. Now all 240 independent Poppler visual

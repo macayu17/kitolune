@@ -194,3 +194,16 @@ All 240 targeted visual regions pass unchanged thresholds, with erased-region
 controls rejected. This does not verify form editing, selection, annotations,
 complex shaping or all document types. Keep G1 provisional and Studio a spike.
 See M0_FONT_FORM_FIDELITY.md for exact evidence and limitations.
+
+### ADR 026 — Recover visibly from missing lazy viewer files
+
+A preview left running across builds returned 404 for an existing newly emitted
+viewer chunk. Keep the static export and lazy SDK boundary; do not move browser
+WASM into server evaluation to avoid a local preview issue. Stop the preview's
+full verified process tree and restart after each rebuild. Verify the real
+preview route reaches an enabled picker, not only HTTP 200 or a fresh test server.
+Wrap Studio's lazy component in a React error boundary with an explicit reload
+action. Preserve document privacy and avoid automatic page reloads. The injected
+404 regression failed before and recovers in Chrome/Edge/WebKit after the change.
+This does not address indefinitely stalled requests or close other M0 gates.
+See M0_STUDIO_STARTUP.md for evidence and limitations.

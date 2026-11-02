@@ -19,6 +19,11 @@ pnpm dev
 rebuild; this command does not provide Next hot reload. No Cloudflare account or
 deployment is required. Core processing stays in the browser.
 
+Stop a running preview before rebuilding, then restart it after the build.
+Wrangler can retain the previous static-asset index across a separate build;
+newly generated JavaScript files may otherwise return 404 despite existing on
+disk, leaving a lazy-loaded tool unavailable.
+
 ```powershell
 pnpm format:check
 pnpm lint
