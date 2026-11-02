@@ -27,6 +27,14 @@ No push/deployment is included.
 
 ## Current bounded slice
 
+Waiting-update notice and natural two-tab transition verified; see
+M0_OFFLINE_UPDATE.md. Full suite: 104 passes / 13 capability skips, 81 unit
+tests; keyboard/mobile notice checks pass. Save/close-all/reopen is implemented;
+one-click reload/update remains incomplete and must not be counted as done.
+Continue G0 notices (16 unresolved / six scanner flags) and remaining G1 work.
+Exact-release Next/canvas/rolldown notice metadata was fetched under
+`.bench/notice-research/`; no new notices were adopted or counts reduced yet.
+
 Failed-update cache ownership is fixed (M0_OFFLINE_UPDATE.md): preexisting shell
 and shared merge packs survive failed installs. 81 unit tests and 12 affected
 offline/privacy browser cases pass, plus two native-browser lifecycle probes.

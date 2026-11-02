@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [waiting-update follow-up](M0_OFFLINE_UPDATE.md) adds a ready notice and
+proves the natural two-tab transition, including different engine-pack URLs and
+offline reopening. Full suite: 104 passes / 13 capability skips. One-click
+activation remains incomplete; old tabs are not forcibly reloaded or upgraded.
+
 The [offline rollback follow-up](M0_OFFLINE_UPDATE.md) fixes failed updates
 deleting caches still needed by the active app. 81 unit tests, 12 affected
 browser cases and two real-browser lifecycle probes pass. Successful update

@@ -1,0 +1,439 @@
+{
+  "config": {
+    "argv": [
+      "D:\\nvm\\v24.16.0\\node.exe",
+      "F:\\kitolune\\node_modules\\.pnpm\\@playwright+test@1.64.1\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/offline-update.spec.ts",
+      "--project=chrome",
+      "--project=edge",
+      "--reporter=list,json"
+    ],
+    "configFile": "F:\\kitolune\\playwright.config.ts",
+    "rootDir": "F:/kitolune/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\kitolune\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chrome",
+        "testDir": "F:\\kitolune\\e2e",
+        "snapshotDir": "F:\\kitolune\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4183",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chrome"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\kitolune\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "edge",
+        "testDir": "F:\\kitolune\\e2e",
+        "snapshotDir": "F:\\kitolune\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4183",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36 Edg/156.0.8078.4",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "msedge"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "edge"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm exec wrangler dev --ip 127.0.0.1 --port 4183 --log-level error",
+      "url": "http://127.0.0.1:4183/",
+      "reuseExistingServer": false,
+      "timeout": 30000,
+      "env": {
+        "WRANGLER_SEND_METRICS": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "offline-update.spec.ts",
+      "file": "offline-update.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "waiting update preserves open documents, announces readiness and applies after all tabs close",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7004,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at F:\\kitolune\\e2e\\offline-update.spec.ts:97:7",
+                    "location": {
+                      "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                      "column": 7,
+                      "line": 97
+                    },
+                    "snippet": "   95 |     expect(\n   96 |       (await new AxeBuilder({ page }).include('.app-update-notice').analyze()).violations,\n>  97 |     ).toEqual([]);\n      |       ^\n   98 |     expect(\n   99 |       await page.evaluate(\n  100 |         async () => (await (await fetch('/offline-manifest.json')).json()).coreVersion,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                        "column": 7,
+                        "line": 97
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   95 |     expect(\n   96 |       (await new AxeBuilder({ page }).include('.app-update-notice').analyze()).violations,\n>  97 |     ).toEqual([]);\n      |       ^\n   98 |     expect(\n   99 |       await page.evaluate(\n  100 |         async () => (await (await fetch('/offline-manifest.json')).json()).coreVersion,\n    at F:\\kitolune\\e2e\\offline-update.spec.ts:97:7"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T09:31:17.713Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\kitolune\\test-results\\offline-update-waiting-upd-44cbe-pplies-after-all-tabs-close-chrome\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\kitolune\\test-results\\offline-update-waiting-upd-44cbe-pplies-after-all-tabs-close-chrome\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                    "column": 7,
+                    "line": 97
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d49157fbc870627defb-b7ababbc77b817efce16",
+          "file": "offline-update.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "failed update never announces readiness and keeps the installed app usable offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T09:31:26.859Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d49157fbc870627defb-d00a61058d5865ef976c",
+          "file": "offline-update.spec.ts",
+          "line": 162,
+          "column": 1
+        },
+        {
+          "title": "waiting update preserves open documents, announces readiness and applies after all tabs close",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4535,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at F:\\kitolune\\e2e\\offline-update.spec.ts:97:7",
+                    "location": {
+                      "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                      "column": 7,
+                      "line": 97
+                    },
+                    "snippet": "   95 |     expect(\n   96 |       (await new AxeBuilder({ page }).include('.app-update-notice').analyze()).violations,\n>  97 |     ).toEqual([]);\n      |       ^\n   98 |     expect(\n   99 |       await page.evaluate(\n  100 |         async () => (await (await fetch('/offline-manifest.json')).json()).coreVersion,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                        "column": 7,
+                        "line": 97
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 37\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"description\": \"Ensure role attribute has an appropriate value for the element\",\u001b[39m\n\u001b[31m+     \"help\": \"ARIA role should be appropriate for the element\",\u001b[39m\n\u001b[31m+     \"helpUrl\": \"https://dequeuniversity.com/rules/axe/4.14/aria-allowed-role?application=playwright\",\u001b[39m\n\u001b[31m+     \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+     \"impact\": \"minor\",\u001b[39m\n\u001b[31m+     \"nodes\": Array [\u001b[39m\n\u001b[31m+       Object {\u001b[39m\n\u001b[31m+         \"all\": Array [],\u001b[39m\n\u001b[31m+         \"any\": Array [\u001b[39m\n\u001b[31m+           Object {\u001b[39m\n\u001b[31m+             \"data\": Array [\u001b[39m\n\u001b[31m+               \"status\",\u001b[39m\n\u001b[31m+             ],\u001b[39m\n\u001b[31m+             \"id\": \"aria-allowed-role\",\u001b[39m\n\u001b[31m+             \"impact\": \"minor\",\u001b[39m\n\u001b[31m+             \"message\": \"ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+             \"relatedNodes\": Array [],\u001b[39m\n\u001b[31m+           },\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+         \"failureSummary\": \"Fix any of the following:\u001b[39m\n\u001b[31m+   ARIA role status is not allowed for given element\",\u001b[39m\n\u001b[31m+         \"html\": \"<aside class=\\\"app-update-notice\\\" role=\\\"status\\\" aria-label=\\\"Application update\\\">\",\u001b[39m\n\u001b[31m+         \"impact\": \"minor\",\u001b[39m\n\u001b[31m+         \"none\": Array [],\u001b[39m\n\u001b[31m+         \"target\": Array [\u001b[39m\n\u001b[31m+           \".app-update-notice\",\u001b[39m\n\u001b[31m+         ],\u001b[39m\n\u001b[31m+       },\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+     \"tags\": Array [\u001b[39m\n\u001b[31m+       \"cat.aria\",\u001b[39m\n\u001b[31m+       \"best-practice\",\u001b[39m\n\u001b[31m+     ],\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   95 |     expect(\n   96 |       (await new AxeBuilder({ page }).include('.app-update-notice').analyze()).violations,\n>  97 |     ).toEqual([]);\n      |       ^\n   98 |     expect(\n   99 |       await page.evaluate(\n  100 |         async () => (await (await fetch('/offline-manifest.json')).json()).coreVersion,\n    at F:\\kitolune\\e2e\\offline-update.spec.ts:97:7"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T09:31:32.570Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\kitolune\\test-results\\offline-update-waiting-upd-44cbe-pplies-after-all-tabs-close-edge\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\kitolune\\test-results\\offline-update-waiting-upd-44cbe-pplies-after-all-tabs-close-edge\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "F:\\kitolune\\e2e\\offline-update.spec.ts",
+                    "column": 7,
+                    "line": 97
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4d49157fbc870627defb-0601b2395235710cf05e",
+          "file": "offline-update.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "failed update never announces readiness and keeps the installed app usable offline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "edge",
+              "projectName": "edge",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2676,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T09:31:39.340Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4d49157fbc870627defb-413e292f2492a24adae5",
+          "file": "offline-update.spec.ts",
+          "line": 162,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-02T09:31:13.082Z",
+    "duration": 30104.285,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

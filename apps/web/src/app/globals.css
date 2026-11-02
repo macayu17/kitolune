@@ -94,6 +94,28 @@
   box-sizing: border-box;
 }
 
+.app-update-notice {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: min(520px, calc(100vw - 32px));
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--panel-shadow);
+  font-size: 13px;
+}
+
+.app-update-notice button {
+  flex-shrink: 0;
+}
+
 html,
 body {
   margin: 0;

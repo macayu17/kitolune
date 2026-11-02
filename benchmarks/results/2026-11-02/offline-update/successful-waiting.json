@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-02T09:25:50.398Z",
+  "scenario": "Successful waiting-worker update with two old tabs, changed shell/pack and offline reopening.",
+  "serviceWorkerSourceSha256": "519d8e220a0206cf78447d2b60af7e87544161341ee538ef0eb89e75026e8ab3",
+  "browsers": [
+    {
+      "channel": "chrome",
+      "version": "156.0.8078.74",
+      "oldTabsKeepOldManifestAndPack": true,
+      "remainsWaitingWithOneOldTab": true,
+      "activatedAfterBothClosed": true,
+      "reopenedOfflineWithNewShellAndPack": true
+    },
+    {
+      "channel": "msedge",
+      "version": "156.0.4314.58",
+      "oldTabsKeepOldManifestAndPack": true,
+      "remainsWaitingWithOneOldTab": true,
+      "activatedAfterBothClosed": true,
+      "reopenedOfflineWithNewShellAndPack": true
+    }
+  ]
+}

@@ -268,3 +268,16 @@ reproduce the previous deletion; Chrome/Edge native lifecycle probes verify
 the old shell/pack remain usable offline after a failed update. This does not
 authorize automatic activation/reload or solve multi-tab version transitions.
 See M0_OFFLINE_UPDATE.md; retain G3's remaining update/support requirements.
+
+### ADR 031 — Announce waiting updates without changing open tabs' contracts
+
+Expose installed waiting workers in a dismissible status with save/close-all/
+reopen instructions. Observe waiting state on registration and state changes;
+remove listeners on unmount. Do not force skipWaiting or reload document tabs.
+Chrome/Edge native probes with changed pack URLs and real-app browser tests
+verify waiting compatibility, failed-install recovery and offline reopening.
+The one-click reload/update acceptance item remains incomplete: a client count
+alone races new navigation, and a blob bridge cannot use the registration API
+in the native probe. This verified workflow does not redefine that requirement
+or close G3. Continue client/version protocol work before adding forced update.
+See M0_OFFLINE_UPDATE.md for primary sources, measurements and residual gaps.

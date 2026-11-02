@@ -1,5 +1,13 @@
 # M0 status — 2026-11-02
 
+Waiting-update follow-up: the app now shows a dismissible ready notice with
+save/close-all/reopen instructions. Native Chrome/Edge and real-app tests prove
+old tabs retain their manifest/pack and offline reopening uses the new version.
+Full suite: 104 passes / 13 capability skips; four additional keyboard/mobile
+update checks pass. 81 unit tests, types/lint/build/export/routing pass. See
+[M0_OFFLINE_UPDATE.md](M0_OFFLINE_UPDATE.md). One-click activation remains an
+explicit incomplete acceptance item; no forced reload or gate closure.
+
 Offline rollback follow-up: [M0_OFFLINE_UPDATE.md](M0_OFFLINE_UPDATE.md).
 Failed installs preserve caches already used by the active worker. Two tests
 failed before and pass after; real Chrome/Edge failed-update/offline probes
