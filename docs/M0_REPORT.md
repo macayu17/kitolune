@@ -1,5 +1,9 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [Studio cancellation follow-up](M0_STUDIO_CANCELLATION.md) fixes a reproduced
+ignored abort request and records current browser/output/offline regressions.
+It does not establish the historical blank-page failure's cause or close M0.
+
 Follow-up: [M0_STABILIZATION.md](M0_STABILIZATION.md) records further tests,
 the Firefox compositor diagnosis and notice review reduced to 19 entries.
 Original failed-suite results below remain historical evidence.

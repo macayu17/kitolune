@@ -1,7 +1,7 @@
 import './network-lockdown';
 import { init } from '@embedpdf/pdfium';
-import { EngineRunner } from '@embedpdf/engines';
 import { PdfEngine, PdfiumNative } from '@embedpdf/engines/pdfium';
+import { StudioEngineRunner } from './studio-engine-runner';
 
 globalThis.onmessage = (event: MessageEvent<unknown>) => {
   const data = event.data as { type?: string; wasm?: unknown } | null;
@@ -20,7 +20,7 @@ async function prepare(wasmBinary: ArrayBuffer): Promise<void> {
   probe.height = 0;
   // Emscripten still resolves a WASM filename when bytes are supplied to a blob worker.
   const module = await init({ wasmBinary, locateFile: () => 'pdfium.wasm' });
-  const runner = new EngineRunner();
+  const runner = new StudioEngineRunner();
   runner.engine = new PdfEngine(new PdfiumNative(module), {
     fetcher: () => Promise.reject(new Error('Remote documents are disabled.')),
     imageConverter: async (getImageData, imageType = 'image/png', quality) => {
@@ -37,6 +37,5 @@ async function prepare(wasmBinary: ArrayBuffer): Promise<void> {
       }
     },
   });
-  runner.listen();
   runner.ready();
 }

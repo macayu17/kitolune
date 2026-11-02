@@ -163,3 +163,20 @@ its declared OR expression) and @esbuild/win32-x64 0.28.2. Their npm gitHeads,
 source versions, complete notices and installed archive contents are verified.
 Three retained notices leave 16 unresolved; native binary/transitive clearance
 is not implied by a retained project notice. See M0_NOTICE_BATCH.md.
+
+### ADR 024 — Forward Studio render cancellation at the public worker boundary
+
+EmbedPDF 2.15.1's WorkerTask posts AbortRequest, but EngineRunner.handle only
+dispatches ExecuteRequest. A deterministic real-worker test returned an image
+after cancellation before the fix. Extend the public runner handler only for
+renderPage tasks: retain pending tasks, forward abort, progress and terminal
+responses, and release settled entries. Delegate all other operations unchanged.
+Use public SDK methods and its existing models package, pinned to 2.15.1; do not
+patch private handlers or introduce another engine. ready() already calls listen().
+
+The corrected test reports an abort response; repeated Chrome/Edge scroll tests
+also require a decoded final-page image with no genuine render errors. Already
+executing native work/encoding may finish internally. This fixes ignored task
+cancellation, not proven CPU interruption or the historical intermittent blank
+page. Keep G1 provisional, Studio a non-indexed spike, and M1 gated. See
+M0_STUDIO_CANCELLATION.md for before/after evidence, sizes and open gates.

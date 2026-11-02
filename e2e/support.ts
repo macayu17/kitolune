@@ -17,6 +17,9 @@ const standardFontDataUrl = `${path
   .join('/')}/`;
 
 export const ORIGIN = 'http://127.0.0.1:4183';
+export const STUDIO_REPORT_DIR =
+  process.env.KITOLUNE_STUDIO_REPORT_DIR ??
+  path.join('benchmarks/results', new Date().toISOString().replace(/[:.]/g, '-'), 'studio');
 
 export function pdfFile(name: string, bytes: Uint8Array) {
   return { name, mimeType: 'application/pdf', buffer: Buffer.from(bytes) };

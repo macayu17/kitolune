@@ -1,0 +1,14 @@
+{
+  "version": "2.15.1",
+  "files": [
+    {
+      "path": "dist/index.js",
+      "sha256": "44b8b9c375f308d7dcfc01ecd80b25e0bbe8910cfa579fcbbd0544635dc142a0"
+    },
+    {
+      "path": "dist/lib/webworker/engine.js",
+      "sha256": "28d0f120455c4925b920d8288c119788574d87e9d4af9e7142848a2fede1d249"
+    }
+  ],
+  "observation": "WorkerTask.abort posts AbortRequest; EngineRunner.handle dispatches ExecuteRequest only."
+}

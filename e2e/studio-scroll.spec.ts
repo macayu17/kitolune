@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import { createBenchmarkPdf } from '../packages/testing-fixtures/src';
-import { pdfFile, watchNetwork } from './support';
+import { pdfFile, STUDIO_REPORT_DIR, watchNetwork } from './support';
 
 test('Studio keeps a 250-page scroll virtualized and releases the document on close', async ({
   page,
@@ -9,14 +9,17 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
 }, info) => {
   const network = await watchNetwork(context);
   await page.addInitScript(() => {
-    const errors: unknown[] = [];
-    (window as unknown as { renderErrors: unknown[] }).renderErrors = errors;
+    const diagnostics = { errors: [] as unknown[], cancelled: 0 };
+    (window as unknown as { renderDiagnostics: typeof diagnostics }).renderDiagnostics =
+      diagnostics;
     const NativeWorker = window.Worker;
     window.Worker = class extends NativeWorker {
       constructor(url: string | URL, options?: WorkerOptions) {
         super(url, options);
         this.addEventListener('message', (event) => {
-          if (event.data?.data?.type === 'error') errors.push(event.data);
+          if (event.data?.data?.type !== 'error') return;
+          if (event.data.data.value?.type === 'abort') diagnostics.cancelled++;
+          else diagnostics.errors.push(event.data);
         });
       }
     };
@@ -80,7 +83,15 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
   await expect(page.getByTestId('studio-page-status')).toContainText('250 of 250');
   let finalPageRendered = true;
   try {
-    await expect(page.getByRole('img', { name: 'Page 250', exact: true })).toBeVisible();
+    const finalImage = page.getByRole('img', { name: 'Page 250', exact: true });
+    await expect(finalImage).toBeVisible();
+    await expect(finalImage).toHaveJSProperty('complete', true);
+    const dimensions = await finalImage.evaluate((element) => {
+      const image = element as HTMLImageElement;
+      return { width: image.naturalWidth, height: image.naturalHeight };
+    });
+    expect(dimensions.width).toBeGreaterThan(0);
+    expect(dimensions.height).toBeGreaterThan(0);
   } catch {
     finalPageRendered = false;
   }
@@ -98,9 +109,15 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
     state.running = false;
     (window as unknown as { stopLongTaskObserver?: () => void }).stopLongTaskObserver?.();
     const viewport = document.querySelector('[aria-label="Page viewport"]');
+    const diagnostics = (
+      window as unknown as {
+        renderDiagnostics: { errors: unknown[]; cancelled: number };
+      }
+    ).renderDiagnostics;
     return {
       ...state,
-      renderErrors: (window as unknown as { renderErrors: unknown[] }).renderErrors,
+      renderErrors: diagnostics.errors,
+      cancelledRenders: diagnostics.cancelled,
       viewport: viewport
         ? {
             top: viewport.scrollTop,
@@ -109,15 +126,28 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
             pages: [...viewport.querySelectorAll('[data-page-index]')].map((item) =>
               item.getAttribute('data-page-index'),
             ),
+            images: [...viewport.querySelectorAll('img')].map((image) => ({
+              page: image.getAttribute('aria-label'),
+              complete: image.complete,
+              width: image.naturalWidth,
+              height: image.naturalHeight,
+            })),
           }
         : null,
     };
   });
+  await mkdir(`${STUDIO_REPORT_DIR}/screenshots`, { recursive: true });
+  if (finalPageRendered) {
+    await viewport.screenshot({
+      path: `${STUDIO_REPORT_DIR}/screenshots/page-250-${info.project.name}-${info.repeatEachIndex}.png`,
+      animations: 'disabled',
+    });
+  }
   await page.getByRole('button', { name: 'Close PDF', exact: true }).click();
   await expect(page.getByLabel('PDF pages')).toHaveCount(0);
-  await mkdir('benchmarks/results/2026-11-01', { recursive: true });
+  await mkdir(STUDIO_REPORT_DIR, { recursive: true });
   await writeFile(
-    `benchmarks/results/2026-11-01/stabilization-scroll-${info.project.name}-${info.repeatEachIndex}.json`,
+    `${STUDIO_REPORT_DIR}/scroll-${info.project.name}-${info.repeatEachIndex}.json`,
     JSON.stringify(
       { browser: info.project.name, pages: 250, finalPageRendered, ...metrics },
       null,
@@ -127,5 +157,6 @@ test('Studio keeps a 250-page scroll virtualized and releases the document on cl
   expect(finalPageRendered, 'Page counter reached 250 but its image did not render.').toBe(true);
   expect(metrics.maxMountedImages).toBeGreaterThan(0);
   expect(metrics.maxMountedImages).toBeLessThanOrEqual(20);
+  expect(metrics.renderErrors).toEqual([]);
   expect(network.external).toEqual([]);
 });

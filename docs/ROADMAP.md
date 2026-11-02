@@ -5,6 +5,8 @@
 - pnpm monorepo, Next static export, UI tokens, registry schema, state and worker/job contracts, offline PWA skeleton, privacy harness.
 - Working `/pdf/merge/` vertical slice; benchmark PDFium vs PDF.js; qpdf WASM proof; static route and offline smoke. No broad feature coding until results documented.
 - Output: reproducible reports, ADRs, foundation tests, first working tool.
+- Active checkpoint: [Studio cancellation fix](M0_STUDIO_CANCELLATION.md)
+  verified locally; rendering/support, notice and qpdf gates still precede M1.
 
 **M1 / P0 — Complete essential PDF**
 - Viewer + page thumbnail virtualization, merge/split/rotate/reorder/extract/delete/duplicate/reverse, PDF↔images, watermark, page numbers, text extraction, metadata viewer.

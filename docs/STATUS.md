@@ -1,5 +1,14 @@
 # M0 status — 2026-11-02
 
+Latest reliability fix: [M0_STUDIO_CANCELLATION.md](M0_STUDIO_CANCELLATION.md)
+repairs the pinned SDK worker's ignored page-render cancellation. The real-worker
+regression failed before the fix and passed afterward. Verification: 72 unit
+tests, 56 Chrome/WebKit passes (8 capability skips), 20 focused Edge passes and
+two sets of 12 repeated cancellation/scroll checks passed, alongside build,
+type/lint/export/routing/privacy/offline checks. Worker size increases 702 bytes;
+UI and registry statuses are unchanged. M0 remains active: the historical blank
+page cause, browser/device matrix, 16 notices and qpdf build gate remain open.
+
 Latest notice batch: [M0_NOTICE_BATCH.md](M0_NOTICE_BATCH.md) retains exact-version
 MIT notices for type-fest and the Windows esbuild package. There are now three
 verified retained notices and **16 unresolved notices**; 19 packages still omit
