@@ -20,7 +20,9 @@ const mergePdf: ToolDefinition = {
     'Encrypted PDFs are refused. This tool does not remove or bypass a password.',
   ],
   limitations: [
-    'Whole files are merged in the listed order. Choosing individual pages is a later tool.',
+    'Whole files are merged in the listed order. Optional previews show the first 40 pages; merging and downloading work without preview support.',
+    'Preview requires browser canvas support and the PDF Studio pack when offline.',
+    'Choosing individual pages inside one file is a later tool.',
     'This build accepts up to 20 files, 32 MB each, 64 MB together, and 1,000 pages.',
     'The result is assembled, not recompressed or re-rendered.',
     'Document-level bookmarks, forms, attachments, and digital signature validity are not preserved as a complete workspace.',

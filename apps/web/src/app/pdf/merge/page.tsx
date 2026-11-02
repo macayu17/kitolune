@@ -28,7 +28,7 @@ export default function MergePage() {
           <Laptop size={15} aria-hidden="true" /> Offline after setup
         </a>
       </div>
-      <div>
+      <div className="merge-stage">
         <MergeTool limitations={tool?.limitations ?? []} />
       </div>
     </main>

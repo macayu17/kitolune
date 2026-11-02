@@ -1,5 +1,13 @@
 # M0 status — 2026-11-02
 
+Grok preview continuation: [M0_MERGE_PREVIEW_HANDOFF.md](M0_MERGE_PREVIEW_HANDOFF.md).
+Preserved the existing UI and fixed stale images, inaccessible file rows, zoom,
+failed startup and worker/URL cleanup. 79 unit tests and 100 browser tests pass
+(11 capability skips), including privacy/offline/export/routing checks. Three
+250-page load/clear cycles release tracked URLs/workers; retained process memory
+and physical-device limits remain explicit. Port 4186 renders real synthetic
+PDFs after restart. M0 gates remain open.
+
 qpdf source feasibility follow-up: [M0_QPDF_REBUILD.md](M0_QPDF_REBUILD.md).
 Two clean builds match the pinned WASM, glue and notices exactly. Fresh online
 and offline AES-256, wrong-password, malformed-input, cancellation and independent

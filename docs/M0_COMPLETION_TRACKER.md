@@ -3,7 +3,8 @@
 Owner goal: “complete the rest.” Keep the full remaining M0 work in scope and
 advance to the previously discussed essential PDF tools only when the milestone
 gate permits it. Do not count missing physical-browser evidence or unresolved
-provenance as passing. UI stays unchanged. No push/deployment is included.
+provenance as passing. Preserve existing owner UI work without a new redesign.
+No push/deployment is included.
 
 ## Completion evidence required
 
@@ -25,6 +26,13 @@ provenance as passing. UI stays unchanged. No push/deployment is included.
   requirement before closing the goal; essential M1 tools remain gated.
 
 ## Current bounded slice
+
+Grok's stopped-agent merge preview is preserved and hardened; see
+M0_MERGE_PREVIEW_HANDOFF.md. Current suite: 79 unit tests and 100 browser passes /
+11 capability skips, zero failures. Three 250-page cycles release all tracked
+URLs/workers after clear; retained RSS and mobile limits remain open. Port 4186
+was restarted and actual Studio/merge rendering verified. Continue offline
+stale-tab/update behavior and outstanding provenance/support gates.
 
 Verified checkpoint: extended corpus **928 renders / 2,784 visual regions /
 348 erased controls**, full browser suite **95 passes / 10 capability skips**,

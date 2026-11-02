@@ -244,3 +244,16 @@ independent Poppler verification. Rebuilding successfully resolves the source
 feasibility blocker; it does not authorize a production security feature. Keep
 encrypt/unlock blocked pending the broader security and memory/cancellation
 corpus. Redaction remains unimplemented. See M0_QPDF_REBUILD.md.
+
+### ADR 029 — Preserve merge previews with explicit lifetime and fallback
+
+Keep the stopped-agent handoff's existing layout and same verified PDFium pack.
+Do not add a renderer or another engine initialization path. Bind preview state
+to the selected source, cancel obsolete renders, guard startup ownership and
+terminate/revoke on clear. An unavailable optional preview must fail finitely
+and leave core merge/download usable. Retain native accessible controls and
+scrollable file rows. Forty-page eager preview is a bounded M0 handoff limit,
+not virtualization or proof of mobile memory safety. Registry claims describe
+that cap and optional offline pack. Three 250-page cycles release tracked URLs
+and workers; retained RSS remains an explicit limitation. See
+M0_MERGE_PREVIEW_HANDOFF.md for regression and full-suite evidence.

@@ -1,0 +1,86 @@
+{
+  "date": "2026-11-02T09:08:03.822Z",
+  "browser": "156.0.8078.74",
+  "fixture": "benchmarks/fixtures/generated/large_250_pages.pdf",
+  "inputBytes": 845181,
+  "cycles": [
+    {
+      "cycle": 1,
+      "elapsedMs": 1935.3092000000001,
+      "loaded": {
+        "activeObjectUrls": 42,
+        "activeWorkers": 1,
+        "usedJSHeapBytes": 14555141,
+        "aggregateChromeRssBytes": 692101120
+      },
+      "cleared": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 16018906,
+        "aggregateChromeRssBytes": 594161664
+      },
+      "afterForcedGC": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 6507277,
+        "aggregateChromeRssBytes": 575262720
+      }
+    },
+    {
+      "cycle": 2,
+      "elapsedMs": 1841.3618000000006,
+      "loaded": {
+        "activeObjectUrls": 42,
+        "activeWorkers": 1,
+        "usedJSHeapBytes": 9787944,
+        "aggregateChromeRssBytes": 664825856
+      },
+      "cleared": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 8749205,
+        "aggregateChromeRssBytes": 613302272
+      },
+      "afterForcedGC": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 6639261,
+        "aggregateChromeRssBytes": 608972800
+      }
+    },
+    {
+      "cycle": 3,
+      "elapsedMs": 1819.3501999999999,
+      "loaded": {
+        "activeObjectUrls": 42,
+        "activeWorkers": 1,
+        "usedJSHeapBytes": 9873364,
+        "aggregateChromeRssBytes": 747024384
+      },
+      "cleared": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 8830161,
+        "aggregateChromeRssBytes": 636751872
+      },
+      "afterForcedGC": {
+        "activeObjectUrls": 0,
+        "activeWorkers": 0,
+        "usedJSHeapBytes": 6747497,
+        "aggregateChromeRssBytes": 635711488
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic 250-page desktop input; not a low-memory/mobile or worst-case document bound.",
+    "RSS snapshots sum descendant Chrome processes and count shared pages repeatedly; not peak or private memory.",
+    "JS heap excludes native WASM, GPU resources and decoded image memory; reclamation need not be immediate.",
+    "Benchmark server has no production headers; full browser tests separately exercise Wrangler headers and offline behavior."
+  ],
+  "before": {
+    "activeObjectUrls": 0,
+    "activeWorkers": 0,
+    "usedJSHeapBytes": 5616253,
+    "aggregateChromeRssBytes": 489730048
+  }
+}

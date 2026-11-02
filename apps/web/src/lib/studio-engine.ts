@@ -3,6 +3,7 @@ import type { LoadedWasm } from './studio-pack';
 
 export interface StudioEngine {
   engine: WebWorkerEngine;
+  readonly disposed: boolean;
   dispose(): void;
 }
 
@@ -35,7 +36,13 @@ export async function createStudioEngine(
   try {
     worker.postMessage({ type: 'initialize', wasm: pack.bytes });
     await engine.readyTask.toPromise();
-    return { engine, dispose };
+    return {
+      engine,
+      dispose,
+      get disposed() {
+        return disposed;
+      },
+    };
   } catch {
     dispose();
     throw new Error('PDFium could not start in this browser.');

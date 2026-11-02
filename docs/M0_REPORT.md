@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [merge-preview handoff](M0_MERGE_PREVIEW_HANDOFF.md) preserves Grok's work
+and fixes reproduced stale-image, startup, interaction and cleanup failures.
+Current verification: 79 unit tests, 100 browser passes / 11 capability skips,
+unchanged engine pack and measured repeated preview/clear cycles.
+
 The [qpdf rebuild follow-up](M0_QPDF_REBUILD.md) resolves the source-build
 feasibility blocker with two byte-identical rebuilds and fresh runtime/Poppler
 verification. Historical failures below remain preserved; production security

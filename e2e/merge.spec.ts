@@ -64,6 +64,35 @@ test.describe('merge PDF', () => {
     await expectPageCounts(page, 2);
     await page.getByRole('button', { name: 'Move file 2 up' }).click();
     await expect(page.locator('ol li').first()).toContainText('second.pdf');
+    const supported = await page.evaluate(() => typeof OffscreenCanvas !== 'undefined');
+    if (supported) {
+      const preview = page.locator('ol li').first().locator('img');
+      await expect(preview).toBeVisible();
+      const pixels = await preview.evaluate((node) => {
+        const image = node as HTMLImageElement;
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d');
+        if (!context || canvas.width < 8) return 0;
+        context.drawImage(image, 0, 0);
+        const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+        let ink = 0;
+        for (let index = 0; index < data.length; index += 16) {
+          const red = data[index] ?? 255;
+          const green = data[index + 1] ?? 255;
+          const blue = data[index + 2] ?? 255;
+          if (red < 240 || green < 240 || blue < 240) ink += 1;
+        }
+        return ink;
+      });
+      expect(pixels).toBeGreaterThan(4);
+      await expect(page.getByRole('region', { name: 'PDF preview' })).toBeVisible();
+      const stage = page.getByRole('img', { name: /Page 1 of / });
+      await expect(stage).toBeVisible();
+    } else {
+      await expect(page.getByText('Preview unavailable.', { exact: false })).toBeVisible();
+    }
     await page.getByRole('button', { name: 'Merge PDFs' }).click();
     const link = page.getByRole('link', { name: 'Download merged PDF' });
     await expect(link).toBeVisible();
@@ -72,7 +101,14 @@ test.describe('merge PDF', () => {
     expect(download.suggestedFilename()).toBe('kitolune-merged.pdf');
     const output = await download.path();
     expect(await readPdfText(output)).toEqual(['SECOND-PAGE-A', 'FIRST-PAGE-A', 'FIRST-PAGE-B']);
-    expect(network.requests.some((request) => request.url.includes('/pdfium/'))).toBe(false);
+    const previewFetches = network.requests.filter(
+      (request) => request.url.includes('/pdfium/') || request.url.includes('/workers/studio'),
+    );
+    if (supported) expect(previewFetches.length).toBeGreaterThan(0);
+    else expect(previewFetches).toEqual([]);
+    expect(
+      previewFetches.every((request) => request.method === 'GET' && request.body === null),
+    ).toBe(true);
     expect(network.external).toEqual([]);
   });
 
