@@ -207,3 +207,24 @@ action. Preserve document privacy and avoid automatic page reloads. The injected
 404 regression failed before and recovers in Chrome/Edge/WebKit after the change.
 This does not address indefinitely stalled requests or close other M0 gates.
 See M0_STUDIO_STARTUP.md for evidence and limitations.
+
+### ADR 027 — Preserve existing annotations and guard empty text decoding
+
+The 116-page fidelity corpus exposed hidden annotations and stray text on
+image-only scans. Enable the supported withAnnotations option in the read-only
+render configuration. Do not flatten or edit the input to display its existing
+appearance. No annotation-editing plugin is introduced.
+
+The direct ESM SDK unconditionally decodes FPDFText_GetText buffers. Respect the
+native API's written-unit count and bound UTF-16 reads by allocated capacity in
+all four affected paths. Retain a pnpm patch against exactly 2.15.1 and verify
+the production worker resolves it. The patch does not modify upstream CJS or
+bundled-worker exports, which are unused in this integration; adopting either
+requires renewed verification. No private API is monkey-patched at runtime and
+no second engine is added. Remove the patch only after a verified upstream fix.
+
+Validated baseline: 12 failed annotation regions and unexpected text on every
+PDFium scan page. Corrected run: 928 renders, 2,784 passing regions, 348 rejected
+erased controls, no text failures or browser errors. Full functional suite:
+95 passed, 10 capability skips. Keep G1 provisional and security tools excluded;
+see M0_EXTENDED_FIDELITY.md for scope, provenance and remaining gates.

@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import path from 'node:path';
-import { expect, type BrowserContext, type Page } from '@playwright/test';
+import { expect, type BrowserContext, type Locator, type Page } from '@playwright/test';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 
 export {
@@ -23,6 +23,31 @@ export const STUDIO_REPORT_DIR =
 
 export function pdfFile(name: string, bytes: Uint8Array) {
   return { name, mimeType: 'application/pdf', buffer: Buffer.from(bytes) };
+}
+
+/** Count visible ink in a PDF-coordinate box on a synthetic Letter-sized page. */
+export async function countLetterPageInk(image: Locator, box: [number, number, number, number]) {
+  return image.evaluate(async (element, [x, y, width, height]) => {
+    const image = element as HTMLImageElement;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(image, 0, 0);
+    const scaleX = canvas.width / 612;
+    const scaleY = canvas.height / 792;
+    const pixels = ctx.getImageData(
+      Math.round(x * scaleX),
+      Math.round((792 - y - height) * scaleY),
+      Math.round(width * scaleX),
+      Math.round(height * scaleY),
+    ).data;
+    let dark = 0;
+    for (let index = 0; index < pixels.length; index += 4)
+      if (pixels[index]! < 180 && pixels[index + 1]! < 180 && pixels[index + 2]! < 180) dark++;
+    return dark;
+  }, box);
 }
 
 /** Independent check of an output PDF with pdf.js (test-only; never shipped). */

@@ -1,6 +1,13 @@
 import { PDFDocument, rgb } from 'pdf-lib';
 import { expect, test } from '@playwright/test';
-import { createTextPdf, installEgressTrap, pdfFile, readTrap, watchNetwork } from './support';
+import {
+  countLetterPageInk,
+  createTextPdf,
+  installEgressTrap,
+  pdfFile,
+  readTrap,
+  watchNetwork,
+} from './support';
 
 test('read-only Studio preview includes the populated form value', async ({ page, context }) => {
   await installEgressTrap(context);
@@ -30,28 +37,7 @@ test('read-only Studio preview includes the populated form value', async ({ page
   await input.setInputFiles(pdfFile('synthetic-filled-form.pdf', await pdf.save()));
   const image = page.getByRole('img', { name: 'Page 1', exact: true });
   await expect(image).toBeVisible();
-  const inkPixels = await image.evaluate(async (element) => {
-    const image = element as HTMLImageElement;
-    await image.decode();
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const ctx = canvas.getContext('2d')!;
-    ctx.drawImage(image, 0, 0);
-    const scaleX = canvas.width / 612;
-    const scaleY = canvas.height / 792;
-    const pixels = ctx.getImageData(
-      Math.round(78 * scaleX),
-      Math.round(158 * scaleY),
-      Math.round(280 * scaleX),
-      Math.round(24 * scaleY),
-    ).data;
-    let dark = 0;
-    for (let index = 0; index < pixels.length; index += 4) {
-      if (pixels[index]! < 180 && pixels[index + 1]! < 180 && pixels[index + 2]! < 180) dark++;
-    }
-    return dark;
-  });
+  const inkPixels = await countLetterPageInk(image, [78, 610, 280, 24]);
   expect(
     inkPixels,
     'The field interior must contain visible text, not a blank rectangle.',

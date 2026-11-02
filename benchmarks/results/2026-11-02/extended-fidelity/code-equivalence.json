@@ -1,0 +1,15 @@
+{
+  "before": {
+    "bytes": 379893,
+    "sha256": "99ac0f7ca8b6cdf512ceee52c72b3fc6118ca63c725a0009f910911351ffabfc"
+  },
+  "after": {
+    "bytes": 380056,
+    "sha256": "dbb934f96b0dae86ff5187816fc24f97a3c5cac5f05b7c748462f5b3f6609795"
+  },
+  "normalizedCodeEqual": true,
+  "beforeNormalizedSha256": "126ff20f28244de99f4fa37901eccd4718a197b9d946c665e2e326f68dc2d147",
+  "afterNormalizedSha256": "126ff20f28244de99f4fa37901eccd4718a197b9d946c665e2e326f68dc2d147",
+  "modificationNoticeRetained": true,
+  "patchSha256": "43f7ae2d50a580874757494ba7fa918dffc67335d0f442da81e3955a84c26d5d"
+}

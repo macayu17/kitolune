@@ -93,6 +93,7 @@ for (const file of [
   'scripts/render-fidelity.mjs',
   'benchmarks/harness/viewers.js',
   'apps/web/src/components/studio-viewer.tsx',
+  'patches/@embedpdf__engines@2.15.1.patch',
 ])
   report.sourceSha256[file] = sha256(await readFile(path.join(root, file)));
 const server = await serveBenchmark(site, 4185);
@@ -105,7 +106,7 @@ try {
     try {
       for (const engine of ['pdfium', 'pdfjs']) {
         const context = await browser.newContext({
-          viewport: { width: 1280, height: 1700 },
+          viewport: { width: 1800, height: 1800 },
           deviceScaleFactor: 1,
           serviceWorkers: 'block',
         });
@@ -138,12 +139,14 @@ try {
           for (const fixture of manifest.fixtures) {
             const opened = await page.evaluate((id) => window.run(id, false, true), fixture.id);
             assert.equal(opened.pageCount, fixture.pages.length);
-            assert.equal(opened.firstPageMarker, true);
+            assert.equal(opened.firstPageMarker, !fixture.rasterOnly);
             for (let index = 0; index < fixture.pages.length; index++) {
               const text = await page.evaluate((index) => window.extractPage(index), index);
               const missing = fixture.pages[index].text.filter(
                 (expected) => !text.includes(expected),
               );
+              if (fixture.rasterOnly && text.trim())
+                missing.push('Image-only page must have empty extracted text.');
               for (const scale of [1, 2]) {
                 const dimensions = await page.evaluate(
                   ([index, scale]) => window.capturePage(index, scale),
@@ -182,7 +185,14 @@ try {
   await server.close();
   await writeFile(path.join(results, 'renders.json'), JSON.stringify(report, null, 2) + '\n');
 }
-assert.equal(report.pages.length, 72);
+assert.equal(
+  report.pages.length,
+  manifest.fixtures.reduce((sum, fixture) => sum + fixture.pages.length * 8, 0),
+);
+execFileSync('python', ['scripts/fidelity-fixtures.py', 'verify', results], {
+  stdio: 'inherit',
+  cwd: root,
+});
 assert.deepEqual(
   report.pages.filter((page) => page.missing.length),
   [],
@@ -190,8 +200,4 @@ assert.deepEqual(
 );
 assert.deepEqual(report.errors, [], 'Browser warnings/errors need investigation.');
 assert.deepEqual(report.externalRequests, []);
-execFileSync('python', ['scripts/fidelity-fixtures.py', 'verify', results], {
-  stdio: 'inherit',
-  cwd: root,
-});
 console.log(`Fidelity results: ${results}`);

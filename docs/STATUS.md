@@ -1,5 +1,15 @@
 # M0 status — 2026-11-02
 
+Latest extended checks: [M0_EXTENDED_FIDELITY.md](M0_EXTENDED_FIDELITY.md)
+fixes hidden annotation appearances and the SDK's uninitialized empty-text
+decoding. All 116 pages pass across 928 renders and 2,784 independent visual
+regions; 348 erased controls fail as required. Full browser suite: 95 passed,
+10 capability skips. Frozen offline install, 72 unit tests, types/lint/build,
+export/routing and privacy/offline checks pass. The patched 2.15.1 direct ESM
+engine remains the sole renderer. Studio is still a spike; the active remaining
+work is tracked in [M0_COMPLETION_TRACKER.md](M0_COMPLETION_TRACKER.md). Docker
+now runs for qpdf rebuild work; no M0 release gate is declared fully closed.
+
 Latest startup fix: [M0_STUDIO_STARTUP.md](M0_STUDIO_STARTUP.md) resolves a stale
 preview asset index returning 404 for the lazy viewer script. Port 4186 was
 restarted and directly verified with an enabled picker and no request/errors.

@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@embedpdf/engines@2.15.1': 43f7ae2d50a580874757494ba7fa918dffc67335d0f442da81e3955a84c26d5d
+
 importers:
 
   .:
@@ -64,7 +67,7 @@ importers:
         version: 2.15.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
       '@embedpdf/engines':
         specifier: 2.15.1
-        version: 2.15.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
+        version: 2.15.1(patch_hash=43f7ae2d50a580874757494ba7fa918dffc67335d0f442da81e3955a84c26d5d)(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
       '@embedpdf/models':
         specifier: 2.15.1
         version: 2.15.1
@@ -2720,7 +2723,7 @@ snapshots:
 
   '@embedpdf/core@2.15.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))':
     dependencies:
-      '@embedpdf/engines': 2.15.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
+      '@embedpdf/engines': 2.15.1(patch_hash=43f7ae2d50a580874757494ba7fa918dffc67335d0f442da81e3955a84c26d5d)(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))
       '@embedpdf/models': 2.15.1
       preact: 10.29.8
       react: 19.3.1
@@ -2728,7 +2731,7 @@ snapshots:
       svelte: 5.57.3(@typescript-eslint/types@8.72.1)
       vue: 3.5.44(typescript@5.9.3)
 
-  '@embedpdf/engines@2.15.1(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))':
+  '@embedpdf/engines@2.15.1(patch_hash=43f7ae2d50a580874757494ba7fa918dffc67335d0f442da81e3955a84c26d5d)(preact@10.29.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(svelte@5.57.3(@typescript-eslint/types@8.72.1))(vue@3.5.44(typescript@5.9.3))':
     dependencies:
       '@embedpdf/fonts-arabic': 1.0.0
       '@embedpdf/fonts-hebrew': 1.0.0

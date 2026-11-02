@@ -60,9 +60,10 @@ The viewer benchmark now writes a fresh timestamped directory by default. To
 pair a named run with its independent raster check, use
 `node scripts/benchmark-viewers.mjs benchmarks/results/my-run/viewers` followed by
 `python scripts/verify-rendering.py benchmarks/results/my-run/viewers`.
-`node scripts/render-fidelity.mjs` additionally checks embedded Unicode fonts
-and populated form appearances; its Python prerequisites and measured coverage
-are documented in [M0_FONT_FORM_FIDELITY.md](docs/M0_FONT_FORM_FIDELITY.md).
+`node scripts/render-fidelity.mjs` checks embedded Unicode fonts, populated
+forms, rotated/cropped pages, existing annotations and a 100-page image-only
+scan. See [M0_EXTENDED_FIDELITY.md](docs/M0_EXTENDED_FIDELITY.md) for measured
+coverage and the inherited Python prerequisites.
 
 ## Brand
 **Public-facing name:** Kitolune. **Provisional tagline:** *Your private digital toolkit.* The name applies to the PDF workspace and all utility categories; do not use PDF-only branding. The exact domain remains undecided. See `docs/BRAND_IDENTITY.md`.

@@ -1,0 +1,53 @@
+diff --git a/dist/direct-engine-C8xTbxym.js b/dist/direct-engine-C8xTbxym.js
+index f28a4a85e0b86b398da43e4c2ab163593de4cfc9..fefe4e0bd47a9f64ef109ec43de93453eba5ddfd 100644
+--- a/dist/direct-engine-C8xTbxym.js
++++ b/dist/direct-engine-C8xTbxym.js
+@@ -1,3 +1,4 @@
++/*! Modified by Kitolune: guard and bound PDFium text buffer decoding. */
+ import { init } from "@embedpdf/pdfium";
+ import { Rotation, NoopLogger, PdfTaskHelper, PdfErrorCode, pdfDateToDate, PdfJavaScriptActionTrigger, PdfAnnotationSubtype, uuidV4, PdfJavaScriptWidgetEventType, PDF_ANNOT_AACTION_EVENT, PDF_FORM_FIELD_TYPE, PdfPageFlattenFlag, stripPdfUnwantedMarkers, PdfAnnotationName, PdfAnnotationColorType, PdfAnnotationBorderStyle, PdfStandardFont, PdfAnnotationLineEnding, PDF_FORM_FIELD_FLAG, webColorToPdfColor, pdfColorToWebColor, getImageMetadata, PdfStampFit, PdfTrappedStatus, pdfAlphaToWebOpacity, webOpacityToPdfAlpha, PdfAnnotationReplyType, dateToPdfDate, quadToRect, rectToQuad, PdfPageObjectType, flagsToNames, namesToFlags, AppearanceMode, Task, toIntRect, transformRect, buildUserToDeviceMatrix, AP_MODE_NORMAL, AP_MODE_ROLLOVER, AP_MODE_DOWN, PdfZoomMode, PdfActionType } from "@embedpdf/models";
+ import { P as PdfEngine } from "./pdf-engine-D9v0RfKe.js";
+@@ -3146,8 +3147,8 @@ class PdfiumNative {
+       const textPagePtr = this.pdfiumModule.FPDFText_LoadPage(pageCtx.pagePtr);
+       const charCount = this.pdfiumModule.FPDFText_CountChars(textPagePtr);
+       const bufferPtr = this.memoryManager.malloc((charCount + 1) * 2);
+-      this.pdfiumModule.FPDFText_GetText(textPagePtr, 0, charCount, bufferPtr);
+-      const text2 = this.pdfiumModule.pdfium.UTF16ToString(bufferPtr);
++      const written = this.pdfiumModule.FPDFText_GetText(textPagePtr, 0, charCount, bufferPtr);
++      const text2 = (written > 0 ? this.pdfiumModule.pdfium.UTF16ToString(bufferPtr, Math.min(written, charCount + 1) * 2) : "");
+       this.memoryManager.free(bufferPtr);
+       strings.push(text2);
+       this.pdfiumModule.FPDFText_ClosePage(textPagePtr);
+@@ -3191,8 +3192,8 @@ class PdfiumNative {
+         const textPagePtr = pageCtx.getTextPage();
+         for (const { slice, pos } of list) {
+           const bufPtr = this.memoryManager.malloc(2 * (slice.charCount + 1));
+-          this.pdfiumModule.FPDFText_GetText(textPagePtr, slice.charIndex, slice.charCount, bufPtr);
+-          out[pos] = stripPdfUnwantedMarkers(this.pdfiumModule.pdfium.UTF16ToString(bufPtr));
++          const written = this.pdfiumModule.FPDFText_GetText(textPagePtr, slice.charIndex, slice.charCount, bufPtr);
++          out[pos] = stripPdfUnwantedMarkers((written > 0 ? this.pdfiumModule.pdfium.UTF16ToString(bufPtr, Math.min(written, slice.charCount + 1) * 2) : ""));
+           this.memoryManager.free(bufPtr);
+         }
+         pageCtx.release();
+@@ -4879,8 +4880,8 @@ class PdfiumNative {
+       const count = end - runStart;
+       if (count <= 0) return;
+       const bufPtr = this.memoryManager.malloc(2 * (count + 1));
+-      this.pdfiumModule.FPDFText_GetText(textPagePtr, runStart, count, bufPtr);
+-      const text = stripPdfUnwantedMarkers(this.pdfiumModule.pdfium.UTF16ToString(bufPtr));
++      const written = this.pdfiumModule.FPDFText_GetText(textPagePtr, runStart, count, bufPtr);
++      const text = stripPdfUnwantedMarkers((written > 0 ? this.pdfiumModule.pdfium.UTF16ToString(bufPtr, Math.min(written, count + 1) * 2) : ""));
+       this.memoryManager.free(bufPtr);
+       runs.push({
+         text,
+@@ -9695,8 +9696,8 @@ class PdfiumNative {
+       const textPagePtr = pageCtx.getTextPage();
+       const total = this.pdfiumModule.FPDFText_CountChars(textPagePtr);
+       const bufPtr = this.memoryManager.malloc(2 * (total + 1));
+-      this.pdfiumModule.FPDFText_GetText(textPagePtr, 0, total, bufPtr);
+-      const fullText = this.pdfiumModule.pdfium.UTF16ToString(bufPtr);
++      const written = this.pdfiumModule.FPDFText_GetText(textPagePtr, 0, total, bufPtr);
++      const fullText = (written > 0 ? this.pdfiumModule.pdfium.UTF16ToString(bufPtr, Math.min(written, total + 1) * 2) : "");
+       this.memoryManager.free(bufPtr);
+       const pageResults = [];
+       const searchHandle = this.pdfiumModule.FPDFText_FindStart(

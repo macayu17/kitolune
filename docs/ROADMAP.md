@@ -5,8 +5,9 @@
 - pnpm monorepo, Next static export, UI tokens, registry schema, state and worker/job contracts, offline PWA skeleton, privacy harness.
 - Working `/pdf/merge/` vertical slice; benchmark PDFium vs PDF.js; qpdf WASM proof; static route and offline smoke. No broad feature coding until results documented.
 - Output: reproducible reports, ADRs, foundation tests, first working tool.
-- Active checkpoint: [font/form fidelity fix](M0_FONT_FORM_FIDELITY.md)
-  verified locally after the cancellation fix; broader rendering/support,
+- Active checkpoint: [extended fidelity fixes](M0_EXTENDED_FIDELITY.md)
+  verified locally after font/form, startup and cancellation fixes. Follow the
+  [remaining-work tracker](M0_COMPLETION_TRACKER.md); broader rendering/support,
   notice and qpdf gates still precede M1.
 
 **M1 / P0 — Complete essential PDF**

@@ -31,7 +31,11 @@ window.start = async (name) => {
 async function render(index, scale = 1) {
   if (kind === 'pdfium') {
     const blob = await engine
-      .renderPage(document, document.pages[index], { scaleFactor: scale, withForms: true })
+      .renderPage(document, document.pages[index], {
+        scaleFactor: scale,
+        withForms: true,
+        withAnnotations: true,
+      })
       .toPromise();
     const url = URL.createObjectURL(blob);
     image.src = url;

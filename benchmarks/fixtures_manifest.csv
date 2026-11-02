@@ -2,12 +2,12 @@ id,type,pages_or_count,contents,used_for,generated_sha256,fixture_path
 simple_one_page,PDF,1,text-vector,P0 page tests,c1578ddc414ee91074165922eeb976519741555ebb8a2c4b52b117dfc16d2934,benchmarks/fixtures/generated/simple_one_page.pdf
 mixed_20_pages,PDF,20,text+vector+images,scroll+merge/split,9d4d05cf2fe893c97346b9eb97bab44faf921232fcf01091a79797c0a432d0df,benchmarks/fixtures/generated/mixed_20_pages.pdf
 large_250_pages,PDF,250,mixed,virtual scroll/memory,52797762f4d941625ce486496a7e757f019f5e03f850158a1f3374203d085052,benchmarks/fixtures/generated/large_250_pages.pdf
-scan_100_pages,PDF,100,scanned images,render/OCR/compress,TBD_AT_TEST,TBD_AT_TEST
-rotated_cropboxes,PDF,4,rotations/boxes,rotate/crop,TBD_AT_TEST,TBD_AT_TEST
+scan_100_pages,PDF,100,scanned images,render/OCR/compress,92e2a86fd58a391730c85a3d7eb33067682af5f2939884caeefde67ed5185eb2,benchmarks/fixtures/generated/scan_100_pages.pdf
+rotated_cropboxes,PDF,4,rotations/boxes,rotate/crop,420d83288241b0f8e97dab90bd6df16d0cd5ef4d7ee9dbcfaea931580a029426,benchmarks/fixtures/generated/rotated_cropboxes.pdf
 embedded_fonts,PDF,6,multi-font Unicode,font/selection fidelity,dd1c7b964d86b5dc5097253c3ba89adf1020b205ab5ee36cebf52aab2456f6af,benchmarks/fixtures/generated/embedded_fonts.pdf
 multilingual_rtl,PDF,8,RTL/Unicode,text order OCR,TBD_AT_TEST,TBD_AT_TEST
 acroform,PDF,3,form fields,fill/flatten,892fefeb505abb69770e485a5a039ee3d46b42ef807df887113423197e61670a,benchmarks/fixtures/generated/acroform.pdf
-annotations,PDF,3,annotations,annotation save,TBD_AT_TEST,TBD_AT_TEST
+annotations,PDF,3,annotations,annotation save,1d9c4179d8936230dd06d0bb4381d5fa776078d460192ff5a12b9613827c2721,benchmarks/fixtures/generated/annotations.pdf
 encrypted_aes256,PDF,2,controlled test password,qpdf AES verification,04e75571be3db168aae6f232ad6dc14c0b8a07d1189732f579f0b6e8d2086f69,benchmarks/fixtures/generated/encrypted_aes256.pdf
 redaction_sentinel,PDF,2,unique fake PII/image,recoverability detection,TBD_AT_TEST,TBD_AT_TEST
 malformed_xref,PDF,2,damaged structure,repair/error,TBD_AT_TEST,TBD_AT_TEST

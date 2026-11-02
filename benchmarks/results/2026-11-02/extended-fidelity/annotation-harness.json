@@ -1,0 +1,248 @@
+{
+  "config": {
+    "argv": [
+      "D:\\nvm\\v24.16.0\\node.exe",
+      "F:\\kitolune\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "e2e/studio-annotations.spec.ts",
+      "--project=chrome",
+      "--reporter=list,json"
+    ],
+    "configFile": "F:\\kitolune\\playwright.config.ts",
+    "rootDir": "F:/kitolune/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chrome",
+        "name": "chrome",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      },
+      {
+        "outputDir": "F:/kitolune/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "edge",
+        "name": "edge",
+        "testDir": "F:/kitolune/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "F:\\kitolune\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chrome",
+        "testDir": "F:\\kitolune\\e2e",
+        "snapshotDir": "F:\\kitolune\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:4183",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "channel": "chrome"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chrome"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "pnpm exec wrangler dev --ip 127.0.0.1 --port 4183 --log-level error",
+      "url": "http://127.0.0.1:4183/",
+      "reuseExistingServer": false,
+      "timeout": 30000,
+      "env": {
+        "WRANGLER_SEND_METRICS": "false"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "studio-annotations.spec.ts",
+      "file": "studio-annotations.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "read-only Studio includes an existing annotation appearance",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chrome",
+              "projectName": "chrome",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3322,
+                  "error": {
+                    "message": "TypeError: this.operators[idx].sizeInBytes is not a function",
+                    "stack": "TypeError: this.operators[idx].sizeInBytes is not a function\n    at PDFContentStream.getUnencodedContentsSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFContentStream.ts:52:35)\n    at PDFContentStream.getUnencodedContents (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFContentStream.ts:40:40)\n    at Cache.PDFFlateStream._this.computeContents (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFFlateStream.ts:23:36)\n    at Cache.access (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\utils\\Cache.ts:17:40)\n    at PDFContentStream.PDFFlateStream.getContentsSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFFlateStream.ts:32:31)\n    at PDFContentStream.PDFStream.updateDict (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\objects\\PDFStream.ts:40:31)\n    at PDFContentStream.PDFStream.sizeInBytes (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\objects\\PDFStream.ts:45:10)\n    at PDFStreamWriter.PDFWriter.computeIndirectObjectSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFWriter.ts:107:31)\n    at PDFStreamWriter.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFStreamWriter.ts:74:22)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:115:75\n    at Object.__awaiter (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:111:16)\n    at PDFStreamWriter.computeBufferSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\cjs\\core\\writers\\PDFStreamWriter.js:24:24)\n    at PDFStreamWriter.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFWriter.ts:44:20)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:115:75\n    at Object.__awaiter (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:111:16)\n    at PDFStreamWriter.PDFWriter.serializeToBuffer (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\cjs\\core\\writers\\PDFWriter.js:23:24)\n    at PDFDocument.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\api\\PDFDocument.ts:1290:60)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at fulfilled (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:112:62)"
+                  },
+                  "errors": [
+                    {
+                      "message": "TypeError: this.operators[idx].sizeInBytes is not a function\n    at PDFContentStream.getUnencodedContentsSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFContentStream.ts:52:35)\n    at PDFContentStream.getUnencodedContents (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFContentStream.ts:40:40)\n    at Cache.PDFFlateStream._this.computeContents (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFFlateStream.ts:23:36)\n    at Cache.access (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\utils\\Cache.ts:17:40)\n    at PDFContentStream.PDFFlateStream.getContentsSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\structures\\PDFFlateStream.ts:32:31)\n    at PDFContentStream.PDFStream.updateDict (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\objects\\PDFStream.ts:40:31)\n    at PDFContentStream.PDFStream.sizeInBytes (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\objects\\PDFStream.ts:45:10)\n    at PDFStreamWriter.PDFWriter.computeIndirectObjectSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFWriter.ts:107:31)\n    at PDFStreamWriter.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFStreamWriter.ts:74:22)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:115:75\n    at Object.__awaiter (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:111:16)\n    at PDFStreamWriter.computeBufferSize (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\cjs\\core\\writers\\PDFStreamWriter.js:24:24)\n    at PDFStreamWriter.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\core\\writers\\PDFWriter.ts:44:20)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:115:75\n    at Object.__awaiter (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:111:16)\n    at PDFStreamWriter.PDFWriter.serializeToBuffer (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\cjs\\core\\writers\\PDFWriter.js:23:24)\n    at PDFDocument.<anonymous> (F:\\kitolune\\node_modules\\.pnpm\\pdf-lib@1.17.1\\node_modules\\pdf-lib\\src\\api\\PDFDocument.ts:1290:60)\n    at step (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:141:27)\n    at Object.next (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:122:57)\n    at fulfilled (F:\\kitolune\\node_modules\\.pnpm\\tslib@1.14.1\\node_modules\\tslib\\tslib.js:112:62)"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T04:50:01.566Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "F:\\kitolune\\test-results\\studio-annotations-read-on-37907-sting-annotation-appearance-chrome\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "F:\\kitolune\\test-results\\studio-annotations-read-on-37907-sting-annotation-appearance-chrome\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "32b21a3445cbbfef45e9-16264ddf3453a8fb5842",
+          "file": "studio-annotations.spec.ts",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-02T04:49:52.552Z",
+    "duration": 13644.122,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

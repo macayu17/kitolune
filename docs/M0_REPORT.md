@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [extended fidelity follow-up](M0_EXTENDED_FIDELITY.md) covers 116 pages,
+repairs missing annotations and empty-page text decoding, and records 2,784
+passing independent visual regions plus 95 browser passes/10 capability skips.
+The owner’s remaining-work goal is active; wider support/provenance gates remain.
+
 The [font/form fidelity follow-up](M0_FONT_FORM_FIDELITY.md) reproduces and fixes
 missing populated form appearances. All 240 independent visual regions and 90
 browser cases pass (9 capability skips); broader G1 coverage remains open.

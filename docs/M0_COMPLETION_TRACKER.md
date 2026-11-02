@@ -1,0 +1,66 @@
+# Remaining-work tracker — 2026-11-02
+
+Owner goal: “complete the rest.” Keep the full remaining M0 work in scope and
+advance to the previously discussed essential PDF tools only when the milestone
+gate permits it. Do not count missing physical-browser evidence or unresolved
+provenance as passing. UI stays unchanged. No push/deployment is included.
+
+## Completion evidence required
+
+- G0: resolve the 16 outstanding package notices, review the six scanner flags
+  and browser/native engine notices, rerun the scanner and preserve provenance.
+- G1: independently validate rotated/cropped pages, annotations, the 100-page
+  scan, Unicode/complex-script limits, cancellation, repeated scroll and cleanup;
+  resolve or explicitly retain the original blank-page and support-matrix gaps.
+- G2: investigate reproducible qpdf build/provenance and independently verify
+  the exact binary/output, or preserve the blocked result and excluded security
+  tools per the original M0 spike requirement. Never label a runtime AES proof
+  as source reproducibility or a shipping security feature.
+- G3 and regressions: offline cold install/reload/deep links, pack integrity,
+  cancellation/recovery, private-network interception, accessible controls,
+  static HTML/export/routing and required lint/types/unit/browser checks.
+- Real Safari/mobile and functioning Firefox evidence remain required for the
+  full browser matrix. Emulation and unsupported-state checks do not replace it.
+- Update registry/support labels/ADRs/report from actual results. Audit every
+  requirement before closing the goal; essential M1 tools remain gated.
+
+## Current bounded slice
+
+Verified checkpoint: extended corpus **928 renders / 2,784 visual regions /
+348 erased controls**, full browser suite **95 passes / 10 capability skips**,
+72 unit tests and build/type/lint/export/routing/privacy/offline checks passed.
+The final modification-notice pack also passed 20 focused Chrome/Edge checks;
+normalized executable code is identical to the full-corpus worker.
+Annotation rendering and zero-write text-buffer decoding are fixed; see
+M0_EXTENDED_FIDELITY.md. The frozen offline patched install passes. Docker now
+reports server 29.9.2. The first qpdf build matches the published WASM, glue and
+notices exactly (`qpdf-rebuild/first-build.json`). The source tag object f27b3f3
+peels to commit 5c774fe; qpdf submodule is 4eba958 (12.4.2), Emscripten image
+6.0.11 is digest-pinned. A clean repeat checkout is being prepared under
+`.bench/qpdf-rebuild-repeat`; notice investigations continue. No full-goal
+completion claim is made.
+
+Extend `fidelity-fixtures.py` / `render-fidelity.mjs`, reusing the existing harness:
+six font pages, three forms, four cropped rotations, three explicit annotation
+appearances and 100 scanned pages. Render every page at 1×/2× in Chrome/Edge with
+both engines, compare targeted regions against Poppler, and reject erased
+regions. Keep thresholds fixed. Inspect generated PDFs before trusting results.
+
+The first generation exposed an incorrectly escaped annotation DA attribute;
+corrected it and added strict parsing. The validated baseline completed 928
+renders: 12 annotation regions failed out of 2,784; all 400 PDFium scan renders
+had unexpected extracted characters. PDF.js returned empty scan text. The SDK
+unconditionally decodes FPDFText_GetText output even when no characters were
+written. Prepare a narrow pinned ESM dependency patch for all four affected text
+paths, including bounded decoding; prove it using the real WASM, not string
+matching. Check selected import paths, lockfile installation and reproducibility.
+
+Also reproduce missing annotations through the production UI before enabling
+the supported render option. Test existing annotation appearances only; do not
+add annotation editing, saving, redaction or a second renderer.
+
+After the change: stop the actual port-4186 preview process tree before building,
+then restart and verify an enabled file picker on that same port. Run the full
+corpus, unit/type/lint/build/export, offline/privacy/browser regressions, size and
+license scans. Retain baseline failures, update the manifest and publish only
+local reports/commits. Continue the remaining checklist afterward.
