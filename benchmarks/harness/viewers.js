@@ -31,7 +31,7 @@ window.start = async (name) => {
 async function render(index, scale = 1) {
   if (kind === 'pdfium') {
     const blob = await engine
-      .renderPage(document, document.pages[index], { scaleFactor: scale })
+      .renderPage(document, document.pages[index], { scaleFactor: scale, withForms: true })
       .toPromise();
     const url = URL.createObjectURL(blob);
     image.src = url;
@@ -139,7 +139,12 @@ window.run = async (id, extended = false, keepOpen = false) => {
   return result;
 };
 
-window.capturePage = (index) => render(index);
+window.capturePage = (index, scale = 1) => render(index, scale);
+window.extractPage = async (index) => {
+  if (kind === 'pdfium') return engine.extractText(document, [index]).toPromise();
+  const content = await (await document.getPage(index + 1)).getTextContent();
+  return content.items.map((item) => item.str ?? '').join(' ');
+};
 window.closeCurrent = async () => {
   if (kind === 'pdfium') await engine.closeDocument(document).toPromise();
   else await loading.destroy();

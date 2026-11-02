@@ -1,2 +1,4 @@
 # Preserve integrity-pinned license text across Windows and Unix checkouts.
 apps/web/src/licenses/*.txt text eol=lf
+# Retain the upstream test-font license verbatim, including its trailing spaces.
+benchmarks/results/**/LICENSE_LIBERATION.txt -text -whitespace

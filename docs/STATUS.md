@@ -1,5 +1,14 @@
 # M0 status — 2026-11-02
 
+Latest correctness fix: [M0_FONT_FORM_FIDELITY.md](M0_FONT_FORM_FIDELITY.md)
+enables the SDK's supported read-only form appearance rendering. Before the fix,
+populated values/checkmarks were missing. Now all 240 independent Poppler visual
+regions pass across 72 Chrome/Edge PDFium/PDF.js renders, alongside Unicode text
+and canonical form checks. Full browser suite: 90 passed, 9 WebKit capability
+skips; 72 unit tests and build/type/lint/export/routing/privacy/offline checks
+passed. Export grows 15 bytes; runtime dependencies, UI design and registry
+statuses are unchanged. G1 and other M0 release gates remain open.
+
 Latest reliability fix: [M0_STUDIO_CANCELLATION.md](M0_STUDIO_CANCELLATION.md)
 repairs the pinned SDK worker's ignored page-render cancellation. The real-worker
 regression failed before the fix and passed afterward. Verification: 72 unit

@@ -1,11 +1,12 @@
 """Independent Poppler/Pillow checks of the three synthetic benchmark renders."""
 import json
 import subprocess
+import sys
 from pathlib import Path
 from PIL import Image, ImageChops, ImageStat
 
 root = Path(__file__).resolve().parents[1]
-results = root / "benchmarks/results/2026-11-01"
+results = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else root / "benchmarks/results/2026-11-01"
 artifacts = results / "artifacts"
 artifacts.mkdir(parents=True, exist_ok=True)
 rows = []
@@ -23,5 +24,5 @@ for fixture, page in [("simple_one_page", 1), ("mixed_20_pages", 2), ("large_250
         assert mean_error < 12, (engine, fixture, mean_error)
         rows.append({"fixture": fixture, "page": page, "engine": engine, "dimensions": list(actual.size), "meanAbsoluteChannelErrorVsPoppler": mean_error, "nonwhitePixels": dark_pixels})
 report = {"reader": "Poppler pdftoppm, 72 DPI", "checks": rows, "limitations": ["Raster checks cover one representative text/vector/image page per required fixture, not every page or the complete fidelity corpus.", "Antialiasing and font substitution differ across engines. A coarse pixel threshold is not proof of universal visual fidelity."]}
-(results / "visual-correctness.json").write_text(json.dumps(report, indent=2) + "\n")
+(results / "visual-correctness.json").write_text(json.dumps(report, indent=2) + "\n", newline="\n")
 print(json.dumps(report, indent=2))

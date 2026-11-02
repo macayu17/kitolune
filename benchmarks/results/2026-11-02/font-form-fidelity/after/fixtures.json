@@ -1,0 +1,393 @@
+{
+  "generator": "ReportLab 5.0.0",
+  "fonts": [
+    {
+      "file": "LiberationSans-Regular.ttf",
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    {
+      "file": "LiberationSans-Bold.ttf",
+      "sha256": "361c61b82d575c5c35fd9157fda8b0194bcfcd0d88ea8521a4fb5dd53d33dddc"
+    },
+    {
+      "file": "LiberationSans-Italic.ttf",
+      "sha256": "832b4406dbef23628800d3aaad21048534ac84d7e3ad955be83b8172ed8ef512"
+    },
+    {
+      "file": "LiberationSans-BoldItalic.ttf",
+      "sha256": "a224075ac17495ad0a3af3bc0a419ac0704a8b3fd1095456201fb9b095fc281d"
+    }
+  ],
+  "fontSource": "Installed pdfjs-dist/standard_fonts; not downloaded or shipped anew",
+  "fontLicenseSha256": "d2c4d5b3e115a519cb58eb691aa64538397e2611f9ebe801392cf9667997e7dc",
+  "fixtures": [
+    {
+      "id": "embedded_fonts",
+      "pages": [
+        {
+          "text": [
+            "embedded_fonts page 1 of 6",
+            "Café déjà vu — naïve façade"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "embedded_fonts page 2 of 6",
+            "Ελληνικά: Καλημέρα κόσμε"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "embedded_fonts page 3 of 6",
+            "Кириллица: Привет мир"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "embedded_fonts page 4 of 6",
+            "Latin Ελληνικά Кириллица"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "embedded_fonts page 5 of 6",
+            "office affine efficient fi fl ffi"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "embedded_fonts page 6 of 6",
+            "€ £ ¥ © ® — – … «texte»"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "unicode-large",
+              "box": [
+                50,
+                570,
+                510,
+                38
+              ]
+            },
+            {
+              "name": "unicode-small",
+              "box": [
+                50,
+                523,
+                510,
+                26
+              ]
+            }
+          ]
+        }
+      ],
+      "sha256": "dd1c7b964d86b5dc5097253c3ba89adf1020b205ab5ee36cebf52aab2456f6af",
+      "bytes": 114100,
+      "source": "benchmarks/fixtures/generated/embedded_fonts.pdf",
+      "popplerFonts": "name                                 type              encoding         emb sub uni object ID\r\n------------------------------------ ----------------- ---------------- --- --- --- ---------\r\nHelvetica                            Type 1            WinAnsi          no  no  no       2  0\r\nAAAAAA+LiberationSans                TrueType          WinAnsi          yes yes yes     12  0\r\nAAAAAA+LiberationSans-Bold           TrueType          WinAnsi          yes yes yes     16  0\r\nAAAAAA+LiberationSans-Italic         TrueType          WinAnsi          yes yes yes     20  0\r\nAAAAAA+LiberationSans-BoldItalic     TrueType          WinAnsi          yes yes yes     24  0\r\n"
+    },
+    {
+      "id": "acroform",
+      "pages": [
+        {
+          "text": [
+            "acroform page 1 of 3"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "text-value",
+              "box": [
+                58,
+                584,
+                390,
+                26
+              ]
+            },
+            {
+              "name": "checked-box",
+              "box": [
+                54,
+                520,
+                22,
+                22
+              ]
+            },
+            {
+              "name": "choice-value",
+              "box": [
+                58,
+                454,
+                286,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "acroform page 2 of 3"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "text-value",
+              "box": [
+                58,
+                584,
+                390,
+                26
+              ]
+            },
+            {
+              "name": "checked-box",
+              "box": [
+                54,
+                520,
+                22,
+                22
+              ]
+            },
+            {
+              "name": "choice-value",
+              "box": [
+                58,
+                454,
+                286,
+                24
+              ]
+            }
+          ]
+        },
+        {
+          "text": [
+            "acroform page 3 of 3"
+          ],
+          "regions": [
+            {
+              "name": "heading",
+              "box": [
+                50,
+                728,
+                510,
+                35
+              ]
+            },
+            {
+              "name": "text-value",
+              "box": [
+                58,
+                584,
+                390,
+                26
+              ]
+            },
+            {
+              "name": "checked-box",
+              "box": [
+                54,
+                520,
+                22,
+                22
+              ]
+            },
+            {
+              "name": "choice-value",
+              "box": [
+                58,
+                454,
+                286,
+                24
+              ]
+            }
+          ]
+        }
+      ],
+      "canonicalFields": {
+        "text1": "SYNTHETIC FORM VALUE 1",
+        "check1": "/Yes",
+        "choice1": "Second option",
+        "text2": "SYNTHETIC FORM VALUE 2",
+        "check2": "/Yes",
+        "choice2": "Second option",
+        "text3": "SYNTHETIC FORM VALUE 3",
+        "check3": "/Yes",
+        "choice3": "Second option"
+      },
+      "sha256": "892fefeb505abb69770e485a5a039ee3d46b42ef807df887113423197e61670a",
+      "bytes": 13449,
+      "source": "benchmarks/fixtures/generated/acroform.pdf",
+      "popplerFonts": "name                                 type              encoding         emb sub uni object ID\r\n------------------------------------ ----------------- ---------------- --- --- --- ---------\r\nHelvetica                            Type 1            WinAnsi          no  no  no       2  0\r\nHelvetica                            Type 1            Custom           no  no  no       4  0\r\nHelvetica                            Type 1            Custom           no  no  no      14  0\r\nHelvetica                            Type 1            Custom           no  no  no      18  0\r\nHelvetica                            Type 1            Custom           no  no  no      22  0\r\nHelvetica                            Type 1            Custom           no  no  no      26  0\r\nHelvetica                            Type 1            Custom           no  no  no      30  0\r\n"
+    }
+  ]
+}

@@ -4,9 +4,9 @@ mixed_20_pages,PDF,20,text+vector+images,scroll+merge/split,9d4d05cf2fe893c97346
 large_250_pages,PDF,250,mixed,virtual scroll/memory,52797762f4d941625ce486496a7e757f019f5e03f850158a1f3374203d085052,benchmarks/fixtures/generated/large_250_pages.pdf
 scan_100_pages,PDF,100,scanned images,render/OCR/compress,TBD_AT_TEST,TBD_AT_TEST
 rotated_cropboxes,PDF,4,rotations/boxes,rotate/crop,TBD_AT_TEST,TBD_AT_TEST
-embedded_fonts,PDF,6,multi-font Unicode,font/selection fidelity,TBD_AT_TEST,TBD_AT_TEST
+embedded_fonts,PDF,6,multi-font Unicode,font/selection fidelity,dd1c7b964d86b5dc5097253c3ba89adf1020b205ab5ee36cebf52aab2456f6af,benchmarks/fixtures/generated/embedded_fonts.pdf
 multilingual_rtl,PDF,8,RTL/Unicode,text order OCR,TBD_AT_TEST,TBD_AT_TEST
-acroform,PDF,3,form fields,fill/flatten,TBD_AT_TEST,TBD_AT_TEST
+acroform,PDF,3,form fields,fill/flatten,892fefeb505abb69770e485a5a039ee3d46b42ef807df887113423197e61670a,benchmarks/fixtures/generated/acroform.pdf
 annotations,PDF,3,annotations,annotation save,TBD_AT_TEST,TBD_AT_TEST
 encrypted_aes256,PDF,2,controlled test password,qpdf AES verification,04e75571be3db168aae6f232ad6dc14c0b8a07d1189732f579f0b6e8d2086f69,benchmarks/fixtures/generated/encrypted_aes256.pdf
 redaction_sentinel,PDF,2,unique fake PII/image,recoverability detection,TBD_AT_TEST,TBD_AT_TEST

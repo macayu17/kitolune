@@ -51,6 +51,14 @@ Python with Pillow, and psutil for process-memory sampling. All fixtures are
 synthetic. Heavy benchmark files and screenshots are generated locally and
 excluded from Git. Formatting preserves the original research documents.
 
+The viewer benchmark now writes a fresh timestamped directory by default. To
+pair a named run with its independent raster check, use
+`node scripts/benchmark-viewers.mjs benchmarks/results/my-run/viewers` followed by
+`python scripts/verify-rendering.py benchmarks/results/my-run/viewers`.
+`node scripts/render-fidelity.mjs` additionally checks embedded Unicode fonts
+and populated form appearances; its Python prerequisites and measured coverage
+are documented in [M0_FONT_FORM_FIDELITY.md](docs/M0_FONT_FORM_FIDELITY.md).
+
 ## Brand
 **Public-facing name:** Kitolune. **Provisional tagline:** *Your private digital toolkit.* The name applies to the PDF workspace and all utility categories; do not use PDF-only branding. The exact domain remains undecided. See `docs/BRAND_IDENTITY.md`.
 

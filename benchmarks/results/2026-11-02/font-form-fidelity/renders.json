@@ -1,0 +1,1109 @@
+{
+  "date": "2026-11-02T03:25:31.827Z",
+  "commit": "f6236a815019e5aea2ce415830b2009b8d82e4f2",
+  "workingTreeModified": true,
+  "os": "win32 10.0.26300 x64",
+  "cpu": "AMD Ryzen 5 4600H with Radeon Graphics         ",
+  "node": "v24.16.0",
+  "workerSha256": "0ab483eeb70f811563649649656ccb7aea4c82b7ac44aecef02258d79f1eec1c",
+  "wasmSha256": "5e4cd023c3dad4a895b3571ca573d3fc51bac6de48360d95283134385b954eaa",
+  "sourceSha256": {
+    "scripts/fidelity-fixtures.py": "a5452199b6b56c72e0d213d0e37db2de7a8dd4226df1cf0023dc455f54f1961a",
+    "scripts/render-fidelity.mjs": "a5fb950e0a976db2c5bf6d67d611e271f20fc326d348ac3a06a0997cd1dd3c90",
+    "benchmarks/harness/viewers.js": "71ed5a53d1bd9f44e3fc92a0ef24015044fbfc1826a2cb2022cfc9222a9fd264"
+  },
+  "versions": {
+    "pdfjs": "6.4.299",
+    "embedpdf": "2.15.1"
+  },
+  "pages": [
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 1 of 6\r\nCafé déjà vu — naïve façade\r\nCafé déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-1-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 1 of 6\r\nCafé déjà vu — naïve façade\r\nCafé déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-1-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 2 of 6\r\nΕλληνικά: Καλημέρα κόσμε\r\nΕλληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-2-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 2 of 6\r\nΕλληνικά: Καλημέρα κόσμε\r\nΕλληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-2-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 3 of 6\r\nКириллица: Привет мир\r\nКириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-3-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 3 of 6\r\nКириллица: Привет мир\r\nКириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-3-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 4 of 6\r\nLatin Ελληνικά Кириллица\r\nLatin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-4-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 4 of 6\r\nLatin Ελληνικά Кириллица\r\nLatin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-4-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 5 of 6\r\noffice affine efficient fi fl ffi\r\noffice affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-5-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 5 of 6\r\noffice affine efficient fi fl ffi\r\noffice affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-5-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 6 of 6\r\n€ £ ¥ © ® — – … «texte»\r\n€ £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-6-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 6 of 6\r\n€ £ ¥ © ® — – … «texte»\r\n€ £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-embedded_fonts-6-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 1 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-1-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 1 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-1-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 2 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-2-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 2 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-2-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 3 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-3-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 3 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfium-acroform-3-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 1 of 6  Café déjà vu — naïve façade  Café déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-1-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 1 of 6  Café déjà vu — naïve façade  Café déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-1-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 2 of 6  Ελληνικά: Καλημέρα κόσμε  Ελληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-2-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 2 of 6  Ελληνικά: Καλημέρα κόσμε  Ελληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-2-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 3 of 6  Кириллица: Привет мир  Кириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-3-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 3 of 6  Кириллица: Привет мир  Кириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-3-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 4 of 6  Latin Ελληνικά Кириллица  Latin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-4-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 4 of 6  Latin Ελληνικά Кириллица  Latin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-4-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 5 of 6  office affine efficient fi fl ffi  office affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-5-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 5 of 6  office affine efficient fi fl ffi  office affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-5-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 6 of 6  € £ ¥ © ® — – … «texte»  € £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-6-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 6 of 6  € £ ¥ © ® — – … «texte»  € £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-embedded_fonts-6-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 1 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-1-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 1 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-1-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 2 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-2-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 2 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-2-2.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 3 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-3-1.png"
+    },
+    {
+      "browser": "chrome",
+      "browserVersion": "156.0.8078.74",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 3 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/chrome-pdfjs-acroform-3-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 1 of 6\r\nCafé déjà vu — naïve façade\r\nCafé déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-1-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 1 of 6\r\nCafé déjà vu — naïve façade\r\nCafé déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-1-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 2 of 6\r\nΕλληνικά: Καλημέρα κόσμε\r\nΕλληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-2-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 2 of 6\r\nΕλληνικά: Καλημέρα κόσμε\r\nΕλληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-2-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 3 of 6\r\nКириллица: Привет мир\r\nКириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-3-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 3 of 6\r\nКириллица: Привет мир\r\nКириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-3-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 4 of 6\r\nLatin Ελληνικά Кириллица\r\nLatin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-4-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 4 of 6\r\nLatin Ελληνικά Кириллица\r\nLatin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-4-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 5 of 6\r\noffice affine efficient fi fl ffi\r\noffice affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-5-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 5 of 6\r\noffice affine efficient fi fl ffi\r\noffice affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-5-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 6 of 6\r\n€ £ ¥ © ® — – … «texte»\r\n€ £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-6-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 6 of 6\r\n€ £ ¥ © ® — – … «texte»\r\n€ £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-embedded_fonts-6-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 1 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-1-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 1 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-1-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 2 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-2-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 2 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-2-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 3 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-3-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfium",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 3 of 3\r\nText, checked box and selected option (read-only preview test)\r\nChecked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfium-acroform-3-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 1 of 6  Café déjà vu — naïve façade  Café déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-1-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 1 of 6  Café déjà vu — naïve façade  Café déjà vu — naïve façade",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-1-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 2 of 6  Ελληνικά: Καλημέρα κόσμε  Ελληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-2-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 2 of 6  Ελληνικά: Καλημέρα κόσμε  Ελληνικά: Καλημέρα κόσμε",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-2-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 3 of 6  Кириллица: Привет мир  Кириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-3-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 3 of 6  Кириллица: Привет мир  Кириллица: Привет мир",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-3-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 4 of 6  Latin Ελληνικά Кириллица  Latin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-4-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 4,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 4 of 6  Latin Ελληνικά Кириллица  Latin Ελληνικά Кириллица",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-4-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 5 of 6  office affine efficient fi fl ffi  office affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-5-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 5,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 5 of 6  office affine efficient fi fl ffi  office affine efficient fi fl ffi",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-5-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "embedded_fonts page 6 of 6  € £ ¥ © ® — – … «texte»  € £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-6-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "embedded_fonts",
+      "page": 6,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "embedded_fonts page 6 of 6  € £ ¥ © ® — – … «texte»  € £ ¥ © ® — – … «texte»",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-embedded_fonts-6-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 1 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-1-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 1,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 1 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-1-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 2 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-2-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 2,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 2 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-2-2.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 1,
+      "dimensions": {
+        "width": 612,
+        "height": 792
+      },
+      "text": "acroform page 3 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-3-1.png"
+    },
+    {
+      "browser": "edge",
+      "browserVersion": "156.0.4314.58",
+      "engine": "pdfjs",
+      "fixture": "acroform",
+      "page": 3,
+      "scale": 2,
+      "dimensions": {
+        "width": 1224,
+        "height": 1584
+      },
+      "text": "acroform page 3 of 3  Text, checked box and selected option (read-only preview test) Checked synthetic option",
+      "missing": [],
+      "image": "screenshots/edge-pdfjs-acroform-3-2.png"
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "limitations": [
+    "Synthetic left-to-right Latin/Greek/Cyrillic only; no complex shaping, CJK, RTL or arbitrary fonts.",
+    "Read-only appearance and extraction checks, not form editing or saving.",
+    "One render per page/scale/browser/engine; no latency ranking or universal fidelity claim.",
+    "Isolated same production worker and adapter; production UI/offline regressions run separately."
+  ]
+}

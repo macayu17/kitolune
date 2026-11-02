@@ -24,7 +24,7 @@ const plugins = [
   createPluginRegistration(DocumentManagerPluginPackage, { maxDocuments: 1 }),
   createPluginRegistration(ViewportPluginPackage, { viewportGap: 16 }),
   createPluginRegistration(ScrollPluginPackage),
-  createPluginRegistration(RenderPluginPackage),
+  createPluginRegistration(RenderPluginPackage, { withForms: true }),
   createPluginRegistration(ZoomPluginPackage, { defaultZoomLevel: ZoomMode.FitWidth }),
   createPluginRegistration(SearchPluginPackage),
 ];

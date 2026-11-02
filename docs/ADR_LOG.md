@@ -180,3 +180,17 @@ executing native work/encoding may finish internally. This fixes ignored task
 cancellation, not proven CPU interruption or the historical intermittent blank
 page. Keep G1 provisional, Studio a non-indexed spike, and M1 gated. See
 M0_STUDIO_CANCELLATION.md for before/after evidence, sizes and open gates.
+
+### ADR 025 — Render populated form appearances in the read-only viewer
+
+The embedded-font/form corpus independently compared with Poppler exposed
+missing form values and checkmarks in PDFium. The SDK render plugin and native
+render options both default withForms to false. Enable the supported option in
+Studio's RenderPluginPackage configuration and match it in the isolated harness.
+Do not flatten, edit or save the source document to make its preview look right.
+Keep one renderer; PDF.js remains test-only. The actual Studio regression failed
+with an empty populated-field interior before this change and passed afterward.
+All 240 targeted visual regions pass unchanged thresholds, with erased-region
+controls rejected. This does not verify form editing, selection, annotations,
+complex shaping or all document types. Keep G1 provisional and Studio a spike.
+See M0_FONT_FORM_FIDELITY.md for exact evidence and limitations.

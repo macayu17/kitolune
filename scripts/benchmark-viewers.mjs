@@ -14,7 +14,15 @@ import { serveBenchmark } from './benchmark-server.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const here = path.join(root, '.bench/viewers');
 const site = path.join(here, 'site');
-const results = path.join(root, 'benchmarks/results/2026-11-01');
+const results = path.resolve(
+  process.argv[2] ??
+    path.join(
+      root,
+      'benchmarks/results',
+      new Date().toISOString().replace(/[:.]/g, '-'),
+      'viewers',
+    ),
+);
 await mkdir(path.join(results, 'screenshots'), { recursive: true });
 const webRequire = createRequire(path.join(root, 'apps/web/package.json'));
 const require = createRequire(import.meta.url);
@@ -93,6 +101,7 @@ const report = {
         'benchmarks/harness/viewers.js',
         'apps/web/src/lib/studio-engine.ts',
         'apps/web/src/workers/studio.worker.ts',
+        'apps/web/src/workers/studio-engine-runner.ts',
       ].map(async (file) => [
         file,
         createHash('sha256')

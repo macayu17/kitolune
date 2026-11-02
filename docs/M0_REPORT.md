@@ -1,5 +1,9 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [font/form fidelity follow-up](M0_FONT_FORM_FIDELITY.md) reproduces and fixes
+missing populated form appearances. All 240 independent visual regions and 90
+browser cases pass (9 capability skips); broader G1 coverage remains open.
+
 The [Studio cancellation follow-up](M0_STUDIO_CANCELLATION.md) fixes a reproduced
 ignored abort request and records current browser/output/offline regressions.
 It does not establish the historical blank-page failure's cause or close M0.
