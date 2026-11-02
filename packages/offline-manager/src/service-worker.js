@@ -42,6 +42,7 @@ async function sha256(bytes) {
 }
 
 async function install() {
+  const existing = new Set(await caches.keys());
   const queue = [
     ...MANIFEST.coreAssets.map((asset) => ({ asset, name: CORE_CACHE })),
     ...MERGE.assets.map((asset) => ({ asset, name: packName(MERGE) })),
@@ -65,8 +66,10 @@ async function install() {
   };
   const results = await Promise.allSettled(Array.from({ length: 4 }, work));
   if (results.some((result) => result.status === 'rejected')) {
-    await caches.delete(CORE_CACHE);
-    await caches.delete(packName(MERGE));
+    // An active worker may still own unchanged packs or the same shell version.
+    for (const name of [CORE_CACHE, packName(MERGE)]) {
+      if (!existing.has(name)) await caches.delete(name);
+    }
     throw new Error('Offline installation failed. Reconnect and retry.');
   }
 }

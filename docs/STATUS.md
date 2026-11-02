@@ -1,5 +1,11 @@
 # M0 status — 2026-11-02
 
+Offline rollback follow-up: [M0_OFFLINE_UPDATE.md](M0_OFFLINE_UPDATE.md).
+Failed installs preserve caches already used by the active worker. Two tests
+failed before and pass after; real Chrome/Edge failed-update/offline probes
+pass. 81 unit tests, 12 affected browser checks and build/types/lint/export/
+routing pass. Successful update prompt and stale-tab transitions remain open.
+
 Grok preview continuation: [M0_MERGE_PREVIEW_HANDOFF.md](M0_MERGE_PREVIEW_HANDOFF.md).
 Preserved the existing UI and fixed stale images, inaccessible file rows, zoom,
 failed startup and worker/URL cleanup. 79 unit tests and 100 browser tests pass

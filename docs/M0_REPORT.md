@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [offline rollback follow-up](M0_OFFLINE_UPDATE.md) fixes failed updates
+deleting caches still needed by the active app. 81 unit tests, 12 affected
+browser cases and two real-browser lifecycle probes pass. Successful update
+and stale-tab requirements remain open.
+
 The [merge-preview handoff](M0_MERGE_PREVIEW_HANDOFF.md) preserves Grok's work
 and fixes reproduced stale-image, startup, interaction and cleanup failures.
 Current verification: 79 unit tests, 100 browser passes / 11 capability skips,

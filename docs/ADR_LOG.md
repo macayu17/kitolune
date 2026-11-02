@@ -257,3 +257,14 @@ not virtualization or proof of mobile memory safety. Registry claims describe
 that cap and optional offline pack. Three 250-page cycles release tracked URLs
 and workers; retained RSS remains an explicit limitation. See
 M0_MERGE_PREVIEW_HANDOFF.md for regression and full-suite evidence.
+
+### ADR 030 — Failed offline installs own only newly created caches
+
+Content-addressed engine packs and unchanged shell versions can be shared by
+active and installing workers. Snapshot cache names before install; after all
+installer tasks settle, failure cleanup deletes only newly created caches.
+Preserve existing caches and integrity validation. Two source-executing tests
+reproduce the previous deletion; Chrome/Edge native lifecycle probes verify
+the old shell/pack remain usable offline after a failed update. This does not
+authorize automatic activation/reload or solve multi-tab version transitions.
+See M0_OFFLINE_UPDATE.md; retain G3's remaining update/support requirements.

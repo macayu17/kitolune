@@ -27,6 +27,12 @@ No push/deployment is included.
 
 ## Current bounded slice
 
+Failed-update cache ownership is fixed (M0_OFFLINE_UPDATE.md): preexisting shell
+and shared merge packs survive failed installs. 81 unit tests and 12 affected
+offline/privacy browser cases pass, plus two native-browser lifecycle probes.
+Next: successful waiting-worker/multi-tab transition and safe reload UI; do not
+claim all G3 requirements complete from the failed-install proof.
+
 Grok's stopped-agent merge preview is preserved and hardened; see
 M0_MERGE_PREVIEW_HANDOFF.md. Current suite: 79 unit tests and 100 browser passes /
 11 capability skips, zero failures. Three 250-page cycles release all tracked
