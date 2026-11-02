@@ -319,15 +319,6 @@ and boxes stay in place. One result PDF is downloaded only when the user asks.
 Encrypted files stay refused. This does not close M0 gates or publish a security
 tool. See M1_ROTATE_PDF.md.
 
-### ADR 035 — Add the next local page tools on the same worker
-
-Extract, delete, reorder, reverse, duplicate, images-to-PDF, text watermark, and
-page numbers share the merge worker and offline pack. Copy-based tools use
-pdf-lib `copyPages` and keep text. Watermark and page numbers draw onto the
-loaded document. Images accept PNG and JPEG only, keep aspect ratio, and cap the
-long edge at 11 inches. Each tool has its own noindex route. Encrypt, unlock,
-and redaction stay unpublished. This does not close M0 gates. See M1_PAGE_TOOLS.md.
-
 ### ADR 035 — Keep page edits on the shared PDF worker
 
 Extract, delete, reorder, reverse, duplicate, images-to-PDF, text watermark, and
