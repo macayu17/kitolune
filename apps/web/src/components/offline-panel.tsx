@@ -166,14 +166,14 @@ export function OfflinePanel() {
         . The quota is not a promise that the browser will keep the cache.
       </p>
       <article className="rounded-control border border-line bg-surface p-4">
-        <h2 className="text-lg font-semibold">Application shell and merge</h2>
+        <h2 className="text-lg font-semibold">Application shell and PDF page tools</h2>
         <p className="mt-1 text-sm text-muted">
-          Installed automatically on the first online visit. Includes the merge page, its worker,
-          and the font.
+          Installed automatically on the first online visit. Includes the local PDF page tools,
+          their shared worker, and the font.
         </p>
         <p className="mt-2 text-sm">
           {coreReady && mergeReady
-            ? 'Shell and merge pack verified on this device.'
+            ? 'Shell and PDF page tools verified on this device.'
             : 'Some assets are missing or changed. Reconnect to repair offline installation.'}
         </p>
         <Button
@@ -181,7 +181,7 @@ export function OfflinePanel() {
           disabled={!online || installing || (coreReady && mergeReady)}
           onClick={() => void repair()}
         >
-          Repair shell and merge pack
+          Repair shell and PDF page tools
         </Button>
       </article>
       <article className="rounded-control border border-line bg-surface p-4">

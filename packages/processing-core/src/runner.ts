@@ -1,6 +1,14 @@
 import { JobError, isJobError } from './errors';
 import { createOutputUrl, type OutputHandle } from './output-url';
-import { parseWorkerOutbound, type InspectOutcome, type JobPhase } from './protocol';
+import {
+  parseWorkerOutbound,
+  type InspectOutcome,
+  type JobPhase,
+  type PdfSaveKind,
+  type PdfSaveOptions,
+  type RotateOptions,
+  type SplitOptions,
+} from './protocol';
 
 export interface WorkerMessageEvent {
   data: unknown;
@@ -34,10 +42,33 @@ export interface MergeRunResult extends OutputHandle {
 export interface MergeRunner {
   inspect(files: readonly File[], signal: AbortSignal): Promise<InspectOutcome[]>;
   merge(files: readonly File[], handlers: MergeRunHandlers): Promise<MergeRunResult>;
+  split(file: File, options: SplitOptions, handlers: MergeRunHandlers): Promise<SplitRunResult>;
+  rotate(file: File, options: RotateOptions, handlers: MergeRunHandlers): Promise<MergeRunResult>;
+  save(
+    kind: PdfSaveKind,
+    files: readonly File[],
+    options: PdfSaveOptions | undefined,
+    handlers: MergeRunHandlers,
+  ): Promise<MergeRunResult>;
   dispose(): void;
 }
 
+export interface SplitRunResult extends MergeRunResult {
+  outputCount: number;
+  mime: 'application/pdf' | 'application/zip';
+}
+
 const SUGGESTED_NAME = 'kitolune-merged.pdf';
+const SAVE_NAME: Record<PdfSaveKind, string> = {
+  extract: 'kitolune-extracted.pdf',
+  delete: 'kitolune-trimmed.pdf',
+  reorder: 'kitolune-reordered.pdf',
+  reverse: 'kitolune-reversed.pdf',
+  duplicate: 'kitolune-duplicated.pdf',
+  watermark: 'kitolune-watermarked.pdf',
+  number: 'kitolune-numbered.pdf',
+  images: 'kitolune-images.pdf',
+};
 const JOB_TIMEOUT_MS = 120_000;
 
 export function createMergeRunner(
@@ -53,7 +84,7 @@ export function createMergeRunner(
   };
 
   const runJob = async <T>(
-    type: 'inspect' | 'merge',
+    type: 'inspect' | 'merge' | 'split' | 'rotate' | PdfSaveKind,
     files: readonly File[],
     signal: AbortSignal,
     onMessage: (
@@ -61,6 +92,7 @@ export function createMergeRunner(
       finish: (value: T) => void,
       fail: (error: JobError) => void,
     ) => void,
+    options?: SplitOptions | RotateOptions | PdfSaveOptions,
   ): Promise<T> => {
     if (disposed) throw new JobError('cancelled', 'This PDF session is closed.');
     if (signal.aborted) throw new JobError('cancelled', 'The action was cancelled.');
@@ -140,7 +172,11 @@ export function createMergeRunner(
           if (settled) return;
           buffers.push(await file.arrayBuffer());
         }
-        if (!settled) current.postMessage({ type, jobId, files: buffers }, buffers);
+        if (!settled)
+          current.postMessage(
+            { type, jobId, files: buffers, ...(options ? { options } : {}) },
+            buffers,
+          );
       })().catch((error: unknown) => {
         fail(
           isJobError(error)
@@ -201,6 +237,110 @@ export function createMergeRunner(
           ),
         );
       });
+    },
+    split(file, options, handlers) {
+      handlers.onProgress({ phase: 'queued' });
+      return runJob(
+        'split',
+        [file],
+        handlers.signal,
+        (message, finish, fail) => {
+          if (message.type === 'progress') {
+            handlers.onProgress(message);
+            return;
+          }
+          if (message.type !== 'split-result') {
+            fail(
+              new JobError('engine-error', 'The PDF worker returned an unreadable split result.'),
+            );
+            return;
+          }
+          const blob = new Blob([message.buffer], { type: message.mime });
+          const output = createOutputUrl(blob);
+          finish({
+            ...output,
+            blob,
+            pageCount: message.pageCount,
+            outputCount: message.outputCount,
+            mime: message.mime,
+            byteLength: message.buffer.byteLength,
+            suggestedName:
+              message.mime === 'application/zip' ? 'kitolune-split.zip' : 'kitolune-split.pdf',
+          });
+        },
+        options,
+      );
+    },
+    save(kind, files, options, handlers) {
+      handlers.onProgress({ phase: 'queued' });
+      return runJob(
+        kind,
+        files,
+        handlers.signal,
+        (message, finish, fail) => {
+          if (message.type === 'progress') {
+            handlers.onProgress(message);
+            return;
+          }
+          if (message.type !== 'result') {
+            fail(new JobError('engine-error', 'The PDF worker returned an unreadable result.'));
+            return;
+          }
+          const blob = new Blob([message.buffer], { type: 'application/pdf' });
+          const output = createOutputUrl(blob);
+          handlers.onProgress({
+            phase: 'done',
+            completed: message.pageCount,
+            total: message.pageCount,
+          });
+          finish({
+            ...output,
+            blob,
+            pageCount: message.pageCount,
+            byteLength: message.buffer.byteLength,
+            suggestedName: SAVE_NAME[kind],
+          });
+        },
+        options,
+      );
+    },
+    rotate(file, options, handlers) {
+      handlers.onProgress({ phase: 'queued' });
+      return runJob(
+        'rotate',
+        [file],
+        handlers.signal,
+        (message, finish, fail) => {
+          if (message.type === 'progress') {
+            handlers.onProgress(message);
+            return;
+          }
+          if (message.type !== 'result') {
+            fail(
+              new JobError(
+                'engine-error',
+                'The PDF worker returned an unreadable rotation result.',
+              ),
+            );
+            return;
+          }
+          const blob = new Blob([message.buffer], { type: 'application/pdf' });
+          const output = createOutputUrl(blob);
+          handlers.onProgress({
+            phase: 'done',
+            completed: message.pageCount,
+            total: message.pageCount,
+          });
+          finish({
+            ...output,
+            blob,
+            pageCount: message.pageCount,
+            byteLength: message.buffer.byteLength,
+            suggestedName: 'kitolune-rotated.pdf',
+          });
+        },
+        options,
+      );
     },
     dispose() {
       disposed = true;

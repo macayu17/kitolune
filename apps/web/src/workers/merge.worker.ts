@@ -1,6 +1,20 @@
 import './network-lockdown';
-import { JobError, isJobError, type JobErrorCode } from '@kitolune/processing-core';
-import { inspectPdf, mergePdfDocuments } from '@kitolune/pdf-engine';
+import {
+  JobError,
+  isJobError,
+  type JobErrorCode,
+  type PdfSaveKind,
+  type PdfSaveOptions,
+  type RotateOptions,
+  type SplitOptions,
+} from '@kitolune/processing-core';
+import {
+  inspectPdf,
+  mergePdfDocuments,
+  rotatePdfDocument,
+  savePdf,
+  splitPdfDocument,
+} from '@kitolune/pdf-engine';
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 
 interface WorkerScope {
@@ -12,6 +26,22 @@ interface WorkerRequest {
   type?: string;
   jobId?: string;
   files?: ArrayBuffer[];
+  options?: SplitOptions | RotateOptions | PdfSaveOptions;
+}
+
+const SAVE_KINDS: readonly PdfSaveKind[] = [
+  'extract',
+  'delete',
+  'reorder',
+  'reverse',
+  'duplicate',
+  'watermark',
+  'number',
+  'images',
+];
+
+function isSaveKind(type: string): type is PdfSaveKind {
+  return (SAVE_KINDS as readonly string[]).includes(type);
 }
 
 const scope = globalThis as unknown as WorkerScope;
@@ -40,7 +70,7 @@ scope.onmessage = (event: MessageEvent<WorkerRequest>) => {
   }
   const controller = new AbortController();
   active = { jobId: data.jobId, controller };
-  void run(data.jobId, data.type, data.files ?? [], controller.signal).finally(() => {
+  void run(data.jobId, data.type, data.files ?? [], controller.signal, data.options).finally(() => {
     active = null;
   });
 };
@@ -50,10 +80,11 @@ async function run(
   type: string,
   files: readonly ArrayBuffer[],
   signal: AbortSignal,
+  options?: SplitOptions | RotateOptions | PdfSaveOptions,
 ): Promise<void> {
   try {
     if (
-      !['inspect', 'merge'].includes(type) ||
+      !['inspect', 'merge', 'split', 'rotate', ...SAVE_KINDS].includes(type) ||
       !Array.isArray(files) ||
       files.length < 1 ||
       files.length > MERGE_LIMITS.maxFiles ||
@@ -89,13 +120,56 @@ async function run(
       return;
     }
 
-    if (type === 'merge') {
-      const result = await mergePdfDocuments(inputs, {
+    if (isSaveKind(type)) {
+      if (type === 'images' ? inputs.length < 1 : inputs.length !== 1)
+        throw new JobError(
+          'invalid-input',
+          type === 'images' ? 'Choose one or more images.' : 'Choose one PDF.',
+        );
+      const handlers = {
         signal,
-        onProgress(progress) {
+        onProgress(progress: { phase: string; completed: number; total: number }) {
           scope.postMessage({ type: 'progress', jobId, ...progress });
         },
-      });
+      };
+      const saved = await savePdf(type, inputs, options, handlers);
+      const savedBytes = saved.bytes;
+      const savedBuffer =
+        savedBytes.buffer instanceof ArrayBuffer &&
+        savedBytes.byteOffset === 0 &&
+        savedBytes.byteLength === savedBytes.buffer.byteLength
+          ? savedBytes.buffer
+          : new Uint8Array(savedBytes).buffer;
+      scope.postMessage(
+        { type: 'result', jobId, buffer: savedBuffer, pageCount: saved.pageCount },
+        [savedBuffer],
+      );
+      return;
+    }
+
+    if (type === 'split' && (inputs.length !== 1 || !options || !('mode' in options)))
+      throw new JobError('invalid-input', 'Choose one PDF and a split mode.');
+    if (
+      type === 'rotate' &&
+      (inputs.length !== 1 || !options || !('degrees' in options) || !('pages' in options))
+    )
+      throw new JobError('invalid-input', 'Choose one PDF and a clockwise turn.');
+    if (type === 'merge' || type === 'split' || type === 'rotate') {
+      const handlers = {
+        signal,
+        onProgress(progress: { phase: string; completed: number; total: number }) {
+          scope.postMessage({ type: 'progress', jobId, ...progress });
+        },
+      };
+      const splitResult =
+        type === 'split' && options && 'mode' in options
+          ? await splitPdfDocument(inputs[0]!, options, handlers)
+          : null;
+      const rotateResult =
+        type === 'rotate' && options && 'degrees' in options
+          ? await rotatePdfDocument(inputs[0]!, options, handlers)
+          : null;
+      const result = splitResult ?? rotateResult ?? (await mergePdfDocuments(inputs, handlers));
       const bytes = result.bytes;
       const buffer =
         bytes.buffer instanceof ArrayBuffer &&
@@ -103,7 +177,19 @@ async function run(
         bytes.byteLength === bytes.buffer.byteLength
           ? bytes.buffer
           : new Uint8Array(bytes).buffer;
-      scope.postMessage({ type: 'result', jobId, buffer, pageCount: result.pageCount }, [buffer]);
+      scope.postMessage(
+        splitResult
+          ? {
+              type: 'split-result',
+              jobId,
+              buffer,
+              pageCount: result.pageCount,
+              outputCount: splitResult.outputCount,
+              mime: splitResult.mime,
+            }
+          : { type: 'result', jobId, buffer, pageCount: result.pageCount },
+        [buffer],
+      );
     }
   } catch (error) {
     const problem = failure(error);

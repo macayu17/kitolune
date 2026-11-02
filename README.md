@@ -1,6 +1,6 @@
 # Kitolune — Codex Handoff
 
-**Status:** M0 foundation and spikes implemented locally; release gates remain open. Read [the M0 report](docs/M0_REPORT.md) before continuing. **Research freeze:** 2026-11-01. **Product name:** **Kitolune** (selected by project owner, 2026-11-01; domain and trademark clearance pending).
+**Status:** M0 foundation/spikes plus local M1 split, rotate, and page tools; release gates remain open. Read [the current status](docs/STATUS.md) and [page tools](docs/M1_PAGE_TOOLS.md) before continuing. **Research freeze:** 2026-11-01. **Product name:** **Kitolune** (selected by project owner, 2026-11-01; domain and trademark clearance pending).
 
 ## Run the M0 foundation
 

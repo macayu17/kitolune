@@ -31,7 +31,7 @@ export async function createMergeWorker(signal: AbortSignal): Promise<WorkerLike
       signal.aborted ? 'cancelled' : 'pack-missing',
       signal.aborted
         ? 'The action was cancelled.'
-        : 'The merge pack is missing or failed verification. Reconnect and reinstall it from Offline.',
+        : 'The PDF page tools pack is missing or failed verification. Reconnect and reinstall it from Offline.',
     );
   }
 }

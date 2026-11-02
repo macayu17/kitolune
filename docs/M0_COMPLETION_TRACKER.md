@@ -1,8 +1,9 @@
 # Remaining-work tracker — 2026-11-02
 
-Owner goal: “complete the rest.” Keep the full remaining M0 work in scope and
-advance to the previously discussed essential PDF tools only when the milestone
-gate permits it. Do not count missing physical-browser evidence or unresolved
+Owner goal: “complete the rest.” Keep remaining M0 release work in scope while
+advancing local essential PDF tools after the owner's repeated steering to
+deliver the rest of the tools. M1 Split PDF is implemented; see M1_SPLIT_PDF.md.
+This does not waive release or security gates. Do not count missing physical-browser evidence or unresolved
 provenance as passing. Preserve existing owner UI work without a new redesign.
 No push/deployment is included.
 

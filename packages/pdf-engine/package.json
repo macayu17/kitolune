@@ -7,13 +7,17 @@
   "exports": {
     ".": "./src/index.ts",
     "./signature": "./src/signature.ts",
-    "./limits": "./src/limits.ts"
+    "./limits": "./src/limits.ts",
+    "./split-plan": "./src/split-plan.ts",
+    "./rotate-plan": "./src/rotate-plan.ts",
+    "./page-plan": "./src/page-plan.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
     "@kitolune/processing-core": "workspace:*",
+    "fflate": "0.8.3",
     "pdf-lib": "1.17.1"
   },
   "devDependencies": {

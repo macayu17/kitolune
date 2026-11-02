@@ -9,6 +9,19 @@ export {
   parseWorkerOutbound,
 } from './protocol';
 export type {
+  DeleteOptions,
+  DuplicateOptions,
+  ExtractOptions,
+  ImagesPdfOptions,
+  PageNumberOptions,
+  PdfSaveKind,
+  PdfSaveOptions,
+  ReorderOptions,
+  ReverseOptions,
+  RotateOptions,
+  SplitOptions,
+  WatermarkOptions,
+  WorkerSplitSuccess,
   InspectFailure,
   InspectItem,
   InspectOutcome,
@@ -30,6 +43,7 @@ export type { ObjectUrlApi, OutputHandle } from './output-url';
 export { createMergeRunner } from './runner';
 export type {
   MergeRunHandlers,
+  SplitRunResult,
   MergeRunResult,
   MergeRunner,
   WorkerLike,

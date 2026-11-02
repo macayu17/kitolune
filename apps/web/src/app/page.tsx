@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { HomeDrop } from '@/components/home-drop';
-import { ArrowRight, ArrowUpRight, Files, BookOpen, ShieldCheck, Search } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Search, ShieldCheck } from 'lucide-react';
+import { toolPresentation } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = {
   title: 'Local PDF tools',
   description:
-    'Merge PDFs and read documents on this device. Work locally, without an account or document uploads.',
+    'Merge, split, rearrange, and read PDFs on this device. Work locally, without an account or document uploads.',
   robots: { index: false, follow: false },
 };
 
@@ -22,7 +23,8 @@ export default function HomePage() {
           </h1>
           <div className="home-intro">
             <p className="home-description">
-              Merge your PDFs. Read a document. Get things done without handing your files over.
+              Merge, split, turn, and rearrange pages. Read a document. Get things done without
+              handing your files over.
             </p>
             <p className="hero-local">
               <ShieldCheck size={17} aria-hidden="true" /> On your device. On your terms.
@@ -37,64 +39,64 @@ export default function HomePage() {
           <span>Pick a tool and get started.</span>
         </div>
         <ul className="tool-list">
-          {tools.map((tool) => (
-            <li key={tool.id}>
-              <a
-                className={`tool-tile ${tool.id === 'merge-pdf' ? 'merge-tile' : 'viewer-tile'}`}
-                href={tool.route}
-              >
-                <span className="tool-tile-top">
-                  <span className="tool-symbol" aria-hidden="true">
-                    {tool.id === 'merge-pdf' ? (
-                      <Files size={22} strokeWidth={1.7} />
-                    ) : (
-                      <BookOpen size={22} strokeWidth={1.7} />
-                    )}
-                  </span>
-                  {tool.status === 'spike' ? (
-                    <span className="status-badge">Experimental</span>
-                  ) : null}
-                  <ArrowUpRight size={21} aria-hidden="true" />
-                </span>
-                {tool.id === 'merge-pdf' ? (
-                  <span className="paper-art" aria-hidden="true">
-                    <span className="paper-sheet sheet-back" />
-                    <span className="paper-sheet sheet-front" />
-                    <span className="paper-sheet sheet-result" />
-                    <span className="paper-plus">+</span>
-                  </span>
-                ) : (
-                  <span className="viewer-art" aria-hidden="true">
-                    <span className="viewer-page">
-                      <span />
+          {tools.map((tool) => {
+            const presentation = toolPresentation[tool.id] ?? toolPresentation['pdf-studio']!;
+            const Icon = presentation.icon;
+            return (
+              <li key={tool.id}>
+                <a
+                  className={`tool-tile ${tool.id === 'merge-pdf' ? 'merge-tile' : 'viewer-tile'}`}
+                  href={tool.route}
+                >
+                  <span className="tool-tile-top">
+                    <span className="tool-symbol" aria-hidden="true">
+                      <Icon size={22} strokeWidth={1.7} />
                     </span>
-                    <span className="viewer-lens">
-                      <Search size={29} strokeWidth={1.4} />
+                    {tool.status === 'spike' ? (
+                      <span className="status-badge">Experimental</span>
+                    ) : null}
+                    <ArrowUpRight size={21} aria-hidden="true" />
+                  </span>
+                  {tool.id === 'merge-pdf' ? (
+                    <span className="paper-art" aria-hidden="true">
+                      <span className="paper-sheet sheet-back" />
+                      <span className="paper-sheet sheet-front" />
+                      <span className="paper-sheet sheet-result" />
+                      <span className="paper-plus">+</span>
+                    </span>
+                  ) : (
+                    <span className="viewer-art" aria-hidden="true">
+                      <span className="viewer-page">
+                        <span />
+                      </span>
+                      <span className="viewer-lens">
+                        {tool.id === 'pdf-studio' ? (
+                          <Search size={29} strokeWidth={1.4} />
+                        ) : (
+                          <Icon size={29} strokeWidth={1.4} />
+                        )}
+                      </span>
+                    </span>
+                  )}
+                  <span className="tool-tile-copy">
+                    <span className="tool-link-title">{tool.title}</span>
+                    <span className="tool-link-description">{presentation.description}</span>
+                    <span className="tool-tile-action">
+                      {presentation.action}
+                      <ArrowRight size={17} aria-hidden="true" />
                     </span>
                   </span>
-                )}
-                <span className="tool-tile-copy">
-                  <span className="tool-link-title">{tool.title}</span>
-                  <span className="tool-link-description">
-                    {tool.id === 'merge-pdf'
-                      ? 'Bring separate files together. Keep every page in the order you choose.'
-                      : 'Open, zoom and search a PDF. A read-only viewer, right here.'}
-                  </span>
-                  <span className="tool-tile-action">
-                    {tool.id === 'merge-pdf' ? 'Combine your files' : 'Open the viewer'}
-                    <ArrowRight size={17} aria-hidden="true" />
-                  </span>
-                </span>
-              </a>
-            </li>
-          ))}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
       <section className="privacy-strip" aria-labelledby="privacy-title">
         <ShieldCheck size={24} strokeWidth={1.6} aria-hidden="true" />
         <div>
           <h2 id="privacy-title">Your files stay with you.</h2>
-          <p>No document uploads. No account needed. Save your result when you’re ready.</p>
+          <p>No document uploads. No account needed. Save your result when you are ready.</p>
         </div>
         <a href="/privacy/">
           How it works <ArrowRight size={15} aria-hidden="true" />

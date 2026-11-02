@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-02T10:50:49.127Z",
+  "cases": [
+    {
+      "fixture": "embedded_fonts",
+      "selectedPage": 2,
+      "sourceSha256": "dd1c7b964d86b5dc5097253c3ba89adf1020b205ab5ee36cebf52aab2456f6af",
+      "outputSha256": "50e92a54f974d24222d9ad0e46f9f179cb82a5856d9bd0ad67522d6a7df0f24e",
+      "identicalPixels": true,
+      "error": null
+    },
+    {
+      "fixture": "acroform",
+      "selectedPage": 2,
+      "sourceSha256": "892fefeb505abb69770e485a5a039ee3d46b42ef807df887113423197e61670a",
+      "outputSha256": "a1e7860186a6a2661f9652565a9e90e88049892a383df40d9a3be83eeef7aedf",
+      "identicalPixels": true,
+      "error": null
+    },
+    {
+      "fixture": "rotated_cropboxes",
+      "selectedPage": 2,
+      "sourceSha256": "420d83288241b0f8e97dab90bd6df16d0cd5ef4d7ee9dbcfaea931580a029426",
+      "outputSha256": "e04cb1aec453d7b4555fe5f98537648811cd13b1c929d100c9df02471e8ee2ce",
+      "identicalPixels": true,
+      "error": null
+    },
+    {
+      "fixture": "annotations",
+      "selectedPage": 2,
+      "sourceSha256": "1d9c4179d8936230dd06d0bb4381d5fa776078d460192ff5a12b9613827c2721",
+      "outputSha256": "df6e4e455c1a37013237c8487183c2fc26aa3cbf2b216ab34f6fc889127d4acb",
+      "identicalPixels": true,
+      "error": null
+    },
+    {
+      "fixture": "scan_100_pages",
+      "selectedPage": 2,
+      "sourceSha256": "92e2a86fd58a391730c85a3d7eb33067682af5f2939884caeefde67ed5185eb2",
+      "outputSha256": "f0e94a50a38b9c6b4774886205b157baac44ac7b0279e71cdf670c9e5638af67",
+      "identicalPixels": true,
+      "error": null
+    }
+  ],
+  "limitations": [
+    "Synthetic selected-page appearances only, not interactive form preservation or forensic sanitization.",
+    "Poppler 72 DPI CropBox-aware pixel equality; not a complete corpus or browser rendering matrix."
+  ],
+  "encryptedAes256Refused": true
+}

@@ -83,6 +83,54 @@ export interface WorkerSuccess {
   pageCount: number;
 }
 
+export type SplitOptions =
+  { mode: 'ranges'; ranges: string } | { mode: 'pages' } | { mode: 'every'; every: number };
+
+export type RotateOptions = {
+  degrees: 90 | 180 | 270;
+  pages: 'all' | string;
+};
+
+export type PdfSaveKind =
+  'extract' | 'delete' | 'reorder' | 'reverse' | 'duplicate' | 'watermark' | 'number' | 'images';
+
+export type ExtractOptions = { pages: string };
+export type DeleteOptions = { pages: string };
+export type ReorderOptions = { order: number[] };
+export type DuplicateOptions = { pages: string; copies: number };
+export type ReverseOptions = { pages: 'all' };
+export type WatermarkOptions = {
+  text: string;
+  opacity: number;
+  position: 'center' | 'top' | 'bottom';
+  angle: 0 | 30 | 45;
+  pages: 'all' | string;
+};
+export type PageNumberOptions = {
+  position: 'bottom-center' | 'bottom-right' | 'top-right';
+  format: 'n' | 'n-of-total' | 'page-n';
+  start: number;
+};
+export type ImagesPdfOptions = { margin: 0 | 18 | 36 };
+export type PdfSaveOptions =
+  | ExtractOptions
+  | DeleteOptions
+  | ReorderOptions
+  | DuplicateOptions
+  | ReverseOptions
+  | WatermarkOptions
+  | PageNumberOptions
+  | ImagesPdfOptions;
+
+export interface WorkerSplitSuccess {
+  type: 'split-result';
+  jobId: string;
+  buffer: ArrayBuffer;
+  pageCount: number;
+  outputCount: number;
+  mime: 'application/pdf' | 'application/zip';
+}
+
 export interface WorkerFailure {
   type: 'error';
   jobId: string;
@@ -104,12 +152,14 @@ export interface WorkerInspected {
   items: InspectOutcome[];
 }
 
-export type WorkerOutbound = WorkerSuccess | WorkerFailure | WorkerProgress | WorkerInspected;
+export type WorkerOutbound =
+  WorkerSuccess | WorkerSplitSuccess | WorkerFailure | WorkerProgress | WorkerInspected;
 
 export interface WorkerInbound {
-  type: 'inspect' | 'merge' | 'cancel';
+  type: 'inspect' | 'merge' | 'split' | 'rotate' | PdfSaveKind | 'cancel';
   jobId: string;
   files?: ArrayBuffer[];
+  options?: SplitOptions | RotateOptions | PdfSaveOptions;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -142,13 +192,34 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
     return null;
   }
   if (
-    value.type === 'result' &&
+    (value.type === 'result' || value.type === 'split-result') &&
     value.buffer instanceof ArrayBuffer &&
     value.buffer.byteLength > 0 &&
     typeof value.pageCount === 'number' &&
     Number.isSafeInteger(value.pageCount) &&
     value.pageCount > 0
   ) {
+    if (value.type === 'split-result') {
+      const mime = value.outputCount === 1 ? 'application/pdf' : 'application/zip';
+      if (
+        typeof value.outputCount !== 'number' ||
+        !Number.isSafeInteger(value.outputCount) ||
+        value.outputCount < 1 ||
+        value.outputCount > 100 ||
+        value.pageCount < value.outputCount ||
+        value.pageCount > 1000 ||
+        value.mime !== mime
+      )
+        return null;
+      return {
+        type: 'split-result',
+        jobId: value.jobId,
+        buffer: value.buffer,
+        pageCount: value.pageCount,
+        outputCount: value.outputCount,
+        mime,
+      };
+    }
     return {
       type: 'result',
       jobId: value.jobId,

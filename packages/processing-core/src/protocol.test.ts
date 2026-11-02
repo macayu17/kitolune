@@ -2,6 +2,25 @@ import { describe, expect, it } from 'vitest';
 import { jobMessageSchema, parseWorkerOutbound } from './protocol';
 
 describe('job protocol', () => {
+  it('accepts bounded split output and refuses impossible counts or a mismatched download type', () => {
+    const output = {
+      type: 'split-result',
+      jobId: 'split',
+      buffer: new ArrayBuffer(16),
+      pageCount: 4,
+      outputCount: 2,
+      mime: 'application/zip',
+    };
+    expect(parseWorkerOutbound(output)).toEqual(output);
+    for (const fields of [
+      { outputCount: 0 },
+      { outputCount: 101 },
+      { outputCount: 5 },
+      { mime: 'application/pdf' },
+      { buffer: new ArrayBuffer(0) },
+    ])
+      expect(parseWorkerOutbound({ ...output, ...fields })).toBeNull();
+  });
   it('accepts a progress message and rejects document text stuffed into an error', () => {
     expect(
       jobMessageSchema.safeParse({

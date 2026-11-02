@@ -1,5 +1,14 @@
 # M0 status — 2026-11-02
 
+Local M1 development: [page tools](M1_PAGE_TOOLS.md) now cover extract, delete,
+reorder, reverse, duplicate, images to PDF, text watermark, and page numbers,
+on the same private worker as merge, split, and rotate. 117 unit tests pass.
+Chromium checked the downloads, Poppler text, route accessibility, and that
+extract does not upload the file. Export check passed. No release or gate waiver.
+PDF to images and text extraction are next. Earlier notes remain in
+[M1_ROTATE_PDF.md](M1_ROTATE_PDF.md) and [M1_SPLIT_PDF.md](M1_SPLIT_PDF.md).
+M0 details below remain historical.
+
 Release-notice follow-up: [M0_RELEASE_NOTICES.md](M0_RELEASE_NOTICES.md).
 Ten exact-version notice cases are retained with archive/installed/source proof;
 235 published files match, with 24 pnpm wrappers explicitly excluded. Unresolved

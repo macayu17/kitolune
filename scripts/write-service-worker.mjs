@@ -73,13 +73,42 @@ const pack = (id, urls, capabilities) => {
   };
 };
 const packs = [
-  pack('merge-pdf', [engineAssets.mergeWorker], ['merge']),
+  pack('merge-pdf', [engineAssets.mergeWorker], [
+    'merge',
+    'split',
+    'rotate',
+    'extract',
+    'delete',
+    'reorder',
+    'reverse',
+    'duplicate',
+    'watermark',
+    'number',
+    'images',
+  ]),
   pack('pdf-studio', [engineAssets.wasm, engineAssets.studioWorker], ['render', 'search']),
 ];
 const coreAssets = all
   .filter((item) => !item.url.startsWith('/workers/') && !item.url.startsWith('/pdfium/'))
   .sort((a, b) => a.url.localeCompare(b.url));
-for (const url of ['/', '/pdf/merge/', '/pdf/studio/', '/offline/', '/privacy/', '/404.html']) {
+for (const url of [
+  '/',
+  '/pdf/merge/',
+  '/pdf/split/',
+  '/pdf/rotate/',
+  '/pdf/extract/',
+  '/pdf/delete-pages/',
+  '/pdf/reorder/',
+  '/pdf/reverse-pdf-pages/',
+  '/pdf/duplicate-pdf-pages/',
+  '/pdf/images-to-pdf/',
+  '/pdf/watermark/',
+  '/pdf/page-numbers/',
+  '/pdf/studio/',
+  '/offline/',
+  '/privacy/',
+  '/404.html',
+]) {
   if (!coreAssets.some((item) => item.url === url)) throw new Error(`Missing core route ${url}`);
 }
 const coreVersion = hash(JSON.stringify({ coreAssets, packs })).slice(0, 16);

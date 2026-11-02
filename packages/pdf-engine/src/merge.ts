@@ -46,10 +46,12 @@ function isEncryptedError(error: unknown): boolean {
   return error instanceof Error && /`PDFDocument\.load` is encrypted/.test(error.message);
 }
 
-async function loadPdf(input: Uint8Array): Promise<PDFDocument> {
+export async function loadPdf(input: Uint8Array): Promise<PDFDocument> {
   if (!isPdfBytes(input)) throw new JobError('invalid-input', 'A file is not a PDF.');
   try {
-    return await PDFDocument.load(input, { ignoreEncryption: false });
+    const document = await PDFDocument.load(input, { ignoreEncryption: false });
+    document.getPageCount();
+    return document;
   } catch (error) {
     if (isEncryptedError(error)) {
       throw new JobError('encrypted', 'A PDF is encrypted. Unlock is not available in this build.');

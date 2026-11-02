@@ -38,10 +38,10 @@ test('cache eviction is detected and the merge pack can be repaired', async ({
       if (name.startsWith('kitolune-pack-merge-pdf-')) await caches.delete(name);
   });
   await page.getByRole('button', { name: 'Check again' }).click();
-  const repair = page.getByRole('button', { name: 'Repair shell and merge pack' });
+  const repair = page.getByRole('button', { name: 'Repair shell and PDF page tools' });
   await expect(repair).toBeEnabled();
   await repair.click();
-  await expect(page.getByText('Shell and merge pack verified on this device.')).toBeVisible();
+  await expect(page.getByText('Shell and PDF page tools verified on this device.')).toBeVisible();
 });
 
 test('corrupt Studio pack is refused offline and quota failure removes partial installation', async ({

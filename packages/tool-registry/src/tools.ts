@@ -1,3 +1,4 @@
+import { pageTools } from './page-tools';
 import { toolDefinitionSchema, type ToolDefinition } from './schema';
 
 const mergePdf: ToolDefinition = {
@@ -36,6 +37,41 @@ const mergePdf: ToolDefinition = {
   },
 };
 
+const rotatePdf: ToolDefinition = {
+  id: 'rotate-pdf',
+  route: '/pdf/rotate/',
+  category: 'pdf',
+  title: 'Rotate PDF',
+  priority: 'P0',
+  status: 'implemented',
+  inputMime: ['application/pdf'],
+  outputMime: ['application/pdf'],
+  engineId: 'pdf-lib',
+  requiredPack: 'merge-pdf',
+  requiresNetwork: false,
+  offlineAfterInstall: true,
+  fidelity: 'structure-preserving',
+  indexable: false,
+  safetyNotes: [
+    'Pages are turned locally without uploading or overwriting the original.',
+    'Encrypted PDFs are refused.',
+  ],
+  limitations: [
+    'One PDF, up to 32 MiB and 1,000 pages. The rotated PDF can be up to 64 MiB.',
+    'Turns are clockwise by 90, 180, or 270 degrees and add to any rotation already in the file.',
+    'Choose every page, or comma-separated pages and ranges such as 1-3, 5. Each page can be listed once.',
+    'Page content stays in the file, so text remains selectable. This is not a re-rendered image.',
+    'Document-level bookmarks, attachments, form behavior and signature validity are not rebuilt as a new workspace.',
+    'Desktop limits are provisional; physical mobile and Safari verification remains open.',
+  ],
+  seo: {
+    title: 'Rotate PDF Pages Privately | Kitolune',
+    description:
+      'Turn PDF pages 90, 180, or 270 degrees on this device. Keep the original text and download the result when you are ready.',
+    canonicalPath: '/pdf/rotate/',
+  },
+};
+
 const pdfStudio: ToolDefinition = {
   id: 'pdf-studio',
   route: '/pdf/studio/',
@@ -69,6 +105,40 @@ const pdfStudio: ToolDefinition = {
   },
 };
 
+const splitPdf: ToolDefinition = {
+  id: 'split-pdf',
+  route: '/pdf/split/',
+  category: 'pdf',
+  title: 'Split PDF',
+  priority: 'P0',
+  status: 'implemented',
+  inputMime: ['application/pdf'],
+  outputMime: ['application/pdf', 'application/zip'],
+  engineId: 'pdf-lib',
+  requiredPack: 'merge-pdf',
+  requiresNetwork: false,
+  offlineAfterInstall: true,
+  fidelity: 'structure-preserving',
+  indexable: false,
+  safetyNotes: [
+    'Pages are copied locally without uploading or overwriting the original.',
+    'Encrypted PDFs are refused.',
+  ],
+  limitations: [
+    'One PDF, up to 32 MiB and 1,000 pages. Up to 100 output PDFs and 64 MiB of output PDF data.',
+    'Ranges are one-based and non-overlapping. Each comma-separated group becomes one PDF; multiple PDFs download as ZIP.',
+    'Splitting does not securely erase hidden content or sanitize copied PDF resources.',
+    'Page content, rotation and boxes are copied without rasterization. Document-level bookmarks, attachments, form behavior and signature validity are not preserved as a complete workspace.',
+    'Desktop limits are provisional; physical mobile and Safari verification remains open.',
+  ],
+  seo: {
+    title: 'Split PDF Privately | Kitolune',
+    description:
+      'Separate PDF pages or ranges into new PDFs on this device. Download one PDF or a ZIP of multiple parts.',
+    canonicalPath: '/pdf/split/',
+  },
+};
+
 const encryptPdf: ToolDefinition = {
   id: 'encrypt-pdf',
   route: '/pdf/encrypt-pdf/',
@@ -95,8 +165,8 @@ const encryptPdf: ToolDefinition = {
   },
 };
 
-export const tools = [mergePdf, pdfStudio, encryptPdf].map((tool) =>
-  toolDefinitionSchema.parse(tool),
+export const tools = [mergePdf, splitPdf, rotatePdf, ...pageTools, pdfStudio, encryptPdf].map(
+  (tool) => toolDefinitionSchema.parse(tool),
 );
 
 export function getTool(id: string): ToolDefinition | undefined {

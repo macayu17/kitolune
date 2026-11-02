@@ -294,3 +294,46 @@ Rollup/esbuild terms, selecting MIT only where the package offers that option.
 Extend the scanner to recognize complete Apache terms with a truncation control.
 Do not waive the remaining six notices, six review flags, bundled native review,
 browser/device gaps or security gates. See M0_RELEASE_NOTICES.md for evidence.
+
+### ADR 033 — Advance local core tools with Split PDF while release gaps remain
+
+Respond to owner steering to deliver working tools by implementing local M1
+Split PDF. Preserve the M0 release inventory, noindex state and sensitive-feature
+exclusions. Reuse the page worker/runner and verified merge pack; enumerate its
+split capability rather than introducing another initialization path. Plan ranges
+in a pure module shared by UI/worker, bound outputs, and package multiple PDFs
+with exact fflate 0.8.3 ZIP STORE inside the worker. Verify actual parts with
+independent ZIP/Poppler/PDF.js tools and selected-page pixel comparisons. Keep
+document-level/form/signature/sanitization and physical-browser limits explicit.
+Do not treat a full green suite as proof of all usability: screenshot evidence
+exposed clipped desktop downloads; a new failing regression and scrolling page
+fix address that gap. See M1_SPLIT_PDF.md for evidence, sizes and remaining gates.
+
+### ADR 034 — Turn pages with the existing PDF worker
+
+Rotate PDF reuses the merge/split worker, runner, and offline pack. pdf-lib
+updates the page `/Rotate` entry by 90, 180, or 270 degrees clockwise and adds
+that turn to any rotation already stored. Selected pages use the same one-based
+range rules as split, without copying page streams into a new document, so text
+and boxes stay in place. One result PDF is downloaded only when the user asks.
+Encrypted files stay refused. This does not close M0 gates or publish a security
+tool. See M1_ROTATE_PDF.md.
+
+### ADR 035 — Add the next local page tools on the same worker
+
+Extract, delete, reorder, reverse, duplicate, images-to-PDF, text watermark, and
+page numbers share the merge worker and offline pack. Copy-based tools use
+pdf-lib `copyPages` and keep text. Watermark and page numbers draw onto the
+loaded document. Images accept PNG and JPEG only, keep aspect ratio, and cap the
+long edge at 11 inches. Each tool has its own noindex route. Encrypt, unlock,
+and redaction stay unpublished. This does not close M0 gates. See M1_PAGE_TOOLS.md.
+
+### ADR 035 — Keep page edits on the shared PDF worker
+
+Extract, delete, reorder, reverse, duplicate, images-to-PDF, text watermark, and
+page numbers share the merge worker and offline pack. Page selection stays
+one-based and refuses overlaps. Copying tools use pdf-lib page copies so text
+is not rasterized. Watermark and numbers draw onto the loaded document. Image
+input is PNG or JPEG only, with aspect ratio kept. Downloads stay explicit.
+This does not add image watermark, PDF-to-images, text extraction, or any
+security tool, and it does not close M0 gates. See M1_PAGE_TOOLS.md.

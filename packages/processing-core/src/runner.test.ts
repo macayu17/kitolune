@@ -49,6 +49,44 @@ function pdfFile(): File {
 }
 
 describe('merge runner', () => {
+  it('cancels a split, then accepts a fresh bounded ZIP result with the exact requested options', async () => {
+    const first = new ScriptedWorker(() => undefined);
+    const next = new ScriptedWorker(function (this: ScriptedWorker, message) {
+      this.listener?.({
+        data: {
+          type: 'split-result',
+          jobId: message.jobId,
+          buffer: new Uint8Array([80, 75, 3, 4]).buffer,
+          pageCount: 2,
+          outputCount: 2,
+          mime: 'application/zip',
+        },
+      });
+    });
+    let calls = 0;
+    const runner = createMergeRunner(() => (calls++ === 0 ? first : next));
+    const controller = new AbortController();
+    const pending = runner.split(
+      pdfFile(),
+      { mode: 'pages' },
+      { signal: controller.signal, onProgress() {} },
+    );
+    await first.ready;
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ code: 'cancelled' });
+    expect(first.terminated).toBe(true);
+    const output = await runner.split(
+      pdfFile(),
+      { mode: 'every', every: 1 },
+      { signal: new AbortController().signal, onProgress() {} },
+    );
+    expect(next.inbound[0]).toMatchObject({ type: 'split', options: { mode: 'every', every: 1 } });
+    expect(output.mime).toBe('application/zip');
+    expect(output.suggestedName).toBe('kitolune-split.zip');
+    expect(next.terminated).toBe(true);
+    output.revoke();
+    runner.dispose();
+  });
   it('settles cancellation while a file read is pending and never posts its bytes', async () => {
     const worker = new ScriptedWorker(() => undefined);
     let finishRead!: (value: ArrayBuffer) => void;
@@ -162,6 +200,36 @@ describe('merge runner', () => {
       });
       expect(result.pageCount).toBe(1);
       result.revoke();
+    } finally {
+      URL.createObjectURL = original;
+      URL.revokeObjectURL = revoke;
+    }
+  });
+
+  it('returns a named local PDF for a clockwise rotation', async () => {
+    const worker = new ScriptedWorker(function (this: ScriptedWorker, message) {
+      const buffer = new Uint8Array([0x25, 0x50, 0x44, 0x46]).buffer;
+      this.listener?.({ data: { type: 'result', jobId: message.jobId, buffer, pageCount: 3 } });
+    });
+    const original = URL.createObjectURL;
+    const revoke = URL.revokeObjectURL;
+    URL.createObjectURL = () => 'blob:rotated';
+    URL.revokeObjectURL = () => undefined;
+    try {
+      const runner = createMergeRunner(() => worker);
+      const output = await runner.rotate(
+        pdfFile(),
+        { degrees: 90, pages: '2' },
+        { signal: new AbortController().signal, onProgress() {} },
+      );
+      expect(worker.inbound[0]).toMatchObject({
+        type: 'rotate',
+        options: { degrees: 90, pages: '2' },
+      });
+      expect(output.suggestedName).toBe('kitolune-rotated.pdf');
+      expect(output.pageCount).toBe(3);
+      output.revoke();
+      runner.dispose();
     } finally {
       URL.createObjectURL = original;
       URL.revokeObjectURL = revoke;

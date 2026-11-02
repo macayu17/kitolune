@@ -3,6 +3,16 @@ import { expect, test } from '@playwright/test';
 import { watchNetwork } from './support';
 
 const PAGES = [
+  { path: '/pdf/split/', heading: 'Split PDF' },
+  { path: '/pdf/rotate/', heading: 'Rotate PDF' },
+  { path: '/pdf/extract/', heading: 'Extract pages' },
+  { path: '/pdf/delete-pages/', heading: 'Delete pages' },
+  { path: '/pdf/reorder/', heading: 'Reorder pages' },
+  { path: '/pdf/reverse-pdf-pages/', heading: 'Reverse pages' },
+  { path: '/pdf/duplicate-pdf-pages/', heading: 'Duplicate pages' },
+  { path: '/pdf/images-to-pdf/', heading: 'Images to PDF' },
+  { path: '/pdf/watermark/', heading: 'Watermark PDF' },
+  { path: '/pdf/page-numbers/', heading: 'Page numbers' },
   { path: '/', heading: 'Your PDFs. Your workspace.' },
   { path: '/pdf/merge/', heading: 'Merge PDF' },
   { path: '/pdf/studio/', heading: 'PDF Studio' },

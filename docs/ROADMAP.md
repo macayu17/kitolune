@@ -11,6 +11,11 @@
   notice and qpdf gates still precede M1.
 
 **M1 / P0 — Complete essential PDF**
+- Local development active after owner steering to deliver working tools:
+  [Split PDF](M1_SPLIT_PDF.md), [Rotate PDF](M1_ROTATE_PDF.md), and the
+  [page tools](M1_PAGE_TOOLS.md) are implemented. M0 release gaps remain tracked;
+  no public release or sensitive-tool approval is inferred. PDF to images and
+  text extraction are next.
 - Viewer + page thumbnail virtualization, merge/split/rotate/reorder/extract/delete/duplicate/reverse, PDF↔images, watermark, page numbers, text extraction, metadata viewer.
 - Implement shared shell, preferences, downloads, local progress, mobile responsive interactions.
 - Deliver unique indexable pages only for verified tools, first ten real guides, public privacy architecture.

@@ -3,7 +3,8 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { BookOpen, Files, House, Menu, PanelLeft, WifiOff, ShieldCheck, X } from 'lucide-react';
+import { House, Menu, PanelLeft, WifiOff, ShieldCheck, X } from 'lucide-react';
+import { toolPresentation } from '@/lib/tool-presentation';
 
 export function WorkspaceNavigation({
   mobile = false,
@@ -19,7 +20,7 @@ export function WorkspaceNavigation({
     ...tools.map((tool) => ({
       route: tool.route,
       title: tool.title,
-      icon: tool.id === 'merge-pdf' ? Files : BookOpen,
+      icon: toolPresentation[tool.id]?.icon ?? toolPresentation['pdf-studio']!.icon,
     })),
     { route: '/offline/', title: 'Offline setup', icon: WifiOff },
     { route: '/privacy/', title: 'Privacy', icon: ShieldCheck },

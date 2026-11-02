@@ -1,0 +1,97 @@
+{
+  "date": "2026-11-02T10:34:36.138Z",
+  "browser": "156.0.8078.74",
+  "heavyInputBytes": 33468857,
+  "cases": [
+    {
+      "name": "1000-pages-100-outputs",
+      "elapsedMs": 3793.8544999999995,
+      "ready": {
+        "objectUrls": 1,
+        "workers": 0,
+        "usedJSHeapBytes": 9637009
+      },
+      "cleared": {
+        "objectUrls": 0,
+        "workers": 0,
+        "usedJSHeapBytes": 5571089
+      },
+      "zipInfo": {
+        "entries": 100,
+        "bytes": 297971,
+        "independentFirstLast": [
+          {
+            "entry": "part-001-pages-1-10.pdf",
+            "pdfinfo": "Creator:         pdf-lib (https://github.com/Hopding/pdf-lib)\nProducer:        pdf-lib (https://github.com/Hopding/pdf-lib)\nCreationDate:    Mon Nov  2 16:04:37 2026 India Standard Time\nModDate:         Mon Nov  2 16:04:37 2026 India Standard Time\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           10\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       2824 bytes\nOptimized:       no\nPDF version:     1.7\n",
+            "text": "SPLIT-LIMIT-PAGE-1\n\n\fSPLIT-LIMIT-PAGE-2\n\n\fSPLIT-LIMIT-PAGE-3\n\n\fSPLIT-LIMIT-PAGE-4\n\n\fSPLIT-LIMIT-PAGE-5\n\n\fSPLIT-LIMIT-PAGE-6\n\n\fSPLIT-LIMIT-PAGE-7\n\n\fSPLIT-LIMIT-PAGE-8\n\n\fSPLIT-LIMIT-PAGE-9\n\n\fSPLIT-LIMIT-PAGE-10\n\n\f"
+          },
+          {
+            "entry": "part-100-pages-991-1000.pdf",
+            "pdfinfo": "Creator:         pdf-lib (https://github.com/Hopding/pdf-lib)\nProducer:        pdf-lib (https://github.com/Hopding/pdf-lib)\nCreationDate:    Mon Nov  2 16:04:37 2026 India Standard Time\nModDate:         Mon Nov  2 16:04:37 2026 India Standard Time\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           10\nEncrypted:       no\nPage size:       595.28 x 841.89 pts (A4)\nPage rot:        0\nFile size:       2851 bytes\nOptimized:       no\nPDF version:     1.7\n",
+            "text": "SPLIT-LIMIT-PAGE-991\n\n\fSPLIT-LIMIT-PAGE-992\n\n\fSPLIT-LIMIT-PAGE-993\n\n\fSPLIT-LIMIT-PAGE-994\n\n\fSPLIT-LIMIT-PAGE-995\n\n\fSPLIT-LIMIT-PAGE-996\n\n\fSPLIT-LIMIT-PAGE-997\n\n\fSPLIT-LIMIT-PAGE-998\n\n\fSPLIT-LIMIT-PAGE-999\n\n\fSPLIT-LIMIT-PAGE-1000\n\n\f"
+          }
+        ]
+      }
+    },
+    {
+      "name": "near-32-MiB-two-outputs",
+      "elapsedMs": 3877.2106999999996,
+      "ready": {
+        "objectUrls": 1,
+        "workers": 0,
+        "usedJSHeapBytes": 73319932
+      },
+      "cleared": {
+        "objectUrls": 0,
+        "workers": 0,
+        "usedJSHeapBytes": 5726126
+      },
+      "zipInfo": {
+        "entries": 2,
+        "bytes": 66936084,
+        "independentFirstLast": [
+          {
+            "entry": "part-001-pages-1-1.pdf",
+            "pdfinfo": "Creator:         pdf-lib (https://github.com/Hopding/pdf-lib)\nProducer:        pdf-lib (https://github.com/Hopding/pdf-lib)\nCreationDate:    Mon Nov  2 16:04:41 2026 India Standard Time\nModDate:         Mon Nov  2 16:04:41 2026 India Standard Time\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       33467911 bytes\nOptimized:       no\nPDF version:     1.7\n",
+            "text": "KITOLUNE-LARGE-RASTER-SYNTHETIC\n\n\f"
+          },
+          {
+            "entry": "part-002-pages-2-2.pdf",
+            "pdfinfo": "Creator:         pdf-lib (https://github.com/Hopding/pdf-lib)\nProducer:        pdf-lib (https://github.com/Hopding/pdf-lib)\nCreationDate:    Mon Nov  2 16:04:41 2026 India Standard Time\nModDate:         Mon Nov  2 16:04:41 2026 India Standard Time\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       612 x 792 pts (letter)\nPage rot:        0\nFile size:       33467911 bytes\nOptimized:       no\nPDF version:     1.7\n",
+            "text": "KITOLUNE-LARGE-RASTER-SYNTHETIC\n\n\f"
+          }
+        ]
+      }
+    },
+    {
+      "name": "output-cap-refusal",
+      "elapsedMs": 375.76450000000114,
+      "ready": {
+        "objectUrls": 0,
+        "workers": 0,
+        "usedJSHeapBytes": 7047214
+      },
+      "cleared": {
+        "objectUrls": 0,
+        "workers": 0,
+        "usedJSHeapBytes": 5727523
+      },
+      "zipInfo": null
+    }
+  ],
+  "limitations": [
+    "Windows desktop synthetic documents, not a mobile/worst-case bound.",
+    "Aggregate process RSS counts shared pages repeatedly; 50 ms samples can miss transient peaks.",
+    "JS heap excludes GPU/native memory. Forced GC is test instrumentation.",
+    "Benchmark server lacks production headers; Wrangler browser suite tests CSP and offline separately."
+  ],
+  "before": {
+    "objectUrls": 0,
+    "workers": 0,
+    "usedJSHeapBytes": 3945469
+  },
+  "memory": {
+    "peakAggregateChromeRssBytes": 836509696,
+    "samples": 139
+  }
+}

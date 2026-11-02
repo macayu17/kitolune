@@ -1,0 +1,129 @@
+'use client';
+
+import { useState } from 'react';
+import { JobError } from '@kitolune/processing-core';
+import { planDelete, planDuplicate, planExtract } from '@kitolune/pdf-engine/page-plan';
+import { PdfSession } from './pdf-session';
+
+type Kind = 'extract' | 'delete' | 'duplicate';
+
+const copy = {
+  extract: {
+    action: 'Extract pages',
+    cancel: 'extract',
+    download: 'Download extracted PDF',
+    label: 'Pages to extract',
+    confirm: 'Remove the extracted PDF?',
+  },
+  delete: {
+    action: 'Remove pages',
+    cancel: 'delete',
+    download: 'Download trimmed PDF',
+    label: 'Pages to remove',
+    confirm: 'Remove the trimmed PDF?',
+  },
+  duplicate: {
+    action: 'Duplicate pages',
+    cancel: 'duplicate',
+    download: 'Download duplicated PDF',
+    label: 'Pages to duplicate',
+    confirm: 'Remove the duplicated PDF?',
+  },
+} as const;
+
+export function RangeTool({ kind, limitations }: { kind: Kind; limitations: string[] }) {
+  const [pageCount, setPageCount] = useState(0);
+  const [ranges, setRanges] = useState('');
+  const [copies, setCopies] = useState('1');
+  const details = copy[kind];
+  let indexes: number[] = [];
+  let problem: string | null = null;
+  if (pageCount) {
+    try {
+      indexes =
+        kind === 'extract'
+          ? planExtract(pageCount, ranges)
+          : kind === 'delete'
+            ? planDelete(pageCount, ranges)
+            : planDuplicate(pageCount, ranges, Number(copies));
+    } catch (caught) {
+      problem = caught instanceof JobError ? caught.safeMessage : 'Check the selected pages.';
+    }
+  }
+
+  return (
+    <PdfSession
+      limitations={limitations}
+      action={details.action}
+      cancelName={details.cancel}
+      downloadLabel={details.download}
+      confirmTitle={details.confirm}
+      confirmBody="This forgets the download link. Save it first if you want to keep it. Your original PDF is unchanged."
+      ready={Boolean(pageCount) && !problem}
+      onFile={(count) => {
+        setPageCount(count);
+        if (count > 0 && kind !== 'delete') setRanges((current) => current || '1');
+        if (count === 0) setRanges('');
+      }}
+      summary={
+        problem ? (
+          <p role="alert" className="text-danger">
+            {problem}
+          </p>
+        ) : indexes.length ? (
+          <div className="tool-summary">
+            <h3>
+              {kind === 'delete'
+                ? `${pageCount - indexes.length} removed, ${indexes.length} remaining`
+                : `${indexes.length} pages in the result`}
+            </h3>
+            <ol aria-label="Pages in the result" tabIndex={0}>
+              {indexes.map((index, position) => (
+                <li key={`${index}-${position}`}>Page {index + 1}</li>
+              ))}
+            </ol>
+          </div>
+        ) : null
+      }
+      run={(file, runner, handlers) => {
+        if (kind === 'extract') return runner.save('extract', [file], { pages: ranges }, handlers);
+        if (kind === 'delete') return runner.save('delete', [file], { pages: ranges }, handlers);
+        return runner.save(
+          'duplicate',
+          [file],
+          { pages: ranges, copies: Number(copies) },
+          handlers,
+        );
+      }}
+    >
+      <fieldset className="tool-options" disabled={pageCount === 0}>
+        <legend className="visually-hidden">{details.label}</legend>
+        <label className="tool-option-field">
+          {details.label}
+          <input
+            type="text"
+            maxLength={2000}
+            value={ranges}
+            onChange={(event) => setRanges(event.target.value)}
+          />
+        </label>
+        {kind === 'duplicate' ? (
+          <label className="tool-option-field">
+            Extra copies
+            <input
+              type="number"
+              min={1}
+              max={9}
+              step={1}
+              value={copies}
+              onChange={(event) => setCopies(event.target.value)}
+            />
+          </label>
+        ) : null}
+      </fieldset>
+      <p className="text-sm text-muted">
+        Pages start at 1. Example: 1-3, 5. The result keeps that order and the original text.
+      </p>
+    </PdfSession>
+  );
+}

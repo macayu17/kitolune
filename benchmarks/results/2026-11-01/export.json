@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-01T10:01:29.568Z",
-  "files": 69,
-  "totalBytes": 8215172,
+  "date": "2026-11-02T14:23:59.837Z",
+  "files": 128,
+  "totalBytes": 9243782,
   "largest": {
     "file": "pdfium/pdfium.5e4cd023c3dad4a8.wasm",
     "bytes": 4646932
@@ -9,33 +9,83 @@
   "routeSizes": [
     {
       "route": "index.html",
-      "initialJsBytes": 615240,
-      "initialJsGzipBytes": 191416
+      "initialJsBytes": 630327,
+      "initialJsGzipBytes": 196747
     },
     {
       "route": "pdf/merge/index.html",
-      "initialJsBytes": 737673,
-      "initialJsGzipBytes": 227325
+      "initialJsBytes": 1235453,
+      "initialJsGzipBytes": 377340
+    },
+    {
+      "route": "pdf/split/index.html",
+      "initialJsBytes": 756867,
+      "initialJsGzipBytes": 233881
+    },
+    {
+      "route": "pdf/rotate/index.html",
+      "initialJsBytes": 756484,
+      "initialJsGzipBytes": 233611
+    },
+    {
+      "route": "pdf/extract/index.html",
+      "initialJsBytes": 757330,
+      "initialJsGzipBytes": 233945
+    },
+    {
+      "route": "pdf/delete-pages/index.html",
+      "initialJsBytes": 757330,
+      "initialJsGzipBytes": 233945
+    },
+    {
+      "route": "pdf/reorder/index.html",
+      "initialJsBytes": 756482,
+      "initialJsGzipBytes": 233700
+    },
+    {
+      "route": "pdf/reverse-pdf-pages/index.html",
+      "initialJsBytes": 753976,
+      "initialJsGzipBytes": 232823
+    },
+    {
+      "route": "pdf/duplicate-pdf-pages/index.html",
+      "initialJsBytes": 757330,
+      "initialJsGzipBytes": 233945
+    },
+    {
+      "route": "pdf/images-to-pdf/index.html",
+      "initialJsBytes": 754027,
+      "initialJsGzipBytes": 232850
+    },
+    {
+      "route": "pdf/watermark/index.html",
+      "initialJsBytes": 757438,
+      "initialJsGzipBytes": 233957
+    },
+    {
+      "route": "pdf/page-numbers/index.html",
+      "initialJsBytes": 754989,
+      "initialJsGzipBytes": 233155
     },
     {
       "route": "pdf/studio/index.html",
-      "initialJsBytes": 617514,
-      "initialJsGzipBytes": 191935
+      "initialJsBytes": 634218,
+      "initialJsGzipBytes": 197892
     },
     {
       "route": "privacy/index.html",
-      "initialJsBytes": 612470,
-      "initialJsGzipBytes": 190039
+      "initialJsBytes": 628558,
+      "initialJsGzipBytes": 195752
     },
     {
       "route": "offline/index.html",
-      "initialJsBytes": 623639,
-      "initialJsGzipBytes": 194166
+      "initialJsBytes": 638547,
+      "initialJsGzipBytes": 199328
     },
     {
       "route": "404.html",
-      "initialJsBytes": 612470,
-      "initialJsGzipBytes": 190039
+      "initialJsBytes": 628558,
+      "initialJsGzipBytes": 195752
     }
   ],
   "pass": true
