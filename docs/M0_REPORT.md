@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [qpdf rebuild follow-up](M0_QPDF_REBUILD.md) resolves the source-build
+feasibility blocker with two byte-identical rebuilds and fresh runtime/Poppler
+verification. Historical failures below remain preserved; production security
+features are still excluded pending wider verification.
+
 The [extended fidelity follow-up](M0_EXTENDED_FIDELITY.md) covers 116 pages,
 repairs missing annotations and empty-page text decoding, and records 2,784
 passing independent visual regions plus 95 browser passes/10 capability skips.

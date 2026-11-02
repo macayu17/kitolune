@@ -1,5 +1,7 @@
 # Preserve integrity-pinned license text across Windows and Unix checkouts.
 apps/web/src/licenses/*.txt text eol=lf
 patches/*.patch text eol=lf -whitespace
+# Build evidence is hashed verbatim, including native tool line endings.
+benchmarks/results/**/qpdf-rebuild/*.log -text -whitespace
 # Retain the upstream test-font license verbatim, including its trailing spaces.
 benchmarks/results/**/LICENSE_LIBERATION.txt -text -whitespace

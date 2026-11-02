@@ -8,7 +8,7 @@ embedded_fonts,PDF,6,multi-font Unicode,font/selection fidelity,dd1c7b964d86b5dc
 multilingual_rtl,PDF,8,RTL/Unicode,text order OCR,TBD_AT_TEST,TBD_AT_TEST
 acroform,PDF,3,form fields,fill/flatten,892fefeb505abb69770e485a5a039ee3d46b42ef807df887113423197e61670a,benchmarks/fixtures/generated/acroform.pdf
 annotations,PDF,3,annotations,annotation save,1d9c4179d8936230dd06d0bb4381d5fa776078d460192ff5a12b9613827c2721,benchmarks/fixtures/generated/annotations.pdf
-encrypted_aes256,PDF,2,controlled test password,qpdf AES verification,04e75571be3db168aae6f232ad6dc14c0b8a07d1189732f579f0b6e8d2086f69,benchmarks/fixtures/generated/encrypted_aes256.pdf
+encrypted_aes256,PDF,2,controlled test password,qpdf AES verification,604e8f6ea29521c5d27d2b448d44d3e42e53bb797c073dce2feed758cac7d806,benchmarks/fixtures/generated/encrypted_aes256.pdf
 redaction_sentinel,PDF,2,unique fake PII/image,recoverability detection,TBD_AT_TEST,TBD_AT_TEST
 malformed_xref,PDF,2,damaged structure,repair/error,TBD_AT_TEST,TBD_AT_TEST
 huge_image,PDF,2,large decoded raster,OOM protection,TBD_AT_TEST,TBD_AT_TEST

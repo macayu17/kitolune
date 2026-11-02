@@ -13,7 +13,11 @@ import { serveBenchmark } from './benchmark-server.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const here = path.join(root, '.bench/qpdf');
 const site = path.join(here, 'site');
-const results = path.join(root, 'benchmarks/results/2026-11-01');
+const results = path.resolve(
+  process.argv[2] ??
+    path.join(root, 'benchmarks/results', new Date().toISOString().replace(/[:.]/g, '-'), 'qpdf'),
+);
+const rebuildProofPath = process.argv[3] ? path.resolve(process.argv[3]) : null;
 await mkdir(path.join(results, 'artifacts'), { recursive: true });
 await mkdir(site, { recursive: true });
 const require = createRequire(import.meta.url);
@@ -106,7 +110,8 @@ const report = {
   browser: browser.version(),
   package: packageInfo.version,
   qpdfVersion,
-  sourceCommit: 'f27b3f38dce148899e53efad03589060f8b15e1d',
+  sourceTagObject: 'f27b3f38dce148899e53efad03589060f8b15e1d',
+  sourceCommit: '5c774fe36c5398e7472e63a6c7d3f965cd5d84a9',
   wasm: { bytes: wasm.length, sha256: digest(wasm) },
   runs: [],
   network: [],
@@ -202,20 +207,38 @@ try {
         request.method === 'GET' && new URL(request.url).origin === server.origin && !request.body,
     ),
   );
-  const docker = spawnSync('docker', ['info', '--format', '{{.ServerVersion}}'], {
-    encoding: 'utf8',
-    timeout: 15000,
-  });
   report.sourceRebuild = {
     attempted: false,
-    reason:
-      docker.status === 0
-        ? 'Pinned Docker recipe is recorded; bit-for-bit rebuild has not been executed.'
-        : 'Docker daemon unavailable; pinned Emscripten source rebuild cannot run.',
+    verified: false,
+    reason: 'No source-rebuild proof was attached to this run.',
   };
+  if (rebuildProofPath) {
+    const proofBytes = await readFile(rebuildProofPath);
+    const proof = JSON.parse(proofBytes);
+    assert.equal(proof.schemaVersion, 1);
+    assert.equal(proof.passed, true);
+    assert.equal(proof.package, packageInfo.version);
+    assert.equal(proof.sourceCommit, report.sourceCommit);
+    assert.equal(proof.sourceTagObject, report.sourceTagObject);
+    assert.equal(proof.rebuilds.length, 2);
+    for (const rebuild of proof.rebuilds) {
+      const bytes = await readFile(path.resolve(root, rebuild.directory, 'src/wasm/qpdf.wasm'));
+      assert.equal(digest(bytes), digest(wasm));
+      assert.equal(rebuild.files['qpdf.wasm'].sha256, digest(wasm));
+    }
+    report.sourceRebuild = {
+      attempted: true,
+      verified: true,
+      rebuilds: 2,
+      evidence: path.relative(root, rebuildProofPath),
+      evidenceSha256: digest(proofBytes),
+    };
+  }
   report.gate = 'blocked-for-production';
   report.limitations = [
-    'Third-party distribution pinned and source recipe inspected; source-to-binary reproducibility is not established.',
+    report.sourceRebuild.verified
+      ? 'Two clean builds match the selected binary; broader security release verification remains incomplete.'
+      : 'This runtime run does not attach a source-to-binary rebuild proof.',
     'Only synthetic two-page AES-256 behavior checked. Complex/encrypted corpus and memory limits are not fully validated.',
     'Redaction is unimplemented and not independently verified.',
     'This harness is never included in the application export.',

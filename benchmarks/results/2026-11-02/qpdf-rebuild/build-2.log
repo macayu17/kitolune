@@ -1,0 +1,218 @@
+embuilder:INFO: building zlib
+ports:INFO: retrieving port: zlib from https://github.com/madler/zlib/archive/refs/tags/v1.3.2.tar.gz
+ports:INFO: unpacking port: zlib
+cache:INFO: generating port: sysroot/lib/wasm32-emscripten/libz.a... (this will be cached in "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libz.a" for subsequent builds)
+system_libs:INFO: compiled 15 inputs in 7.27s
+cache:INFO:  - ok
+embuilder:INFO: ...success. Took (9.54s)
+embuilder:INFO: building libjpeg
+ports:INFO: retrieving port: libjpeg from https://storage.googleapis.com/webassembly/emscripten-ports/jpegsrc.v9f.tar.gz
+ports:INFO: unpacking port: libjpeg
+cache:INFO: generating port: sysroot/lib/wasm32-emscripten/libjpeg.a... (this will be cached in "/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libjpeg.a" for subsequent builds)
+system_libs:INFO: compiled 59 inputs in 7.47s
+cache:INFO:  - ok
+embuilder:INFO: ...success. Took (9.98s)
+embuilder:INFO: Built 2 targets in (19.54s)
+emcmake: cmake -S vendor/qpdf -B out/cmake -G 'Unix Makefiles' -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DBUILD_STATIC_LIBS=ON -DBUILD_DOC=OFF -DREQUIRE_CRYPTO_NATIVE=ON -DUSE_IMPLICIT_CRYPTO=OFF -DZLIB_H_PATH=/emsdk/upstream/emscripten/cache/sysroot/include -DZLIB_LIB_PATH=/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libz.a -DLIBJPEG_H_PATH=/emsdk/upstream/emscripten/cache/sysroot/include -DLIBJPEG_LIB_PATH=/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libjpeg.a '-DCMAKE_C_FLAGS=-O3 -fwasm-exceptions' '-DCMAKE_CXX_FLAGS=-O3 -fwasm-exceptions' '-DCMAKE_EXE_LINKER_FLAGS=-fwasm-exceptions -sSTACK_SIZE=8MB -Wl,--stack-first -sALLOW_MEMORY_GROWTH=1 -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createQpdfModule -sINVOKE_RUN=0 -sEXIT_RUNTIME=0 -sENVIRONMENT=web,worker -sEXPORTED_RUNTIME_METHODS=FS,callMain' -DCMAKE_TOOLCHAIN_FILE=/emsdk/upstream/emscripten/cmake/Modules/Platform/Emscripten.cmake -DCMAKE_CROSSCOMPILING_EMULATOR=/emsdk/node/24.19.0_64bit/bin/node in directory /work
+-- Performing Test ATOMIC_WORKED0
+-- Performing Test ATOMIC_WORKED0 - Success
+-- Performing Test flag_wall
+-- Performing Test flag_wall - Success
+-- Using -Wall: YES
+-- Performing Test flag_conversion
+-- Performing Test flag_conversion - Success
+-- Using -Wconversion: YES
+-- Performing Test flag_sign-conversion
+-- Performing Test flag_sign-conversion - Success
+-- Using -Wsign-conversion: YES
+-- Performing Test flag_shadow_local
+-- Performing Test flag_shadow_local - Failed
+-- Using -Wshadow=local: NO
+-- Performing Test flag_old-style-cast
+-- Performing Test flag_old-style-cast - Success
+-- Using -Wold-style-cast: YES
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+-- 
+-- *** Crypto Summary ***
+--   GNU TLS crypto enabled: OFF
+--   OpenSSL crypto enabled: OFF
+--   Native crypto enabled: ON
+--   Default crypto: native
+-- 
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of size_t
+-- Check size of size_t - failed
+-- Looking for inttypes.h
+-- Looking for inttypes.h - found
+-- Looking for localtime_r
+-- Looking for localtime_r - found
+-- Looking for random
+-- Looking for random - found
+-- Performing Test HAVE_EXTERN_LONG_TIMEZONE
+-- Performing Test HAVE_EXTERN_LONG_TIMEZONE - Success
+-- Performing Test HAVE_EXTERN_TM_GMTOFF
+-- Performing Test HAVE_EXTERN_TM_GMTOFF - Success
+-- Performing Test LFS_WITHOUT_MACROS
+-- Performing Test LFS_WITHOUT_MACROS - Success
+-- Performing Test LFS_WITH_MACROS
+-- Performing Test LFS_WITH_MACROS - Success
+-- Looking for fseeko
+-- Looking for fseeko - found
+-- Looking for fseeko64
+-- Looking for fseeko64 - not found
+-- Performing Test HAVE_MALLOC_INFO
+-- Performing Test HAVE_MALLOC_INFO - Failed
+-- Performing Test HAVE_OPEN_MEMSTREAM
+-- Performing Test HAVE_OPEN_MEMSTREAM - Success
+-- Performing Test HAVE_LD_SCRIPT
+-- Performing Test HAVE_LD_SCRIPT - Success
+-- 
+-- *** Summary ***
+--   qpdf version: 12.4.2
+--   build type: Release
+--   build shared libraries: OFF
+--   build static libraries: ON
+--   build manual: OFF
+--   compiler warnings are errors: OFF
+--   QTC test coverage: OFF
+--   include future changes: OFF
+--   system: Emscripten
+-- 
+-- *** Options Summary ***
+--   COMPILE_OPTIONS: -Wall;-Wconversion;-Wsign-conversion;$<$<COMPILE_LANGUAGE:CXX>:-Wold-style-cast>
+--   INCLUDE_DIRECTORIES: /emsdk/upstream/emscripten/cache/sysroot/include;$<BUILD_INTERFACE:/work/vendor/qpdf/include>;$<INSTALL_INTERFACE:include>;/work/vendor/qpdf/libqpdf;/work/out/cmake/libqpdf
+--   INTERFACE_INCLUDE_DIRECTORIES: $<BUILD_INTERFACE:/work/vendor/qpdf/include>;$<INSTALL_INTERFACE:include>
+--   INTERFACE_LINK_LIBRARIES: /emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libz.a;/emsdk/upstream/emscripten/cache/sysroot/lib/wasm32-emscripten/libjpeg.a
+--   LINK_DIRECTORIES: $<INSTALL_INTERFACE:>
+--   INTERFACE_LINK_DIRECTORIES: $<BUILD_INTERFACE:>
+-- 
+-- See above for crypto summary.
+-- 
+-- Configuring done (90.2s)
+-- Generating done (13.9s)
+-- Build files have been written to: /work/out/cmake
+make: Entering directory '/work/out/cmake'
+make[1]: Entering directory '/work/out/cmake'
+make[2]: Entering directory '/work/out/cmake'
+make[3]: Entering directory '/work/out/cmake'
+make[3]: Leaving directory '/work/out/cmake'
+make[3]: Entering directory '/work/out/cmake'
+[  0%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/BitStream.cc.o
+[  0%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/BitWriter.cc.o
+[  4%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Buffer.cc.o
+[  4%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/BufferInputSource.cc.o
+[  4%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/ClosedFileInputSource.cc.o
+[  4%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/ContentNormalizer.cc.o
+[  8%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/CryptoRandomDataProvider.cc.o
+[  8%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/FileInputSource.cc.o
+[  8%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/InputSource.cc.o
+[  8%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/InsecureRandomDataProvider.cc.o
+[ 12%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/JSON.cc.o
+[ 12%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/JSONHandler.cc.o
+[ 12%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/MD5.cc.o
+[ 12%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/NNTree.cc.o
+[ 12%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/OffsetInputSource.cc.o
+[ 16%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/PDFVersion.cc.o
+[ 16%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pipeline.cc.o
+[ 16%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_AES_PDF.cc.o
+[ 16%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_ASCII85Decoder.cc.o
+[ 20%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_ASCIIHexDecoder.cc.o
+[ 20%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Base64.cc.o
+[ 20%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Buffer.cc.o
+[ 20%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Concatenate.cc.o
+[ 25%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Count.cc.o
+[ 25%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_DCT.cc.o
+[ 25%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Discard.cc.o
+[ 25%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Flate.cc.o
+[ 29%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_Function.cc.o
+[ 29%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_LZWDecoder.cc.o
+[ 29%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_OStream.cc.o
+[ 29%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_PNGFilter.cc.o
+[ 33%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_QPDFTokenizer.cc.o
+[ 33%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_RC4.cc.o
+[ 33%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_RunLength.cc.o
+[ 33%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_SHA2.cc.o
+[ 37%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_StdioFile.cc.o
+[ 37%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_String.cc.o
+[ 37%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/Pl_TIFFPredictor.cc.o
+[ 37%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF.cc.o
+[ 41%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFAcroFormDocumentHelper.cc.o
+[ 41%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFAnnotationObjectHelper.cc.o
+[ 41%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFArgParser.cc.o
+[ 41%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFCryptoProvider.cc.o
+[ 45%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFDocumentHelper.cc.o
+[ 45%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFEFStreamObjectHelper.cc.o
+[ 45%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFEmbeddedFileDocumentHelper.cc.o
+[ 45%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFExc.cc.o
+[ 50%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFFileSpecObjectHelper.cc.o
+[ 50%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFFormFieldObjectHelper.cc.o
+[ 50%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFJob.cc.o
+[ 50%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFJob_argv.cc.o
+[ 54%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFJob_config.cc.o
+[ 54%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFJob_json.cc.o
+[ 54%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFLogger.cc.o
+[ 54%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFMatrix.cc.o
+[ 58%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFObject.cc.o
+[ 58%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFObjectHandle.cc.o
+[ 58%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFObjectHelper.cc.o
+[ 58%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFOutlineDocumentHelper.cc.o
+[ 62%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFOutlineObjectHelper.cc.o
+[ 62%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFPageLabelDocumentHelper.cc.o
+[ 62%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFPageObjectHelper.cc.o
+[ 62%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFParser.cc.o
+[ 66%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFStreamFilter.cc.o
+[ 66%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFSystemError.cc.o
+[ 66%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFTokenizer.cc.o
+[ 66%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFUsage.cc.o
+[ 70%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFWriter.cc.o
+[ 70%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_Array.cc.o
+[ 70%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_Dictionary.cc.o
+[ 70%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_Stream.cc.o
+[ 75%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_String.cc.o
+[ 75%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_encryption.cc.o
+[ 75%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_json.cc.o
+[ 75%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_linearization.cc.o
+[ 79%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_objects.cc.o
+[ 79%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDF_pages.cc.o
+[ 79%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QTC.cc.o
+[ 79%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QUtil.cc.o
+[ 83%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/RC4.cc.o
+[ 83%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/ResourceFinder.cc.o
+[ 83%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/SecureRandomDataProvider.cc.o
+[ 83%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/SF_FlateLzwDecode.cc.o
+[ 83%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/global.cc.o
+[ 87%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/qpdf-c.cc.o
+[ 87%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/qpdfjob-c.cc.o
+[ 87%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/qpdflogger-c.cc.o
+[ 87%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/AES_PDF_native.cc.o
+[ 91%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/MD5_native.cc.o
+[ 91%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/QPDFCrypto_native.cc.o
+[ 91%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/RC4_native.cc.o
+[ 91%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/SHA2_native.cc.o
+[ 95%] Building CXX object libqpdf/CMakeFiles/libqpdf_object.dir/rijndael.cc.o
+[ 95%] Building C object libqpdf/CMakeFiles/libqpdf_object.dir/sha2.c.o
+[ 95%] Building C object libqpdf/CMakeFiles/libqpdf_object.dir/sha2big.c.o
+make[3]: Leaving directory '/work/out/cmake'
+[ 95%] Built target libqpdf_object
+make[3]: Entering directory '/work/out/cmake'
+make[3]: Leaving directory '/work/out/cmake'
+make[3]: Entering directory '/work/out/cmake'
+[ 95%] Linking CXX static library libqpdf.a
+make[3]: Leaving directory '/work/out/cmake'
+[ 95%] Built target libqpdf
+make[3]: Entering directory '/work/out/cmake'
+make[3]: Leaving directory '/work/out/cmake'
+make[3]: Entering directory '/work/out/cmake'
+[100%] Building CXX object qpdf/CMakeFiles/qpdf.dir/qpdf.cc.o
+[100%] Linking CXX executable qpdf.js
+make[3]: Leaving directory '/work/out/cmake'
+[100%] Built target qpdf
+make[2]: Leaving directory '/work/out/cmake'
+make[1]: Leaving directory '/work/out/cmake'
+make: Leaving directory '/work/out/cmake'
+Built qpdf 12.4.2 with Emscripten 6.0.11

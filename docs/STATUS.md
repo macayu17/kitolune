@@ -1,5 +1,12 @@
 # M0 status — 2026-11-02
 
+qpdf source feasibility follow-up: [M0_QPDF_REBUILD.md](M0_QPDF_REBUILD.md).
+Two clean builds match the pinned WASM, glue and notices exactly. Fresh online
+and offline AES-256, wrong-password, malformed-input, cancellation and independent
+Poppler read-back checks passed, with the runtime report bound to the rebuild
+proof. G2's source-rebuild blocker is resolved; production encryption/unlock
+remain blocked on wider security verification. Other M0 gates remain open.
+
 Latest extended checks: [M0_EXTENDED_FIDELITY.md](M0_EXTENDED_FIDELITY.md)
 fixes hidden annotation appearances and the SDK's uninitialized empty-text
 decoding. All 116 pages pass across 928 renders and 2,784 independent visual

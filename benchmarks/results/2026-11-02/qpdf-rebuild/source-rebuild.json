@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-02T08:21:23.784Z",
+  "sourceTagObject": "f27b3f38dce148899e53efad03589060f8b15e1d",
+  "sourceCommit": "5c774fe36c5398e7472e63a6c7d3f965cd5d84a9",
+  "qpdfCommit": "4eba95899886e851cc41d76886483b347612f2a8",
+  "image": "emscripten/emsdk:6.0.11@sha256:cdefec943f04fd4b2b2fe23b0a1a346be9fc560ef5784a83faa27dd351381372",
+  "package": "1.1.0",
+  "rebuilds": [
+    {
+      "directory": ".bench/qpdf-rebuild",
+      "log": "benchmarks\\results\\2026-11-02\\qpdf-rebuild\\build-1.log",
+      "logSha256": "b1b453e537d1b9fd27ea60a668e2d0046e7adfe14108ab0fe073578c29633b23",
+      "files": {
+        "qpdf.wasm": {
+          "bytes": 2226004,
+          "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+        },
+        "qpdf.mjs": {
+          "bytes": 62155,
+          "sha256": "28d5854f58b8830874756ed4fc5509c3eed24f6183725738aecdd55dd1704115"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 46001,
+          "sha256": "689ceddb15e748541897f643ad81bfc07f499fd4e11ea080c1a2448eb9031cb1"
+        }
+      }
+    },
+    {
+      "directory": ".bench/qpdf-rebuild-repeat",
+      "log": "benchmarks\\results\\2026-11-02\\qpdf-rebuild\\build-2.log",
+      "logSha256": "0e0d5d25b27b4d6aaa65200d3c3c5d4d3bcfc0b6d691fb2075616e641346d2c7",
+      "files": {
+        "qpdf.wasm": {
+          "bytes": 2226004,
+          "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+        },
+        "qpdf.mjs": {
+          "bytes": 62155,
+          "sha256": "28d5854f58b8830874756ed4fc5509c3eed24f6183725738aecdd55dd1704115"
+        },
+        "THIRD_PARTY_NOTICES.md": {
+          "bytes": 46001,
+          "sha256": "689ceddb15e748541897f643ad81bfc07f499fd4e11ea080c1a2448eb9031cb1"
+        }
+      }
+    }
+  ],
+  "published": {
+    "qpdf.wasm": {
+      "bytes": 2226004,
+      "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+    },
+    "qpdf.mjs": {
+      "bytes": 62155,
+      "sha256": "28d5854f58b8830874756ed4fc5509c3eed24f6183725738aecdd55dd1704115"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "bytes": 46001,
+      "sha256": "689ceddb15e748541897f643ad81bfc07f499fd4e11ea080c1a2448eb9031cb1"
+    }
+  },
+  "passed": true
+}

@@ -228,3 +228,19 @@ PDFium scan page. Corrected run: 928 renders, 2,784 passing regions, 348 rejecte
 erased controls, no text failures or browser errors. Full functional suite:
 95 passed, 10 capability skips. Keep G1 provisional and security tools excluded;
 see M0_EXTENDED_FIDELITY.md for scope, provenance and remaining gates.
+
+### ADR 028 — qpdf source rebuild matches the pinned distribution
+
+Start the available Docker daemon and use the upstream immutable Emscripten
+6.0.11 image digest with qpdf 12.4.2 at submodule commit 4eba958. The v1.1.0
+annotated tag f27b3f3 peels to source commit 5c774fe. Two fresh checkouts and
+separate containers rebuild unmodified source without sharing CMake output.
+WASM, generated glue and third-party notices match each other and the installed
+1.1.0 distribution byte for byte. Keep raw hashed build logs and assert source
+cleanliness, exact revisions and output identities in the proof collector.
+
+Attach this checked artifact evidence to fresh online/offline AES runtime and
+independent Poppler verification. Rebuilding successfully resolves the source
+feasibility blocker; it does not authorize a production security feature. Keep
+encrypt/unlock blocked pending the broader security and memory/cancellation
+corpus. Redaction remains unimplemented. See M0_QPDF_REBUILD.md.

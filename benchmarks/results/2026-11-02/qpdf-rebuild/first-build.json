@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-02T05:28:25.994Z",
+  "sourceTagObject": "f27b3f38dce148899e53efad03589060f8b15e1d",
+  "sourceCommit": "5c774fe36c5398e7472e63a6c7d3f965cd5d84a9",
+  "qpdfCommit": "4eba95899886e851cc41d76886483b347612f2a8",
+  "image": "emscripten/emsdk:6.0.11@sha256:cdefec943f04fd4b2b2fe23b0a1a346be9fc560ef5784a83faa27dd351381372",
+  "files": {
+    "qpdf.wasm": {
+      "built": {
+        "bytes": 2226004,
+        "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+      },
+      "published": {
+        "bytes": 2226004,
+        "sha256": "b7530183edceab1471f3a36847f2b8a11736434d5ce4e107a93806f16f84b4ab"
+      },
+      "identical": true
+    },
+    "qpdf.mjs": {
+      "built": {
+        "bytes": 62155,
+        "sha256": "28d5854f58b8830874756ed4fc5509c3eed24f6183725738aecdd55dd1704115"
+      },
+      "published": {
+        "bytes": 62155,
+        "sha256": "28d5854f58b8830874756ed4fc5509c3eed24f6183725738aecdd55dd1704115"
+      },
+      "identical": true
+    }
+  },
+  "noticesIdentical": true
+}

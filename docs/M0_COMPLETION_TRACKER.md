@@ -36,9 +36,12 @@ M0_EXTENDED_FIDELITY.md. The frozen offline patched install passes. Docker now
 reports server 29.9.2. The first qpdf build matches the published WASM, glue and
 notices exactly (`qpdf-rebuild/first-build.json`). The source tag object f27b3f3
 peels to commit 5c774fe; qpdf submodule is 4eba958 (12.4.2), Emscripten image
-6.0.11 is digest-pinned. A clean repeat checkout is being prepared under
-`.bench/qpdf-rebuild-repeat`; notice investigations continue. No full-goal
-completion claim is made.
+6.0.11 is digest-pinned. A second clean checkout under `.bench/qpdf-rebuild-repeat` matches the first
+build and the published WASM, glue, and notices. `scripts/check-qpdf-rebuild.mjs`
+reconfirmed that on 2026-11-02 (`qpdf-rebuild/source-rebuild.json`). Encryption
+stays out of the product: the runtime corpus is still the synthetic AES-256
+spike, so G2 remains blocked for production. Notice investigations continue.
+No full-goal completion claim is made.
 
 Extend `fidelity-fixtures.py` / `render-fidelity.mjs`, reusing the existing harness:
 six font pages, three forms, four cropped rotations, three explicit annotation
