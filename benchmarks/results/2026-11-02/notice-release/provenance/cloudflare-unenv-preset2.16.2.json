@@ -1,0 +1,98 @@
+{
+  "package": "@cloudflare/unenv-preset@2.16.2",
+  "metadataUrl": "https://registry.npmjs.org/@cloudflare%2Funenv-preset/2.16.2",
+  "declaredLicense": "MIT OR Apache-2.0",
+  "selectedLicense": "MIT",
+  "repository": "cloudflare/workers-sdk",
+  "sourceCommit": "6e7712725698df46db9ec25ac738dd155ff8d39e",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/cloudflare/workers-sdk/6e7712725698df46db9ec25ac738dd155ff8d39e/packages/unenv-preset/package.json",
+  "sourcePackageName": "@cloudflare/unenv-preset",
+  "sourcePackageVersion": "2.16.2",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@cloudflare/unenv-preset/-/unenv-preset-2.16.2.tgz",
+  "tarballIntegrity": "sha512-JBP1+Z7ZSNG/d4mRP+y8VC5dka3tZVMLEZRvS+rzQ4DGV1EoxRFQckcJTTkXbHSQiTj0DtNI01Zwb/V2fX0mvQ==",
+  "tarballSha256": "b4b9c422f486c7e035f404f5cf68fb6d8d43daa913089b8ad7127725f742b78b",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "dist/runtime/polyfill/package.json",
+      "bytes": 25,
+      "sha256": "422c80d2dee08716e2580f1cfcac0ae34fea8a260c49f947f7f8b8acfcbcada6"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1428,
+      "sha256": "9307fbe9f19db598b23d53bcc6f66db49239f89090f9059b98c56c4781c26f2c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 604,
+      "sha256": "e2c3d0e8695e58968d16e1d0bd25191de118b8625005ff750059575291a00d32"
+    },
+    {
+      "path": "dist/runtime/node/console.mjs",
+      "bytes": 880,
+      "sha256": "6ef3337335919917911bfd3ff148403d114f7d8ec64943631670e3bb74b54a4d"
+    },
+    {
+      "path": "dist/index.mjs",
+      "bytes": 18988,
+      "sha256": "95b2ef4f36291d9fadcd9df194a64e3bd0d98e35b07c43e1d403f692ff3f49de"
+    },
+    {
+      "path": "dist/runtime/polyfill/performance.mjs",
+      "bytes": 971,
+      "sha256": "aa4b36559860bb312563a863130c8b45620b653d6f638cf357f0b7632f2c3f4a"
+    },
+    {
+      "path": "dist/runtime/node/process.mjs",
+      "bytes": 3689,
+      "sha256": "7be9fb3514ddcdc9d12d6da1c17cb9c465aee2bd2eadb63806597edd76d4e4f8"
+    },
+    {
+      "path": "dist/index.d.mts",
+      "bytes": 1194,
+      "sha256": "74d2f189b6783e8f652c566374f27070700aded05a0c23a3785446ef6270f77c"
+    },
+    {
+      "path": "dist/runtime/node/console.d.ts",
+      "bytes": 527,
+      "sha256": "b5bf2d8c306637601368125cebd6b16ef70dbe918a8caf2135ef79e1fe7e5078"
+    },
+    {
+      "path": "dist/index.d.ts",
+      "bytes": 1194,
+      "sha256": "74d2f189b6783e8f652c566374f27070700aded05a0c23a3785446ef6270f77c"
+    },
+    {
+      "path": "dist/runtime/polyfill/performance.d.ts",
+      "bytes": 11,
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "dist/runtime/node/process.d.ts",
+      "bytes": 2109,
+      "sha256": "4300f55cc7fca9f54723884a88e4512caa61e85cc7d3597c5844877f8836f087"
+    }
+  ],
+  "excludedPackageManagerFiles": [
+    "node_modules/.bin/workerd",
+    "node_modules/.bin/workerd.CMD",
+    "node_modules/.bin/workerd.ps1"
+  ],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2funenv-preset@2.16.2",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/6e7712725698df46db9ec25ac738dd155ff8d39e/LICENSE-MIT",
+      "gitBlob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "bytes": 1086
+    }
+  ],
+  "retainedFile": "workers-sdk-6e77127-MIT.txt",
+  "retainedSha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

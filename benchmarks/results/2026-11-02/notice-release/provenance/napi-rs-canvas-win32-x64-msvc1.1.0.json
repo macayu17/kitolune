@@ -1,0 +1,59 @@
+{
+  "package": "@napi-rs/canvas-win32-x64-msvc@1.1.0",
+  "metadataUrl": "https://registry.npmjs.org/@napi-rs%2Fcanvas-win32-x64-msvc/1.1.0",
+  "declaredLicense": "MIT",
+  "selectedLicense": "MIT",
+  "repository": "Brooooooklyn/canvas",
+  "sourceCommit": "5246bbf5573fdf53b5672a4d096d4d8fa660a406",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/Brooooooklyn/canvas/5246bbf5573fdf53b5672a4d096d4d8fa660a406/npm/win32-x64-msvc/package.json",
+  "sourcePackageName": "@napi-rs/canvas-win32-x64-msvc",
+  "sourcePackageVersion": "1.1.0",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@napi-rs/canvas-win32-x64-msvc/-/canvas-win32-x64-msvc-1.1.0.tgz",
+  "tarballIntegrity": "sha512-08575bFk7iiadxap4h+JxgGut9xDCHAGum6wh0eInN53zEMImkmEHi5MushX2FOmNO7qRNX7BPiDC5ZYBwHeEg==",
+  "tarballSha256": "61a0a2c7c2da2a2fdebbf2305190bcf3ad9539de50762ece348844c63f46f93a",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "icudtl.dat",
+      "bytes": 10876560,
+      "sha256": "9f48c7f9c7c94d516a14870707e910ab94d75ae640ff6842c4af53276cd26ebe"
+    },
+    {
+      "path": "package.json",
+      "bytes": 831,
+      "sha256": "7d8cba2b0d1cf6db42c094364858d42916111ef606e0f8b72553079ecdf3fbed"
+    },
+    {
+      "path": "sbom.cdx.json",
+      "bytes": 92903,
+      "sha256": "aeac95a194675fd79d3c66c58ca9fe1653e4239568d5642c80981ab362430b56"
+    },
+    {
+      "path": "README.md",
+      "bytes": 104,
+      "sha256": "852850d7f55f076f7b710882592132c6f75943875c81832eae136523a7801b59"
+    },
+    {
+      "path": "skia.win32-x64-msvc.node",
+      "bytes": 28813312,
+      "sha256": "c107b078985f5c61d101e54353545c8bcede5dbe7e0973b9820e452cbfa6ba30"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@napi-rs%2fcanvas-win32-x64-msvc@1.1.0",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/5246bbf5573fdf53b5672a4d096d4d8fa660a406/LICENSE",
+      "gitBlob": "cad741fe3657a8688a2b701ffd3e194081ae4da2",
+      "sha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+      "bytes": 2705
+    }
+  ],
+  "retainedFile": "napi-rs-canvas-1.1.0-LICENSE.txt",
+  "retainedSha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

@@ -1,0 +1,49 @@
+{
+  "package": "@cloudflare/workerd-windows-64@1.20261023.1",
+  "metadataUrl": "https://registry.npmjs.org/@cloudflare%2Fworkerd-windows-64/1.20261023.1",
+  "declaredLicense": "Apache-2.0",
+  "selectedLicense": "Apache-2.0",
+  "repository": "cloudflare/workerd",
+  "sourceCommit": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/npm/workerd-windows-64/package.json",
+  "sourcePackageName": "@cloudflare/workerd-windows-64",
+  "sourcePackageVersion": "1.20220926.0",
+  "generatedPublishedVersion": true,
+  "publishedGitHead": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+  "tarball": "https://registry.npmjs.org/@cloudflare/workerd-windows-64/-/workerd-windows-64-1.20261023.1.tgz",
+  "tarballIntegrity": "sha512-279WLVjNsMycAwr0EZNiNEf0l2SY6NUtsN80NwZzbTHzakmiN+WSx4w38muxPm+PAU0oSPPAPXKVD+H6Hya8xw==",
+  "tarballSha256": "209913bd4dc342609a1cf34d2995c09e7b95d31d9b4a76fdc2e47922f3ca064a",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "bin/workerd.exe",
+      "bytes": 101250560,
+      "sha256": "9735b7c2bd70f8bb9bc82cf48c56b074d3cbfa2bc2eee253bd29fe3903088403"
+    },
+    {
+      "path": "package.json",
+      "bytes": 370,
+      "sha256": "b4f1ffe58bde82ba598ad836928094abba3144d417a365651a664f01442d0995"
+    },
+    {
+      "path": "README.md",
+      "bytes": 257,
+      "sha256": "fed17a6e556725d78930feca94df705c438681cc4a4ddbdf599151632e8aecb9"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fworkerd-windows-64@1.20261023.1",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/LICENSE",
+      "gitBlob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    }
+  ],
+  "retainedFile": "workerd-1.20261023.1-Apache-2.0.txt",
+  "retainedSha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

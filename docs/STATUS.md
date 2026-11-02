@@ -1,5 +1,13 @@
 # M0 status — 2026-11-02
 
+Release-notice follow-up: [M0_RELEASE_NOTICES.md](M0_RELEASE_NOTICES.md).
+Ten exact-version notice cases are retained with archive/installed/source proof;
+235 published files match, with 24 pnpm wrappers explicitly excluded. Unresolved
+notices drop from 16 to 6; retained notices rise to 13. Six review flags remain.
+81 unit tests, 32 Chrome/Edge browser checks, build/types/lint/export/routing
+pass; complete new notice text is verified offline. No runtime engine or package
+version changes. Source claims are inspected, not independently signature-verified.
+
 Waiting-update follow-up: the app now shows a dismissible ready notice with
 save/close-all/reopen instructions. Native Chrome/Edge and real-app tests prove
 old tabs retain their manifest/pack and offline reopening uses the new version.

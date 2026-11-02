@@ -1,0 +1,200 @@
+{
+  "package": "wrangler@4.156.0",
+  "metadataUrl": "https://registry.npmjs.org/wrangler/4.156.0",
+  "declaredLicense": "MIT OR Apache-2.0",
+  "selectedLicense": "MIT",
+  "repository": "cloudflare/workers-sdk",
+  "sourceCommit": "b1ced56e11378efe3742c6eb51f96e70d572f0a4",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/cloudflare/workers-sdk/b1ced56e11378efe3742c6eb51f96e70d572f0a4/packages/wrangler/package.json",
+  "sourcePackageName": "wrangler",
+  "sourcePackageVersion": "4.156.0",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/wrangler/-/wrangler-4.156.0.tgz",
+  "tarballIntegrity": "sha512-kVLAShuLiNgE3jcrmXcymDf/iPKDPrSxACe5ueugW/33HeNB9E9CkKYchudCeBwgmsnl4k+1zt4NO7vqb/fRuQ==",
+  "tarballSha256": "ab274b4680faf9f8fa538be9c5ae2b823fc38ada0bdfc6e6e07f0b96bf494e44",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "bin/cf-wrangler.js",
+      "bytes": 3216,
+      "sha256": "88a2228a12ec8fff1e5a29ac7421ab38e1ad04a570b5ebfeb1d28f77796dc895"
+    },
+    {
+      "path": "templates/checked-fetch.js",
+      "bytes": 822,
+      "sha256": "903607e07decdc5226344846be2599813ff9fb135d295d1416053210536653b6"
+    },
+    {
+      "path": "wrangler-dist/cli.js",
+      "bytes": 15096268,
+      "sha256": "934d8051582ed5d85336e9e6677126ec87324a47166974de22d49a5523ba4d11"
+    },
+    {
+      "path": "wrangler-dist/InspectorProxyWorker.js",
+      "bytes": 17110,
+      "sha256": "1bc761dd2b501e17225a5b7f8b72d4dec5d54a393fea4949d7466e0259355a44"
+    },
+    {
+      "path": "kv-asset-handler.js",
+      "bytes": 46,
+      "sha256": "6f1fde6806a68eaa919a699f2af7e95f93fd0bdcb8c6d717042cb6c01bf3e11f"
+    },
+    {
+      "path": "templates/modules-watch-stub.js",
+      "bytes": 254,
+      "sha256": "085f6df95ebf78e7a3fa21f105ac80e80611aa30756bcd15b2af45e2b315a366"
+    },
+    {
+      "path": "templates/no-op-worker.js",
+      "bytes": 147,
+      "sha256": "7c9ff6cccf70379acdda4ac4e631542572b7bb8dac6a59ea1f0b415cd36fc6bc"
+    },
+    {
+      "path": "wrangler-dist/ProxyWorker.js",
+      "bytes": 11048,
+      "sha256": "7a0a693c443f641f585255eef296130ce9637cfbf151f3b7e824c60b56e6340b"
+    },
+    {
+      "path": "bin/wrangler.js",
+      "bytes": 3088,
+      "sha256": "780661a508810f3b65786895b1ca9aacbc4f55d329ae6b8c1e49ec8433569f77"
+    },
+    {
+      "path": "config-schema.json",
+      "bytes": 374790,
+      "sha256": "b8838c61180c78251ed7400efa21d5785b1ab99014356d022a38e9b66cafb483"
+    },
+    {
+      "path": "package.json",
+      "bytes": 6935,
+      "sha256": "6dd891e000d296489399055fc2f356ebdc44a2f08786c403f325531258e56b7e"
+    },
+    {
+      "path": "wrangler-dist/experimental-config.d.mts.map",
+      "bytes": 87244,
+      "sha256": "c7e6ceec9e2744e808a2802fee657f309ab13a92a532c27a84a29b0da75a23eb"
+    },
+    {
+      "path": "wrangler-dist/experimental-config.mjs.map",
+      "bytes": 842,
+      "sha256": "44d2d23cbe5ad1b130fd227a745c67282d177ebf2b6091544862ed559ae1dc3c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2996,
+      "sha256": "34bd4f9f21c0e3c9dabd4bcc9b0e4c63a9c9fdfcea1aeaba552523cdcc71cc1d"
+    },
+    {
+      "path": "wrangler-dist/experimental-config.mjs",
+      "bytes": 210,
+      "sha256": "923b9bd0297172d2b7fc34145b442890ba7b7ccb6be6137798e48aa9d8e8b05e"
+    },
+    {
+      "path": "wrangler-dist/experimental-config.d.mts",
+      "bytes": 3739,
+      "sha256": "95ec713d4ef05a5f505944ead002b442eeaa469281bb56ecedf79d4aaa985bda"
+    },
+    {
+      "path": "wrangler-dist/cli.d.ts",
+      "bytes": 153786,
+      "sha256": "bc2b462fc28c5a28c0388b2681b3d3a06710a4614757e542ac64afa51f23547f"
+    },
+    {
+      "path": "templates/middleware/common.ts",
+      "bytes": 1837,
+      "sha256": "145d9d09411948a86c55689bd2ac729297259a2dd3491ee91d963c04b3e3bd87"
+    },
+    {
+      "path": "templates/middleware/loader-modules.ts",
+      "bytes": 3815,
+      "sha256": "d6f7d092636eff0bb86f20612d136aab02b8f46a9005c5a74fb4b8e5f7e41498"
+    },
+    {
+      "path": "templates/middleware/loader-sw.ts",
+      "bytes": 7400,
+      "sha256": "586ccc567e44062274f0fbb38874c86986a5c548e42e4c317f67a9122a75381b"
+    },
+    {
+      "path": "templates/middleware/middleware-ensure-req-body-drained.ts",
+      "bytes": 463,
+      "sha256": "161d2d0ec418a0fd243aca68d7981973bc2debface0785f466db609e67900e83"
+    },
+    {
+      "path": "templates/middleware/middleware-miniflare3-json-error.ts",
+      "bytes": 1277,
+      "sha256": "f391b766d919e9c5f9374e972d29c18ee302f4f9c3e22e7fb0a28fc3fc24abc1"
+    },
+    {
+      "path": "templates/middleware/middleware-patch-console-prefix.ts",
+      "bytes": 561,
+      "sha256": "f213c8187beac030c1da33175a767e91f0655703f2ca481392f143d449499297"
+    },
+    {
+      "path": "templates/middleware/middleware-pretty-error.ts",
+      "bytes": 1011,
+      "sha256": "6c15d320a0c150eac09db4c9e75725fd24a33c78695c758d4eb09f64452b21b8"
+    },
+    {
+      "path": "templates/middleware/middleware-scheduled.ts",
+      "bytes": 1040,
+      "sha256": "3bf519476a8c4b69491218fe1aa42c4f769e9ddc12ac8b8b5e30ca584a6ff446"
+    },
+    {
+      "path": "templates/pages-dev-pipeline.ts",
+      "bytes": 843,
+      "sha256": "90bde248506965565eab15836f4bd4bd5436c35f217f6f77fe6422a81ce9c5e5"
+    },
+    {
+      "path": "templates/pages-dev-util.ts",
+      "bytes": 1554,
+      "sha256": "000e5d1634879510274a1056ee148c61a063bf5e18b795838052a80a5bc11975"
+    },
+    {
+      "path": "templates/pages-shim.ts",
+      "bytes": 354,
+      "sha256": "0c525b0ff043431a3ee59fd55dccf4ff56dac44434c487ed36f277bbe68a1970"
+    },
+    {
+      "path": "templates/pages-template-plugin.ts",
+      "bytes": 5544,
+      "sha256": "a3a44a2b3571e0b8b41f3d2e302dd15692415d5195cb0241c4fe651f750bd011"
+    },
+    {
+      "path": "templates/pages-template-worker.ts",
+      "bytes": 5788,
+      "sha256": "f159bb8a73bdb8efb1fa1022fcbcfd6fda6958a8c855ed357369441040d69e33"
+    }
+  ],
+  "excludedPackageManagerFiles": [
+    "node_modules/.bin/cf-wrangler",
+    "node_modules/.bin/cf-wrangler.CMD",
+    "node_modules/.bin/cf-wrangler.ps1",
+    "node_modules/.bin/esbuild",
+    "node_modules/.bin/esbuild.CMD",
+    "node_modules/.bin/esbuild.ps1",
+    "node_modules/.bin/workerd",
+    "node_modules/.bin/workerd.CMD",
+    "node_modules/.bin/workerd.ps1",
+    "node_modules/.bin/wrangler",
+    "node_modules/.bin/wrangler.CMD",
+    "node_modules/.bin/wrangler.ps1",
+    "node_modules/.bin/wrangler2",
+    "node_modules/.bin/wrangler2.CMD",
+    "node_modules/.bin/wrangler2.ps1"
+  ],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/wrangler@4.156.0",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/b1ced56e11378efe3742c6eb51f96e70d572f0a4/LICENSE-MIT",
+      "gitBlob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "bytes": 1086
+    }
+  ],
+  "retainedFile": "workers-sdk-b1ced56-MIT.txt",
+  "retainedSha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

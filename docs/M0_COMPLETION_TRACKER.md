@@ -8,7 +8,7 @@ No push/deployment is included.
 
 ## Completion evidence required
 
-- G0: resolve the 16 outstanding package notices, review the six scanner flags
+- G0: resolve the six outstanding package notices, review the six scanner flags
   and browser/native engine notices, rerun the scanner and preserve provenance.
 - G1: independently validate rotated/cropped pages, annotations, the 100-page
   scan, Unicode/complex-script limits, cancellation, repeated scroll and cleanup;
@@ -26,6 +26,13 @@ No push/deployment is included.
   requirement before closing the goal; essential M1 tools remain gated.
 
 ## Current bounded slice
+
+Ten release-notice cases resolved with 235 published files matched and retained
+upstream texts: M0_RELEASE_NOTICES.md. Current G0 inventory is six unresolved /
+13 retained / six review flags across 330 groups. 81 unit tests and 32 affected
+Chrome/Edge browser checks pass, including complete offline notice text. The
+collector's publisher claims are not independently signature-verified. Next:
+remaining six notices, explicit flag/native scope review, then broader G1.
 
 Waiting-update notice and natural two-tab transition verified; see
 M0_OFFLINE_UPDATE.md. Full suite: 104 passes / 13 capability skips, 81 unit

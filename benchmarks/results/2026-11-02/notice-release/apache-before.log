@@ -1,0 +1,18 @@
+$ node scripts/check-licenses.mjs "benchmarks/results/2026-11-02/notice-release/apache-before"
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Retained notice must contain the complete grant and disclaimer.
+    at validateRetainedNotice (file:///F:/kitolune/scripts/check-licenses.mjs:36:3)
+    at file:///F:/kitolune/scripts/check-licenses.mjs:120:9 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.16.0
+[ELIFECYCLE] Command failed with exit code 1.

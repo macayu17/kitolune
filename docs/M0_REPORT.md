@@ -1,5 +1,10 @@
 # M0 implementation and gate report — 2026-11-01
 
+The [release-notice follow-up](M0_RELEASE_NOTICES.md) reduces unresolved notices
+from 16 to 6 using exact-version archive/installed/source checks. 13 notices are
+now retained; six review flags remain. 81 unit tests and 32 affected browser
+checks pass, including full notice delivery offline. G0 stays open.
+
 The [waiting-update follow-up](M0_OFFLINE_UPDATE.md) adds a ready notice and
 proves the natural two-tab transition, including different engine-pack URLs and
 offline reopening. Full suite: 104 passes / 13 capability skips. One-click

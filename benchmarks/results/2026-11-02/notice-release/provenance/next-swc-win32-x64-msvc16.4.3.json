@@ -1,0 +1,49 @@
+{
+  "package": "@next/swc-win32-x64-msvc@16.4.3",
+  "metadataUrl": "https://registry.npmjs.org/@next%2Fswc-win32-x64-msvc/16.4.3",
+  "declaredLicense": "MIT",
+  "selectedLicense": "MIT",
+  "repository": "vercel/next.js",
+  "sourceCommit": "29bbeab09981148ade186e8599ecdede15abc281",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/packages/next/package.json",
+  "sourcePackageName": "next",
+  "sourcePackageVersion": "16.4.3",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@next/swc-win32-x64-msvc/-/swc-win32-x64-msvc-16.4.3.tgz",
+  "tarballIntegrity": "sha512-NmQC9RkJdnPXRaMxtkCzobB3teVjqF33oSOnwDfi+XYGWWYpt+xlGK3mtktSKLbdjwaWbJu2OkkMiRFGUUncKg==",
+  "tarballSha256": "7314e84676d65fb6790aa5917e7f03582954be2db4e4fc352730a304dc621d9a",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "package.json",
+      "bytes": 425,
+      "sha256": "5e7b747c1e73ad4b3ecef6fa8f76a85e9f3588f0531164c2b069c0a1af0344eb"
+    },
+    {
+      "path": "README.md",
+      "bytes": 92,
+      "sha256": "0933eefa9f366c758e21c15b6b41407a6a3dd994509441f9fffc749e89e3d249"
+    },
+    {
+      "path": "next-swc.win32-x64-msvc.node",
+      "bytes": 110271488,
+      "sha256": "6c5133ee850c91c5d709521361f668c9881da3d9ce487b7bde560cf9c47bb37a"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@next%2fswc-win32-x64-msvc@16.4.3",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/license.md",
+      "gitBlob": "5948ee9bd0de5064423688a2967ab3111c2658ed",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "bytes": 1079
+    }
+  ],
+  "retainedFile": "next-16.4.3-MIT.txt",
+  "retainedSha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

@@ -1,0 +1,9 @@
+{
+  "baselineCommit": "73c53c264f34832652ceeecb935db52168eba773",
+  "baselineSha256": "92f21070ac23af7b63c85d7f9ff4f6ae0eb473c7f2537625bd87d0f603dc8699",
+  "updatedSha256": "ce7d77e939fd9d6b02be16825a95756f43204c8037ffa35634be144c0370c7ca",
+  "priorBlocksChecked": 347,
+  "allPriorBlocksPreservedVerbatim": true,
+  "baselineBytes": 969385,
+  "updatedBytes": 1004440
+}

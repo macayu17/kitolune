@@ -49,6 +49,12 @@ notices are bound to exact versions and text hashes in
 `data/dependency_notices.json`; their provenance and remaining release blockers
 are documented in `docs/M0_NOTICE_PROVENANCE.md`.
 
+`python scripts/verify-release-notices.py benchmarks/results/my-run/notices`
+collects the pinned release/archive/source proofs used for ten further notices.
+This developer-only command fetches public sources; builds use retained local
+text. Registry provenance claims are inspected, not independently signature-verified.
+See `docs/M0_RELEASE_NOTICES.md` for scope and the six remaining notice cases.
+
 `pnpm bench`, `pnpm spike:qpdf`, `node scripts/merge-limits.mjs` and
 `python scripts/verify-rendering.py` reproduce the isolated engine/output checks.
 The independent checks need native Poppler (`pdfinfo`, `pdftotext`, `pdftoppm`),

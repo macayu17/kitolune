@@ -5,3 +5,4 @@ patches/*.patch text eol=lf -whitespace
 benchmarks/results/**/qpdf-rebuild/*.log -text -whitespace
 # Retain the upstream test-font license verbatim, including its trailing spaces.
 benchmarks/results/**/LICENSE_LIBERATION.txt -text -whitespace
+benchmarks/results/**/notice-release/*.log -text -whitespace

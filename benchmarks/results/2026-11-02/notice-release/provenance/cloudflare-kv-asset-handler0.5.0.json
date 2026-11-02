@@ -1,0 +1,74 @@
+{
+  "package": "@cloudflare/kv-asset-handler@0.5.0",
+  "metadataUrl": "https://registry.npmjs.org/@cloudflare%2Fkv-asset-handler/0.5.0",
+  "declaredLicense": "MIT OR Apache-2.0",
+  "selectedLicense": "MIT",
+  "repository": "cloudflare/workers-sdk",
+  "sourceCommit": "47cf644ab0e22ee2e429f19dd7ca4e84955be59b",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/cloudflare/workers-sdk/47cf644ab0e22ee2e429f19dd7ca4e84955be59b/packages/kv-asset-handler/package.json",
+  "sourcePackageName": "@cloudflare/kv-asset-handler",
+  "sourcePackageVersion": "0.5.0",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@cloudflare/kv-asset-handler/-/kv-asset-handler-0.5.0.tgz",
+  "tarballIntegrity": "sha512-jxQYkj8dSIzc0cD6cMMNdOc1UVjqSqu8BZdor5s8cGjW2I8BjODt/kWPVdY+u9zj3ms75Q5qaZgnxUad83+eAg==",
+  "tarballSha256": "5cdda26f209f70b67e8b28b54701190915a171d06bf61c5659a272d285627c10",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "dist/index.js",
+      "bytes": 50652,
+      "sha256": "3080612aad13bbaa0cb27ccfc4de6056b942151681aa401b23fb0dc622882250"
+    },
+    {
+      "path": "dist/metafile-esm.json",
+      "bytes": 2091,
+      "sha256": "e4ec8fbf4004900fd246a0dc7c5859342608aa902f45b1d24bf9ca52329848b0"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1288,
+      "sha256": "635bf6580f8cd6fab399627da52f18c5a4abb8038e2a7a21ba382a7c24702f73"
+    },
+    {
+      "path": "dist/index.js.map",
+      "bytes": 99095,
+      "sha256": "9bb82c64e34421706fd5cebe74e04a2a0922a978afb7dedd81d39b0c12cd437f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 13747,
+      "sha256": "be18ed00c5dcc5acf519dccb8328380fa09db06d03ec9f32af25f270bfd3c072"
+    },
+    {
+      "path": "dist/index.d.ts",
+      "bytes": 2876,
+      "sha256": "7b704b4fbe7c24e9e6ff883f3b93e24df4f8f138b094bc40683d59b7da5af8c8"
+    },
+    {
+      "path": "src/index.ts",
+      "bytes": 11207,
+      "sha256": "d3e10831cefe5bd173946c2cbefd63cd438a099e009cd96f5ad423812347e327"
+    },
+    {
+      "path": "src/types.ts",
+      "bytes": 1545,
+      "sha256": "4b043fe4f3a4f2cbf91cd063c236185bd7b98d67331e3590fdb2e914ddf2a1a3"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@cloudflare%2fkv-asset-handler@0.5.0",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/47cf644ab0e22ee2e429f19dd7ca4e84955be59b/LICENSE-MIT",
+      "gitBlob": "a0e7ebf133868d6c1759cfb09f3c05d4cce430c8",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "bytes": 1086
+    }
+  ],
+  "retainedFile": "workers-sdk-47cf644-MIT.txt",
+  "retainedSha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

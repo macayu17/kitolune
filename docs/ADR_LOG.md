@@ -281,3 +281,16 @@ alone races new navigation, and a blob bridge cannot use the registration API
 in the native probe. This verified workflow does not redefine that requirement
 or close G3. Continue client/version protocol work before adding forced update.
 See M0_OFFLINE_UPDATE.md for primary sources, measurements and residual gaps.
+
+### ADR 032 — Bind retained release notices to package and source evidence
+
+Retain ten missing notices from pinned Next, canvas, Rolldown and Cloudflare
+source commits. Match lock/registry/archive SHA-512 and all published files
+against installation; distinguish pnpm-created wrappers. Inspect retained SLSA
+subject/repository/commit claims without claiming independent signature trust.
+Check source license/version declarations and Git blob license bytes; record
+workerd's generated published version explicitly. Retain included Chromium and
+Rollup/esbuild terms, selecting MIT only where the package offers that option.
+Extend the scanner to recognize complete Apache terms with a truncation control.
+Do not waive the remaining six notices, six review flags, bundled native review,
+browser/device gaps or security gates. See M0_RELEASE_NOTICES.md for evidence.

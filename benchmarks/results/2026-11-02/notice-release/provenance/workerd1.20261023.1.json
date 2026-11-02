@@ -1,0 +1,73 @@
+{
+  "package": "workerd@1.20261023.1",
+  "metadataUrl": "https://registry.npmjs.org/workerd/1.20261023.1",
+  "declaredLicense": "Apache-2.0",
+  "selectedLicense": "Apache-2.0",
+  "repository": "cloudflare/workerd",
+  "sourceCommit": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/npm/workerd/package.json",
+  "sourcePackageName": "workerd",
+  "sourcePackageVersion": "1.20220926.0",
+  "generatedPublishedVersion": true,
+  "publishedGitHead": "7caf6dee5bfe9af1b7710ddf66222900007af080",
+  "tarball": "https://registry.npmjs.org/workerd/-/workerd-1.20261023.1.tgz",
+  "tarballIntegrity": "sha512-NeofJFyaYNpqKpFRJW3ApuonaerPd6/JWlfTtLDYf2A6ygqrDEFnYgEXmc0hhOxqnJsSM+kXJN6VebPojzRrsg==",
+  "tarballSha256": "5766328bb67d7f294647e346950b17370717816ac61f014e97305865a1ca8fe4",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "bin/workerd",
+      "bytes": 5770,
+      "sha256": "dbabc52b3744abf8afdd749fc7ecf3d183b33bbd4d824dc708b1b381bb508ee7"
+    },
+    {
+      "path": "workerd.capnp",
+      "bytes": 51954,
+      "sha256": "8abb88e9727013c30a69367550a710da40f0e85f6a661106d81bc94926f236b6"
+    },
+    {
+      "path": "install.js",
+      "bytes": 9321,
+      "sha256": "c020655f335c6f9a4a1e8c8655fc71f37ce5aacd99c3eb7583ed5d60a0940768"
+    },
+    {
+      "path": "lib/main.js",
+      "bytes": 6362,
+      "sha256": "48cc25a929fe51e0242514a66c97bba14eb969b8dd891745c62f25762cb426ca"
+    },
+    {
+      "path": "package.json",
+      "bytes": 676,
+      "sha256": "7705476c57aa0c988263eca428d28478cc0f61a02730b72dd03b224e8b486d9b"
+    },
+    {
+      "path": "README.md",
+      "bytes": 238,
+      "sha256": "6d1d70ec209f0eb08055a81d500a8063eff187eb2fb5ebd39425eaa1c11072a2"
+    },
+    {
+      "path": "worker.mjs",
+      "bytes": 4938967,
+      "sha256": "ae9292d3a6580dfa82e25754a19aa6095fb3e7d7613ce91cdb65becaad051de8"
+    }
+  ],
+  "excludedPackageManagerFiles": [
+    "node_modules/.bin/workerd",
+    "node_modules/.bin/workerd.CMD",
+    "node_modules/.bin/workerd.ps1"
+  ],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/workerd@1.20261023.1",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/LICENSE",
+      "gitBlob": "f433b1a53f5b830a205fd2df78e2b34974656c7b",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "bytes": 10174
+    }
+  ],
+  "retainedFile": "workerd-1.20261023.1-Apache-2.0.txt",
+  "retainedSha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

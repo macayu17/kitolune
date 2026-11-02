@@ -1,0 +1,55 @@
+{
+  "package": "@rolldown/binding-win32-x64-msvc@1.2.16",
+  "metadataUrl": "https://registry.npmjs.org/@rolldown%2Fbinding-win32-x64-msvc/1.2.16",
+  "declaredLicense": "MIT",
+  "selectedLicense": "MIT",
+  "repository": "rolldown/rolldown",
+  "sourceCommit": "de6facf2228279718e042b801dd6b60dd6503918",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/rolldown/rolldown/de6facf2228279718e042b801dd6b60dd6503918/packages/rolldown/package.json",
+  "sourcePackageName": "rolldown",
+  "sourcePackageVersion": "1.2.16",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.2.16.tgz",
+  "tarballIntegrity": "sha512-1lv1KvX0Z871zfk7vw+dnXMMnHNyDwMzWG8Kv3HxDXMOhzCX4SHc7HK319fInP0i+0p9D8brkfzL7pJOaGl+tw==",
+  "tarballSha256": "57365e17933bf69965a180f0e06bd47bcac3dcc6ba5a902b39c448b2da378314",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "package.json",
+      "bytes": 858,
+      "sha256": "e0538b61b87b77e315640b012bca901ac8f8db1183e8253e1da7c26a8d91b6f3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 108,
+      "sha256": "327b514303b86e589a6d6bb831928bb9720678fb72648f81c8c2cdcb2f7a856f"
+    },
+    {
+      "path": "rolldown-binding.win32-x64-msvc.node",
+      "bytes": 23133184,
+      "sha256": "b252bf9b3444ccfda599aad473d2c5a2600c0d41de7ffe3d61dab636b600e1d4"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@rolldown%2fbinding-win32-x64-msvc@1.2.16",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/rolldown/rolldown/de6facf2228279718e042b801dd6b60dd6503918/LICENSE",
+      "gitBlob": "afc0cdbabfb99ed4030bf9be2b852977f1ed72a0",
+      "sha256": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+      "bytes": 1302
+    },
+    {
+      "source": "https://raw.githubusercontent.com/rolldown/rolldown/de6facf2228279718e042b801dd6b60dd6503918/THIRD-PARTY-LICENSE",
+      "gitBlob": "6e673d76c2bf35903d2f16ae41f901cf7966c402",
+      "sha256": "a877291d800ed43692f3f9ae09d8e01cc6f7293ad39d43896059c188ffbb8b7c",
+      "bytes": 2209
+    }
+  ],
+  "retainedFile": "rolldown-1.2.16-LICENSES.txt",
+  "retainedSha256": "c5916bcfe4b7e20ab75524b64c7c761ae489b5c2bbc0af36f74cdc6c3fd6a728",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

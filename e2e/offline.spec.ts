@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import {
   addFilesToMerge,
@@ -48,6 +49,25 @@ test.describe('offline shell', () => {
       expect(notice.text).toContain(
         'type-fest@2.19.0 ((MIT OR CC0-1.0)) — retained upstream notice',
       );
+      const retained = JSON.parse(await readFile('data/dependency_notices.json', 'utf8'));
+      for (const id of [
+        '@next/env@16.4.3',
+        '@next/swc-win32-x64-msvc@16.4.3',
+        '@napi-rs/canvas-win32-x64-msvc@1.1.0',
+        '@rolldown/binding-win32-x64-msvc@1.2.16',
+        'miniflare@5.20261023.3-beta',
+        'wrangler@4.156.0',
+        '@cloudflare/kv-asset-handler@0.5.0',
+        '@cloudflare/unenv-preset@2.16.2',
+        '@cloudflare/workerd-windows-64@1.20261023.1',
+        'workerd@1.20261023.1',
+      ]) {
+        expect(retained[id], `Missing retained notice for ${id}`).toBeTruthy();
+        expect(notice.text).toContain(`${id} (${retained[id].license}) — retained upstream notice`);
+        expect(notice.text).toContain(
+          await readFile(`apps/web/src/licenses/${retained[id].file}`, 'utf8'),
+        );
+      }
       await addFilesToMerge(page, [
         pdfFile('one.pdf', await createTextPdf(['OFFLINE-ONE'])),
         pdfFile('two.pdf', await createTextPdf(['OFFLINE-TWO'])),

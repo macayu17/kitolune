@@ -12,14 +12,36 @@ const retainedNotices = JSON.parse(await readFile('data/dependency_notices.json'
 
 // Some pinned packages distribute their full license in README rather than LICENSE.
 function hasFullLicense(text) {
+  const apache =
+    text.includes('Version 2.0, January 2004') &&
+    text.includes('http://www.apache.org/licenses/') &&
+    text.includes('END OF TERMS AND CONDITIONS') &&
+    [
+      'Definitions',
+      'Grant of Copyright License',
+      'Grant of Patent License',
+      'Redistribution',
+      'Submission of Contributions',
+      'Trademarks',
+      'Disclaimer of Warranty',
+      'Limitation of Liability',
+      'Accepting Warranty or Additional Liability',
+    ].every((heading, index) => text.includes(`${index + 1}. ${heading}`));
   return (
     /copyright/i.test(text) &&
     ((/permission is hereby granted/i.test(text) && /the software is provided/i.test(text)) ||
-      (/redistribution and use/i.test(text) && /this software is provided/i.test(text)))
+      (/redistribution and use/i.test(text) && /this software is provided/i.test(text)) ||
+      apache)
   );
 }
 assert(!hasFullLicense('Copyright example. License: MIT.'));
 assert(hasFullLicense(await readFile('apps/web/node_modules/next/license.md', 'utf8')));
+const apacheLicense = await readFile(
+  'apps/web/src/licenses/workerd-1.20261023.1-Apache-2.0.txt',
+  'utf8',
+);
+assert(hasFullLicense(apacheLicense));
+assert(!hasFullLicense(apacheLicense.slice(0, apacheLicense.indexOf('4. Redistribution.'))));
 
 function validateRetainedNotice(entry, declaredLicense, text) {
   assert.equal(

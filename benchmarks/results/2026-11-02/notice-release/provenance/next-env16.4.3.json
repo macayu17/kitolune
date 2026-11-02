@@ -1,0 +1,54 @@
+{
+  "package": "@next/env@16.4.3",
+  "metadataUrl": "https://registry.npmjs.org/@next%2Fenv/16.4.3",
+  "declaredLicense": "MIT",
+  "selectedLicense": "MIT",
+  "repository": "vercel/next.js",
+  "sourceCommit": "29bbeab09981148ade186e8599ecdede15abc281",
+  "sourcePackageUrl": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/packages/next-env/package.json",
+  "sourcePackageName": "@next/env",
+  "sourcePackageVersion": "16.4.3",
+  "generatedPublishedVersion": false,
+  "publishedGitHead": null,
+  "tarball": "https://registry.npmjs.org/@next/env/-/env-16.4.3.tgz",
+  "tarballIntegrity": "sha512-a7tz1QCcWWkwC/rPJcPMJk/UNRu9CFhDd3OHYE5hddbJrs8BqRTalxI6GlKCWEGzRLHN+S/B7a4PAHCtm25aBQ==",
+  "tarballSha256": "eb5678b1392a76555766a8b03fb23ea7e05d095190e6d2e3517112eb42edc7c0",
+  "lockIntegrityMatched": true,
+  "installedFilesMatched": [
+    {
+      "path": "dist/index.js",
+      "bytes": 10025,
+      "sha256": "c3100f65b6072118fb1bc458c8cdcb9c5dc9d7c6f07128a91e7baa61423ec2c4"
+    },
+    {
+      "path": "package.json",
+      "bytes": 975,
+      "sha256": "5c3e97438c259deea8ea09be9c9aa1943754da208b8a6e7c93ab12a63f925852"
+    },
+    {
+      "path": "README.md",
+      "bytes": 84,
+      "sha256": "d9749351b98624c72b1183db9b577a39d7be192f7380e1220c486b30dacdf979"
+    },
+    {
+      "path": "dist/index.d.ts",
+      "bytes": 811,
+      "sha256": "dd80b1e600d00f5c6a6ba23f455b84a7db121219e68f89f10552c54ba46e4dc9"
+    }
+  ],
+  "excludedPackageManagerFiles": [],
+  "attestationUrl": "https://registry.npmjs.org/-/npm/v1/attestations/@next%2fenv@16.4.3",
+  "attestationSourceAndSubjectMatched": true,
+  "attestationSignatureVerification": "not performed",
+  "licenses": [
+    {
+      "source": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/license.md",
+      "gitBlob": "5948ee9bd0de5064423688a2967ab3111c2658ed",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "bytes": 1079
+    }
+  ],
+  "retainedFile": "next-16.4.3-MIT.txt",
+  "retainedSha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+  "limitations": "Notice provenance only; no independent Sigstore verification, native rebuild or full binary/transitive license clearance."
+}

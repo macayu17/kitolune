@@ -1,0 +1,162 @@
+{
+  "packagesScanned": 330,
+  "strongCopyleft": [],
+  "review": [
+    "@axe-core/playwright@4.14.0 (MPL-2.0)",
+    "axe-core@4.14.0 (MPL-2.0)",
+    "lightningcss@1.32.0/1.33.0 (MPL-2.0)",
+    "lightningcss-win32-x64-msvc@1.32.0/1.33.0 (MPL-2.0)",
+    "@img/sharp-win32-x64@0.35.5 (Apache-2.0 AND LGPL-3.0-or-later)",
+    "caniuse-lite@1.0.30001820 (CC-BY-4.0)"
+  ],
+  "missingRootLicenseFiles": [
+    "@esbuild/win32-x64@0.28.2 (MIT)",
+    "@napi-rs/canvas-win32-x64-msvc@1.1.0 (MIT)",
+    "@next/env@16.4.3 (MIT)",
+    "@next/swc-win32-x64-msvc@16.4.3 (MIT)",
+    "@rolldown/binding-win32-x64-msvc@1.2.16 (MIT)",
+    "client-only@0.0.1 (MIT)",
+    "eastasianwidth@0.2.0 (MIT)",
+    "is-reference@3.0.3 (MIT)",
+    "locate-character@3.0.0 (MIT)",
+    "miniflare@5.20261023.3-beta (MIT)",
+    "natural-compare@1.4.0 (MIT)",
+    "react-remove-scroll-bar@2.3.8 (MIT)",
+    "@cloudflare/kv-asset-handler@0.5.0 (MIT OR Apache-2.0)",
+    "@cloudflare/unenv-preset@2.16.2 (MIT OR Apache-2.0)",
+    "wrangler@4.156.0 (MIT OR Apache-2.0)",
+    "@cloudflare/workerd-windows-64@1.20261023.1 (Apache-2.0)",
+    "@humanfs/types@0.15.0 (Apache-2.0)",
+    "workerd@1.20261023.1 (Apache-2.0)",
+    "type-fest@2.19.0 ((MIT OR CC0-1.0))"
+  ],
+  "retainedUpstreamNotices": [
+    {
+      "package": "@esbuild/win32-x64@0.28.2",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "esbuild-win32-x64-0.28.2-MIT.txt",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+      "source": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md",
+      "evidence": "benchmarks/results/2026-11-02/notice-batch/@esbuild-win32-x64-notice.json"
+    },
+    {
+      "package": "@napi-rs/canvas-win32-x64-msvc@1.1.0",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "napi-rs-canvas-1.1.0-LICENSE.txt",
+      "sha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/5246bbf5573fdf53b5672a4d096d4d8fa660a406/LICENSE",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/napi-rs-canvas-win32-x64-msvc1.1.0.json"
+    },
+    {
+      "package": "@next/env@16.4.3",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "next-16.4.3-MIT.txt",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "source": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/license.md",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/next-env16.4.3.json"
+    },
+    {
+      "package": "@next/swc-win32-x64-msvc@16.4.3",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "next-16.4.3-MIT.txt",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "source": "https://raw.githubusercontent.com/vercel/next.js/29bbeab09981148ade186e8599ecdede15abc281/license.md",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/next-swc-win32-x64-msvc16.4.3.json"
+    },
+    {
+      "package": "@rolldown/binding-win32-x64-msvc@1.2.16",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "rolldown-1.2.16-LICENSES.txt",
+      "sha256": "c5916bcfe4b7e20ab75524b64c7c761ae489b5c2bbc0af36f74cdc6c3fd6a728",
+      "source": "https://raw.githubusercontent.com/rolldown/rolldown/de6facf2228279718e042b801dd6b60dd6503918/LICENSE",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/rolldown-binding-win32-x64-msvc1.2.16.json",
+      "additionalSources": [
+        "https://raw.githubusercontent.com/rolldown/rolldown/de6facf2228279718e042b801dd6b60dd6503918/THIRD-PARTY-LICENSE"
+      ]
+    },
+    {
+      "package": "miniflare@5.20261023.3-beta",
+      "license": "MIT",
+      "selectedLicense": "MIT",
+      "file": "workers-sdk-b1ced56-MIT.txt",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/b1ced56e11378efe3742c6eb51f96e70d572f0a4/LICENSE-MIT",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/miniflare5.20261023.3-beta.json"
+    },
+    {
+      "package": "react-remove-scroll-bar@2.3.8",
+      "license": "MIT",
+      "file": "react-remove-scroll-bar-2.3.8-MIT.txt",
+      "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+      "source": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE",
+      "evidence": "benchmarks/results/2026-11-02/react-remove-scroll-bar-notice.json"
+    },
+    {
+      "package": "@cloudflare/kv-asset-handler@0.5.0",
+      "license": "MIT OR Apache-2.0",
+      "selectedLicense": "MIT",
+      "file": "workers-sdk-47cf644-MIT.txt",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/47cf644ab0e22ee2e429f19dd7ca4e84955be59b/LICENSE-MIT",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/cloudflare-kv-asset-handler0.5.0.json"
+    },
+    {
+      "package": "@cloudflare/unenv-preset@2.16.2",
+      "license": "MIT OR Apache-2.0",
+      "selectedLicense": "MIT",
+      "file": "workers-sdk-6e77127-MIT.txt",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/6e7712725698df46db9ec25ac738dd155ff8d39e/LICENSE-MIT",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/cloudflare-unenv-preset2.16.2.json"
+    },
+    {
+      "package": "wrangler@4.156.0",
+      "license": "MIT OR Apache-2.0",
+      "selectedLicense": "MIT",
+      "file": "workers-sdk-b1ced56-MIT.txt",
+      "sha256": "9bb3b077cc8628334bab25961223dd8207252c8a56aa054195be38f1c042aaf4",
+      "source": "https://raw.githubusercontent.com/cloudflare/workers-sdk/b1ced56e11378efe3742c6eb51f96e70d572f0a4/LICENSE-MIT",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/wrangler4.156.0.json"
+    },
+    {
+      "package": "@cloudflare/workerd-windows-64@1.20261023.1",
+      "license": "Apache-2.0",
+      "selectedLicense": "Apache-2.0",
+      "file": "workerd-1.20261023.1-Apache-2.0.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "source": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/LICENSE",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/cloudflare-workerd-windows-641.20261023.1.json"
+    },
+    {
+      "package": "workerd@1.20261023.1",
+      "license": "Apache-2.0",
+      "selectedLicense": "Apache-2.0",
+      "file": "workerd-1.20261023.1-Apache-2.0.txt",
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+      "source": "https://raw.githubusercontent.com/cloudflare/workerd/7caf6dee5bfe9af1b7710ddf66222900007af080/LICENSE",
+      "evidence": "benchmarks/results/2026-11-02/notice-release/provenance/workerd1.20261023.1.json"
+    },
+    {
+      "package": "type-fest@2.19.0",
+      "license": "(MIT OR CC0-1.0)",
+      "selectedLicense": "MIT",
+      "file": "type-fest-2.19.0-MIT.txt",
+      "sha256": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+      "source": "https://raw.githubusercontent.com/sindresorhus/type-fest/d07df21f8b79e35ad8411cb9ceb8b5cb8f40f9d4/license-mit",
+      "evidence": "benchmarks/results/2026-11-02/notice-batch/type-fest-notice.json"
+    }
+  ],
+  "unresolvedNotices": [
+    "client-only@0.0.1 (MIT)",
+    "eastasianwidth@0.2.0 (MIT)",
+    "is-reference@3.0.3 (MIT)",
+    "locate-character@3.0.0 (MIT)",
+    "natural-compare@1.4.0 (MIT)",
+    "@humanfs/types@0.15.0 (Apache-2.0)"
+  ]
+}
