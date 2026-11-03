@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Button, FileDropzone } from '@kitolune/ui';
 import {
@@ -13,6 +13,15 @@ import {
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
+
+export const PdfFileContext = createContext<{ file: File | null; pageCount: number }>({
+  file: null,
+  pageCount: 0,
+});
+
+export function usePdfFile(): { file: File | null; pageCount: number } {
+  return useContext(PdfFileContext);
+}
 
 export function PdfSession({
   limitations,
@@ -189,8 +198,10 @@ export function PdfSession({
         </section>
         <section className="tool-panel" aria-labelledby="pdf-options">
           <h2 id="pdf-options">Options</h2>
-          {children}
-          {summary}
+          <PdfFileContext.Provider value={{ file, pageCount }}>
+            {children}
+            {summary}
+          </PdfFileContext.Provider>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button disabled={!file || !!busy || !ready} onClick={() => void start()}>
               {action}

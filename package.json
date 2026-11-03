@@ -20,6 +20,8 @@
     "bench": "node scripts/benchmark-viewers.mjs",
     "spike:qpdf": "node scripts/qpdf-spike.mjs",
     "check:export": "node scripts/check-export.mjs",
+    "check:tools": "node scripts/sync-tool-verification.mjs --check",
+    "update:tools": "node scripts/sync-tool-verification.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
     "check:routing": "node scripts/check-cloudflare-routing.mjs"
   },
@@ -32,6 +34,7 @@
     "esbuild": "0.28.2",
     "eslint": "10.14.0",
     "globals": "17.13.0",
+    "jpeg-js": "0.4.4",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.4.299",
     "prettier": "3.9.10",

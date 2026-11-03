@@ -1,0 +1,4652 @@
+{
+  "source": "https://jellykit.site/",
+  "inventory": "data/jellykit-tools.json",
+  "inventorySha256": "4d526455b359897d745883a0d16c3fa692b80ad2c52f6d3efbfffc0e0058b9f8",
+  "referenceCount": 496,
+  "tools": [
+    {
+      "reference": "pdf/images-to-pdf",
+      "title": "Images to PDF",
+      "canonicalId": "images-to-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-studio",
+      "title": "PDF Studio",
+      "canonicalId": "pdf-studio",
+      "implementation": "spike",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/offline.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-viewer",
+      "title": "PDF Viewer",
+      "canonicalId": "pdf-studio",
+      "implementation": "spike",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/offline.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-compress",
+      "title": "Compress PDF",
+      "canonicalId": "compress-pdf",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit: more-ops.test.ts requires at least 15 percent reduction, keeps KEEP_PHOTO_TEXT and the 612 by 792 page, leaves a DeviceCMYK JPEG at 1800 pixels wide, and rejects a cancelled job.",
+        "2026-11-03 Chromium: e2e/compression.spec.ts 3 passed. A tiny PDF offers no download. A text PDF shrinks and keeps its text. An 1800 by 900 JPEG shrinks, keeps PRIVATE_JPEG_TEXT and the page size, and makes no external request."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Masked, PNG, and other non-JPEG images stay unchanged. Firefox, WebKit, and physical phones were not rerun for this compression change."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-merge",
+      "title": "Merge PDF",
+      "canonicalId": "merge-pdf",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/merge.spec.ts; e2e/offline.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-split",
+      "title": "Split PDF",
+      "canonicalId": "split-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-extract",
+      "title": "Extract Pages",
+      "canonicalId": "extract-pdf-pages",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-delete-pages",
+      "title": "Delete Pages",
+      "canonicalId": "delete-pdf-pages",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-reorder",
+      "title": "Reorder Pages",
+      "canonicalId": "reorder-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-rotate",
+      "title": "Rotate Pages",
+      "canonicalId": "rotate-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-duplicate",
+      "title": "Duplicate Pages",
+      "canonicalId": "duplicate-pdf-pages",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-reverse",
+      "title": "Reverse Pages",
+      "canonicalId": "reverse-pdf-pages",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-organizer",
+      "title": "Page Organizer",
+      "canonicalId": "pdf-organizer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-annotate",
+      "title": "PDF Annotator",
+      "canonicalId": "annotate-pdf",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-sign",
+      "title": "Sign PDF",
+      "canonicalId": "sign-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-to-images",
+      "title": "PDF to Images",
+      "canonicalId": "pdf-to-images",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/export-tools.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-to-text",
+      "title": "PDF to Text",
+      "canonicalId": "extract-pdf-text",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/export-tools.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-inspector",
+      "title": "PDF Metadata",
+      "canonicalId": "pdf-inspector",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-remove-metadata",
+      "title": "Remove PDF Metadata",
+      "canonicalId": "remove-pdf-metadata",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-size-analyzer",
+      "title": "PDF Size Analyzer",
+      "canonicalId": "pdf-size-analyzer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-watermark",
+      "title": "Add Watermark",
+      "canonicalId": "watermark-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-page-numbers",
+      "title": "Add Page Numbers",
+      "canonicalId": "page-numbers-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-images",
+      "title": "Extract PDF Images",
+      "canonicalId": "pdf-images",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-screenshot",
+      "title": "PDF Screenshot",
+      "canonicalId": "pdf-screenshot",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-delete-blank",
+      "title": "Remove Pages by Range",
+      "canonicalId": "remove-blank-pdf-pages",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-compare",
+      "title": "Compare PDFs",
+      "canonicalId": "compare-pdfs",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-redact",
+      "title": "Redact PDF (secure)",
+      "canonicalId": "redact-pdf",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-header-footer",
+      "title": "PDF Header &amp; Footer",
+      "canonicalId": "pdf-headers-footers",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-add-date",
+      "title": "Add Date to PDF",
+      "canonicalId": "pdf-add-date",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-bates",
+      "title": "Bates Numbering",
+      "canonicalId": "pdf-bates-numbering",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-flatten",
+      "title": "Flatten PDF Form",
+      "canonicalId": "flatten-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-structure",
+      "title": "PDF Structure Inspector",
+      "canonicalId": "pdf-structure",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-page-counter",
+      "title": "PDF Page Counter",
+      "canonicalId": "pdf-page-counter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-page-dimensions",
+      "title": "PDF Page Size &amp; Orientation",
+      "canonicalId": "pdf-page-size",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-version",
+      "title": "PDF Version Checker",
+      "canonicalId": "pdf-version",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-fonts",
+      "title": "PDF Font Inspector",
+      "canonicalId": "pdf-font-inspector",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-attachments",
+      "title": "PDF Attachment Extractor",
+      "canonicalId": "extract-pdf-attachments",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-color-space",
+      "title": "PDF Color Space Inspector",
+      "canonicalId": "pdf-color-space",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/text-to-pdf",
+      "title": "Text to PDF",
+      "canonicalId": "text-to-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/markdown-to-pdf",
+      "title": "Markdown to PDF",
+      "canonicalId": "markdown-to-pdf",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/html-to-pdf",
+      "title": "HTML to PDF",
+      "canonicalId": "html-to-pdf",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-word-counter",
+      "title": "PDF Word Counter",
+      "canonicalId": "pdf-word-count",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-to-html",
+      "title": "PDF to HTML",
+      "canonicalId": "pdf-to-html",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-presentation",
+      "title": "PDF Presentation Mode",
+      "canonicalId": "pdf-presentation",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-to-webp",
+      "title": "PDF to WebP",
+      "canonicalId": "pdf-to-webp",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-to-jpg",
+      "title": "PDF to JPG",
+      "canonicalId": "pdf-to-jpg",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-to-png",
+      "title": "PDF to PNG",
+      "canonicalId": "pdf-to-png",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-extract-odd-even",
+      "title": "Extract Odd or Even Pages",
+      "canonicalId": "pdf-extract-odd-even",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-unlock",
+      "title": "Unlock PDF",
+      "canonicalId": "decrypt-pdf",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-protect",
+      "title": "Protect PDF",
+      "canonicalId": "encrypt-pdf",
+      "implementation": "blocked",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-change-password",
+      "title": "Change PDF Password",
+      "canonicalId": "change-pdf-password",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-restrict",
+      "title": "Restrict PDF Permissions",
+      "canonicalId": "pdf-restrict",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-n-up",
+      "title": "N-up PDF (Pages per Sheet)",
+      "canonicalId": "n-up-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-booklet",
+      "title": "PDF Booklet Maker",
+      "canonicalId": "booklet-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-crop",
+      "title": "Crop PDF",
+      "canonicalId": "crop-pdf",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/geometry-tools.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-resize",
+      "title": "Resize PDF Pages",
+      "canonicalId": "resize-pdf",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/geometry-tools.spec.ts"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Full per-tool acceptance corpus and physical-device checks have not been established by this continuation."
+        }
+      ]
+    },
+    {
+      "reference": "pdf/pdf-margins",
+      "title": "Add Margins to PDF",
+      "canonicalId": "pdf-margins",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "pdf/pdf-interleave",
+      "title": "Merge Front &amp; Back Scans",
+      "canonicalId": "alternate-mix-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/photo-editor",
+      "title": "Photo Editor",
+      "canonicalId": "photo-editor",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/screenshot-studio",
+      "title": "Screenshot Studio",
+      "canonicalId": "screenshot-studio",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-compress",
+      "title": "Image Compressor",
+      "canonicalId": "image-compress",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit: image-guard.test.ts locks JPEG quality at 0.8 and refuses files over 20 MiB, edges over 8192, more than 16 million pixels, and animated GIFs.",
+        "2026-11-03 unit: image-job.test.ts returns a result, rejects a worker error, cancels by terminating the worker, times out at 30 seconds, and refuses 21 files before loading the pack.",
+        "2026-11-03 Chromium: e2e/image-text.spec.ts. A 32 by 24 PNG downloads as a JPEG of the same size. Its byte size matches this browser 80 percent JPEG and not its 15 percent JPEG. Replacing the image revokes the previous preview address. PRIVATE_COLOR is not requested."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Cancel is covered by the worker unit test, not a timed browser click. Firefox, WebKit, and phones were not rerun. Other image tools share this worker but were not each opened. EXIF removal and image redaction stay Coming soon."
+        }
+      ]
+    },
+    {
+      "reference": "images/image-convert",
+      "title": "Image Converter",
+      "canonicalId": "image-convert",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-resize",
+      "title": "Image Resizer",
+      "canonicalId": "image-resize",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-crop",
+      "title": "Image Cropper",
+      "canonicalId": "image-crop",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-rotate",
+      "title": "Image Rotator",
+      "canonicalId": "image-rotate",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-metadata",
+      "title": "Image Metadata",
+      "canonicalId": "image-metadata",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/remove-metadata",
+      "title": "Remove Metadata",
+      "canonicalId": "remove-exif",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-optimizer",
+      "title": "Image Optimizer",
+      "canonicalId": "image-optimizer",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/batch-resize",
+      "title": "Batch Resize",
+      "canonicalId": "batch-image-resize",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/batch-convert",
+      "title": "Batch Converter",
+      "canonicalId": "batch-image-convert",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/batch-compress",
+      "title": "Batch Compressor",
+      "canonicalId": "batch-image-compress",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-redact",
+      "title": "Blur &amp; Redact",
+      "canonicalId": "redact-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-pixelate",
+      "title": "Pixelate",
+      "canonicalId": "pixelate-image",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-split",
+      "title": "Image Splitter",
+      "canonicalId": "image-split",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-combine",
+      "title": "Image Combiner",
+      "canonicalId": "image-combine",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/contact-sheet",
+      "title": "Contact Sheet",
+      "canonicalId": "image-contact-sheet",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/color-extractor",
+      "title": "Color Extractor",
+      "canonicalId": "image-color-extractor",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-palette",
+      "title": "Palette from Image",
+      "canonicalId": "palette-from-image",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-dimensions",
+      "title": "Image Dimensions",
+      "canonicalId": "image-dimensions",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-compare",
+      "title": "Image Compare",
+      "canonicalId": "image-compare",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/image-text.spec.ts. Two different 8 by 8 PNGs report a 32 by 32 sample with cells differing. Two copies of the same PNG report 0 cells differing."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Cancel is covered by the worker unit test, not a timed browser click. Firefox, WebKit, and phones were not rerun. Other image tools share this worker but were not each opened. EXIF removal and image redaction stay Coming soon."
+        }
+      ]
+    },
+    {
+      "reference": "images/image-watermark",
+      "title": "Image Watermark",
+      "canonicalId": "image-watermark",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-filters",
+      "title": "Image Filters",
+      "canonicalId": "image-filters",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-effects",
+      "title": "Image Effects",
+      "canonicalId": "image-effects",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/grayscale-image",
+      "title": "Grayscale Image",
+      "canonicalId": "image-grayscale",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/sepia-filter",
+      "title": "Sepia Filter",
+      "canonicalId": "sepia-filter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/invert-image",
+      "title": "Invert Colors",
+      "canonicalId": "invert-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/duotone-generator",
+      "title": "Duotone Effect",
+      "canonicalId": "duotone-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/posterize-image",
+      "title": "Posterize Image",
+      "canonicalId": "posterize-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/threshold-image",
+      "title": "Black &amp; White Threshold",
+      "canonicalId": "threshold-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/emboss-image",
+      "title": "Emboss Effect",
+      "canonicalId": "emboss-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/edge-detection",
+      "title": "Edge Detection",
+      "canonicalId": "edge-detection",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/photo-to-sketch",
+      "title": "Photo to Pencil Sketch",
+      "canonicalId": "photo-to-sketch",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/halftone-generator",
+      "title": "Halftone Generator",
+      "canonicalId": "halftone-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/pixel-art-maker",
+      "title": "Pixelate Image",
+      "canonicalId": "pixel-art-maker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/colorize-image",
+      "title": "Colorize Image",
+      "canonicalId": "colorize-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/vignette-effect",
+      "title": "Vignette",
+      "canonicalId": "vignette-effect",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/film-grain",
+      "title": "Film Grain",
+      "canonicalId": "film-grain",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/blur-image",
+      "title": "Blur Image",
+      "canonicalId": "blur-image",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/sharpen-image",
+      "title": "Sharpen Image",
+      "canonicalId": "image-sharpen",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/gamma-correction",
+      "title": "Gamma Correction",
+      "canonicalId": "gamma-correction",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/hue-shift",
+      "title": "Hue Shift",
+      "canonicalId": "hue-shift",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/solarize-image",
+      "title": "Solarize",
+      "canonicalId": "solarize-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-color-blindness",
+      "title": "Color Blindness Check (Image)",
+      "canonicalId": "image-color-blindness",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-viewer",
+      "title": "Image Viewer",
+      "canonicalId": "image-viewer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-transform",
+      "title": "Rotate, Flip &amp; Crop (Batch)",
+      "canonicalId": "image-transform",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-flip",
+      "title": "Image Flipper",
+      "canonicalId": "image-flip",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/batch-rotate",
+      "title": "Batch Rotate",
+      "canonicalId": "batch-rotate",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/batch-crop",
+      "title": "Batch Crop to Ratio",
+      "canonicalId": "batch-crop",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-border",
+      "title": "Add Border &amp; Frame",
+      "canonicalId": "image-border",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/rounded-corners",
+      "title": "Rounded Corners",
+      "canonicalId": "image-rounded-corners",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/circle-crop",
+      "title": "Circle Crop",
+      "canonicalId": "circle-crop",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/screenshot-stitch-vertical",
+      "title": "Stitch Screenshots (Vertical)",
+      "canonicalId": "screenshot-stitch-vertical",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/screenshot-stitch-horizontal",
+      "title": "Stitch Images (Side by Side)",
+      "canonicalId": "screenshot-stitch-horizontal",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/browser-mockup",
+      "title": "Browser Mockup",
+      "canonicalId": "browser-mockup",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/macos-window-frame",
+      "title": "macOS Window Frame",
+      "canonicalId": "macos-window-frame",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/windows-window-frame",
+      "title": "Windows Window Frame",
+      "canonicalId": "windows-window-frame",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/phone-mockup",
+      "title": "Phone Mockup",
+      "canonicalId": "phone-mockup",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/laptop-mockup",
+      "title": "Laptop Mockup",
+      "canonicalId": "laptop-mockup",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/jpg-to-png",
+      "title": "JPG to PNG",
+      "canonicalId": "jpg-to-png",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/png-to-jpg",
+      "title": "PNG to JPG",
+      "canonicalId": "png-to-jpg",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/jpg-to-webp",
+      "title": "JPG to WebP",
+      "canonicalId": "jpg-to-webp",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/png-to-webp",
+      "title": "PNG to WebP",
+      "canonicalId": "png-to-webp",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/webp-to-jpg",
+      "title": "WebP to JPG",
+      "canonicalId": "webp-to-jpg",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/webp-to-png",
+      "title": "WebP to PNG",
+      "canonicalId": "webp-to-png",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/avif-to-jpg",
+      "title": "AVIF to JPG",
+      "canonicalId": "avif-to-jpg",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/avif-to-png",
+      "title": "AVIF to PNG",
+      "canonicalId": "avif-to-png",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/bmp-to-png",
+      "title": "BMP to PNG",
+      "canonicalId": "bmp-to-png",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/gif-to-png",
+      "title": "GIF to PNG",
+      "canonicalId": "gif-split",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/image-text.spec.ts. An animated GIF is refused on Compress image with no download. GIF first frame downloads a PNG and says first frame only."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Cancel is covered by the worker unit test, not a timed browser click. Firefox, WebKit, and phones were not rerun. Other image tools share this worker but were not each opened. EXIF removal and image redaction stay Coming soon."
+        }
+      ]
+    },
+    {
+      "reference": "images/gif-maker",
+      "title": "GIF Maker",
+      "canonicalId": "gif-maker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/favicon-generator",
+      "title": "Favicon Generator",
+      "canonicalId": "favicon-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/text-favicon",
+      "title": "Letter / Emoji Favicon",
+      "canonicalId": "text-favicon",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-to-ico",
+      "title": "Image to ICO",
+      "canonicalId": "image-to-ico",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/app-icon-generator",
+      "title": "App Icon Generator",
+      "canonicalId": "app-icon-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/remove-background",
+      "title": "Remove Solid Background",
+      "canonicalId": "remove-background",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/remove-white-background",
+      "title": "Remove White Background",
+      "canonicalId": "image-background-remove",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/signature-extractor",
+      "title": "Signature Extractor",
+      "canonicalId": "signature-extractor",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/green-screen-remover",
+      "title": "Green Screen Remover",
+      "canonicalId": "green-screen-remover",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/meme-generator",
+      "title": "Meme Generator",
+      "canonicalId": "meme-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/add-caption",
+      "title": "Add Caption to Image",
+      "canonicalId": "add-caption",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/add-text-to-image",
+      "title": "Add Text to Image",
+      "canonicalId": "add-text-to-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-to-ascii",
+      "title": "Image to ASCII Art",
+      "canonicalId": "image-to-ascii",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/sprite-sheet-generator",
+      "title": "Sprite Sheet Generator",
+      "canonicalId": "sprite-sheet-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/placeholder-image",
+      "title": "Placeholder Image Generator",
+      "canonicalId": "placeholder-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/image-to-base64",
+      "title": "Image to Base64",
+      "canonicalId": "image-to-base64",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 Chromium: e2e/image-text.spec.ts. A PNG round-trips through its data URI. A file of 256 KiB plus 1 byte is refused and offers no download."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Cancel is covered by the worker unit test, not a timed browser click. Firefox, WebKit, and phones were not rerun. Other image tools share this worker but were not each opened. EXIF removal and image redaction stay Coming soon."
+        }
+      ]
+    },
+    {
+      "reference": "images/batch-images",
+      "title": "Batch Image Processor",
+      "canonicalId": "batch-images",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/svg-to-png",
+      "title": "SVG to PNG",
+      "canonicalId": "svg-to-png",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/color-blindness-simulator",
+      "title": "Color Blindness Simulator",
+      "canonicalId": "color-blindness-simulator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/background-generator",
+      "title": "Background Generator",
+      "canonicalId": "background-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/mesh-gradient-generator",
+      "title": "Mesh Gradient Generator",
+      "canonicalId": "mesh-gradient-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/pattern-generator",
+      "title": "Pattern Generator",
+      "canonicalId": "pattern-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/css-pattern-generator",
+      "title": "CSS Pattern Generator",
+      "canonicalId": "css-pattern-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/gif-frames",
+      "title": "GIF Frame Extractor",
+      "canonicalId": "gif-frames",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "images/webcam-photo",
+      "title": "Webcam Photo",
+      "canonicalId": "webcam-photo",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-studio",
+      "title": "CSV Studio",
+      "canonicalId": "csv-studio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-studio",
+      "title": "JSON Studio",
+      "canonicalId": "json-studio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-analyzer",
+      "title": "CSV Analyzer",
+      "canonicalId": "csv-analyzer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-cleaner",
+      "title": "CSV Cleaner",
+      "canonicalId": "csv-cleaner",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-chart",
+      "title": "CSV Charts",
+      "canonicalId": "csv-chart",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-duplicates",
+      "title": "Duplicate Row Finder",
+      "canonicalId": "csv-duplicate-rows",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/csv-missing",
+      "title": "Missing Value Analyzer",
+      "canonicalId": "csv-missing",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-split-column",
+      "title": "Column Splitter",
+      "canonicalId": "csv-split-column",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-merge-columns",
+      "title": "Column Merger",
+      "canonicalId": "csv-merge-columns",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-sort-filter",
+      "title": "Sort &amp; Filter Data",
+      "canonicalId": "csv-sort-filter",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/csv-to-json",
+      "title": "CSV to JSON",
+      "canonicalId": "csv-to-json",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/json-to-csv",
+      "title": "JSON to CSV",
+      "canonicalId": "json-to-csv",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/json-formatter",
+      "title": "JSON Formatter",
+      "canonicalId": "json-formatter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-validator",
+      "title": "JSON Validator",
+      "canonicalId": "json-validator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-viewer",
+      "title": "JSON Viewer",
+      "canonicalId": "json-viewer",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-schema",
+      "title": "JSON Schema Generator",
+      "canonicalId": "json-schema",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-diff",
+      "title": "JSON Diff",
+      "canonicalId": "json-diff",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit and Chromium: reordered nested keys match. A reordered array differs. Invalid JSON is refused."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Firefox, WebKit, and phones were not rerun."
+        }
+      ]
+    },
+    {
+      "reference": "data/tsv-to-csv",
+      "title": "TSV to CSV",
+      "canonicalId": "tsv-to-csv",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/csv-to-tsv",
+      "title": "CSV to TSV",
+      "canonicalId": "csv-to-tsv",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/csv-delimiter-converter",
+      "title": "CSV Delimiter Converter",
+      "canonicalId": "csv-delimiter-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-validator",
+      "title": "CSV Validator",
+      "canonicalId": "csv-validator",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/csv-formatter",
+      "title": "CSV Formatter",
+      "canonicalId": "csv-formatter",
+      "implementation": "implemented",
+      "verification": "unit-pass-browser-pending",
+      "evidence": [
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+      ],
+      "issues": [
+        {
+          "status": "fixed-unit-tested",
+          "finding": "Quoted or multiline fields, duplicate headers, malformed input or later JSON keys could be corrupted or silently dropped. Browser/worker gates remain pending."
+        }
+      ]
+    },
+    {
+      "reference": "data/statistics-calculator",
+      "title": "Statistics Calculator",
+      "canonicalId": "statistics-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/standard-deviation",
+      "title": "Standard Deviation Calculator",
+      "canonicalId": "standard-deviation",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/percentile-calculator",
+      "title": "Percentile Calculator",
+      "canonicalId": "percentile-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/yaml-json",
+      "title": "YAML ⇄ JSON",
+      "canonicalId": "yaml-json",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-minifier",
+      "title": "JSON Minifier",
+      "canonicalId": "json-minifier",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-sort-keys",
+      "title": "JSON Sort Keys",
+      "canonicalId": "json-sort-keys",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-flatten",
+      "title": "JSON Flatten",
+      "canonicalId": "json-flatten",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-unflatten",
+      "title": "JSON Unflatten",
+      "canonicalId": "json-unflatten",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-escape",
+      "title": "JSON Escape",
+      "canonicalId": "json-escape",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-unescape",
+      "title": "JSON Unescape",
+      "canonicalId": "json-unescape",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-path",
+      "title": "JSONPath Tester",
+      "canonicalId": "json-path",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-to-typescript",
+      "title": "JSON to TypeScript",
+      "canonicalId": "json-to-typescript",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/csv-to-sql",
+      "title": "CSV to SQL INSERT",
+      "canonicalId": "csv-to-sql",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/json-to-sql",
+      "title": "JSON to SQL INSERT",
+      "canonicalId": "json-to-sql",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/mock-data-generator",
+      "title": "Mock Data Generator",
+      "canonicalId": "mock-data-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "data/mock-csv",
+      "title": "Mock CSV Generator",
+      "canonicalId": "mock-csv",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/regex-tester",
+      "title": "Regex Tester",
+      "canonicalId": "regex-tester",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/regex-library",
+      "title": "Regex Patterns",
+      "canonicalId": "regex-library",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/diff-checker",
+      "title": "Diff Checker",
+      "canonicalId": "diff-checker",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/jwt-decoder",
+      "title": "JWT Decoder",
+      "canonicalId": "jwt-decoder",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit and Chromium: the header shows alg none and the payload shows name héllo. The signature is not checked."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Firefox, WebKit, and phones were not rerun."
+        }
+      ]
+    },
+    {
+      "reference": "developer/base64",
+      "title": "Base64 Encoder",
+      "canonicalId": "base64-encode",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit: string-codec.test.ts round-trips héllo ☺ and keeps hi as aGk=.",
+        "2026-11-03 Chromium: e2e/image-text.spec.ts encodes and decodes héllo ☺."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Firefox, WebKit, and phones were not rerun."
+        }
+      ]
+    },
+    {
+      "reference": "developer/base64-decode",
+      "title": "Base64 Decoder",
+      "canonicalId": "base64-decode",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit: string-codec.test.ts round-trips héllo ☺ and keeps hi as aGk=.",
+        "2026-11-03 Chromium: e2e/image-text.spec.ts encodes and decodes héllo ☺."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Firefox, WebKit, and phones were not rerun."
+        }
+      ]
+    },
+    {
+      "reference": "developer/url-encoder",
+      "title": "URL Encoder",
+      "canonicalId": "url-encode",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/url-decoder",
+      "title": "URL Decoder",
+      "canonicalId": "url-decode",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/html-entities",
+      "title": "HTML Encoder",
+      "canonicalId": "html-encode",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/html-decode",
+      "title": "HTML Decoder",
+      "canonicalId": "html-decode",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/hash-generator",
+      "title": "Hash Generator",
+      "canonicalId": "hash-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/timestamp-converter",
+      "title": "Timestamp Converter",
+      "canonicalId": "timestamp-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/sql-formatter",
+      "title": "SQL Formatter",
+      "canonicalId": "sql-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/sql-minifier",
+      "title": "SQL Minifier",
+      "canonicalId": "sql-minifier",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/yaml-formatter",
+      "title": "YAML Formatter",
+      "canonicalId": "yaml-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/xml-formatter",
+      "title": "XML Formatter",
+      "canonicalId": "xml-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/xml-validator",
+      "title": "XML Validator",
+      "canonicalId": "xml-validator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/cron-helper",
+      "title": "Cron Expression Helper",
+      "canonicalId": "cron-helper",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/user-agent",
+      "title": "User-Agent Inspector",
+      "canonicalId": "user-agent",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/hex-encoder",
+      "title": "Hex Encoder",
+      "canonicalId": "text-to-hex",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/hex-decoder",
+      "title": "Hex Decoder",
+      "canonicalId": "hex-to-text",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/binary-converter",
+      "title": "Text ⇄ Binary",
+      "canonicalId": "binary-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ascii-converter",
+      "title": "Text ⇄ ASCII Codes",
+      "canonicalId": "ascii-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/octal-converter",
+      "title": "Text ⇄ Octal",
+      "canonicalId": "octal-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/unicode-converter",
+      "title": "Unicode Escape Converter",
+      "canonicalId": "unicode-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/code-point-converter",
+      "title": "Text ⇄ Unicode Code Points",
+      "canonicalId": "code-point-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/base32-encoder",
+      "title": "Base32 Encode / Decode",
+      "canonicalId": "base32-encoder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/rot13",
+      "title": "ROT13",
+      "canonicalId": "rot13",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/morse-code",
+      "title": "Morse Code Translator",
+      "canonicalId": "morse-code",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/unicode-inspector",
+      "title": "Unicode Character Inspector",
+      "canonicalId": "unicode-inspector",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/url-parser",
+      "title": "URL Parser",
+      "canonicalId": "url-parser",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/url-cleaner",
+      "title": "URL Cleaner",
+      "canonicalId": "url-cleaner",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/utm-cleaner",
+      "title": "UTM Cleaner",
+      "canonicalId": "utm-cleaner",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/query-string-builder",
+      "title": "Query String Builder",
+      "canonicalId": "query-string-builder",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/query-string-parser",
+      "title": "Query String Parser",
+      "canonicalId": "query-string-parser",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/utm-builder",
+      "title": "UTM Link Builder",
+      "canonicalId": "utm-builder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/http-client",
+      "title": "HTTP Client",
+      "canonicalId": "http-client",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/curl-converter",
+      "title": "cURL Converter",
+      "canonicalId": "curl-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/curl-generator",
+      "title": "cURL Generator",
+      "canonicalId": "curl-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/fetch-generator",
+      "title": "fetch() Code Generator",
+      "canonicalId": "fetch-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/axios-generator",
+      "title": "Axios Code Generator",
+      "canonicalId": "axios-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/httpie-generator",
+      "title": "HTTPie Command Generator",
+      "canonicalId": "httpie-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/http-headers-reference",
+      "title": "HTTP Headers Reference",
+      "canonicalId": "http-headers-reference",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/git-commands",
+      "title": "Git Command Reference",
+      "canonicalId": "git-commands",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ascii-table",
+      "title": "ASCII Table",
+      "canonicalId": "ascii-table",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/gitignore-generator",
+      "title": "Gitignore Generator",
+      "canonicalId": "gitignore-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/conventional-commit",
+      "title": "Conventional Commit Builder",
+      "canonicalId": "conventional-commit",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/git-branch-name",
+      "title": "Git Branch Name Generator",
+      "canonicalId": "git-branch-name",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/semver-calculator",
+      "title": "SemVer Calculator",
+      "canonicalId": "semver-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/semver-parser",
+      "title": "SemVer Parser",
+      "canonicalId": "semver-parser",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/github-url-parser",
+      "title": "GitHub URL Parser",
+      "canonicalId": "github-url-parser",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/sql-insert-generator",
+      "title": "SQL INSERT Generator",
+      "canonicalId": "sql-insert-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/sql-in-clause",
+      "title": "SQL IN Clause Generator",
+      "canonicalId": "sql-in-clause",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/mock-json",
+      "title": "Mock JSON Generator",
+      "canonicalId": "mock-json",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/html-formatter",
+      "title": "HTML Formatter",
+      "canonicalId": "html-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/html-minifier",
+      "title": "HTML Minifier",
+      "canonicalId": "html-minifier",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/css-formatter",
+      "title": "CSS Formatter",
+      "canonicalId": "css-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/css-minifier",
+      "title": "CSS Minifier",
+      "canonicalId": "css-minifier",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/html-playground",
+      "title": "HTML / CSS / JS Playground",
+      "canonicalId": "html-playground",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/css-playground",
+      "title": "CSS Playground",
+      "canonicalId": "css-playground",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/javascript-playground",
+      "title": "JavaScript Playground",
+      "canonicalId": "javascript-playground",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/regex-escape",
+      "title": "Regex Escape",
+      "canonicalId": "regex-escape",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/regex-splitter",
+      "title": "Regex Splitter",
+      "canonicalId": "regex-splitter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/regex-match-extractor",
+      "title": "Regex Match Extractor",
+      "canonicalId": "regex-match-extractor",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/jwt-generator",
+      "title": "JWT Generator / Signer",
+      "canonicalId": "jwt-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/subnet-calculator",
+      "title": "Subnet / CIDR Calculator",
+      "canonicalId": "subnet-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/cidr-splitter",
+      "title": "Subnet Splitter",
+      "canonicalId": "cidr-splitter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ip-range-to-cidr",
+      "title": "IP Range to CIDR",
+      "canonicalId": "ip-range-to-cidr",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ipv6-calculator",
+      "title": "IPv6 Calculator",
+      "canonicalId": "ipv6-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ip-converter",
+      "title": "IP Address Converter",
+      "canonicalId": "ip-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/code-to-image",
+      "title": "Code to Image",
+      "canonicalId": "code-to-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/unix-timestamp",
+      "title": "Unix Timestamp",
+      "canonicalId": "timestamp-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/camel-case",
+      "title": "camelCase",
+      "canonicalId": "camel-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/pascal-case",
+      "title": "PascalCase",
+      "canonicalId": "pascal-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/snake-case",
+      "title": "snake_case",
+      "canonicalId": "snake-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/kebab-case",
+      "title": "kebab-case",
+      "canonicalId": "kebab-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/slug-generator",
+      "title": "Slug Generator",
+      "canonicalId": "slug-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/whitespace-visualizer",
+      "title": "Whitespace Visualizer",
+      "canonicalId": "whitespace-visualizer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/constant-case",
+      "title": "CONSTANT_CASE",
+      "canonicalId": "constant-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/dot-case",
+      "title": "dot.case",
+      "canonicalId": "dot-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/path-case",
+      "title": "path/case",
+      "canonicalId": "path-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/lowercase",
+      "title": "lowercase",
+      "canonicalId": "lowercase",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/uppercase",
+      "title": "UPPERCASE",
+      "canonicalId": "uppercase",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/title-case",
+      "title": "Title Case",
+      "canonicalId": "title-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/sentence-case",
+      "title": "Sentence case",
+      "canonicalId": "sentence-case",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/color-tools",
+      "title": "Color Picker",
+      "canonicalId": "color-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/contrast-checker",
+      "title": "Contrast Checker",
+      "canonicalId": "contrast-checker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/clamp-generator",
+      "title": "CSS clamp() Generator",
+      "canonicalId": "clamp-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/hex-viewer",
+      "title": "Hex Viewer",
+      "canonicalId": "hex-viewer",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/px-to-rem",
+      "title": "px ⇄ rem / em Converter",
+      "canonicalId": "px-to-rem",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/viewport-calculator",
+      "title": "Viewport Unit Calculator",
+      "canonicalId": "viewport-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/grid-calculator",
+      "title": "8px Grid Calculator",
+      "canonicalId": "grid-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/golden-ratio",
+      "title": "Golden Ratio Calculator",
+      "canonicalId": "golden-ratio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/number-base-converter",
+      "title": "Number Base Converter",
+      "canonicalId": "number-base-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/random-string",
+      "title": "Random String Generator",
+      "canonicalId": "random-string",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/totp-generator",
+      "title": "2FA Code Generator (TOTP)",
+      "canonicalId": "totp-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/ssh-key-generator",
+      "title": "SSH Key Generator",
+      "canonicalId": "ssh-key-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/rsa-key-generator",
+      "title": "RSA Key Generator",
+      "canonicalId": "rsa-key-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "developer/og-image-maker",
+      "title": "Open Graph Image (1200×630)",
+      "canonicalId": "og-image-maker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-editor",
+      "title": "Markdown Editor",
+      "canonicalId": "markdown-editor",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-preview",
+      "title": "Markdown Preview",
+      "canonicalId": "markdown-preview",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/text-cleaner",
+      "title": "Text Cleaner",
+      "canonicalId": "text-cleaner",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/text-analyzer",
+      "title": "Text Analyzer",
+      "canonicalId": "text-analyzer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/word-counter",
+      "title": "Word Counter",
+      "canonicalId": "word-counter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/character-counter",
+      "title": "Character Counter",
+      "canonicalId": "character-counter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/reading-time",
+      "title": "Reading Time",
+      "canonicalId": "reading-time",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/remove-duplicate-lines",
+      "title": "Remove Duplicate Lines",
+      "canonicalId": "remove-duplicate-lines",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/sort-lines",
+      "title": "Sort Lines",
+      "canonicalId": "sort-lines",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/reverse-lines",
+      "title": "Reverse Lines",
+      "canonicalId": "reverse-lines",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/remove-empty-lines",
+      "title": "Remove Empty Lines",
+      "canonicalId": "remove-empty-lines",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-urls",
+      "title": "Extract URLs",
+      "canonicalId": "extract-urls",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-emails",
+      "title": "Extract Emails",
+      "canonicalId": "extract-emails",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-hashtags",
+      "title": "Extract Hashtags",
+      "canonicalId": "extract-hashtags",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-mentions",
+      "title": "Extract Mentions",
+      "canonicalId": "extract-mentions",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/case-converter",
+      "title": "Case Converter",
+      "canonicalId": "case-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/lorem-ipsum",
+      "title": "Lorem Ipsum",
+      "canonicalId": "lorem-ipsum",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/text-diff",
+      "title": "Text Diff",
+      "canonicalId": "diff-checker",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/find-replace",
+      "title": "Find &amp; Replace",
+      "canonicalId": "find-replace",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/line-numbers",
+      "title": "Line Numbers",
+      "canonicalId": "line-numbers",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-to-html",
+      "title": "Markdown to HTML",
+      "canonicalId": "markdown-to-html",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/html-to-markdown",
+      "title": "HTML to Markdown",
+      "canonicalId": "html-to-markdown",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-toc",
+      "title": "Markdown TOC Generator",
+      "canonicalId": "markdown-toc",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-link-extractor",
+      "title": "Markdown Link Extractor",
+      "canonicalId": "markdown-link-extractor",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-formatter",
+      "title": "Markdown Formatter",
+      "canonicalId": "markdown-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/duplicate-word-finder",
+      "title": "Duplicate Word Finder",
+      "canonicalId": "duplicate-word-finder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/repeated-phrase-finder",
+      "title": "Repeated Phrase Finder",
+      "canonicalId": "repeated-phrase-finder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/shuffle-lines",
+      "title": "Shuffle Lines",
+      "canonicalId": "shuffle-lines",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/trim-whitespace",
+      "title": "Trim Whitespace",
+      "canonicalId": "trim-whitespace",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/remove-extra-spaces",
+      "title": "Remove Extra Spaces",
+      "canonicalId": "remove-extra-spaces",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/strip-html-tags",
+      "title": "Strip HTML Tags",
+      "canonicalId": "strip-html-tags",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/smart-quotes",
+      "title": "Smart Quotes to Straight",
+      "canonicalId": "smart-quotes",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-numbers",
+      "title": "Extract Numbers",
+      "canonicalId": "extract-numbers",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/extract-phone-numbers",
+      "title": "Extract Phone Numbers",
+      "canonicalId": "extract-phone-numbers",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/sentence-counter",
+      "title": "Sentence Counter",
+      "canonicalId": "sentence-counter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/paragraph-counter",
+      "title": "Paragraph Counter",
+      "canonicalId": "paragraph-counter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/line-counter",
+      "title": "Line Counter",
+      "canonicalId": "line-counter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/markdown-diff",
+      "title": "Markdown Diff",
+      "canonicalId": "markdown-diff",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/fancy-text-generator",
+      "title": "Fancy Text Generator",
+      "canonicalId": "fancy-text-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/bold-text-generator",
+      "title": "Bold Text Generator",
+      "canonicalId": "bold-text-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/italic-text-generator",
+      "title": "Italic Text Generator",
+      "canonicalId": "italic-text-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/cursive-text-generator",
+      "title": "Cursive Text Generator",
+      "canonicalId": "cursive-text-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/strikethrough-text",
+      "title": "Strikethrough Text",
+      "canonicalId": "strikethrough-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/small-caps-text",
+      "title": "Small Caps Text",
+      "canonicalId": "small-caps-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/bubble-text",
+      "title": "Bubble Text",
+      "canonicalId": "bubble-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/fancy-to-plain-text",
+      "title": "Fancy Text to Plain Text",
+      "canonicalId": "fancy-to-plain-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/text-redactor",
+      "title": "Text Redactor",
+      "canonicalId": "text-redactor",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/encrypt-text",
+      "title": "Encrypt Text",
+      "canonicalId": "encrypt-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "text/decrypt-text",
+      "title": "Decrypt Text",
+      "canonicalId": "decrypt-text",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/gradient-generator",
+      "title": "Gradient Generator",
+      "canonicalId": "gradient-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/border-radius",
+      "title": "Border Radius",
+      "canonicalId": "border-radius-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/type-scale",
+      "title": "Type Scale",
+      "canonicalId": "type-scale",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/font-pairing",
+      "title": "Font Pairing",
+      "canonicalId": "font-pairing",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/font-inspector",
+      "title": "Font Preview",
+      "canonicalId": "font-inspector",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/svg-tools",
+      "title": "SVG Viewer",
+      "canonicalId": "svg-tools",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/svg-optimizer",
+      "title": "SVG Optimizer",
+      "canonicalId": "svg-optimizer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/svg-inspector",
+      "title": "SVG Inspector",
+      "canonicalId": "svg-inspector",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/spacing-calculator",
+      "title": "Spacing Calculator",
+      "canonicalId": "spacing-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/text-shadow-generator",
+      "title": "Text Shadow Generator",
+      "canonicalId": "text-shadow-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/neo-brutalism-generator",
+      "title": "Neo-Brutalism Generator",
+      "canonicalId": "neo-brutalism-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/css-blob-generator",
+      "title": "CSS Blob Generator",
+      "canonicalId": "css-blob-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/responsive-font-calculator",
+      "title": "Responsive Font Calculator",
+      "canonicalId": "responsive-font-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "design/dpi-calculator",
+      "title": "DPI &amp; Print Size",
+      "canonicalId": "dpi-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/file-inspector",
+      "title": "File Inspector",
+      "canonicalId": "file-inspector",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/zip-tool",
+      "title": "ZIP Extractor",
+      "canonicalId": "zip-tool",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/file-size-analyzer",
+      "title": "File Size Analyzer",
+      "canonicalId": "file-size-analyzer",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/batch-rename",
+      "title": "Batch Rename",
+      "canonicalId": "batch-rename",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/duplicate-files",
+      "title": "Duplicate File Finder",
+      "canonicalId": "duplicate-file-finder",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/file-compare",
+      "title": "File Compare",
+      "canonicalId": "file-compare",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/folder-inspector",
+      "title": "Folder Overview",
+      "canonicalId": "folder-overview",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/zip-browser",
+      "title": "Archive Browser",
+      "canonicalId": "archive-browser",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "files/decrypt-file",
+      "title": "Decrypt File",
+      "canonicalId": "decrypt-file",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/unit-converter",
+      "title": "Unit Converter",
+      "canonicalId": "unit-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/weight-converter",
+      "title": "Weight Converter",
+      "canonicalId": "weight-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/temperature-converter",
+      "title": "Temperature Converter",
+      "canonicalId": "temperature-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/speed-converter",
+      "title": "Speed Converter",
+      "canonicalId": "speed-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/area-converter",
+      "title": "Area Converter",
+      "canonicalId": "area-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/volume-converter",
+      "title": "Volume Converter",
+      "canonicalId": "volume-converter",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/percentage-calculator",
+      "title": "Percentage Calculator",
+      "canonicalId": "percentage-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/percentage-change",
+      "title": "Percentage Change",
+      "canonicalId": "percentage-change",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/ratio-calculator",
+      "title": "Ratio Calculator",
+      "canonicalId": "ratio-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/compound-interest",
+      "title": "Compound Interest",
+      "canonicalId": "compound-interest",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/cagr-calculator",
+      "title": "CAGR Calculator",
+      "canonicalId": "cagr-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/loan-calculator",
+      "title": "Loan Calculator",
+      "canonicalId": "loan-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/time-calculator",
+      "title": "Time Calculator",
+      "canonicalId": "time-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/date-difference",
+      "title": "Date Difference",
+      "canonicalId": "date-difference",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/resolution-calculator",
+      "title": "Resolution Calculator",
+      "canonicalId": "resolution-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/simple-interest",
+      "title": "Simple Interest",
+      "canonicalId": "simple-interest",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/inflation-calculator",
+      "title": "Inflation Calculator",
+      "canonicalId": "inflation-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/savings-goal",
+      "title": "Savings Goal Calculator",
+      "canonicalId": "savings-goal",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/rule-of-72",
+      "title": "Rule of 72",
+      "canonicalId": "rule-of-72",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/unit-price",
+      "title": "Unit Price Comparison",
+      "canonicalId": "unit-price",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/average-calculator",
+      "title": "Average Calculator",
+      "canonicalId": "statistics-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/weighted-average",
+      "title": "Weighted Average",
+      "canonicalId": "weighted-average",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/prime-checker",
+      "title": "Prime Number Checker",
+      "canonicalId": "prime-checker",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/gcd-lcm",
+      "title": "GCD &amp; LCM Calculator",
+      "canonicalId": "gcd-lcm",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/factorial-calculator",
+      "title": "Factorial Calculator",
+      "canonicalId": "factorial-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/exponent-calculator",
+      "title": "Exponent &amp; Root Calculator",
+      "canonicalId": "exponent-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/logarithm-calculator",
+      "title": "Logarithm Calculator",
+      "canonicalId": "logarithm-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/modulo-calculator",
+      "title": "Modulo Calculator",
+      "canonicalId": "modulo-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/quadratic-solver",
+      "title": "Quadratic Equation Solver",
+      "canonicalId": "quadratic-solver",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/fraction-calculator",
+      "title": "Fraction Calculator",
+      "canonicalId": "fraction-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/split-bill",
+      "title": "Split Bill Calculator",
+      "canonicalId": "split-bill",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/proportion-calculator",
+      "title": "Proportion Calculator",
+      "canonicalId": "proportion-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/mortgage-calculator",
+      "title": "Mortgage Calculator",
+      "canonicalId": "mortgage-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/world-clock",
+      "title": "World Clock",
+      "canonicalId": "world-clock",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/wifi-qr",
+      "title": "Wi-Fi QR Code",
+      "canonicalId": "wifi-qr",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/vcard-qr",
+      "title": "Contact QR Code (vCard)",
+      "canonicalId": "vcard-qr",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/qr-scanner",
+      "title": "QR Code Scanner",
+      "canonicalId": "qr-scanner",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/barcode-generator",
+      "title": "Barcode Generator",
+      "canonicalId": "barcode-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/ean-barcode",
+      "title": "EAN-13 Barcode",
+      "canonicalId": "ean-barcode",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/upc-barcode",
+      "title": "UPC-A Barcode",
+      "canonicalId": "upc-barcode",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/iso-8601-formatter",
+      "title": "ISO 8601 Formatter",
+      "canonicalId": "iso-8601-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/relative-time",
+      "title": "Relative Time",
+      "canonicalId": "relative-time",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/countdown-timer",
+      "title": "Countdown",
+      "canonicalId": "countdown-timer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/duration-calculator",
+      "title": "Duration Calculator",
+      "canonicalId": "duration-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/working-days",
+      "title": "Working Days Calculator",
+      "canonicalId": "working-days",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/add-days",
+      "title": "Add / Subtract Days",
+      "canonicalId": "add-days",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/random-number",
+      "title": "Random Number Generator",
+      "canonicalId": "random-number-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/random-name",
+      "title": "Random Name Generator",
+      "canonicalId": "random-name",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/random-picker",
+      "title": "Random Picker",
+      "canonicalId": "random-picker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/dice-roller",
+      "title": "Dice Roller &amp; Coin Flip",
+      "canonicalId": "dice-roller",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/roman-numerals",
+      "title": "Roman Numeral Converter",
+      "canonicalId": "roman-numerals",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/number-to-words",
+      "title": "Number to Words",
+      "canonicalId": "number-to-words",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/amount-in-words",
+      "title": "Amount in Words (Cheque Writer)",
+      "canonicalId": "amount-in-words",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/stopwatch",
+      "title": "Stopwatch",
+      "canonicalId": "stopwatch",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/timer",
+      "title": "Countdown Timer",
+      "canonicalId": "timer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/pomodoro-timer",
+      "title": "Pomodoro Timer",
+      "canonicalId": "pomodoro-timer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/bmi-calculator",
+      "title": "BMI Calculator",
+      "canonicalId": "bmi-calculator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/calorie-calculator",
+      "title": "Calorie Calculator (TDEE)",
+      "canonicalId": "calorie-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/fuel-cost-calculator",
+      "title": "Fuel Cost Calculator",
+      "canonicalId": "fuel-cost-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/electricity-cost-calculator",
+      "title": "Electricity Cost Calculator",
+      "canonicalId": "electricity-cost-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/tone-generator",
+      "title": "Tone Generator",
+      "canonicalId": "tone-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/noise-generator",
+      "title": "White / Pink / Brown Noise",
+      "canonicalId": "noise-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/metronome",
+      "title": "Metronome",
+      "canonicalId": "metronome",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/salary-calculator",
+      "title": "Hourly ↔ Annual Salary",
+      "canonicalId": "salary-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/roi-calculator",
+      "title": "ROI Calculator",
+      "canonicalId": "roi-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "utilities/freelance-rate-calculator",
+      "title": "Freelance Rate Calculator",
+      "canonicalId": "freelance-rate-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/invoice-generator",
+      "title": "Invoice Generator",
+      "canonicalId": "invoice-pdf",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/packing-slip",
+      "title": "Packing Slip",
+      "canonicalId": "packing-slip",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/profit-margin",
+      "title": "Profit Margin Calculator",
+      "canonicalId": "profit-margin",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/break-even-calculator",
+      "title": "Break-even Calculator",
+      "canonicalId": "break-even-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/revenue-calculator",
+      "title": "Revenue Calculator",
+      "canonicalId": "revenue-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/conversion-rate",
+      "title": "Conversion Rate Calculator",
+      "canonicalId": "conversion-rate",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/cpm-calculator",
+      "title": "CPM Calculator",
+      "canonicalId": "cpm-calculator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/invoice-hours",
+      "title": "Timesheet to Invoice",
+      "canonicalId": "invoice-hours",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "business/credit-note",
+      "title": "Credit Note",
+      "canonicalId": "credit-note",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/social-image-maker",
+      "title": "Social Image Maker",
+      "canonicalId": "social-image-maker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/social-image-resizer",
+      "title": "Social Image Resizer",
+      "canonicalId": "social-image-resizer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/instagram-post-image",
+      "title": "Instagram Post (1080×1080)",
+      "canonicalId": "instagram-post",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/instagram-story-image",
+      "title": "Instagram Story (1080×1920)",
+      "canonicalId": "instagram-story",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/x-post-image",
+      "title": "X / Twitter Post Image (1600×900)",
+      "canonicalId": "x-post",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/x-header-image",
+      "title": "X / Twitter Header (1500×500)",
+      "canonicalId": "x-header",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/linkedin-post-image",
+      "title": "LinkedIn Post (1200×627)",
+      "canonicalId": "linkedin-post",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/linkedin-banner-image",
+      "title": "LinkedIn Banner (1584×396)",
+      "canonicalId": "linkedin-banner",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/youtube-thumbnail-image",
+      "title": "YouTube Thumbnail (1280×720)",
+      "canonicalId": "youtube-thumbnail",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/youtube-banner-image",
+      "title": "YouTube Banner (2560×1440)",
+      "canonicalId": "youtube-banner-image",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/profile-picture-maker",
+      "title": "Profile Picture Maker",
+      "canonicalId": "profile-picture-maker",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/social-character-counter",
+      "title": "Social Character Counter",
+      "canonicalId": "social-character-counter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/caption-formatter",
+      "title": "Caption Formatter",
+      "canonicalId": "caption-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/line-break-formatter",
+      "title": "Line Break Formatter",
+      "canonicalId": "line-break-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/hashtag-formatter",
+      "title": "Hashtag Formatter",
+      "canonicalId": "hashtag-formatter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "social/thread-splitter",
+      "title": "Thread Splitter",
+      "canonicalId": "thread-splitter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/password-generator",
+      "title": "Password Generator",
+      "canonicalId": "password-generator",
+      "implementation": "implemented",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/passphrase-generator",
+      "title": "Passphrase Generator",
+      "canonicalId": "passphrase-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/exif-viewer",
+      "title": "EXIF Viewer",
+      "canonicalId": "exif-viewer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/exif-remover",
+      "title": "EXIF Remover",
+      "canonicalId": "exif-remover",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/jwt-inspect",
+      "title": "Token Inspector",
+      "canonicalId": "jwt-decoder",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-03 unit and Chromium on /developer/jwt-decoder/: the header shows alg none and the payload shows name héllo. The signature is not checked. This reference uses that same tool."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Firefox, WebKit, and phones were not rerun."
+        }
+      ]
+    },
+    {
+      "reference": "security/random-hex",
+      "title": "Random Hex Generator",
+      "canonicalId": "random-hex",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/random-base64",
+      "title": "Random Base64 / Key Generator",
+      "canonicalId": "random-base64",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "security/pin-generator",
+      "title": "PIN Generator",
+      "canonicalId": "pin-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-inspector",
+      "title": "Audio Inspector",
+      "canonicalId": "audio-inspector",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-waveform",
+      "title": "Waveform Viewer",
+      "canonicalId": "audio-waveform",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-trimmer",
+      "title": "Audio Trimmer",
+      "canonicalId": "audio-trimmer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-inspector",
+      "title": "Video Metadata",
+      "canonicalId": "video-inspector",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-frames",
+      "title": "Video Frame Extractor",
+      "canonicalId": "video-frames",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-thumbnails",
+      "title": "Video Thumbnails",
+      "canonicalId": "video-thumbnails",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-to-gif",
+      "title": "Video to GIF",
+      "canonicalId": "video-to-gif",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-spectrogram",
+      "title": "Audio Spectrogram",
+      "canonicalId": "audio-spectrogram",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/extract-audio",
+      "title": "Extract Audio from Video",
+      "canonicalId": "extract-audio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-volume",
+      "title": "Change Audio Volume",
+      "canonicalId": "audio-volume",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-fade",
+      "title": "Audio Fade In / Out",
+      "canonicalId": "audio-fade",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-trim",
+      "title": "Trim Video",
+      "canonicalId": "video-trimmer",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-crop",
+      "title": "Crop Video",
+      "canonicalId": "video-crop",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-compress",
+      "title": "Compress Video",
+      "canonicalId": "video-compress",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-resize",
+      "title": "Resize Video",
+      "canonicalId": "video-resize",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/mute-video",
+      "title": "Remove Audio from Video",
+      "canonicalId": "mute-video",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/gif-maker-media",
+      "title": "Images to GIF",
+      "canonicalId": "gif-maker-media",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/screen-recorder",
+      "title": "Screen Recorder",
+      "canonicalId": "screen-recorder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/webcam-recorder",
+      "title": "Webcam Recorder",
+      "canonicalId": "webcam-recorder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/voice-recorder",
+      "title": "Voice Recorder",
+      "canonicalId": "voice-recorder",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-speed",
+      "title": "Change Audio Speed",
+      "canonicalId": "audio-speed",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-tempo",
+      "title": "Change Tempo (Keep Pitch)",
+      "canonicalId": "audio-tempo",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-pitch",
+      "title": "Pitch Shifter",
+      "canonicalId": "audio-pitch",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/reverse-audio",
+      "title": "Reverse Audio",
+      "canonicalId": "reverse-audio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/normalize-audio",
+      "title": "Normalize Audio",
+      "canonicalId": "normalize-audio",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/remove-silence",
+      "title": "Remove Silence",
+      "canonicalId": "remove-silence",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/stereo-to-mono",
+      "title": "Stereo ↔ Mono",
+      "canonicalId": "stereo-to-mono",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-converter",
+      "title": "Audio to WAV Converter",
+      "canonicalId": "audio-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/audio-joiner",
+      "title": "Audio Joiner",
+      "canonicalId": "audio-joiner",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/frequency-sweep",
+      "title": "Frequency Sweep",
+      "canonicalId": "frequency-sweep",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/binaural-beats",
+      "title": "Binaural Beats",
+      "canonicalId": "binaural-beats",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/dtmf-generator",
+      "title": "DTMF Tone Generator",
+      "canonicalId": "dtmf-generator",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-rotate",
+      "title": "Rotate / Flip Video",
+      "canonicalId": "video-rotate",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-speed",
+      "title": "Change Video Speed",
+      "canonicalId": "video-speed",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    },
+    {
+      "reference": "media/video-converter",
+      "title": "Video Converter (WebM / MP4)",
+      "canonicalId": "video-converter",
+      "implementation": "planned",
+      "verification": "not-run",
+      "evidence": [],
+      "issues": []
+    }
+  ]
+}

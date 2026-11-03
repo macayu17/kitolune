@@ -12,6 +12,7 @@ import {
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
+import { ImageFitPreview } from './adjust-preview';
 
 type Listed = { id: string; file: File; url: string };
 
@@ -23,6 +24,9 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
   const alive = useRef(true);
   const [listed, setListed] = useState<Listed[]>([]);
   const [margin, setMargin] = useState<0 | 18 | 36>(0);
+  const [pageSize, setPageSize] = useState<'fit' | 'a4' | 'letter'>('fit');
+  const [fit, setFit] = useState<'contain' | 'original'>('original');
+  const [orientation, setOrientation] = useState<'auto' | 'portrait' | 'landscape'>('auto');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('Choose PNG or JPEG images.');
   const [error, setError] = useState<string | null>(null);
@@ -99,7 +103,7 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
       const output = await runner.current.save(
         'images',
         listed.map((item) => item.file),
-        { margin },
+        { margin, pageSize, fit, orientation },
         {
           signal: controller.signal,
           onProgress(update) {
@@ -208,10 +212,55 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
                 {label}
               </label>
             ))}
+            <label className="tool-option-field">
+              Page size
+              <select
+                value={pageSize}
+                onChange={(event) => setPageSize(event.target.value as 'fit' | 'a4' | 'letter')}
+              >
+                <option value="fit">Fit the image</option>
+                <option value="a4">A4</option>
+                <option value="letter">US Letter</option>
+              </select>
+            </label>
+            <label className="tool-option-field">
+              Placement
+              <select
+                value={fit}
+                disabled={pageSize === 'fit'}
+                onChange={(event) => setFit(event.target.value as 'contain' | 'original')}
+              >
+                <option value="original">Keep the original size</option>
+                <option value="contain">Fill the page</option>
+              </select>
+            </label>
+            <label className="tool-option-field">
+              Direction
+              <select
+                value={orientation}
+                disabled={pageSize === 'fit'}
+                onChange={(event) =>
+                  setOrientation(event.target.value as 'auto' | 'portrait' | 'landscape')
+                }
+              >
+                <option value="auto">Match the image</option>
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
+              </select>
+            </label>
           </fieldset>
+          {listed[0] ? (
+            <ImageFitPreview
+              src={listed[0].url}
+              margin={margin}
+              pageSize={pageSize}
+              fit={fit}
+              orientation={orientation}
+            />
+          ) : null}
           <p className="text-sm text-muted">
-            Each image keeps its shape. A long edge is at most 11 inches, and a smaller image stays
-            smaller.
+            Each image keeps its shape. Fit the image uses a long edge of at most 11 inches. A4 and
+            Letter use the direction and placement you choose.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button disabled={busy || listed.length === 0} onClick={() => void create()}>

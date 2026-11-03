@@ -5,6 +5,8 @@ import {
   type InspectOutcome,
   type JobPhase,
   type PdfSaveKind,
+  type ReportKind,
+  type SizeSplitOptions,
   type PdfSaveOptions,
   type RotateOptions,
   type SplitOptions,
@@ -50,6 +52,8 @@ export interface MergeRunner {
     options: PdfSaveOptions | undefined,
     handlers: MergeRunHandlers,
   ): Promise<MergeRunResult>;
+  report(kind: ReportKind, file: File, signal: AbortSignal): Promise<string>;
+  sized(file: File, options: SizeSplitOptions, handlers: MergeRunHandlers): Promise<SplitRunResult>;
   dispose(): void;
 }
 
@@ -68,6 +72,24 @@ const SAVE_NAME: Record<PdfSaveKind, string> = {
   watermark: 'kitolune-watermarked.pdf',
   number: 'kitolune-numbered.pdf',
   images: 'kitolune-images.pdf',
+  crop: 'kitolune-cropped.pdf',
+  resize: 'kitolune-resized.pdf',
+  flip: 'kitolune-flipped.pdf',
+  half: 'kitolune-halves.pdf',
+  nup: 'kitolune-sheets.pdf',
+  header: 'kitolune-headed.pdf',
+  bates: 'kitolune-bates.pdf',
+  text: 'kitolune-text.pdf',
+  margin: 'kitolune-margins.pdf',
+  booklet: 'kitolune-booklet.pdf',
+  mix: 'kitolune-mixed.pdf',
+  sign: 'kitolune-signed.pdf',
+  flatten: 'kitolune-flat.pdf',
+  insert: 'kitolune-inserted.pdf',
+  repack: 'kitolune-compressed.pdf',
+  repair: 'kitolune-repaired.pdf',
+  props: 'kitolune-info.pdf',
+  invoice: 'kitolune-invoice.pdf',
 };
 const JOB_TIMEOUT_MS = 120_000;
 
@@ -84,7 +106,7 @@ export function createMergeRunner(
   };
 
   const runJob = async <T>(
-    type: 'inspect' | 'merge' | 'split' | 'rotate' | PdfSaveKind,
+    type: 'inspect' | 'merge' | 'split' | 'rotate' | 'sized' | ReportKind | PdfSaveKind,
     files: readonly File[],
     signal: AbortSignal,
     onMessage: (
@@ -92,7 +114,7 @@ export function createMergeRunner(
       finish: (value: T) => void,
       fail: (error: JobError) => void,
     ) => void,
-    options?: SplitOptions | RotateOptions | PdfSaveOptions,
+    options?: SplitOptions | RotateOptions | PdfSaveOptions | SizeSplitOptions,
   ): Promise<T> => {
     if (disposed) throw new JobError('cancelled', 'This PDF session is closed.');
     if (signal.aborted) throw new JobError('cancelled', 'The action was cancelled.');
@@ -337,6 +359,44 @@ export function createMergeRunner(
             pageCount: message.pageCount,
             byteLength: message.buffer.byteLength,
             suggestedName: 'kitolune-rotated.pdf',
+          });
+        },
+        options,
+      );
+    },
+    report(kind, file, signal) {
+      return runJob(kind, [file], signal, (message, finish, fail) => {
+        if (message.type === 'report') finish(message.text);
+        else if (message.type !== 'progress')
+          fail(new JobError('engine-error', 'The PDF worker returned an unreadable report.'));
+      });
+    },
+    sized(file, options, handlers) {
+      handlers.onProgress({ phase: 'queued' });
+      return runJob(
+        'sized',
+        [file],
+        handlers.signal,
+        (message, finish, fail) => {
+          if (message.type === 'progress') {
+            handlers.onProgress(message);
+            return;
+          }
+          if (message.type !== 'split-result') {
+            fail(new JobError('engine-error', 'The PDF worker returned an unreadable split result.'));
+            return;
+          }
+          const blob = new Blob([message.buffer], { type: message.mime });
+          const output = createOutputUrl(blob);
+          finish({
+            ...output,
+            blob,
+            pageCount: message.pageCount,
+            outputCount: message.outputCount,
+            mime: message.mime,
+            byteLength: message.buffer.byteLength,
+            suggestedName:
+              message.mime === 'application/zip' ? 'kitolune-parts.zip' : 'kitolune-part.pdf',
           });
         },
         options,

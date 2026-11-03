@@ -191,3 +191,229 @@ async function renderPages(
 export function renderFirstPage(file: File, signal: AbortSignal): Promise<string | null> {
   return enqueue(() => renderOne(file, signal)).catch(() => null);
 }
+
+export type PageFrame = { url: string; width: number; height: number };
+
+export function renderPageFrame(
+  file: File,
+  pageIndex: number,
+  signal: AbortSignal,
+): Promise<PageFrame | null> {
+  return enqueue(() => renderFrame(file, pageIndex, signal)).catch(() => null);
+}
+
+async function renderFrame(
+  file: File,
+  pageIndex: number,
+  signal: AbortSignal,
+): Promise<PageFrame | null> {
+  if (signal.aborted) return null;
+  const pdf = await engine();
+  if (!pdf || signal.aborted) return null;
+  const content = await file.arrayBuffer();
+  if (signal.aborted || current?.engine !== pdf || current.disposed) return null;
+  const doc = await pdf
+    .openDocumentBuffer({ id: crypto.randomUUID(), content })
+    .toPromise()
+    .catch(() => null);
+  if (!doc) return null;
+  try {
+    const page = doc.pages[pageIndex];
+    if (!page) return null;
+    const turned = page.rotation === 1 || page.rotation === 3;
+    const width = turned ? page.size.height : page.size.width;
+    const height = turned ? page.size.width : page.size.height;
+    const url = await paintPage(pdf, doc, page, 720, signal);
+    if (!url) return null;
+    return { url, width, height };
+  } catch {
+    return null;
+  } finally {
+    if (current?.engine === pdf && !current.disposed)
+      await pdf
+        .closeDocument(doc)
+        .toPromise()
+        .catch(() => undefined);
+  }
+}
+
+export function renderChosenPages(
+  file: File,
+  options: { edge: number; pages: number[]; signal: AbortSignal },
+): Promise<(string | null)[] | null> {
+  return enqueue(() => renderSelection(file, options)).catch(() => null);
+}
+
+async function renderSelection(
+  file: File,
+  options: { edge: number; pages: number[]; signal: AbortSignal },
+): Promise<(string | null)[] | null> {
+  const { edge, pages, signal } = options;
+  if (signal.aborted) return null;
+  const pdf = await engine();
+  if (!pdf || signal.aborted) return null;
+  const content = await file.arrayBuffer();
+  if (signal.aborted || current?.engine !== pdf || current.disposed) return null;
+  const doc = await pdf
+    .openDocumentBuffer({ id: crypto.randomUUID(), content })
+    .toPromise()
+    .catch(() => null);
+  if (!doc) return null;
+  const urls: (string | null)[] = [];
+  try {
+    for (const index of pages) {
+      if (signal.aborted) {
+        for (const url of urls) if (url) URL.revokeObjectURL(url);
+        return null;
+      }
+      const url = await paintPage(pdf, doc, doc.pages[index], edge, signal);
+      urls.push(url);
+    }
+    if (signal.aborted) {
+      for (const url of urls) if (url) URL.revokeObjectURL(url);
+      return null;
+    }
+    return urls;
+  } catch {
+    for (const url of urls) if (url) URL.revokeObjectURL(url);
+    return null;
+  } finally {
+    if (current?.engine === pdf && !current.disposed)
+      await pdf
+        .closeDocument(doc)
+        .toPromise()
+        .catch(() => undefined);
+  }
+}
+
+export class PreviewLimitError extends Error {}
+
+export type RasterImage = { page: number; blob: Blob; width: number; height: number };
+
+const MAX_EDGE = 4096;
+const MAX_PIXELS = 12_000_000;
+
+async function withDocument<T>(
+  file: File,
+  signal: AbortSignal,
+  work: (pdf: WebWorkerEngine, doc: PdfDocumentObject) => Promise<T>,
+): Promise<T | null> {
+  if (signal.aborted) return null;
+  const pdf = await engine();
+  if (!pdf || signal.aborted) return null;
+  const content = await file.arrayBuffer();
+  if (signal.aborted || current?.engine !== pdf || current.disposed) return null;
+  const doc = await pdf
+    .openDocumentBuffer({ id: crypto.randomUUID(), content })
+    .toPromise()
+    .catch(() => null);
+  if (!doc) return null;
+  try {
+    if (signal.aborted) return null;
+    return await work(pdf, doc);
+  } finally {
+    if (current?.engine === pdf && !current.disposed)
+      await pdf
+        .closeDocument(doc)
+        .toPromise()
+        .catch(() => undefined);
+  }
+}
+
+export function renderPageImages(
+  file: File,
+  options: {
+    pages: number[];
+    dpi: 72 | 150 | 300;
+    format: 'image/png' | 'image/jpeg';
+    transparent: boolean;
+    signal: AbortSignal;
+  },
+): Promise<RasterImage[] | null> {
+  return enqueue(() => renderImages(file, options));
+}
+
+async function renderImages(
+  file: File,
+  options: {
+    pages: number[];
+    dpi: 72 | 150 | 300;
+    format: 'image/png' | 'image/jpeg';
+    transparent: boolean;
+    signal: AbortSignal;
+  },
+): Promise<RasterImage[] | null> {
+  return withDocument(file, options.signal, async (pdf, doc) => {
+    const images: RasterImage[] = [];
+    let used = 0;
+    const scale = options.dpi / 72;
+    for (const index of options.pages) {
+      if (options.signal.aborted) return images;
+      const page = doc.pages[index];
+      if (!page || page.size.width < 1 || page.size.height < 1)
+        throw new PreviewLimitError(`Page ${index + 1} has no usable size.`);
+      const turned = page.rotation === 1 || page.rotation === 3;
+      const width = turned ? page.size.height : page.size.width;
+      const height = turned ? page.size.width : page.size.height;
+      const pxW = Math.max(1, Math.round(width * scale));
+      const pxH = Math.max(1, Math.round(height * scale));
+      if (Math.max(pxW, pxH) > MAX_EDGE)
+        throw new PreviewLimitError(
+          `Page ${index + 1} would be ${pxW} by ${pxH} pixels. Choose a lower DPI.`,
+        );
+      used += pxW * pxH;
+      if (used > MAX_PIXELS)
+        throw new PreviewLimitError(
+          'That many pages at this DPI is too large for this browser. Choose fewer pages or a lower DPI.',
+        );
+      const task = pdf.renderPage(doc, page, {
+        scaleFactor: scale,
+        dpr: 1,
+        imageType: options.format,
+        imageQuality: options.format === 'image/jpeg' ? 0.92 : undefined,
+        withAnnotations: true,
+        withForms: true,
+        transparentBackground: options.format === 'image/png' && options.transparent,
+      });
+      const cancel = () =>
+        task.abort({ code: PdfErrorCode.Cancelled, message: 'Export cancelled.' });
+      options.signal.addEventListener('abort', cancel, { once: true });
+      if (options.signal.aborted) cancel();
+      try {
+        const blob = await task.toPromise();
+        if (options.signal.aborted || current?.engine !== pdf || current.disposed) return images;
+        images.push({ page: index + 1, blob, width: pxW, height: pxH });
+      } finally {
+        options.signal.removeEventListener('abort', cancel);
+      }
+    }
+    return images;
+  });
+}
+
+export function extractPageText(
+  file: File,
+  pages: number[],
+  signal: AbortSignal,
+): Promise<string[] | null> {
+  return enqueue(() =>
+    withDocument(file, signal, async (pdf, doc) => {
+      const lines: string[] = [];
+      for (const index of pages) {
+        if (signal.aborted) return lines;
+        if (!doc.pages[index]) throw new PreviewLimitError(`Page ${index + 1} is not in this PDF.`);
+        const task = pdf.extractText(doc, [index]);
+        const cancel = () =>
+          task.abort({ code: PdfErrorCode.Cancelled, message: 'Extract cancelled.' });
+        signal.addEventListener('abort', cancel, { once: true });
+        if (signal.aborted) cancel();
+        try {
+          lines.push(await task.toPromise());
+        } finally {
+          signal.removeEventListener('abort', cancel);
+        }
+      }
+      return lines;
+    }),
+  );
+}

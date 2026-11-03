@@ -6,6 +6,11 @@ The name is Kitolune. A public domain and trademark clearance are still pending.
 
 ## Tools
 
+The homepage groups PDF, image, text, file and other tools by category, with
+search and availability filters. Unavailable tools carry a **Coming soon**
+badge and do not open a tool page. See [the catalogue update](docs/CATALOGUE_UI.md)
+for the current scope and verification limits.
+
 These page tools work locally:
 
 - Merge PDF

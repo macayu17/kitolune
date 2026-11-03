@@ -3,32 +3,84 @@ import { createTextPdf, pdfFile } from './support';
 
 test.use({ serviceWorkers: 'block' });
 
-test('desktop rail expands by keyboard and preserves the current route indication', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test('a delayed saved preference cannot replace a newer theme selection', async ({ page }) => {
   await page.goto('/');
-  const rail = page.getByRole('complementary', { name: 'Workspace', exact: true });
-  const expand = rail.getByRole('button', { name: 'Expand sidebar', exact: true });
-  await expect(expand).toHaveAttribute('aria-expanded', 'false');
-  await expand.focus();
-  await page.keyboard.press('Enter');
-  const collapse = rail.getByRole('button', { name: 'Collapse sidebar', exact: true });
-  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
-  await expect(rail.getByText('Merge PDF', { exact: true })).toBeVisible();
-  const navigationBounds = await rail.boundingBox();
-  const headingBounds = await page.getByRole('heading', { level: 1 }).boundingBox();
-  expect(navigationBounds!.x + navigationBounds!.width).toBeLessThanOrEqual(headingBounds!.x);
-  await page.keyboard.press('Escape');
-  await expect(expand).toHaveAttribute('aria-expanded', 'false');
-  await expect(expand).toBeFocused();
-  await expand.click();
-  await rail.getByRole('link', { name: 'Merge PDF', exact: true }).click();
-  await expect(page).toHaveURL(/\/pdf\/merge\/$/);
-  await expect(rail.getByRole('link', { name: 'Merge PDF', exact: true })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
+  await expect(page.getByRole('radio', { name: 'dark', exact: true })).toBeEnabled();
+  await page.getByTitle('Dark theme', { exact: true }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            const open = indexedDB.open('kitolune', 1);
+            open.onsuccess = () => {
+              const database = open.result;
+              const request = database
+                .transaction('preferences')
+                .objectStore('preferences')
+                .get('settings');
+              request.onsuccess = () => {
+                resolve(request.result?.theme);
+                database.close();
+              };
+            };
+          }),
+      ),
+    )
+    .toBe('dark');
+  await page.addInitScript(() => {
+    const original = IDBObjectStore.prototype.get;
+    let held = false;
+    IDBObjectStore.prototype.get = function (key) {
+      const request = original.call(this, key);
+      if (!held && this.name === 'preferences' && key === 'settings') {
+        held = true;
+        request.addEventListener(
+          'success',
+          (event) => {
+            event.stopImmediatePropagation();
+            Object.defineProperty(window, 'releaseThemeRead', {
+              value: () => request.dispatchEvent(new Event('success')),
+            });
+          },
+          { once: true },
+        );
+      }
+      return request;
+    };
+  });
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => 'releaseThemeRead' in window)).toBe(true);
+  await expect(page.getByRole('radio', { name: 'light', exact: true })).toBeEnabled();
+  await page.getByTitle('Light theme', { exact: true }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.evaluate(() => {
+    (window as unknown as { releaseThemeRead: () => void }).releaseThemeRead();
+    return new Promise<void>((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+    );
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('the header stays short and the catalogue has a bounded reading width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const header = page.locator('.site-header');
+  const heading = page.getByRole('heading', { level: 1 });
+  await expect(page.getByRole('link', { name: 'Kitolune', exact: true })).toBeVisible();
+  const headerBox = await header.boundingBox();
+  const headingBox = await heading.boundingBox();
+  expect(headerBox!.height).toBeLessThanOrEqual(72);
+  expect(headingBox!.x).toBeGreaterThanOrEqual(180);
+  expect((await page.locator('main').boundingBox())!.width).toBeLessThanOrEqual(1080);
+  expect(
+    await page
+      .locator('.most-used-grid')
+      .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length),
+  ).toBe(3);
+  expect((await page.locator('.home-drop-panel').boundingBox())!.height).toBeLessThan(180);
+  await expect(page.getByRole('link', { name: 'Resize image', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -49,6 +101,7 @@ test('mobile navigation restores focus and the theme control remains usable', as
   await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption('dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await opener.click();
+  await navigation.getByRole('button', { name: 'Tools', exact: true }).click();
   await navigation.getByRole('link', { name: 'Merge PDF', exact: true }).click();
   await expect(page).toHaveURL(/\/pdf\/merge\/$/);
   await expect(

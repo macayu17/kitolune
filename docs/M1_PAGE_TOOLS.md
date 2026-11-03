@@ -38,4 +38,4 @@ Firefox, WebKit, native Chrome/Edge, physical phones, the routing scan, and the
 license scan were not re-run. Six notices and six review flags remain. qpdf
 encryption stays blocked.
 
-Next tool: PDF to images.
+PDF to images and text extraction are recorded in [M1_EXPORT.md](M1_EXPORT.md).

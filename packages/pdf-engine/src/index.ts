@@ -7,6 +7,7 @@ export { planPdfSplit, SPLIT_LIMITS } from './split-plan';
 export { rotatePdfDocument } from './rotate';
 export { planPdfRotation, ROTATE_LIMITS } from './rotate-plan';
 export { savePdf } from './page-ops';
+export { editMore, reportPdf, splitPdfBySize } from './more-ops';
 export {
   planDelete,
   planDuplicate,

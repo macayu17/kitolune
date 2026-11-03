@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Monitor, Sun, Moon } from 'lucide-react';
+import { useClientReady } from '@kitolune/ui';
 import {
   normalizePreferences,
   readPreferences,
@@ -22,7 +23,9 @@ function applyTheme(theme: Preferences['theme']): void {
 }
 
 export function ThemeToggle() {
+  const ready = useClientReady();
   const [theme, setTheme] = useState<Preferences['theme']>('system');
+  const userSelectedTheme = useRef(false);
 
   useEffect(() => {
     let saved: string | null = null;
@@ -38,6 +41,7 @@ export function ThemeToggle() {
     setTheme(stored);
     void readPreferences()
       .then((preferences) => {
+        if (userSelectedTheme.current) return;
         setTheme(preferences.theme);
         applyTheme(preferences.theme);
       })
@@ -45,6 +49,7 @@ export function ThemeToggle() {
   }, []);
 
   const choose = (next: Preferences['theme']) => {
+    userSelectedTheme.current = true;
     setTheme(next);
     applyTheme(next);
     void writePreferences({ version: 1, theme: next }).catch(() => undefined);
@@ -52,7 +57,7 @@ export function ThemeToggle() {
 
   return (
     <>
-      <fieldset className="theme-switch">
+      <fieldset className="theme-switch" disabled={!ready}>
         <legend className="visually-hidden">Theme</legend>
         {(['system', 'light', 'dark'] as const).map((option) => (
           <label key={option} title={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
@@ -78,6 +83,7 @@ export function ThemeToggle() {
       <label className="mobile-theme">
         <span className="visually-hidden">Theme</span>
         <select
+          disabled={!ready}
           value={theme}
           onChange={(event) =>
             choose(normalizePreferences({ version: 1, theme: event.target.value }).theme)

@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { isExecutableScript } from './externalize-inline-scripts.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'apps/web/out');
@@ -34,13 +35,17 @@ const all = [];
 const scriptHashes = new Set();
 for (const file of await walk(out)) {
   const relative = path.relative(out, file).split(path.sep).join('/');
-  if (['sw.js', '_headers', 'offline-manifest.json', 'engine-assets.json'].includes(relative))
+  if (
+    ['sw.js', '_headers', 'offline-manifest.json', 'engine-assets.json'].includes(relative) ||
+    relative.includes('$') ||
+    relative.includes('__next.')
+  )
     continue;
   const bytes = await readFile(file);
   if (relative.endsWith('.html')) {
-    for (const match of bytes.toString().matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)) {
-      if (match[1])
-        scriptHashes.add(`'sha256-${createHash('sha256').update(match[1]).digest('base64')}'`);
+    for (const match of bytes.toString().matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
+      if (match[2] && isExecutableScript(match[1]))
+        scriptHashes.add(`'sha256-${createHash('sha256').update(match[2]).digest('base64')}'`);
     }
   }
   const url =
@@ -73,41 +78,72 @@ const pack = (id, urls, capabilities) => {
   };
 };
 const packs = [
-  pack('merge-pdf', [engineAssets.mergeWorker], [
-    'merge',
-    'split',
-    'rotate',
-    'extract',
-    'delete',
-    'reorder',
-    'reverse',
-    'duplicate',
-    'watermark',
-    'number',
-    'images',
-  ]),
-  pack('pdf-studio', [engineAssets.wasm, engineAssets.studioWorker], ['render', 'search']),
+  pack(
+    'merge-pdf',
+    [engineAssets.mergeWorker, engineAssets.stringWorker, engineAssets.imageWorker],
+    [
+      'strings',
+      'merge',
+      'split',
+      'rotate',
+      'extract',
+      'delete',
+      'reorder',
+      'reverse',
+      'duplicate',
+      'watermark',
+      'number',
+      'images',
+      'crop',
+      'resize',
+      'flip',
+      'half',
+      'nup',
+      'header',
+      'bates',
+      'text',
+    ],
+  ),
+  pack(
+    'pdf-studio',
+    [engineAssets.wasm, engineAssets.studioWorker],
+    ['render', 'search', 'raster', 'text'],
+  ),
 ];
 const coreAssets = all
   .filter((item) => !item.url.startsWith('/workers/') && !item.url.startsWith('/pdfium/'))
   .sort((a, b) => a.url.localeCompare(b.url));
+const discovered = all.map((item) => item.url).filter((url) => url.endsWith('/') && url !== '/');
 for (const url of [
-  '/',
-  '/pdf/merge/',
-  '/pdf/split/',
-  '/pdf/rotate/',
-  '/pdf/extract/',
-  '/pdf/delete-pages/',
-  '/pdf/reorder/',
-  '/pdf/reverse-pdf-pages/',
-  '/pdf/duplicate-pdf-pages/',
-  '/pdf/images-to-pdf/',
-  '/pdf/watermark/',
-  '/pdf/page-numbers/',
-  '/pdf/studio/',
-  '/offline/',
-  '/privacy/',
-  '/404.html',
+  ...new Set([
+    '/',
+    '/pdf/merge/',
+    '/pdf/split/',
+    '/pdf/rotate/',
+    '/pdf/extract/',
+    '/pdf/delete-pages/',
+    '/pdf/reorder/',
+    '/pdf/reverse-pdf-pages/',
+    '/pdf/duplicate-pdf-pages/',
+    '/pdf/images-to-pdf/',
+    '/pdf/watermark/',
+    '/pdf/page-numbers/',
+    '/pdf/pdf-to-images/',
+    '/pdf/extract-text/',
+    '/pdf/crop-pdf/',
+    '/pdf/resize-pdf/',
+    '/pdf/flip-pdf/',
+    '/pdf/split-pdf-in-half/',
+    '/pdf/n-up-pdf/',
+    '/pdf/pdf-headers-footers/',
+    '/pdf/pdf-bates-numbering/',
+    '/pdf/text-to-pdf/',
+    '/pdf/studio/',
+    '/offline/',
+    '/privacy/',
+    '/404.html',
+    ...discovered,
+  ]),
 ]) {
   if (!coreAssets.some((item) => item.url === url)) throw new Error(`Missing core route ${url}`);
 }
@@ -115,10 +151,13 @@ const coreVersion = hash(JSON.stringify({ coreAssets, packs })).slice(0, 16);
 const manifest = { appVersion, coreVersion, coreAssets, packs };
 await writeFile(path.join(out, 'offline-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 const headers = await readFile(path.join(root, 'apps/web/public/_headers'), 'utf8');
-await writeFile(
-  path.join(out, '_headers'),
-  headers.replace('__SCRIPT_HASHES__', [...scriptHashes].join(' ')),
-);
+const renderedHeaders = headers.replace('__SCRIPT_HASHES__', [...scriptHashes].join(' '));
+if (renderedHeaders.split(/\r?\n/).some((line) => line.length > 2000)) {
+  throw new Error(
+    'A response-header rule exceeds the 2000-character static-host limit. Externalize executable inline scripts before generating the manifest.',
+  );
+}
+await writeFile(path.join(out, '_headers'), renderedHeaders);
 const template = await readFile(
   path.join(root, 'packages/offline-manager/src/service-worker.js'),
   'utf8',

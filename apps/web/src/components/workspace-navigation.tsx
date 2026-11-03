@@ -3,7 +3,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { House, Menu, PanelLeft, WifiOff, ShieldCheck, X } from 'lucide-react';
+import { ChevronDown, Files, House, Menu, PanelLeft, ShieldCheck, WifiOff, X } from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
 
 export function WorkspaceNavigation({
@@ -11,49 +11,97 @@ export function WorkspaceNavigation({
   tools,
 }: {
   mobile?: boolean;
-  tools: Array<{ id: string; route: string; title: string; status: string }>;
+  tools: Array<{ id: string; route: string; title: string; status: string; category: string }>;
 }) {
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
-  const links = [
-    { route: '/', title: 'Home', icon: House },
-    ...tools.map((tool) => ({
-      route: tool.route,
-      title: tool.title,
-      icon: toolPresentation[tool.id]?.icon ?? toolPresentation['pdf-studio']!.icon,
-    })),
-    { route: '/offline/', title: 'Offline setup', icon: WifiOff },
-    { route: '/privacy/', title: 'Privacy', icon: ShieldCheck },
-  ];
+  const [toolsOpen, setToolsOpen] = useState(false);
+  const menuId = mobile ? 'mobile-pdf-tool-menu' : 'desktop-pdf-tool-menu';
+  const current = (route: string) => pathname === route || `${pathname}/` === route;
+  const categoryNames: Record<string, string> = {
+    pdf: 'PDF tools',
+    images: 'Image tools',
+    text: 'Text tools',
+    files: 'File tools',
+    developer: 'Developer tools',
+    data: 'Data tools',
+    design: 'Design tools',
+    utilities: 'Utilities',
+  };
+  const toolLinks = (
+    <div id={menuId} className="nav-tool-list" hidden={!toolsOpen}>
+      {toolsOpen &&
+        [...new Set(tools.map((tool) => tool.category))].map((category) => (
+          <div key={category}>
+            <p className="nav-section-label">{categoryNames[category] ?? category}</p>
+            {tools
+              .filter((tool) => tool.category === category)
+              .map((tool) => {
+                const Icon =
+                  toolPresentation[tool.id]?.icon ?? toolPresentation['pdf-studio']!.icon;
+                return (
+                  <a
+                    key={tool.route}
+                    href={tool.route}
+                    aria-label={tool.title}
+                    aria-current={current(tool.route) ? 'page' : undefined}
+                  >
+                    <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
+                    <span className="nav-link-label">{tool.title}</span>
+                    {tool.status === 'spike' ? (
+                      <span className="nav-preview" aria-hidden="true">
+                        Preview
+                      </span>
+                    ) : null}
+                  </a>
+                );
+              })}
+          </div>
+        ))}
+    </div>
+  );
   const navigation = (
     <nav
       id={mobile ? 'mobile-workspace-navigation' : 'desktop-workspace-navigation'}
       aria-label="Primary"
       className="workspace-navigation"
     >
-      {links.map(({ route, title, icon: Icon }, index) => (
-        <div key={route}>
-          {index === 1 ? (
-            <p className="nav-section-label">PDF tools</p>
-          ) : index === tools.length + 1 ? (
-            <p className="nav-section-label">On this device</p>
-          ) : null}
-          <a
-            href={route}
-            aria-label={title}
-            title={!mobile && !expanded ? title : undefined}
-            aria-current={pathname === route || `${pathname}/` === route ? 'page' : undefined}
-          >
-            <Icon size={18} strokeWidth={1.7} aria-hidden="true" />
-            <span className="nav-link-label">{title}</span>
-            {tools.find((tool) => tool.route === route)?.status === 'spike' ? (
-              <span className="nav-preview" aria-hidden="true">
-                Preview
-              </span>
-            ) : null}
-          </a>
-        </div>
-      ))}
+      <a href="/" aria-label="Home" aria-current={current('/') ? 'page' : undefined}>
+        <House size={18} strokeWidth={1.7} aria-hidden="true" />
+        <span className="nav-link-label">Home</span>
+      </a>
+      <div className="nav-tools" data-open={toolsOpen}>
+        <button
+          type="button"
+          className="nav-tools-button"
+          aria-label="Tools"
+          aria-expanded={toolsOpen}
+          aria-controls={menuId}
+          onClick={() => setToolsOpen((open) => !open)}
+        >
+          <Files size={18} strokeWidth={1.7} aria-hidden="true" />
+          <span className="nav-link-label">Tools</span>
+          <ChevronDown className="nav-tools-chevron" size={15} aria-hidden="true" />
+        </button>
+        {toolLinks}
+      </div>
+      <p className="nav-section-label">On this device</p>
+      <a
+        href="/offline/"
+        aria-label="Offline setup"
+        aria-current={pathname.startsWith('/offline') ? 'page' : undefined}
+      >
+        <WifiOff size={18} strokeWidth={1.7} aria-hidden="true" />
+        <span className="nav-link-label">Offline setup</span>
+      </a>
+      <a
+        href="/privacy/"
+        aria-label="Privacy"
+        aria-current={pathname.startsWith('/privacy') ? 'page' : undefined}
+      >
+        <ShieldCheck size={18} strokeWidth={1.7} aria-hidden="true" />
+        <span className="nav-link-label">Privacy</span>
+      </a>
     </nav>
   );
   if (!mobile)
@@ -63,7 +111,12 @@ export function WorkspaceNavigation({
         aria-label="Workspace"
         data-expanded={expanded}
         onKeyDown={(event) => {
-          if (event.key === 'Escape') setExpanded(false);
+          if (event.key !== 'Escape') return;
+          if (toolsOpen) {
+            setToolsOpen(false);
+            return;
+          }
+          setExpanded(false);
         }}
       >
         <button

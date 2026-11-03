@@ -18,7 +18,7 @@ export default defineConfig({
     command: 'pnpm exec wrangler dev --ip 127.0.0.1 --port 4183 --log-level error',
     url: 'http://127.0.0.1:4183/',
     reuseExistingServer: false,
-    timeout: 30_000,
+    timeout: 120_000,
     env: { WRANGLER_SEND_METRICS: 'false' },
   },
   projects: [

@@ -17,6 +17,24 @@ const standardFontDataUrl = `${path
   .join('/')}/`;
 
 export const ORIGIN = 'http://127.0.0.1:4183';
+
+export async function trackToolOutputUrls(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const active = new Set<string>();
+    Object.defineProperty(window, 'activeToolUrls', { value: active });
+    const create = URL.createObjectURL;
+    const revoke = URL.revokeObjectURL;
+    URL.createObjectURL = (value) => {
+      const url = create(value);
+      active.add(url);
+      return url;
+    };
+    URL.revokeObjectURL = (url) => {
+      active.delete(url);
+      revoke(url);
+    };
+  });
+}
 export const STUDIO_REPORT_DIR =
   process.env.KITOLUNE_STUDIO_REPORT_DIR ??
   path.join('benchmarks/results', new Date().toISOString().replace(/[:.]/g, '-'), 'studio');

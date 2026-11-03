@@ -1,0 +1,74 @@
+import './network-lockdown';
+import {
+  renderImageBytes,
+  type ImageFile,
+  type ImageOptions,
+  type ImageRequest,
+} from '../lib/image-render';
+
+const scope = self as unknown as {
+  onmessage: ((event: MessageEvent<unknown>) => void) | null;
+  postMessage(message: unknown, transfer?: Transferable[]): void;
+};
+
+scope.onmessage = (event) => {
+  void (async () => {
+    try {
+      const request = readRequest(event.data);
+      const result = await renderImageBytes(request.id, request.files, request.options);
+      const transfer = result.shots.map((shot) => shot.buffer);
+      if (result.zip) transfer.push(result.zip.buffer);
+      scope.postMessage(result, transfer);
+    } catch (error) {
+      scope.postMessage({
+        error:
+          error instanceof Error ? error.message.slice(0, 500) : 'The image could not be prepared.',
+      });
+    }
+  })();
+};
+
+function readRequest(value: unknown): ImageRequest {
+  if (!value || typeof value !== 'object') throw new Error('Choose an image.');
+  const request = value as { id?: unknown; files?: unknown; options?: unknown };
+  if (typeof request.id !== 'string' || !Array.isArray(request.files))
+    throw new Error('Choose an image.');
+  return {
+    kind: 'render',
+    id: request.id,
+    files: request.files.map(readFile),
+    options: readOptions(request.options),
+  };
+}
+
+function readFile(value: unknown): ImageFile {
+  if (!value || typeof value !== 'object') throw new Error('Choose an image.');
+  const file = value as { name?: unknown; type?: unknown; buffer?: unknown };
+  if (
+    typeof file.name !== 'string' ||
+    typeof file.type !== 'string' ||
+    !(file.buffer instanceof ArrayBuffer)
+  ) {
+    throw new Error('Choose an image.');
+  }
+  return { name: file.name.slice(0, 180), type: file.type.slice(0, 80), buffer: file.buffer };
+}
+
+function readOptions(value: unknown): ImageOptions {
+  const options = (value ?? {}) as Partial<ImageOptions>;
+  const edge = Number(options.edge);
+  const brightness = Number(options.brightness);
+  const turn = Number(options.turn);
+  const straighten = Number(options.straighten);
+  if (![edge, brightness, turn, straighten].every(Number.isFinite)) {
+    throw new Error('The image settings are not valid.');
+  }
+  return {
+    edge: Math.min(8192, Math.max(1, edge)),
+    brightness: Math.min(1, Math.max(-1, brightness)),
+    turn,
+    text: String(options.text ?? '').slice(0, 200),
+    color: String(options.color ?? '').slice(0, 32),
+    straighten: Math.min(15, Math.max(-15, straighten)),
+  };
+}

@@ -1,4 +1,8 @@
+import { exportTools } from './export-tools';
+import { localSectionTools } from './local-tools';
+import { moreTools } from './more-tools';
 import { pageTools } from './page-tools';
+import { plannedTools } from './planned-tools';
 import { toolDefinitionSchema, type ToolDefinition } from './schema';
 
 const mergePdf: ToolDefinition = {
@@ -165,9 +169,36 @@ const encryptPdf: ToolDefinition = {
   },
 };
 
-export const tools = [mergePdf, splitPdf, rotatePdf, ...pageTools, pdfStudio, encryptPdf].map(
-  (tool) => toolDefinitionSchema.parse(tool),
-);
+const existingTools = [
+  mergePdf,
+  splitPdf,
+  rotatePdf,
+  ...pageTools,
+  ...moreTools,
+  ...localSectionTools,
+  ...exportTools,
+  pdfStudio,
+  encryptPdf,
+];
+
+// These draft operations do not yet deliver the behavior advertised by their names.
+const unfinished = new Set([
+  'ulid-generator',
+  'contrast-checker',
+  'palette-generator',
+  'html-minifier',
+  'css-minifier',
+  'remove-exif',
+  'redact-image',
+]);
+
+export const tools = [...existingTools, ...plannedTools(existingTools)]
+  .map((tool) =>
+    unfinished.has(tool.id)
+      ? { ...tool, status: 'planned' as const, offlineAfterInstall: false }
+      : tool,
+  )
+  .map((tool) => toolDefinitionSchema.parse(tool));
 
 export function getTool(id: string): ToolDefinition | undefined {
   return tools.find((tool) => tool.id === id);

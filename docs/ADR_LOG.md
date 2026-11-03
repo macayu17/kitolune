@@ -328,3 +328,88 @@ is not rasterized. Watermark and numbers draw onto the loaded document. Image
 input is PNG or JPEG only, with aspect ratio kept. Downloads stay explicit.
 This does not add image watermark, PDF-to-images, text extraction, or any
 security tool, and it does not close M0 gates. See M1_PAGE_TOOLS.md.
+
+### ADR 036 — Render and read with the existing studio engine
+
+PDF to images and text extraction reuse the one PDFium worker already used for
+previews. Rendering chooses 72, 150, or 300 DPI, PNG or JPEG, and an optional
+transparent PNG background. Text extraction reads the text layer one page at a
+time and labels a page with no text as a possible scan. Downloads stay explicit.
+pdf.js stays out of the web bundle. This does not add OCR, image watermark, or
+any security tool, and it does not close M0 gates.
+
+### ADR 037 — Crop and resize on the shared PDF worker
+
+Crop and resize share the merge worker. Crop sets an even inset on the existing
+crop box. The media box and the page content stay in the file, so this is not
+redaction. Resize either scales a page by 50, 75, 125, or 150 percent, or fits
+it on Letter or A4 while keeping the aspect ratio and centering the content.
+Text is not rasterized. Downloads stay explicit. This does not add OCR,
+encryption, unlock, or redaction, and it does not close M0 gates. See
+M1_GEOMETRY.md.
+
+### ADR 038 — Show the backlog without publishing unfinished tool pages
+
+Owner requested category-based discovery and Coming soon labels. Planned and
+blocked tools are visible as non-interactive catalogue cards, searchable and
+filterable alongside working pages, but excluded from route generation,
+navigation and the command palette. Experimental Studio keeps an Experimental
+badge. A route count is not an output-verification count. Inherited placeholders
+and unverified security-sensitive operations are returned to planned status.
+No new processing engine or remote service is introduced. See CATALOGUE_UI.md.
+
+### ADR 039 — Keep static security headers bounded as routes grow
+
+The expanded export generated a 23,864-character CSP rule. The local static
+host ignored it because header-file lines are limited to 2000 characters, and
+a browser privacy canary then navigated through a form that should have been
+blocked. Preserve the CSP rather than weakening it: move generated executable
+inline JavaScript into content-addressed same-origin static files, maintaining
+parser order and original script bodies. Inert JSON data stays inline. The
+offline manifest covers the new files, and the build refuses oversized header
+rules. This introduces no runtime server or remote code. Browser hydration,
+actual response headers, form blocking, privacy and offline behavior must all
+pass before expansion resumes. See TOOL_FAILURES.md.
+
+### ADR 040 — Recompress supported JPEG images inside the existing PDF worker
+
+Owner evidence showed structural rewriting turning 507.3 KiB into 507.5 KiB.
+Keep that result unpublished: `editMore('repack')` returns the original bytes
+when the candidate is not smaller, and the page offers no download. For files
+that do contain supported images, recompress plain DeviceRGB and DeviceGray
+JPEG XObjects with jpeg-js 0.4.4 (BSD-3-Clause) in the same merge worker.
+Long edges above 1600 pixels are reduced to 1600. Text, vectors, annotations,
+and page boxes are not rewritten. Masked, CMYK, PNG, and other filters stay
+byte-for-byte in the source object. A larger candidate is never offered as
+compressed. This is not a second PDF renderer and does not rasterize pages.
+M0 gates stay open.
+
+### ADR 041 — Process images in the verified local-tools pack
+
+Image decode, drawing, and ZIP packing ran on the page thread. Preview
+addresses were not released when a new image replaced them, and JPEG output
+was not tied to the advertised 80 percent quality. That work now runs in a
+short-lived image worker shipped inside the existing `merge-pdf` pack, with
+the same network lockdown and verified asset bytes. JPEG output uses 80
+percent quality on a white background. Files over 20 MiB, edges over 8192
+pixels, images over 16 million pixels, and GIFs with more than one frame are
+refused. GIF first frame keeps the first frame and says so. Preview addresses
+are revoked when the image is replaced or the page closes, and the job can be
+cancelled. EXIF removal and image redaction stay unpublished. This is not a
+second image engine, and image bytes are not sent off the device. M0 gates
+stay open.
+
+### ADR 041 — Process images in the verified local-tools pack
+
+Image decode, drawing, and ZIP packing ran on the page thread. Preview
+addresses were not released when a new image replaced them, and JPEG output
+was not tied to the advertised 80 percent quality. That work now runs in a
+short-lived image worker shipped inside the existing `merge-pdf` pack, with
+the same network lockdown and verified asset bytes. JPEG output uses 80
+percent quality on a white background. Files over 20 MiB, edges over 8192
+pixels, images over 16 million pixels, and GIFs with more than one frame are
+refused. GIF first frame keeps the first frame and says so. Preview addresses
+are revoked when the image is replaced or the page closes, and the job can be
+cancelled. EXIF removal and image redaction stay unpublished. This is not a
+second image engine, and image bytes are not sent off the device. M0 gates
+stay open.

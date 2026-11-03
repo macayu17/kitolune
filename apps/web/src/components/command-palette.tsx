@@ -3,12 +3,14 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { useClientReady } from '@kitolune/ui';
 
 export function CommandPalette({
   tools,
 }: {
   tools: Array<{ id: string; title: string; route: string; status: string }>;
 }) {
+  const ready = useClientReady();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
 
@@ -38,6 +40,7 @@ export function CommandPalette({
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <div className="search-control">
         <Dialog.Trigger
+          disabled={!ready}
           className="search-trigger"
           aria-label="Search tools"
           aria-keyshortcuts="Control+k Meta+k"

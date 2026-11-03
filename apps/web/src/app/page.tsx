@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
-import { toolsWithRoutes } from '@kitolune/tool-registry';
+import {
+  tools as registryTools,
+  toolsWithRoutes,
+  type ToolDefinition,
+} from '@kitolune/tool-registry';
+import { ToolCatalogue } from '@/components/tool-catalogue';
 import { HomeDrop } from '@/components/home-drop';
-import { ArrowRight, ArrowUpRight, Search, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = {
@@ -11,87 +16,100 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+const popularIds = [
+  'merge-pdf',
+  'split-pdf',
+  'rotate-pdf',
+  'images-to-pdf',
+  'extract-pdf-pages',
+  'reorder-pdf',
+];
+
+function ToolTile({ tool }: { tool: ToolDefinition }) {
+  const presentation = toolPresentation[tool.id];
+  const Icon = presentation?.icon ?? FileText;
+  return (
+    <a className="tool-tile compact-tile" href={tool.route}>
+      <span className="tool-symbol" aria-hidden="true">
+        <Icon size={18} strokeWidth={1.75} />
+      </span>
+      <span className="tool-tile-copy">
+        <span className="tool-link-title">{tool.title}</span>
+        <span className="tool-link-description">
+          {presentation?.description ?? tool.seo.description}
+        </span>
+      </span>
+    </a>
+  );
+}
+
+function ToolSection({
+  id,
+  title,
+  note,
+  tools,
+  className,
+}: {
+  id: string;
+  title: string;
+  note: string;
+  tools: ToolDefinition[];
+  className: string;
+}) {
+  if (tools.length === 0) return null;
+  return (
+    <section className="home-tools" aria-labelledby={id}>
+      <div className="section-heading">
+        <h2 id={id}>{title}</h2>
+        <span>{note}</span>
+      </div>
+      <ul className={className}>
+        {tools.map((tool) => (
+          <li key={tool.id}>
+            <ToolTile tool={tool} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 export default function HomePage() {
   const tools = toolsWithRoutes();
+  const byId = new Map(tools.map((tool) => [tool.id, tool]));
+  const popular = popularIds.flatMap((id) => {
+    const tool = byId.get(id);
+    return tool ? [tool] : [];
+  });
+
   return (
     <main className="site-container home-page">
       <section className="home-hero" aria-labelledby="home-title">
-        <div>
-          <p className="eyebrow">The browser toolkit</p>
-          <h1 id="home-title">
-            Your PDFs. <span>Your workspace.</span>
-          </h1>
-          <div className="home-intro">
-            <p className="home-description">
-              Merge, split, turn, and rearrange pages. Read a document. Get things done without
-              handing your files over.
-            </p>
-            <p className="hero-local">
-              <ShieldCheck size={17} aria-hidden="true" /> On your device. On your terms.
-            </p>
-          </div>
-        </div>
+        <h1 id="home-title">
+          Everyday tools. <span>All on your device.</span>
+        </h1>
+        <p className="home-lede">
+          PDFs, images, text and more. Find the tool you need, with your files kept local.
+        </p>
         <HomeDrop />
       </section>
-      <section className="home-tools" aria-labelledby="ready-tools">
-        <div className="section-heading">
-          <h2 id="ready-tools">What are we working on?</h2>
-          <span>Pick a tool and get started.</span>
-        </div>
-        <ul className="tool-list">
-          {tools.map((tool) => {
-            const presentation = toolPresentation[tool.id] ?? toolPresentation['pdf-studio']!;
-            const Icon = presentation.icon;
-            return (
-              <li key={tool.id}>
-                <a
-                  className={`tool-tile ${tool.id === 'merge-pdf' ? 'merge-tile' : 'viewer-tile'}`}
-                  href={tool.route}
-                >
-                  <span className="tool-tile-top">
-                    <span className="tool-symbol" aria-hidden="true">
-                      <Icon size={22} strokeWidth={1.7} />
-                    </span>
-                    {tool.status === 'spike' ? (
-                      <span className="status-badge">Experimental</span>
-                    ) : null}
-                    <ArrowUpRight size={21} aria-hidden="true" />
-                  </span>
-                  {tool.id === 'merge-pdf' ? (
-                    <span className="paper-art" aria-hidden="true">
-                      <span className="paper-sheet sheet-back" />
-                      <span className="paper-sheet sheet-front" />
-                      <span className="paper-sheet sheet-result" />
-                      <span className="paper-plus">+</span>
-                    </span>
-                  ) : (
-                    <span className="viewer-art" aria-hidden="true">
-                      <span className="viewer-page">
-                        <span />
-                      </span>
-                      <span className="viewer-lens">
-                        {tool.id === 'pdf-studio' ? (
-                          <Search size={29} strokeWidth={1.4} />
-                        ) : (
-                          <Icon size={29} strokeWidth={1.4} />
-                        )}
-                      </span>
-                    </span>
-                  )}
-                  <span className="tool-tile-copy">
-                    <span className="tool-link-title">{tool.title}</span>
-                    <span className="tool-link-description">{presentation.description}</span>
-                    <span className="tool-tile-action">
-                      {presentation.action}
-                      <ArrowRight size={17} aria-hidden="true" />
-                    </span>
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      <ToolSection
+        id="popular-tools"
+        title="Quick access"
+        note="Common PDF tasks"
+        tools={popular}
+        className="most-used-grid"
+      />
+      <ToolCatalogue
+        tools={registryTools.map((tool) => ({
+          id: tool.id,
+          category: tool.category,
+          title: tool.title,
+          route: tool.route,
+          status: tool.status,
+          description: toolPresentation[tool.id]?.description ?? tool.seo.description,
+        }))}
+      />
       <section className="privacy-strip" aria-labelledby="privacy-title">
         <ShieldCheck size={24} strokeWidth={1.6} aria-hidden="true" />
         <div>

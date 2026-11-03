@@ -1,11 +1,22 @@
-# M0 status — 2026-11-02
+# M0 status — 2026-11-03
 
-Local M1 development: [page tools](M1_PAGE_TOOLS.md) now cover extract, delete,
-reorder, reverse, duplicate, images to PDF, text watermark, and page numbers,
-on the same private worker as merge, split, and rotate. 117 unit tests pass.
-Chromium checked the downloads, Poppler text, route accessibility, and that
-extract does not upload the file. Export check passed. No release or gate waiver.
-PDF to images and text extraction are next. Earlier notes remain in
+Full expansion is now explicitly owner-authorized: see
+[TOOL_EXPANSION_PLAN.md](TOOL_EXPANSION_PLAN.md). All 496 saved Jellykit reference
+entries have registry mappings and a persistent verification ledger in
+`data/tool_verification.json`. Mapping a capability is not implementing it.
+`pnpm check:tools` detects reference/registry drift without discarding evidence.
+The first audit reproduced 12 CSV correctness failures, now fixed in unit tests;
+the shared private text worker adds cancellation, timeout and bounded messages.
+Current unit suite: 150 passing tests. Browser verification for this new slice
+is in progress. Earlier catalogue UI checks passed 20 Chromium tests and four
+Chrome/Edge checks; WebKit revealed a saved-theme race, now addressed with a
+regression test awaiting its rerun. This does not close release gates.
+
+Local M1 development: crop and resize now run on the private pdf-lib worker.
+Crop changes the visible box and leaves the rest of the page in the file. See
+[M1_GEOMETRY.md](M1_GEOMETRY.md). PDF to images and text extraction remain on
+the PDFium preview engine. No release or gate waiver. Encrypt, unlock,
+redaction, and OCR stay unpublished. Earlier notes remain in
 [M1_ROTATE_PDF.md](M1_ROTATE_PDF.md) and [M1_SPLIT_PDF.md](M1_SPLIT_PDF.md).
 M0 details below remain historical.
 

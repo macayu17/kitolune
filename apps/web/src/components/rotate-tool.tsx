@@ -14,6 +14,7 @@ import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { planPdfRotation } from '@kitolune/pdf-engine/rotate-plan';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
+import { AdjustPreview } from './adjust-preview';
 
 const TURNS = [
   [90, '90 degrees clockwise'],
@@ -257,6 +258,15 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
                   : 'The pages you left out keep their current orientation.'}
               </p>
             </div>
+          ) : null}
+          {file && pageCount ? (
+            <AdjustPreview
+              file={file}
+              pageCount={pageCount}
+              turn={degrees}
+              included={(index) => selected.includes(index)}
+              note={`${turn}.`}
+            />
           ) : null}
           <div className="mt-4 flex flex-wrap gap-2">
             <Button disabled={!file || !!busy || !!rangeError} onClick={() => void rotate()}>

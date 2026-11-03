@@ -1,0 +1,107 @@
+'use client';
+
+import type { ToolDefinition } from '@kitolune/tool-registry';
+import { FileBench } from './file-bench';
+import { ImageBench } from './image-bench';
+import {
+  BlankTool,
+  BookletTool,
+  CompareTool,
+  FlattenTool,
+  GrayTool,
+  InsertTool,
+  MarginTool,
+  MixTool,
+  ReportTool,
+  SignTool,
+  SizeSplitTool,
+  WordCountTool,
+} from './batch-tools';
+import { StringBench } from './string-bench';
+import {
+  FormatImagesTool,
+  ImagePdfTool,
+  InfoTool,
+  InvoiceTool,
+  MarkdownTool,
+  RepackTool,
+} from './reference-tools';
+
+const reports = {
+  'pdf-metadata': ['meta', 'Download report'],
+  'pdf-page-size': ['sizes', 'Download sizes'],
+  'pdf-font-inspector': ['fonts', 'Download font list'],
+  'pdf-outline': ['outline', 'Download outline'],
+} as const;
+
+export function ToolBody({
+  category,
+  id,
+  limitations,
+  outputMime = 'text/plain',
+  parameters,
+}: {
+  category: string;
+  id: string;
+  limitations: string[];
+  outputMime?: string;
+  parameters?: ToolDefinition['parameters'];
+}) {
+  if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
+  if (category === 'files') return <FileBench id={id} limitations={limitations} />;
+  if (id in reports) {
+    const [kind, action] = reports[id as keyof typeof reports];
+    return <ReportTool kind={kind} action={action} limitations={limitations} />;
+  }
+  if (id === 'pdf-word-count') return <WordCountTool limitations={limitations} />;
+  if (id === 'pdf-margins') return <MarginTool limitations={limitations} />;
+  if (id === 'booklet-pdf') return <BookletTool limitations={limitations} />;
+  if (id === 'alternate-mix-pdf') return <MixTool limitations={limitations} />;
+  if (id === 'sign-pdf') return <SignTool limitations={limitations} />;
+  if (id === 'flatten-pdf') return <FlattenTool limitations={limitations} />;
+  if (id === 'insert-blank-pdf') return <InsertTool limitations={limitations} />;
+  if (id === 'remove-blank-pdf-pages') return <BlankTool limitations={limitations} />;
+  if (id === 'split-pdf-by-size') return <SizeSplitTool limitations={limitations} />;
+  if (id === 'pdf-grayscale-preview') return <GrayTool limitations={limitations} />;
+  if (id === 'compare-pdfs') return <CompareTool limitations={limitations} />;
+  if (id === 'compress-pdf')
+    return <RepackTool kind="repack" action="Compress PDF" limitations={limitations} />;
+  if (id === 'repair-pdf')
+    return <RepackTool kind="repair" action="Repair PDF" limitations={limitations} />;
+  if (id === 'edit-pdf-info') return <InfoTool limitations={limitations} />;
+  if (id === 'pdf-to-markdown') return <MarkdownTool limitations={limitations} />;
+  if (id === 'png-to-pdf')
+    return (
+      <ImagePdfTool accept="image/png,.png" label="Choose PNG images" limitations={limitations} />
+    );
+  if (id === 'jpg-to-pdf')
+    return (
+      <ImagePdfTool
+        accept="image/jpeg,.jpg,.jpeg"
+        label="Choose JPEG images"
+        limitations={limitations}
+      />
+    );
+  if (id === 'webp-to-pdf')
+    return (
+      <ImagePdfTool
+        accept="image/webp,.webp"
+        label="Choose WebP images"
+        limitations={limitations}
+        webp
+      />
+    );
+  if (id === 'pdf-to-png')
+    return <FormatImagesTool limitations={limitations} initialFormat="image/png" />;
+  if (id === 'pdf-to-jpg')
+    return <FormatImagesTool limitations={limitations} initialFormat="image/jpeg" />;
+  if (id === 'invoice-pdf') return <InvoiceTool limitations={limitations} />;
+  return (
+    <StringBench
+      id={id}
+      limitations={limitations}
+      outputMime={outputMime}
+      parameters={parameters}
+    />
+  );
+}

@@ -82,6 +82,13 @@ test.describe('offline shell', () => {
       await page.reload();
       await expect(page.getByRole('heading', { level: 1, name: 'Merge PDF' })).toBeVisible();
 
+      await page.goto('/');
+      const catalogue = page.getByRole('region', { name: 'Find your next tool' });
+      await catalogue.getByRole('button', { name: 'PDF tools', exact: true }).click();
+      await catalogue.getByRole('searchbox', { name: 'Search the catalogue' }).fill('Word to PDF');
+      await expect(catalogue.getByRole('article')).toContainText('Coming soon');
+      await expect(catalogue.getByRole('link')).toHaveCount(0);
+
       const missing = await page.goto('/not-a-real-tool/');
       expect(missing?.status()).toBe(404);
       await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
@@ -141,7 +148,10 @@ test.describe('offline shell', () => {
     await page.goto('/offline/');
     await waitForOfflineCore(page);
     await page.getByRole('button', { name: 'Install PDF Studio pack' }).click();
-    await expect(page.getByText('PDF Studio pack verified and saved on this device.')).toBeVisible({
+    const studioPack = page
+      .getByRole('article')
+      .filter({ has: page.getByRole('heading', { name: 'PDF Studio pack', exact: true }) });
+    await expect(studioPack.getByText(/^Verified on this device\. Version/)).toBeVisible({
       timeout: 60_000,
     });
 

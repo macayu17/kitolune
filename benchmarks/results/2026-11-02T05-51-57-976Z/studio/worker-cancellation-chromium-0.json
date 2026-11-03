@@ -1,0 +1,9 @@
+{
+  "browser": "chromium",
+  "type": "error",
+  "errorType": "abort",
+  "reason": {
+    "code": 9,
+    "message": "Page rendering was cancelled."
+  }
+}

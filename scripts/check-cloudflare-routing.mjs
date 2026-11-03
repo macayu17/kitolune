@@ -10,7 +10,7 @@ const PORT = 8798;
 const base = `http://127.0.0.1:${PORT}`;
 const engineAssets = JSON.parse(await readFile(path.join(root, 'apps/web/out/engine-assets.json')));
 
-const child = spawn(`pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --log-level warn`, {
+const child = spawn(`pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --persist-to .bench/routing-state --log-level warn`, {
   cwd: root,
   shell: true,
   stdio: ['ignore', 'pipe', 'pipe'],
@@ -59,6 +59,21 @@ const checks = [
   { path: '/pdf/images-to-pdf/', status: 200, type: 'text/html', body: 'Images to PDF' },
   { path: '/pdf/watermark/', status: 200, type: 'text/html', body: 'Watermark PDF' },
   { path: '/pdf/page-numbers/', status: 200, type: 'text/html', body: 'Page numbers' },
+  { path: '/pdf/pdf-to-images/', status: 200, type: 'text/html', body: 'PDF to images' },
+  { path: '/pdf/extract-text/', status: 200, type: 'text/html', body: 'Extract text' },
+  { path: '/pdf/crop-pdf/', status: 200, type: 'text/html', body: 'Crop PDF' },
+  { path: '/pdf/resize-pdf/', status: 200, type: 'text/html', body: 'Resize PDF' },
+  { path: '/pdf/flip-pdf/', status: 200, type: 'text/html', body: 'Flip PDF' },
+  { path: '/pdf/split-pdf-in-half/', status: 200, type: 'text/html', body: 'Split in half' },
+  { path: '/pdf/n-up-pdf/', status: 200, type: 'text/html', body: 'Pages per sheet' },
+  {
+    path: '/pdf/pdf-headers-footers/',
+    status: 200,
+    type: 'text/html',
+    body: 'Headers and footers',
+  },
+  { path: '/pdf/pdf-bates-numbering/', status: 200, type: 'text/html', body: 'Bates numbering' },
+  { path: '/pdf/text-to-pdf/', status: 200, type: 'text/html', body: 'Text to PDF' },
   { path: '/privacy/', status: 200, type: 'text/html' },
   { path: '/offline/', status: 200, type: 'text/html' },
   { path: '/pdf/encrypt-pdf/', status: 404, body: 'Page not found' },
@@ -107,11 +122,12 @@ try {
     });
   }
   const csp = (await fetch(`${base}/`)).headers.get('content-security-policy');
+  const protectedScripts = Boolean(csp?.includes("form-action 'none'")) && !/script-src[^;]*'unsafe-inline'/.test(csp ?? '');
   results.push({
     path: '/ (CSP from _headers)',
     status: csp ? 'present' : 'absent',
-    ok: Boolean(csp),
-    problems: csp ? [] : ['no CSP header'],
+    ok: protectedScripts,
+    problems: protectedScripts ? [] : ['missing form protection or unsafe inline script policy'],
   });
 } finally {
   stop();

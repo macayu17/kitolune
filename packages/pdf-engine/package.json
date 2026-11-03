@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@kitolune/testing-fixtures": "workspace:*",
+    "jpeg-js": "0.4.4",
     "pdfjs-dist": "6.4.299"
   }
 }

@@ -1,4 +1,5 @@
 import { useId, useState, type DragEvent, type ReactNode } from 'react';
+import { useClientReady } from './use-client-ready';
 
 export function FileDropzone({
   label,
@@ -18,17 +19,18 @@ export function FileDropzone({
   icon?: ReactNode;
 }) {
   const inputId = useId();
+  const ready = useClientReady();
   const [active, setActive] = useState(false);
 
   const publish = (list: FileList | null) => {
-    if (!list || list.length === 0) return;
+    if (!ready || disabled || !list || list.length === 0) return;
     onFiles([...list]);
   };
 
   const onDrop = (event: DragEvent<HTMLLabelElement>) => {
     event.preventDefault();
     setActive(false);
-    if (disabled) return;
+    if (disabled || !ready) return;
     publish(event.dataTransfer.files);
   };
 
@@ -56,7 +58,7 @@ export function FileDropzone({
         type="file"
         accept={accept}
         multiple={multiple}
-        disabled={disabled}
+        disabled={disabled || !ready}
         onChange={(event) => {
           publish(event.target.files);
           event.target.value = '';

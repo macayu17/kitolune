@@ -5,11 +5,12 @@ import { WorkspaceLocation, WorkspaceNavigation } from '@/components/workspace-n
 
 export function SiteHeader() {
   const tools = toolsWithRoutes();
-  const navigationTools = tools.map(({ id, route, title, status }) => ({
+  const navigationTools = tools.map(({ id, route, title, status, category }) => ({
     id,
     route,
     title,
     status,
+    category,
   }));
   return (
     <>
@@ -25,14 +26,7 @@ export function SiteHeader() {
             </a>
             <WorkspaceLocation tools={navigationTools} />
           </div>
-          <CommandPalette
-            tools={tools.map((tool) => ({
-              id: tool.id,
-              title: tool.title,
-              route: tool.route,
-              status: tool.status,
-            }))}
-          />
+          <CommandPalette tools={navigationTools} />
           <div className="header-actions">
             <ThemeToggle />
           </div>

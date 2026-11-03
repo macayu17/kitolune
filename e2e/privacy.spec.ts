@@ -109,7 +109,8 @@ test('egress harness detects positive controls and service worker rejects outbou
     'Playwright WebKit on Windows has no service-worker implementation.',
   );
   await installEgressTrap(context);
-  await page.goto('/');
+  const response = await page.goto('/');
+  expect(response?.headers()['content-security-policy']).toContain("form-action 'none'");
   await waitForOfflineCore(page);
   const sentinel = `CONTROL-${Date.now()}`;
   await page.evaluate(async (marker) => {

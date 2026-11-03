@@ -5,14 +5,19 @@ import {
   type JobErrorCode,
   type PdfSaveKind,
   type PdfSaveOptions,
+  type ReportKind,
   type RotateOptions,
+  type SizeSplitOptions,
   type SplitOptions,
 } from '@kitolune/processing-core';
 import {
+  editMore,
   inspectPdf,
   mergePdfDocuments,
+  reportPdf,
   rotatePdfDocument,
   savePdf,
+  splitPdfBySize,
   splitPdfDocument,
 } from '@kitolune/pdf-engine';
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
@@ -26,8 +31,11 @@ interface WorkerRequest {
   type?: string;
   jobId?: string;
   files?: ArrayBuffer[];
-  options?: SplitOptions | RotateOptions | PdfSaveOptions;
+  options?: SplitOptions | RotateOptions | PdfSaveOptions | SizeSplitOptions;
 }
+
+const REPORT_KINDS: readonly ReportKind[] = ['meta', 'sizes', 'fonts', 'outline'];
+const MORE_KINDS = ['margin', 'booklet', 'mix', 'sign', 'flatten', 'insert', 'repack', 'repair', 'props', 'invoice'] as const;
 
 const SAVE_KINDS: readonly PdfSaveKind[] = [
   'extract',
@@ -38,6 +46,24 @@ const SAVE_KINDS: readonly PdfSaveKind[] = [
   'watermark',
   'number',
   'images',
+  'crop',
+  'resize',
+  'flip',
+  'half',
+  'nup',
+  'header',
+  'bates',
+  'text',
+  'margin',
+  'booklet',
+  'mix',
+  'sign',
+  'flatten',
+  'insert',
+  'repack',
+  'repair',
+  'props',
+  'invoice',
 ];
 
 function isSaveKind(type: string): type is PdfSaveKind {
@@ -80,14 +106,15 @@ async function run(
   type: string,
   files: readonly ArrayBuffer[],
   signal: AbortSignal,
-  options?: SplitOptions | RotateOptions | PdfSaveOptions,
+  options?: SplitOptions | RotateOptions | PdfSaveOptions | SizeSplitOptions,
 ): Promise<void> {
   try {
+    const textOnly = type === 'text' || type === 'invoice';
     if (
-      !['inspect', 'merge', 'split', 'rotate', ...SAVE_KINDS].includes(type) ||
+      !['inspect', 'merge', 'split', 'rotate', 'sized', ...REPORT_KINDS, ...SAVE_KINDS].includes(type) ||
       !Array.isArray(files) ||
-      files.length < 1 ||
       files.length > MERGE_LIMITS.maxFiles ||
+      (textOnly ? files.length !== 0 : files.length < 1) ||
       files.some(
         (file) => !(file instanceof ArrayBuffer) || file.byteLength > MERGE_LIMITS.maxFileBytes,
       ) ||
@@ -120,11 +147,80 @@ async function run(
       return;
     }
 
-    if (isSaveKind(type)) {
-      if (type === 'images' ? inputs.length < 1 : inputs.length !== 1)
+    const handlers = {
+      signal,
+      onProgress(progress: { phase: string; completed: number; total: number }) {
+        scope.postMessage({ type: 'progress', jobId, ...progress });
+      },
+    };
+
+    if ((REPORT_KINDS as readonly string[]).includes(type)) {
+      if (inputs.length !== 1) throw new JobError('invalid-input', 'Choose one PDF.');
+      const text = await reportPdf(type as ReportKind, inputs[0]!);
+      scope.postMessage({ type: 'report', jobId, text });
+      return;
+    }
+
+    if (type === 'sized') {
+      const maxKiB = options && 'maxKiB' in options ? options.maxKiB : undefined;
+      if (typeof maxKiB !== 'number') throw new JobError('invalid-input', 'Choose a part size.');
+      const sized = await splitPdfBySize(inputs[0]!, maxKiB, handlers);
+      const sizedBytes = sized.bytes;
+      const sizedBuffer =
+        sizedBytes.buffer instanceof ArrayBuffer &&
+        sizedBytes.byteOffset === 0 &&
+        sizedBytes.byteLength === sizedBytes.buffer.byteLength
+          ? sizedBytes.buffer
+          : new Uint8Array(sizedBytes).buffer;
+      scope.postMessage(
+        {
+          type: 'split-result',
+          jobId,
+          buffer: sizedBuffer,
+          pageCount: sized.pageCount,
+          outputCount: sized.outputCount,
+          mime: sized.mime,
+        },
+        [sizedBuffer],
+      );
+      return;
+    }
+
+    if ((MORE_KINDS as readonly string[]).includes(type)) {
+      if (type === 'invoice' ? inputs.length !== 0 : type === 'mix' ? inputs.length !== 2 : inputs.length !== 1)
         throw new JobError(
           'invalid-input',
-          type === 'images' ? 'Choose one or more images.' : 'Choose one PDF.',
+          type === 'invoice' ? 'An invoice does not take a file.' : type === 'mix' ? 'Choose two PDFs.' : 'Choose one PDF.',
+        );
+      const saved = await editMore(
+        type as (typeof MORE_KINDS)[number],
+        inputs,
+        options,
+        handlers,
+      );
+      const savedBytes = saved.bytes;
+      const savedBuffer =
+        savedBytes.buffer instanceof ArrayBuffer &&
+        savedBytes.byteOffset === 0 &&
+        savedBytes.byteLength === savedBytes.buffer.byteLength
+          ? savedBytes.buffer
+          : new Uint8Array(savedBytes).buffer;
+      scope.postMessage(
+        { type: 'result', jobId, buffer: savedBuffer, pageCount: saved.pageCount },
+        [savedBuffer],
+      );
+      return;
+    }
+
+    if (isSaveKind(type)) {
+      if (type === 'text' ? inputs.length !== 0 : type === 'images' ? inputs.length < 1 : inputs.length !== 1)
+        throw new JobError(
+          'invalid-input',
+          type === 'text'
+            ? 'Text to PDF does not take a file.'
+            : type === 'images'
+              ? 'Choose one or more images.'
+              : 'Choose one PDF.',
         );
       const handlers = {
         signal,
@@ -162,7 +258,10 @@ async function run(
         },
       };
       const splitResult =
-        type === 'split' && options && 'mode' in options
+        type === 'split' &&
+        options &&
+        'mode' in options &&
+        (options.mode === 'ranges' || options.mode === 'pages' || options.mode === 'every')
           ? await splitPdfDocument(inputs[0]!, options, handlers)
           : null;
       const rotateResult =

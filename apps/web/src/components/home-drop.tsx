@@ -13,12 +13,9 @@ export function HomeDrop() {
 
   return (
     <div className="home-drop-panel">
-      <h2 className="home-picker-heading">
-        Start with your files <span>PDF / LOCAL</span>
-      </h2>
       <FileDropzone
-        label="Choose PDF files"
-        description="Drop your PDFs here to start a merge"
+        label="Drop PDFs to merge"
+        description="Or choose files. They stay on this device."
         icon={<Upload size={24} strokeWidth={1.6} />}
         accept="application/pdf"
         multiple

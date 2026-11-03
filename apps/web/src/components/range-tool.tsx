@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { JobError } from '@kitolune/processing-core';
 import { planDelete, planDuplicate, planExtract } from '@kitolune/pdf-engine/page-plan';
-import { PdfSession } from './pdf-session';
+import { PageFace, usePageThumbs } from './page-thumbs';
+import { PdfSession, usePdfFile } from './pdf-session';
 
 type Kind = 'extract' | 'delete' | 'duplicate';
 
@@ -30,6 +31,30 @@ const copy = {
     confirm: 'Remove the duplicated PDF?',
   },
 } as const;
+
+function ResultPages({ indexes }: { indexes: number[] }) {
+  const { file, pageCount } = usePdfFile();
+  const thumbs = usePageThumbs(
+    file,
+    Array.from({ length: Math.min(pageCount, 36) }, (_, index) => index),
+  );
+  return (
+    <div className="tool-summary">
+      <h3>Pages in the result</h3>
+      <ol aria-label="Pages in the result" className="page-order" tabIndex={0}>
+        {indexes.map((index, position) => (
+          <li key={`${index}-${position}`}>
+            <PageFace url={thumbs.get(index)} page={index + 1} />
+            <span>Page {index + 1}</span>
+          </li>
+        ))}
+      </ol>
+      {pageCount > 36 ? (
+        <p className="text-sm text-muted">Previews show the first 36 pages.</p>
+      ) : null}
+    </div>
+  );
+}
 
 export function RangeTool({ kind, limitations }: { kind: Kind; limitations: string[] }) {
   const [pageCount, setPageCount] = useState(0);
@@ -71,18 +96,14 @@ export function RangeTool({ kind, limitations }: { kind: Kind; limitations: stri
             {problem}
           </p>
         ) : indexes.length ? (
-          <div className="tool-summary">
-            <h3>
+          <>
+            <p className="text-sm text-muted">
               {kind === 'delete'
                 ? `${pageCount - indexes.length} removed, ${indexes.length} remaining`
                 : `${indexes.length} pages in the result`}
-            </h3>
-            <ol aria-label="Pages in the result" tabIndex={0}>
-              {indexes.map((index, position) => (
-                <li key={`${index}-${position}`}>Page {index + 1}</li>
-              ))}
-            </ol>
-          </div>
+            </p>
+            <ResultPages indexes={indexes} />
+          </>
         ) : null
       }
       run={(file, runner, handlers) => {

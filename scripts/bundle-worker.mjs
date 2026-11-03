@@ -36,23 +36,25 @@ const largest = [...byPackage].sort((a, b) => b[1] - a[1]).slice(0, 5);
 console.log(`merge.worker.js bundled: ${size} bytes`);
 console.log(largest.map(([name, bytes]) => `  ${name}: ${bytes}`).join('\n'));
 
-await build({
-  absWorkingDir: web,
-  entryPoints: [path.join(web, 'src/workers/studio.worker.ts')],
-  outfile: path.join(web, 'public/workers/studio.worker.js'),
-  bundle: true,
-  format: 'esm',
-  platform: 'browser',
-  target: 'es2022',
-  minify: true,
-  legalComments: 'eof',
-  logLevel: 'warning',
-});
-console.log(
-  `studio.worker.js bundled: ${(await stat(path.join(web, 'public/workers/studio.worker.js'))).size} bytes`,
-);
+for (const name of ['studio', 'string', 'image']) {
+  await build({
+    absWorkingDir: web,
+    entryPoints: [path.join(web, `src/workers/${name}.worker.ts`)],
+    outfile: path.join(web, `public/workers/${name}.worker.js`),
+    bundle: true,
+    format: 'esm',
+    platform: 'browser',
+    target: 'es2022',
+    minify: true,
+    legalComments: 'eof',
+    logLevel: 'warning',
+  });
+  console.log(
+    `${name}.worker.js bundled: ${(await stat(path.join(web, `public/workers/${name}.worker.js`))).size} bytes`,
+  );
+}
 const assets = JSON.parse(await readFile(path.join(web, 'public/engine-assets.json'), 'utf8'));
-for (const name of ['merge', 'studio']) {
+for (const name of ['merge', 'studio', 'string', 'image']) {
   const file = path.join(web, `public/workers/${name}.worker.js`);
   const hash = createHash('sha256')
     .update(await readFile(file))

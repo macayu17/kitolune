@@ -1,0 +1,36 @@
+import { zipSync } from 'fflate';
+import { describe, expect, it } from 'vitest';
+import { acceptZipEntry, dataUri, duplicateGroups, readZip } from './file-tools';
+
+describe('local file guards', () => {
+  it('reads a normal ZIP and refuses a parent path or a huge declared size', () => {
+    const archive = zipSync({ 'notes/hello.txt': new TextEncoder().encode('HELLO_ZIP') });
+    expect(new TextDecoder().decode(readZip(archive)['notes/hello.txt']!)).toBe('HELLO_ZIP');
+
+    expect(() =>
+      acceptZipEntry({ name: '../secret.txt', originalSize: 4, compression: 0 }, { entries: 0, total: 0 }),
+    ).toThrow(/path/i);
+    expect(() =>
+      acceptZipEntry(
+        { name: 'big.bin', originalSize: 64 * 1024 * 1024 + 1, compression: 8 },
+        { entries: 0, total: 0 },
+      ),
+    ).toThrow(/64 MiB/);
+  });
+
+  it('encodes a full data URI and refuses one that would be truncated', () => {
+    const bytes = new Uint8Array([104, 105]);
+    expect(dataUri(bytes, 'text/plain')).toBe('data:text/plain;base64,aGk=');
+    expect(() => dataUri(new Uint8Array(256 * 1024 + 1), 'application/octet-stream')).toThrow(/256 KiB/);
+  });
+
+  it('groups files that share a hash', () => {
+    expect(
+      duplicateGroups([
+        { name: 'a.txt', hash: 'abc' },
+        { name: 'b.txt', hash: 'def' },
+        { name: 'c.txt', hash: 'abc' },
+      ]),
+    ).toEqual([['a.txt', 'c.txt']]);
+  });
+});

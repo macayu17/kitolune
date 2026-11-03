@@ -92,26 +92,91 @@ export type RotateOptions = {
 };
 
 export type PdfSaveKind =
-  'extract' | 'delete' | 'reorder' | 'reverse' | 'duplicate' | 'watermark' | 'number' | 'images';
+  | 'extract'
+  | 'delete'
+  | 'reorder'
+  | 'reverse'
+  | 'duplicate'
+  | 'watermark'
+  | 'number'
+  | 'images'
+  | 'crop'
+  | 'resize'
+  | 'flip'
+  | 'half'
+  | 'nup'
+  | 'header'
+  | 'bates'
+  | 'text'
+  | 'margin'
+  | 'booklet'
+  | 'mix'
+  | 'sign'
+  | 'flatten'
+  | 'insert'
+  | 'repack'
+  | 'repair'
+  | 'props'
+  | 'invoice';
+
+export type ReportKind = 'meta' | 'sizes' | 'fonts' | 'outline';
 
 export type ExtractOptions = { pages: string };
 export type DeleteOptions = { pages: string };
 export type ReorderOptions = { order: number[] };
 export type DuplicateOptions = { pages: string; copies: number };
 export type ReverseOptions = { pages: 'all' };
+export type WatermarkFont =
+  'helvetica' | 'helvetica-bold' | 'times' | 'times-bold' | 'courier' | 'courier-bold';
 export type WatermarkOptions = {
   text: string;
   opacity: number;
   position: 'center' | 'top' | 'bottom';
   angle: 0 | 30 | 45;
   pages: 'all' | string;
+  font?: WatermarkFont;
+  size?: number;
+  color?: 'ink' | 'gray' | 'red';
 };
+export type PageNumberFormat =
+  'n' | 'n-of-total' | 'page-n' | 'roman' | 'roman-upper' | 'letter' | 'letter-upper';
+export type PageNumberPosition =
+  'bottom-left' | 'bottom-center' | 'bottom-right' | 'top-left' | 'top-center' | 'top-right';
 export type PageNumberOptions = {
-  position: 'bottom-center' | 'bottom-right' | 'top-right';
-  format: 'n' | 'n-of-total' | 'page-n';
+  position: PageNumberPosition;
+  format: PageNumberFormat;
   start: number;
+  pages?: 'all' | string;
 };
-export type ImagesPdfOptions = { margin: 0 | 18 | 36 };
+export type ImagesPdfOptions = {
+  margin: 0 | 18 | 36;
+  pageSize?: 'fit' | 'a4' | 'letter';
+  fit?: 'contain' | 'original';
+  orientation?: 'auto' | 'portrait' | 'landscape';
+};
+export type CropOptions = { margin: 18 | 36 | 72; pages: 'all' | string };
+export type ResizeMode = 'a4' | 'letter' | '50' | '75' | '125' | '150';
+export type ResizeOptions = { mode: ResizeMode; pages: 'all' | string };
+export type FlipOptions = { direction: 'horizontal' | 'vertical'; pages: 'all' | string };
+export type HalfOptions = { cut: 'vertical' | 'horizontal'; pages: 'all' | string };
+export type NUpOptions = { slots: 2 | 4; pages: 'all' | string };
+export type HeaderOptions = {
+  text: string;
+  place: 'header' | 'footer' | 'both';
+  pages: 'all' | string;
+};
+export type BatesOptions = { prefix: string; start: number; pages: 'all' | string };
+export type TextPdfOptions = { text: string };
+export type MarginOptions = { margin: 18 | 36 | 72 };
+export type BookletOptions = { pages: 'all' };
+export type MixOptions = { order: 'alternate' };
+export type SignOptions = { text: string };
+export type FlattenOptions = { pages: 'all' };
+export type InsertOptions = { where: 'start' | 'end'; count: 1 | 2 | 3 };
+export type RepackOptions = { pages: 'all' };
+export type InfoOptions = { title: string; author: string; subject: string; keywords: string };
+export type InvoiceOptions = { title: string; body: string };
+export type SizeSplitOptions = { maxKiB: number };
 export type PdfSaveOptions =
   | ExtractOptions
   | DeleteOptions
@@ -120,7 +185,24 @@ export type PdfSaveOptions =
   | ReverseOptions
   | WatermarkOptions
   | PageNumberOptions
-  | ImagesPdfOptions;
+  | ImagesPdfOptions
+  | CropOptions
+  | ResizeOptions
+  | FlipOptions
+  | HalfOptions
+  | NUpOptions
+  | HeaderOptions
+  | BatesOptions
+  | TextPdfOptions
+  | MarginOptions
+  | BookletOptions
+  | MixOptions
+  | SignOptions
+  | FlattenOptions
+  | InsertOptions
+  | RepackOptions
+  | InfoOptions
+  | InvoiceOptions;
 
 export interface WorkerSplitSuccess {
   type: 'split-result';
@@ -152,11 +234,22 @@ export interface WorkerInspected {
   items: InspectOutcome[];
 }
 
+export interface WorkerReport {
+  type: 'report';
+  jobId: string;
+  text: string;
+}
+
 export type WorkerOutbound =
-  WorkerSuccess | WorkerSplitSuccess | WorkerFailure | WorkerProgress | WorkerInspected;
+  | WorkerSuccess
+  | WorkerSplitSuccess
+  | WorkerFailure
+  | WorkerProgress
+  | WorkerInspected
+  | WorkerReport;
 
 export interface WorkerInbound {
-  type: 'inspect' | 'merge' | 'split' | 'rotate' | PdfSaveKind | 'cancel';
+  type: 'inspect' | 'merge' | 'split' | 'rotate' | 'sized' | ReportKind | PdfSaveKind | 'cancel';
   jobId: string;
   files?: ArrayBuffer[];
   options?: SplitOptions | RotateOptions | PdfSaveOptions;
@@ -190,6 +283,9 @@ export function parseWorkerOutbound(value: unknown): WorkerOutbound | null {
       };
     }
     return null;
+  }
+  if (value.type === 'report' && typeof value.text === 'string' && value.text.length > 0) {
+    return { type: 'report', jobId: value.jobId, text: value.text };
   }
   if (
     (value.type === 'result' || value.type === 'split-result') &&

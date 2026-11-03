@@ -3,7 +3,65 @@
 import { useState } from 'react';
 import { JobError } from '@kitolune/processing-core';
 import { planReorder } from '@kitolune/pdf-engine/page-plan';
-import { PdfSession } from './pdf-session';
+import { PageFace, usePageThumbs } from './page-thumbs';
+import { PdfSession, usePdfFile } from './pdf-session';
+
+function ReorderPages({
+  order,
+  dragFrom,
+  setDragFrom,
+  move,
+}: {
+  order: number[];
+  dragFrom: number | null;
+  setDragFrom: (index: number | null) => void;
+  move: (index: number, target: number) => void;
+}) {
+  const { file, pageCount } = usePdfFile();
+  const thumbs = usePageThumbs(
+    file,
+    Array.from({ length: Math.min(pageCount, 36) }, (_, index) => index),
+  );
+  if (!order.length) {
+    return (
+      <p className="text-sm text-muted">Choose a PDF, then drag a page or use the move buttons.</p>
+    );
+  }
+  return (
+    <>
+      <ol aria-label="Page order" className="page-order">
+        {order.map((page, index) => (
+          <li
+            key={`${page}-${index}`}
+            draggable
+            onDragStart={() => setDragFrom(index)}
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={() => {
+              if (dragFrom !== null) move(dragFrom, index);
+              setDragFrom(null);
+            }}
+          >
+            <PageFace url={thumbs.get(page - 1)} page={page} />
+            <span>Page {page}</span>
+            <button type="button" disabled={index === 0} onClick={() => move(index, index - 1)}>
+              Move page {page} up
+            </button>
+            <button
+              type="button"
+              disabled={index === order.length - 1}
+              onClick={() => move(index, index + 1)}
+            >
+              Move page {page} down
+            </button>
+          </li>
+        ))}
+      </ol>
+      {pageCount > 36 ? (
+        <p className="text-sm text-muted">Previews show the first 36 pages.</p>
+      ) : null}
+    </>
+  );
+}
 
 export function ReorderTool({ limitations }: { limitations: string[] }) {
   const [pageCount, setPageCount] = useState(0);
@@ -48,38 +106,7 @@ export function ReorderTool({ limitations }: { limitations: string[] }) {
       }
       run={(file, runner, handlers) => runner.save('reorder', [file], { order }, handlers)}
     >
-      {order.length ? (
-        <ol aria-label="Page order" className="page-order">
-          {order.map((page, index) => (
-            <li
-              key={`${page}-${index}`}
-              draggable
-              onDragStart={() => setDragFrom(index)}
-              onDragOver={(event) => event.preventDefault()}
-              onDrop={() => {
-                if (dragFrom !== null) move(dragFrom, index);
-                setDragFrom(null);
-              }}
-            >
-              <span>Page {page}</span>
-              <button type="button" disabled={index === 0} onClick={() => move(index, index - 1)}>
-                Move page {page} up
-              </button>
-              <button
-                type="button"
-                disabled={index === order.length - 1}
-                onClick={() => move(index, index + 1)}
-              >
-                Move page {page} down
-              </button>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="text-sm text-muted">
-          Choose a PDF, then drag a page or use the move buttons.
-        </p>
-      )}
+      <ReorderPages order={order} dragFrom={dragFrom} setDragFrom={setDragFrom} move={move} />
     </PdfSession>
   );
 }

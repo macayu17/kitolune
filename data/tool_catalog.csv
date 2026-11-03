@@ -11,25 +11,25 @@ duplicate-pdf-pages,pdf,Duplicate PDF Pages,/pdf/duplicate-pdf-pages/,P0,pdf-lib
 reverse-pdf-pages,pdf,Reverse PDF Pages,/pdf/reverse-pdf-pages/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Reverses every page; local worker; browser verification required before release
 organize-pdf-pages,pdf,Organize PDF Pages,/pdf/organize-pdf-pages/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 images-to-pdf,pdf,Images to PDF,/pdf/images-to-pdf/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,PNG and JPEG only; aspect kept; one image per page; local worker; browser verification required before release
-pdf-to-images,pdf,PDF to Images,/pdf/pdf-to-images/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+pdf-to-images,pdf,PDF to Images,/pdf/pdf-to-images/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,G1,Local PNG or JPEG render at 72 150 or 300 DPI; 24 pages; pixel budget; ZIP for multiple pages
 watermark-pdf,pdf,Add Watermark to PDF,/pdf/watermark/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Text watermark only; position strength and angle; local worker; browser verification required before release
 page-numbers-pdf,pdf,Add PDF Page Numbers,/pdf/page-numbers/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Numbers every page in 1, 1 / N, or Page N form; local worker; browser verification required before release
-extract-pdf-text,pdf,Extract PDF Text,/pdf/extract-text/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+extract-pdf-text,pdf,Extract PDF Text,/pdf/extract-text/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,G1,Local text-layer extract; empty pages labeled as possible scans; not OCR
 pdf-metadata,pdf,PDF Metadata Viewer,/pdf/pdf-metadata/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-crop-pdf,pdf,Crop PDF,/pdf/crop-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-resize-pdf,pdf,Resize PDF Pages,/pdf/resize-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+crop-pdf,pdf,Crop PDF,/pdf/crop-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Even margin crop box only; hidden content remains; not redaction
+resize-pdf,pdf,Resize PDF Pages,/pdf/resize-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Scale or fit Letter or A4; text stays selectable; aspect kept
 alternate-mix-pdf,pdf,Alternate and Mix PDFs,/pdf/alternate-mix-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-flip-pdf,pdf,Flip or Mirror PDF Pages,/pdf/flip-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+flip-pdf,pdf,Flip or Mirror PDF Pages,/pdf/flip-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Horizontal or vertical mirror with a live preview; text stays selectable
 remove-blank-pdf-pages,pdf,Remove Blank PDF Pages,/pdf/remove-blank-pdf-pages/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-split-pdf-in-half,pdf,Split PDF in Half,/pdf/split-pdf-in-half/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+split-pdf-in-half,pdf,Split PDF in Half,/pdf/split-pdf-in-half/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Left/right or top/bottom cut with a live preview; not secure deletion
 split-pdf-by-bookmarks,pdf,Split PDF by Bookmarks,/pdf/split-pdf-by-bookmarks/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 split-pdf-by-text,pdf,Split PDF by Text,/pdf/split-pdf-by-text/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 split-pdf-by-size,pdf,Split PDF by Size,/pdf/split-pdf-by-size/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-n-up-pdf,pdf,Multiple Pages per Sheet,/pdf/n-up-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+n-up-pdf,pdf,Multiple Pages per Sheet,/pdf/n-up-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,2 or 4 pages per sheet with a sheet preview; text stays selectable
 booklet-pdf,pdf,PDF Booklet Maker,/pdf/booklet-pdf/,P2,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 pdf-margins,pdf,PDF Margin Maker,/pdf/pdf-margins/,P2,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-pdf-headers-footers,pdf,PDF Headers and Footers,/pdf/pdf-headers-footers/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-pdf-bates-numbering,pdf,Bates Numbering,/pdf/pdf-bates-numbering/,P2,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+pdf-headers-footers,pdf,PDF Headers and Footers,/pdf/pdf-headers-footers/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,One centered line at the top, bottom, or both, with a live preview
+pdf-bates-numbering,pdf,Bates Numbering,/pdf/pdf-bates-numbering/,P2,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Bottom-right increasing number with a live preview; not a certified stamp
 annotate-pdf,pdf,PDF Annotator,/pdf/annotate-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 sign-pdf,pdf,Sign PDF Visually,/pdf/sign-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 fill-pdf-form,pdf,Fill PDF Forms,/pdf/fill-pdf-form/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
@@ -64,7 +64,7 @@ pptx-to-pdf,pdf,PowerPoint to PDF,/pdf/pptx-to-pdf/,P3,office,planned,false,yes-
 pdf-to-word,pdf,PDF to Word,/pdf/pdf-to-word/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-to-excel,pdf,PDF to Excel,/pdf/pdf-to-excel/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-to-pptx,pdf,PDF to PowerPoint,/pdf/pdf-to-pptx/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
-text-to-pdf,pdf,Text to PDF,/pdf/text-to-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+text-to-pdf,pdf,Text to PDF,/pdf/text-to-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Typed text on letter pages with a live page preview; Helvetica only
 markdown-to-pdf,pdf,Markdown to PDF,/pdf/markdown-to-pdf/,P1,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 html-to-pdf,pdf,HTML to PDF,/pdf/html-to-pdf/,P2,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 csv-to-pdf,pdf,CSV to PDF,/pdf/csv-to-pdf/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -102,13 +102,13 @@ image-rotate,images,Image Rotate,/images/image-rotate/,P1,image,planned,false,ye
 image-flip,images,Image Flip,/images/image-flip/,P1,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 image-straighten,images,Image Straighten,/images/image-straighten/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 image-metadata,images,Image Metadata,/images/image-metadata/,P1,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-remove-exif,images,Remove EXIF Metadata,/images/remove-exif/,P1,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+remove-exif,images,Remove EXIF Metadata,/images/remove-exif/,P1,image,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 batch-image-resize,images,Batch Image Resize,/images/batch-image-resize/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 batch-image-convert,images,Batch Image Convert,/images/batch-image-convert/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 batch-image-compress,images,Batch Image Compress,/images/batch-image-compress/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 blur-image,images,Blur Image,/images/blur-image/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 pixelate-image,images,Pixelate Image,/images/pixelate-image/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-redact-image,images,Redact Image,/images/redact-image/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+redact-image,images,Redact Image,/images/redact-image/,P2,image,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 image-split,images,Image Splitter,/images/image-split/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 image-combine,images,Image Combiner,/images/image-combine/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 image-contact-sheet,images,Image Contact Sheet,/images/image-contact-sheet/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -177,8 +177,8 @@ http-status,developer,HTTP Status Lookup,/developer/http-status/,P2,data,planned
 http-header-inspector,developer,HTTP Header Inspector,/developer/http-header-inspector/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 mime-lookup,developer,MIME Type Lookup,/developer/mime-lookup/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 color-converter,developer,Color Converter,/developer/color-converter/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-css-minifier,developer,CSS Minifier,/developer/css-minifier/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-html-minifier,developer,HTML Minifier,/developer/html-minifier/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+css-minifier,developer,CSS Minifier,/developer/css-minifier/,P2,text,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
+html-minifier,developer,HTML Minifier,/developer/html-minifier/,P2,text,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 javascript-formatter,developer,JS Formatter,/developer/javascript-formatter/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 markdown-to-html,developer,Markdown to HTML,/developer/markdown-to-html/,P2,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 html-to-markdown,developer,HTML to Markdown,/developer/html-to-markdown/,P2,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -196,7 +196,7 @@ unicode-inspector,developer,Unicode Inspector,/developer/unicode-inspector/,P2,t
 text-to-hex,developer,Text to Hex,/developer/text-to-hex/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 hex-to-text,developer,Hex to Text,/developer/hex-to-text/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 query-string-builder,developer,Query String Builder,/developer/query-string-builder/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-ulid-generator,developer,ULID Generator,/developer/ulid-generator/,P2,crypto,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+ulid-generator,developer,ULID Generator,/developer/ulid-generator/,P2,crypto,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 jsonpath-tester,developer,JSONPath Tester,/developer/jsonpath-tester/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 json-pointer-tester,developer,JSON Pointer Tester,/developer/json-pointer-tester/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 csv-studio,data,CSV Studio,/data/csv-studio/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -265,9 +265,9 @@ file-decrypt,files,Decrypt Generic File,/files/file-decrypt/,P2,crypto,planned,f
 file-metadata,files,Extract File Metadata,/files/file-metadata/,P2,file,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 file-to-data-uri,files,File to Data URI,/files/file-to-data-uri/,P2,file,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 color-picker,design,Color Picker,/design/color-picker/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-palette-generator,design,Color Palette Generator,/design/palette-generator/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+palette-generator,design,Color Palette Generator,/design/palette-generator/,P2,design,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 gradient-generator,design,Color Gradient Generator,/design/gradient-generator/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-contrast-checker,design,Contrast Checker,/design/contrast-checker/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+contrast-checker,design,Contrast Checker,/design/contrast-checker/,P2,design,planned,false,not-available,scope_backlog,tool-specific,Coming soon; draft operation does not meet its advertised behavior or independent verification gate
 color-harmony,design,Color Harmony Generator,/design/color-harmony/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 color-blindness-simulator,design,Color Blindness Simulator,/design/color-blindness-simulator/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 font-pairing,design,Font Pairing,/design/font-pairing/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release

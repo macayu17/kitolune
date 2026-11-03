@@ -1,4 +1,7 @@
 export { JOB_ERROR_CODES, JobError, isJobError } from './errors';
+export { runStringJob } from './string-runner';
+export type { StringRequest } from './string-runner';
+export { parseStringRequest } from './string-request';
 export type { JobErrorCode } from './errors';
 export {
   jobErrorCodeSchema,
@@ -12,14 +15,34 @@ export type {
   DeleteOptions,
   DuplicateOptions,
   ExtractOptions,
+  BatesOptions,
+  BookletOptions,
+  FlattenOptions,
+  InsertOptions,
+  MarginOptions,
+  MixOptions,
+  ReportKind,
+  SignOptions,
+  SizeSplitOptions,
+  CropOptions,
+  FlipOptions,
+  HalfOptions,
+  HeaderOptions,
   ImagesPdfOptions,
+  NUpOptions,
+  TextPdfOptions,
+  ResizeMode,
+  ResizeOptions,
+  PageNumberFormat,
   PageNumberOptions,
+  PageNumberPosition,
   PdfSaveKind,
   PdfSaveOptions,
   ReorderOptions,
   ReverseOptions,
   RotateOptions,
   SplitOptions,
+  WatermarkFont,
   WatermarkOptions,
   WorkerSplitSuccess,
   InspectFailure,

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
-import type { ToolDefinition } from '@kitolune/tool-registry';
+import { tools, type ToolDefinition } from '@kitolune/tool-registry';
+import { isAvailable, toolGroup } from '@/lib/tool-groups';
 
 export function ToolPageFrame({
   tool,
@@ -10,6 +11,10 @@ export function ToolPageFrame({
   intro: string;
   children: ReactNode;
 }) {
+  const group = toolGroup(tool);
+  const siblings = tools.filter(
+    (item) => item.category === tool.category && toolGroup(item) === group && isAvailable(item),
+  );
   return (
     <main className="site-container tool-work-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -26,6 +31,17 @@ export function ToolPageFrame({
           Offline after setup
         </a>
       </div>
+      <nav className="workflow-switch" aria-label={group}>
+        {siblings.map((item) => (
+          <a
+            key={item.id}
+            href={item.route}
+            aria-current={item.id === tool.id ? 'page' : undefined}
+          >
+            {item.title}
+          </a>
+        ))}
+      </nav>
       {children}
     </main>
   );
