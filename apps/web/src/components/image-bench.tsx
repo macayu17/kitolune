@@ -181,43 +181,47 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
           />
         </label>
       ) : null}
-      <div className="merge-actions">
-        <Button
-          disabled={
-            busy || (id === 'base64-to-image' ? base64.trim().length < 16 : files.length === 0)
-          }
-          onClick={() => void run()}
-        >
-          Update preview
-        </Button>
-        {busy ? (
-          <Button variant="quiet" onClick={() => pending.current?.abort()}>
-            Cancel processing
-          </Button>
-        ) : null}
-        {shots.length === 1 ? (
-          <a className="download-button" href={shots[0]?.url} download={shots[0]?.name}>
-            Download
-          </a>
-        ) : null}
-        {zip ? (
-          <a className="download-button" href={zip.url} download={zip.name}>
-            Download ZIP
-          </a>
-        ) : null}
-        {textReady ? (
-          <Button onClick={downloadText} disabled={!note.trim()}>
-            Download
-          </Button>
-        ) : null}
-      </div>
       {preview ? <img className="bench-preview" src={preview.url} alt="Result preview" /> : null}
       {note ? <pre className="text-preview">{note}</pre> : null}
-      {error ? (
-        <p role="alert" className="text-danger">
-          {error}
-        </p>
-      ) : null}
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          {error ? (
+            <p role="alert" className="text-danger">
+              {error}
+            </p>
+          ) : null}
+          {shots.length === 1 ? (
+            <a className="download-button" href={shots[0]?.url} download={shots[0]?.name}>
+              Download
+            </a>
+          ) : null}
+          {zip ? (
+            <a className="download-button" href={zip.url} download={zip.name}>
+              Download ZIP
+            </a>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button
+            disabled={
+              busy || (id === 'base64-to-image' ? base64.trim().length < 16 : files.length === 0)
+            }
+            onClick={() => void run()}
+          >
+            Update preview
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => pending.current?.abort()}>
+              Cancel processing
+            </Button>
+          ) : null}
+          {textReady ? (
+            <Button onClick={downloadText} disabled={!note.trim()}>
+              Download
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>

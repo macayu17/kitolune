@@ -15,6 +15,7 @@ import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { ImageFitPreview } from './adjust-preview';
+import { OrderMoves } from './order-moves';
 
 type Listed = { id: string; file: File; url: string };
 
@@ -171,22 +172,20 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
             <ol aria-label="Image order" className="page-order">
               {listed.map((item, index) => (
                 <li key={item.id}>
-                  <img src={item.url} alt="" width={44} height={44} />
-                  <span>{item.file.name}</span>
-                  <button
-                    type="button"
-                    disabled={index === 0}
-                    onClick={() => move(index, index - 1)}
-                  >
-                    Move image {index + 1} up
-                  </button>
-                  <button
-                    type="button"
-                    disabled={index === listed.length - 1}
-                    onClick={() => move(index, index + 1)}
-                  >
-                    Move image {index + 1} down
-                  </button>
+                  <img className="order-thumb" src={item.url} alt="" width={72} height={72} />
+                  <span className="order-label">
+                    <span className="file-name">{item.file.name}</span>
+                    <span className="file-meta">{(item.file.size / 1024).toFixed(1)} KiB</span>
+                  </span>
+                  <OrderMoves
+                    upLabel={`Move image ${index + 1} up`}
+                    downLabel={`Move image ${index + 1} down`}
+                    upDisabled={index === 0}
+                    downDisabled={index === listed.length - 1}
+                    disabled={busy}
+                    onUp={() => move(index, index - 1)}
+                    onDown={() => move(index, index + 1)}
+                  />
                 </li>
               ))}
             </ol>
@@ -264,7 +263,22 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
             Each image keeps its shape. Fit the image uses a long edge of at most 11 inches. A4 and
             Letter use the direction and placement you choose.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+        </section>
+        <div className="tool-action-bar">
+          <div className="tool-action-copy">
+            <p role="status">{status}</p>
+            {error ? (
+              <p role="alert" className="text-danger">
+                {error}
+              </p>
+            ) : null}
+            {result ? (
+              <a className="download-button" href={result.url} download={result.suggestedName}>
+                Download image PDF
+              </a>
+            ) : null}
+          </div>
+          <div className="tool-actions">
             <Button disabled={busy || listed.length === 0} onClick={() => void create()}>
               Create PDF
             </Button>
@@ -281,20 +295,7 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
               Remove from list
             </Button>
           </div>
-          <p className="mt-3" role="status">
-            {status}
-          </p>
-          {error ? (
-            <p role="alert" className="text-danger">
-              {error}
-            </p>
-          ) : null}
-          {result ? (
-            <a className="download-button mt-4" href={result.url} download={result.suggestedName}>
-              Download image PDF
-            </a>
-          ) : null}
-        </section>
+        </div>
       </div>
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>

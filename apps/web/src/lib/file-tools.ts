@@ -46,6 +46,25 @@ export function dataUri(bytes: Uint8Array, type: string): string {
   return `data:${type || 'application/octet-stream'};base64,${btoa(binary)}`;
 }
 
+export function uniqueZipName(name: string, used: Set<string>): string {
+  const cleaned = name.replace(/[\\/]/g, '-').replace(/\0/g, '').trim() || 'file';
+  if (!used.has(cleaned)) {
+    used.add(cleaned);
+    return cleaned;
+  }
+  const dot = cleaned.lastIndexOf('.');
+  const stem = dot > 0 ? cleaned.slice(0, dot) : cleaned;
+  const ext = dot > 0 ? cleaned.slice(dot) : '';
+  let index = 2;
+  let candidate = `${stem} (${index})${ext}`;
+  while (used.has(candidate)) {
+    index += 1;
+    candidate = `${stem} (${index})${ext}`;
+  }
+  used.add(candidate);
+  return candidate;
+}
+
 export function duplicateGroups(rows: Array<{ name: string; hash: string }>): string[][] {
   const groups = new Map<string, string[]>();
   for (const row of rows) {

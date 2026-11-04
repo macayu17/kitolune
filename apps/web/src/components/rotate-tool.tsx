@@ -39,6 +39,7 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MergeRunResult | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => {
     alive.current = true;
@@ -177,7 +178,11 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
           />
           {file ? (
             <p className="rotate-file-info">
-              {file.name} · {pageCount} pages · {(file.size / 1024).toFixed(1)} KiB
+              <span className="file-name">{file.name}</span>
+              <span className="file-meta">
+                {pageCount} {pageCount === 1 ? 'page' : 'pages'} · {(file.size / 1024).toFixed(1)}{' '}
+                KiB
+              </span>
             </p>
           ) : null}
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
@@ -261,7 +266,7 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
               </p>
             </div>
           ) : null}
-          {file && pageCount ? (
+          {file && pageCount && showPreview ? (
             <AdjustPreview
               file={file}
               pageCount={pageCount}
@@ -269,8 +274,35 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
               included={(index) => selected.includes(index)}
               note={`${turn}.`}
             />
+          ) : file && pageCount ? (
+            <>
+              <Button variant="quiet" onClick={() => setShowPreview(true)}>
+                Show page preview
+              </Button>
+              <p className="text-sm text-muted">
+                The preview uses the on-device page viewer. Turning the pages does not need it.
+              </p>
+            </>
           ) : null}
-          <div className="mt-4 flex flex-wrap gap-2">
+        </section>
+        <div className="tool-action-bar">
+          <div className="tool-action-copy">
+            <p role="status">{status}</p>
+            {error ? (
+              <p role="alert" className="text-danger">
+                {error}
+              </p>
+            ) : null}
+            {result ? (
+              <>
+                <p>Last result: {result.pageCount} pages.</p>
+                <a className="download-button" href={result.url} download={result.suggestedName}>
+                  Download rotated PDF
+                </a>
+              </>
+            ) : null}
+          </div>
+          <div className="tool-actions">
             <Button disabled={!file || !!busy || !!rangeError} onClick={() => void rotate()}>
               Rotate PDF
             </Button>
@@ -287,23 +319,7 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
               Remove from list
             </Button>
           </div>
-          <p className="mt-3" role="status">
-            {status}
-          </p>
-          {error ? (
-            <p role="alert" className="text-danger">
-              {error}
-            </p>
-          ) : null}
-          {result ? (
-            <div className="mt-4">
-              <p>Last result: {result.pageCount} pages.</p>
-              <a className="download-button mt-4" href={result.url} download={result.suggestedName}>
-                Download rotated PDF
-              </a>
-            </div>
-          ) : null}
-        </section>
+        </div>
       </div>
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>

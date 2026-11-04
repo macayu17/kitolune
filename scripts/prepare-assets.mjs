@@ -15,7 +15,7 @@ for (const folder of ['pdfium', 'workers']) {
   await mkdir(directory, { recursive: true });
   for (const name of await readdir(directory)) {
     if (
-      /^(?:pdfium(?:\.[a-f0-9]{16})?\.wasm|(?:merge|studio)(?:\.[a-f0-9]{16})?\.worker\.js)$/.test(
+      /^(?:pdfium(?:\.[a-f0-9]{16})?\.wasm|(?:merge|studio|string|image|archive)(?:\.[a-f0-9]{16})?\.worker\.js)$/.test(
         name,
       )
     )

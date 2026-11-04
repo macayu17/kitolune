@@ -54,90 +54,100 @@ export function RepackTool({
           setFile(files[0] ?? null);
           setError(null);
           setUrl(null);
-          setStatus(
-            files[0]
-              ? `${files[0].name} · ${(files[0].size / 1024).toFixed(1)} KiB`
-              : 'Choose one PDF.',
-          );
+          setStatus(files[0] ? 'Ready on this device.' : 'Choose one PDF.');
         }}
       />
+      {file ? (
+        <p className="tool-file-info">
+          <span className="file-name">{file.name}</span>
+          <span className="file-meta">{(file.size / 1024).toFixed(1)} KiB</span>
+        </p>
+      ) : null}
       <p className="text-sm text-muted">
         {kind === 'repack'
           ? 'Supported JPEG photos are recompressed. Text, vectors, and page size stay. If the file would not get smaller, your original is kept.'
           : 'Repair saves a fresh copy. A broken download cannot be rebuilt from missing bytes.'}
       </p>
-      <Button
-        disabled={!file || busy}
-        onClick={() => {
-          if (!file || controller.current) return;
-          const abort = new AbortController();
-          controller.current = abort;
-          setBusy(true);
-          setUrl(null);
-          outputHandle.current?.revoke();
-          outputHandle.current = null;
-          void (async () => {
-            setError(null);
-            setStatus('Working on this device.');
-            try {
-              const output = await runner.save(
-                kind,
-                [file],
-                { pages: 'all' },
-                {
-                  signal: abort.signal,
-                  onProgress() {},
-                },
-              );
-              if (kind === 'repack' && output.byteLength >= file.size) {
-                output.revoke();
-                setStatus(
-                  `No size reduction found. Original: ${(file.size / 1024).toFixed(1)} KiB. Your original is unchanged.`,
-                );
-                return;
-              }
-              outputHandle.current = output;
-              setUrl(output.url);
-              setStatus(
-                `Was ${(file.size / 1024).toFixed(1)} KiB. Now ${(output.byteLength / 1024).toFixed(1)} KiB. Nothing downloads automatically.`,
-              );
-            } catch (caught) {
-              if (abort.signal.aborted) setStatus('Cancelled. Your original is unchanged.');
-              else {
-                setError(
-                  caught instanceof JobError ? caught.safeMessage : 'The PDF could not be saved.',
-                );
-                setStatus('No output was created. Your original is unchanged.');
-              }
-            } finally {
-              controller.current = null;
-              setBusy(false);
-            }
-          })();
-        }}
-      >
-        {action}
-      </Button>
-      {busy ? (
-        <Button variant="quiet" onClick={() => controller.current?.abort()}>
-          Cancel processing
-        </Button>
-      ) : null}
-      <p role="status">{status}</p>
-      {error ? (
-        <p role="alert" className="text-danger">
-          {error}
-        </p>
-      ) : null}
-      {url ? (
-        <a
-          className="download-button"
-          href={url}
-          download={kind === 'repack' ? 'kitolune-compressed.pdf' : 'kitolune-repaired.pdf'}
-        >
-          Download PDF
-        </a>
-      ) : null}
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          <p role="status">{status}</p>
+          {error ? (
+            <p role="alert" className="text-danger">
+              {error}
+            </p>
+          ) : null}
+          {url ? (
+            <a
+              className="download-button"
+              href={url}
+              download={kind === 'repack' ? 'kitolune-compressed.pdf' : 'kitolune-repaired.pdf'}
+            >
+              Download PDF
+            </a>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button
+            disabled={!file || busy}
+            onClick={() => {
+              if (!file || controller.current) return;
+              const abort = new AbortController();
+              controller.current = abort;
+              setBusy(true);
+              setUrl(null);
+              outputHandle.current?.revoke();
+              outputHandle.current = null;
+              void (async () => {
+                setError(null);
+                setStatus('Working on this device.');
+                try {
+                  const output = await runner.save(
+                    kind,
+                    [file],
+                    { pages: 'all' },
+                    {
+                      signal: abort.signal,
+                      onProgress() {},
+                    },
+                  );
+                  if (kind === 'repack' && output.byteLength >= file.size) {
+                    output.revoke();
+                    setStatus(
+                      `No size reduction found. Original: ${(file.size / 1024).toFixed(1)} KiB. Your original is unchanged.`,
+                    );
+                    return;
+                  }
+                  outputHandle.current = output;
+                  setUrl(output.url);
+                  setStatus(
+                    `Was ${(file.size / 1024).toFixed(1)} KiB. Now ${(output.byteLength / 1024).toFixed(1)} KiB. Nothing downloads automatically.`,
+                  );
+                } catch (caught) {
+                  if (abort.signal.aborted) setStatus('Cancelled. Your original is unchanged.');
+                  else {
+                    setError(
+                      caught instanceof JobError
+                        ? caught.safeMessage
+                        : 'The PDF could not be saved.',
+                    );
+                    setStatus('No output was created. Your original is unchanged.');
+                  }
+                } finally {
+                  controller.current = null;
+                  setBusy(false);
+                }
+              })();
+            }}
+          >
+            {action}
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => controller.current?.abort()}>
+              Cancel processing
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>

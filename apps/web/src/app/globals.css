@@ -97,8 +97,9 @@
 .split-grid,
 .rotate-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 20px;
+  grid-template-columns: minmax(min(100%, 340px), 420px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 .split-page,
 .rotate-page {
@@ -118,9 +119,24 @@
   font-size: 18px;
 }
 .split-file-info,
-.rotate-file-info {
+.rotate-file-info,
+.tool-file-info {
+  display: grid;
+  gap: 4px;
   overflow-wrap: anywhere;
-  margin-top: 20px;
+  margin-top: 16px;
+}
+.split-file-info .file-name,
+.rotate-file-info .file-name,
+.tool-file-info .file-name {
+  font-size: 15px;
+  line-height: 1.45;
+}
+.split-file-info .file-name,
+.rotate-file-info .file-name,
+.tool-file-info .file-name {
+  font-size: 15px;
+  line-height: 1.45;
 }
 .split-options,
 .rotate-options {
@@ -136,11 +152,22 @@
   gap: 8px;
   min-height: 44px;
 }
-.split-options .split-option-field,
-.rotate-options .rotate-option-field {
-  flex-basis: 100%;
+label.tool-option-field {
+  display: flex;
   flex-direction: column;
   align-items: stretch;
+  gap: 6px;
+  margin-top: 12px;
+}
+.split-options > label.split-option-field,
+.rotate-options > label.rotate-option-field,
+.tool-options > label.tool-option-field {
+  display: flex;
+  flex: 1 1 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin-top: 0;
 }
 .split-option-field input,
 .rotate-option-field input {
@@ -160,11 +187,12 @@
 }
 .split-summary ol,
 .rotate-summary ol {
-  max-height: 180px;
+  max-height: min(640px, 70vh);
   overflow: auto;
   margin: 12px 0;
+  padding-left: 20px;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .split-grid,
   .rotate-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -177,8 +205,9 @@
 
 .tool-work {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 20px;
+  grid-template-columns: minmax(min(100%, 340px), 420px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
 }
 .tool-work-page {
   padding-block: 24px 48px;
@@ -194,10 +223,6 @@
   margin-bottom: 20px;
   font-size: 18px;
 }
-.tool-file-info {
-  overflow-wrap: anywhere;
-  margin-top: 20px;
-}
 .tool-options {
   display: flex;
   flex-wrap: wrap;
@@ -212,11 +237,6 @@
   gap: 8px;
   min-height: 44px;
 }
-.tool-option-field {
-  flex-basis: 100%;
-  flex-direction: column;
-  align-items: stretch;
-}
 .tool-option-field input,
 .tool-option-field select,
 .tool-option-field textarea {
@@ -228,7 +248,7 @@
   min-height: 44px;
 }
 .text-preview {
-  max-height: 240px;
+  max-height: min(480px, 60vh);
   overflow: auto;
   white-space: pre-wrap;
   margin-top: 12px;
@@ -241,8 +261,8 @@
 .page-face {
   display: grid;
   place-items: center;
-  width: 64px;
-  height: 84px;
+  width: 72px;
+  height: 96px;
   border: 1px solid var(--border);
   background: white;
   color: var(--text-muted);
@@ -254,34 +274,95 @@
 }
 .tool-summary ol,
 .page-order {
-  max-height: 240px;
+  max-height: min(640px, 70vh);
   overflow: auto;
   margin: 12px 0;
   padding-left: 0;
   list-style: none;
 }
 .page-order li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.page-order li:has(.order-moves) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.order-label {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.order-moves {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.order-moves .order-move {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+}
+.page-order img {
+  width: 72px;
+  height: 96px;
+  object-fit: contain;
+  background: white;
+}
+.page-order img.order-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+.tool-panel > .tool-action-bar {
+  padding: 16px 0 0;
+  border: 0;
+  background: transparent;
+}
+.tool-action-bar {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.tool-actions,
+.tool-downloads {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
 }
-.page-order button {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text);
+.tool-action-copy {
+  display: grid;
+  gap: 6px;
+  min-width: min(100%, 280px);
+  flex: 1 1 280px;
 }
-.page-order img {
-  width: 64px;
-  height: 84px;
-  object-fit: contain;
-  background: white;
+.tool-action-copy p {
+  margin: 0;
+}
+.tool-action-copy .download-button,
+.tool-downloads .download-button {
+  width: auto;
+  margin-top: 0;
+  padding-inline: 16px;
+}
+.tool-downloads {
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 12px;
 }
 .adjust-preview {
   margin-top: 16px;
@@ -306,8 +387,8 @@
 .text-sheet,
 .sheet-grid {
   position: relative;
-  width: min(100%, 420px);
-  margin-inline: auto;
+  width: min(100%, 640px);
+  margin-inline: 0;
   overflow: hidden;
   background: white;
   color: #1f1f24;
@@ -393,9 +474,15 @@
   height: 100%;
   object-fit: contain;
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .tool-work {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .tool-action-bar {
+    align-items: stretch;
+  }
+  .tool-actions {
+    width: 100%;
   }
   .tool-panel {
     padding: 16px;

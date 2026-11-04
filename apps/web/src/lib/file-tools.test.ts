@@ -1,6 +1,6 @@
 import { zipSync } from 'fflate';
 import { describe, expect, it } from 'vitest';
-import { acceptZipEntry, dataUri, duplicateGroups, readZip } from './file-tools';
+import { acceptZipEntry, dataUri, duplicateGroups, readZip, uniqueZipName } from './file-tools';
 
 describe('local file guards', () => {
   it('reads a normal ZIP and refuses a parent path or a huge declared size', () => {
@@ -8,7 +8,10 @@ describe('local file guards', () => {
     expect(new TextDecoder().decode(readZip(archive)['notes/hello.txt']!)).toBe('HELLO_ZIP');
 
     expect(() =>
-      acceptZipEntry({ name: '../secret.txt', originalSize: 4, compression: 0 }, { entries: 0, total: 0 }),
+      acceptZipEntry(
+        { name: '../secret.txt', originalSize: 4, compression: 0 },
+        { entries: 0, total: 0 },
+      ),
     ).toThrow(/path/i);
     expect(() =>
       acceptZipEntry(
@@ -21,7 +24,27 @@ describe('local file guards', () => {
   it('encodes a full data URI and refuses one that would be truncated', () => {
     const bytes = new Uint8Array([104, 105]);
     expect(dataUri(bytes, 'text/plain')).toBe('data:text/plain;base64,aGk=');
-    expect(() => dataUri(new Uint8Array(256 * 1024 + 1), 'application/octet-stream')).toThrow(/256 KiB/);
+    expect(() => dataUri(new Uint8Array(256 * 1024 + 1), 'application/octet-stream')).toThrow(
+      /256 KiB/,
+    );
+  });
+
+  it('keeps both files when two ZIP names match', () => {
+    const used = new Set<string>();
+    const first = uniqueZipName('report.pdf', used);
+    const second = uniqueZipName('report.pdf', used);
+    const nested = uniqueZipName('notes/report.pdf', used);
+    expect(first).toBe('report.pdf');
+    expect(second).toBe('report (2).pdf');
+    expect(nested).toBe('notes-report.pdf');
+    const archive = zipSync({
+      [first]: new TextEncoder().encode('ONE'),
+      [second]: new TextEncoder().encode('TWO'),
+    });
+    const entries = readZip(archive);
+    expect(new TextDecoder().decode(entries['report.pdf']!)).toBe('ONE');
+    expect(new TextDecoder().decode(entries['report (2).pdf']!)).toBe('TWO');
+    expect(Object.keys(entries)).toHaveLength(2);
   });
 
   it('groups files that share a hash', () => {

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { JobError } from '@kitolune/processing-core';
 import { planReorder } from '@kitolune/pdf-engine/page-plan';
+import { OrderMoves } from './order-moves';
 import { PageFace, usePageThumbs } from './page-thumbs';
 import { PdfSession, usePdfFile } from './pdf-session';
 
@@ -42,17 +43,15 @@ function ReorderPages({
             }}
           >
             <PageFace url={thumbs.get(page - 1)} page={page} />
-            <span>Page {page}</span>
-            <button type="button" disabled={index === 0} onClick={() => move(index, index - 1)}>
-              Move page {page} up
-            </button>
-            <button
-              type="button"
-              disabled={index === order.length - 1}
-              onClick={() => move(index, index + 1)}
-            >
-              Move page {page} down
-            </button>
+            <span className="order-label">Page {page}</span>
+            <OrderMoves
+              upLabel={`Move page ${page} up`}
+              downLabel={`Move page ${page} down`}
+              upDisabled={index === 0}
+              downDisabled={index === order.length - 1}
+              onUp={() => move(index, index - 1)}
+              onDown={() => move(index, index + 1)}
+            />
           </li>
         ))}
       </ol>

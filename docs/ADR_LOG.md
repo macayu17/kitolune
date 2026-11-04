@@ -441,3 +441,16 @@ Vercel assigned `kitolune.vercel.app`; this does not establish a registered bran
 or approved canonical domain. Subsequent deployment targets are explicit. This
 hosting checkpoint does not close the project's release or tool output gates.
 See DEPLOYMENT_OPERATIONS.md and DASHBOARD_UI.md.
+
+### ADR 044 — Process archives in the verified local-tools worker pack
+
+ZIP packing and opening previously blocked the page thread, preventing useful
+cancellation during synchronous library calls. Use the existing fflate dependency
+inside a short-lived archive worker, shipped in the same integrity-checked
+`merge-pdf` pack as the other local tool workers. Worker network access is locked
+down before processing. Input File objects stay local; output buffers are
+transferred back for explicit user downloads. Cancellation terminates the worker;
+timeouts and failures release its listeners, object URL and buffers. Enforce
+32 MiB per input, 64 MiB combined, 20 input files, and the existing 200-entry /
+64 MiB expanded ZIP limits. This introduces no remote API or new dependency and
+does not imply archive-integrity or full browser-matrix certification.

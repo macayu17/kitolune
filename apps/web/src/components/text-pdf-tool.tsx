@@ -22,7 +22,9 @@ export function TextPdfTool({ limitations }: { limitations: string[] }) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MergeRunResult | null>(null);
   const trimmed = text.trim();
-  const hidden = [...text].some((char) => char !== '\n' && char !== '\t' && char.charCodeAt(0) < 32);
+  const hidden = [...text].some(
+    (char) => char !== '\n' && char !== '\t' && char.charCodeAt(0) < 32,
+  );
   const problem =
     trimmed.length < 1
       ? null
@@ -109,29 +111,34 @@ export function TextPdfTool({ limitations }: { limitations: string[] }) {
           </p>
         )}
         <TextPagePreview text={text} />
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button disabled={busy || trimmed.length < 1 || Boolean(problem)} onClick={() => void start()}>
-            Create PDF
-          </Button>
-          {busy ? (
-            <Button variant="danger" onClick={() => abort.current?.abort()}>
-              Cancel writing
+        <div className="tool-action-bar">
+          <div className="tool-action-copy">
+            <p role="status">{status}</p>
+            {error ? (
+              <p role="alert" className="text-danger">
+                {error}
+              </p>
+            ) : null}
+            {result ? (
+              <a className="download-button" href={result.url} download={result.suggestedName}>
+                Download text PDF
+              </a>
+            ) : null}
+          </div>
+          <div className="tool-actions">
+            <Button
+              disabled={busy || trimmed.length < 1 || Boolean(problem)}
+              onClick={() => void start()}
+            >
+              Create PDF
             </Button>
-          ) : null}
+            {busy ? (
+              <Button variant="danger" onClick={() => abort.current?.abort()}>
+                Cancel writing
+              </Button>
+            ) : null}
+          </div>
         </div>
-        <p className="mt-3" role="status">
-          {status}
-        </p>
-        {error ? (
-          <p role="alert" className="text-danger">
-            {error}
-          </p>
-        ) : null}
-        {result ? (
-          <a className="download-button mt-4" href={result.url} download={result.suggestedName}>
-            Download text PDF
-          </a>
-        ) : null}
       </section>
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>

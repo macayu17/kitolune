@@ -13,9 +13,13 @@ export async function createImageWorker(signal: AbortSignal): Promise<WorkerLike
   return createLocalWorker(signal, 'image');
 }
 
+export async function createArchiveWorker(signal: AbortSignal): Promise<WorkerLike> {
+  return createLocalWorker(signal, 'archive');
+}
+
 async function createLocalWorker(
   signal: AbortSignal,
-  name: 'merge' | 'string' | 'image',
+  name: 'merge' | 'string' | 'image' | 'archive',
 ): Promise<WorkerLike> {
   try {
     const manifest = await readOfflineManifest(signal);
@@ -46,9 +50,11 @@ async function createLocalWorker(
       signal.aborted ? 'cancelled' : 'pack-missing',
       signal.aborted
         ? 'The action was cancelled.'
-        : name === 'image'
-          ? 'The image tools pack is missing or failed verification. Reconnect and reinstall it from Offline.'
-          : 'The PDF page tools pack is missing or failed verification. Reconnect and reinstall it from Offline.',
+        : name === 'archive'
+          ? 'The archive tools pack is missing or failed verification. Reconnect and reinstall it from Offline.'
+          : name === 'image'
+            ? 'The image tools pack is missing or failed verification. Reconnect and reinstall it from Offline.'
+            : 'The PDF page tools pack is missing or failed verification. Reconnect and reinstall it from Offline.',
     );
   }
 }

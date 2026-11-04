@@ -174,14 +174,18 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
           <h2 id="split-source">Your PDF</h2>
           <FileDropzone
             label="Choose a PDF"
-            description="Or drop one here Â· up to 32 MiB and 1,000 pages"
+            description="Or drop one here. Up to 32 MiB and 1,000 pages."
             accept="application/pdf,.pdf"
             disabled={!!busy || !!result}
             onFiles={(files) => void open(files)}
           />
           {file ? (
             <p className="split-file-info">
-              {file.name} Â· {pageCount} pages Â· {(file.size / 1024).toFixed(1)} KiB
+              <span className="file-name">{file.name}</span>
+              <span className="file-meta">
+                {pageCount} {pageCount === 1 ? 'page' : 'pages'} · {(file.size / 1024).toFixed(1)}{' '}
+                KiB
+              </span>
             </p>
           ) : null}
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
@@ -259,7 +263,7 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
                     PDF {index + 1}:{' '}
                     {pages.length === 1
                       ? `page ${pages[0]! + 1}`
-                      : `pages ${pages[0]! + 1}â€“${pages.at(-1)! + 1}`}
+                      : `pages ${pages[0]! + 1}–${pages.at(-1)! + 1}`}
                   </li>
                 ))}
               </ol>
@@ -270,7 +274,28 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
               </p>
             </div>
           ) : null}
-          <div className="mt-4 flex flex-wrap gap-2">
+        </section>
+        <div className="tool-action-bar">
+          <div className="tool-action-copy">
+            <p role="status">{status}</p>
+            {error ? (
+              <p role="alert" className="text-danger">
+                {error}
+              </p>
+            ) : null}
+            {result ? (
+              <>
+                <p>
+                  Last result: {result.outputCount} {result.outputCount === 1 ? 'PDF' : 'PDFs'},{' '}
+                  {result.pageCount} pages.
+                </p>
+                <a className="download-button" href={result.url} download={result.suggestedName}>
+                  Download {result.mime === 'application/zip' ? 'split ZIP' : 'split PDF'}
+                </a>
+              </>
+            ) : null}
+          </div>
+          <div className="tool-actions">
             <Button disabled={!file || !!busy || !!rangeError} onClick={() => void split()}>
               Split PDF
             </Button>
@@ -287,26 +312,7 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
               Remove from list
             </Button>
           </div>
-          <p className="mt-3" role="status">
-            {status}
-          </p>
-          {error ? (
-            <p role="alert" className="text-danger">
-              {error}
-            </p>
-          ) : null}
-          {result ? (
-            <div className="mt-4">
-              <p>
-                Last result: {result.outputCount} {result.outputCount === 1 ? 'PDF' : 'PDFs'},{' '}
-                {result.pageCount} pages.
-              </p>
-              <a className="download-button mt-4" href={result.url} download={result.suggestedName}>
-                Download {result.mime === 'application/zip' ? 'split ZIP' : 'split PDF'}
-              </a>
-            </div>
-          ) : null}
-        </section>
+        </div>
       </div>
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>

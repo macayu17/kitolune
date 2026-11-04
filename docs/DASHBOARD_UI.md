@@ -1,5 +1,43 @@
 # Dashboard and local sessions — 2026-11-03
 
+Latest continuation — 2026-11-04: all 226 available tools now have distinct
+tool-specific raster illustrations. The mapping contains 220 generated overrides
+and six original task images; twelve category fallbacks remain for unavailable
+tools. The 238 WebP files total 6,677,004 bytes. The remaining 35 images were
+generated with the built-in image tool in the existing ivory/periwinkle/sage
+miniature style, with subjects drawn from each registry operation. Two calculator
+images were regenerated after visual review caught misleading sample results;
+their final artwork uses symbols instead. PDF-to-images and the read-only Studio
+have their own images on catalogue cards and tool headers. A regression checks
+unique image paths and content hashes for every available tool.
+
+ZIP creation, extraction and browsing now run in a short-lived, network-disabled
+worker loaded from the existing integrity-checked local-tools pack. Cancellation
+terminates the worker, and errors/timeouts release it. Duplicate names, empty
+files and every downloadable extracted file are preserved; directory records are
+listed without offering folder downloads. Requests are bounded to 20 files,
+32 MiB each / 64 MiB combined; extraction retains the 200-entry / 64 MiB expanded
+bound. No dependency or remote processing service was added. This does not close
+the wider archive-integrity, full-tool or physical-device audit.
+
+The source preserves Grok's shared workspace refinements. Earlier checkpoint
+counts and results below are historical.
+
+Current verification: lint and TypeScript checks, 284 unit tests, the static
+build, export checks and registry consistency checks pass. Twenty-nine Chromium
+data/archive/image/rotation/workspace cases pass. Two additional Chromium/WebKit
+checks verify the new PDF card and page-header image sources and decoded images.
+Five WebKit archive cases also pass; its offline case is explicitly skipped
+because Windows WebKit lacks service-worker support.
+ZIP output content and CRCs are independently checked with Python zipfile;
+browser cases cover cancellation/retry, offline round-trip and private markers.
+The standalone archive worker is 15,487 bytes. Local-tools pack
+`72fcd7b88f0f5ea9` is 590,070 bytes; core `15ae8625146c2bea` contains 1,215 assets /
+32,020,226 bytes. The complete export is 2,145 files / 55,675,717 bytes, with the
+largest file still the 4,646,932-byte PDFium WASM. These checks cover this slice;
+all-tool, imported-archive integrity and physical-device gates remain open.
+No new Vercel deployment was made.
+
 Continuation checkpoint — 2026-11-04: 185 additional tool-specific WebP assets
 are saved and mapped, giving 191 distinct tool images including the original six;
 35 of the 226 available tools still use fallback artwork. Twelve category assets
@@ -9,6 +47,22 @@ Extract text, Extract pages and Delete pages now use distinct image files, with
 a regression check for different paths and file hashes. The initial artwork
 description below is historical. No runtime image service is used.
 
+PDF workspaces other than Merge now use the same kind of room: a file column and an
+options column on wide screens, one column below 900px, and the progress, cancel,
+and download controls in a bar under both. Page and image lists keep about ten
+rows visible before they scroll. Move controls are icon buttons with the same
+accessible names. Option fields stack their label above the control.
+
+The 35 tools previously identified for new illustrations, now completed, were:
+dpi-calculator, speed-converter, area-converter, prime-checker, gcd-lcm,
+factorial-calculator, exponent-calculator, logarithm-calculator, modulo-calculator,
+quadratic-solver, fraction-calculator, weighted-average, proportion-calculator,
+unit-price, resolution-calculator, duration-calculator, working-days, add-days,
+tsv-to-csv, csv-to-tsv, csv-duplicate-rows, csv-sort-filter, statistics-calculator,
+standard-deviation, json-flatten, json-to-table, color-picker, gradient-generator,
+box-shadow-generator, border-radius-generator, type-scale, clamp-generator,
+spacing-calculator, pdf-to-images, and pdf-studio.
+
 The merge workspace now gives filenames room to wrap, keeps one file-list scroll
 region on desktop, and places job actions below the workspace. Mobile uses normal
 page scrolling without an action panel covering the file list. Shared PDF panels
@@ -17,6 +71,9 @@ uses the entire current file list in its selected order after additions/removals
 The shared text audit also corrected binary/hex byte preservation, strict UTF-8
 decoding, short hex colors, JSON table/flatten data loss and random alphabet bias.
 The audit of all existing tools is still incomplete; no registry status changed.
+This workspace build exports 2,115 files / 54,975,982 bytes. Offline shell
+`906380ee240bca48` has 1,180 assets / 31,054,448 bytes. The merge pack remains
+`ccff47754f7607cc` at 574,583 bytes. These figures do not prove the other tools.
 
 Checkpoint verification: lint, workspace/root TypeScript, 271 unit tests and
 the static build pass. Twenty-one Chromium catalogue/workspace/merge tests pass,

@@ -2,10 +2,11 @@
 
 import { FileDropzone } from '@/components/local-file-drop';
 
-import { useEffect, useState } from 'react';
-import { zipSync } from 'fflate';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@kitolune/ui';
-import { dataUri, duplicateGroups, FILE_READ_LIMIT, readZip } from '@/lib/file-tools';
+import { dataUri, duplicateGroups, FILE_READ_LIMIT } from '@/lib/file-tools';
+import { runArchiveJob } from '@/lib/archive-job';
+import { createArchiveWorker } from '@/lib/merge-worker';
 
 async function sha256(file: File): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
@@ -22,11 +23,19 @@ function signature(bytes: Uint8Array): string {
   return 'Unknown';
 }
 
+type SavedFile = { url: string; name: string; label: string };
+
 export function FileBench({ id, limitations }: { id: string; limitations: string[] }) {
   const [files, setFiles] = useState<File[]>([]);
   const [note, setNote] = useState('Choose a file.');
   const [error, setError] = useState<string | null>(null);
-  const [download, setDownload] = useState<{ url: string; name: string } | null>(null);
+  const [downloads, setDownloads] = useState<SavedFile[]>([]);
+  const [busy, setBusy] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
+  const runId = useRef(0);
+  const alive = useRef(true);
+  const downloadsRef = useRef(downloads);
+  downloadsRef.current = downloads;
   const multiple = [
     'zip-creator',
     'file-size-analyzer',
@@ -36,54 +45,65 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
     'folder-overview',
   ].includes(id);
   useEffect(() => {
+    alive.current = true;
     return () => {
-      if (download) URL.revokeObjectURL(download.url);
+      alive.current = false;
+      abortRef.current?.abort();
+      for (const item of downloadsRef.current) URL.revokeObjectURL(item.url);
     };
-  }, [download]);
-  function replaceDownload(next: { url: string; name: string } | null) {
-    setDownload((current) => {
-      if (current) URL.revokeObjectURL(current.url);
+  }, []);
+  function replaceDownloads(next: SavedFile[]) {
+    setDownloads((current) => {
+      for (const item of current) URL.revokeObjectURL(item.url);
       return next;
     });
   }
 
   async function run(next = files) {
+    const generation = ++runId.current;
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const current = () => runId.current === generation;
+    setBusy(true);
     setError(null);
-    replaceDownload(null);
+    replaceDownloads([]);
     try {
       if (next.length > 20) throw new Error('Choose up to 20 files.');
       for (const item of next) {
         if (item.size > FILE_READ_LIMIT) throw new Error('A file exceeds 32 MiB.');
       }
-      if (id === 'zip-creator') {
-        const packed: Record<string, Uint8Array> = {};
-        for (const file of next) packed[file.name] = new Uint8Array(await file.arrayBuffer());
-        const url = URL.createObjectURL(
-          new Blob([zipSync(packed, { level: 0 })], { type: 'application/zip' }),
+      if (controller.signal.aborted) return;
+      if (['zip-creator', 'zip-extractor', 'archive-browser'].includes(id)) {
+        setNote('Preparing archive on this device…');
+        const result = await runArchiveJob(
+          createArchiveWorker,
+          {
+            operation:
+              id === 'zip-creator' ? 'create' : id === 'zip-extractor' ? 'extract' : 'list',
+            files: next,
+          },
+          controller.signal,
         );
-        replaceDownload({ url, name: 'kitolune-files.zip' });
-        setNote(`${next.length} files are packed.`);
+        if (!current() || controller.signal.aborted || !alive.current) return;
+        const prepared: SavedFile[] = [];
+        try {
+          for (const item of result.files)
+            prepared.push({
+              url: URL.createObjectURL(new Blob([item.buffer])),
+              name: item.name,
+              label: item.label,
+            });
+        } catch (caught) {
+          for (const item of prepared) URL.revokeObjectURL(item.url);
+          throw caught;
+        }
+        replaceDownloads(prepared);
+        setNote(result.note);
         return;
       }
       const file = next[0];
       if (!file) return;
-      if (id === 'zip-extractor' || id === 'archive-browser') {
-        const entries = readZip(new Uint8Array(await file.arrayBuffer()));
-        const names = Object.keys(entries);
-        setNote(
-          names.map((name) => `${name}: ${entries[name]!.byteLength} bytes`).join('\n') ||
-            'The ZIP is empty.',
-        );
-        const first = names[0];
-        if (first && id === 'zip-extractor') {
-          const bytes = entries[first]!;
-          const copy = new Uint8Array(bytes.byteLength);
-          copy.set(bytes);
-          const url = URL.createObjectURL(new Blob([copy]));
-          replaceDownload({ url, name: first });
-        }
-        return;
-      }
       if (id === 'hex-viewer') {
         const bytes = new Uint8Array(await file.slice(0, 256).arrayBuffer());
         setNote([...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join(' '));
@@ -103,8 +123,10 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
       }
       if (id === 'duplicate-file-finder' || id === 'file-compare') {
         const rows = [];
-        for (const item of next)
+        for (const item of next) {
+          if (controller.signal.aborted) return;
           rows.push({ name: item.name, size: item.size, hash: await sha256(item) });
+        }
         if (id === 'file-compare') {
           setNote(rows.map((row) => `${row.name} ${row.size} ${row.hash}`).join('\n'));
           return;
@@ -151,7 +173,15 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
           .join('\n'),
       );
     } catch (caught) {
-      setError(caught instanceof Error ? caught.message : 'The file could not be read.');
+      if (current() && !controller.signal.aborted) {
+        setError(caught instanceof Error ? caught.message : 'The file could not be read.');
+      }
+    } finally {
+      if (current() && alive.current) {
+        if (abortRef.current === controller) abortRef.current = null;
+        if (controller.signal.aborted) setNote('Cancelled. Your files are unchanged.');
+        setBusy(false);
+      }
     }
   }
 
@@ -162,15 +192,13 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
         description="Files stay on this device."
         accept="*/*"
         multiple={multiple}
+        disabled={busy}
         onFiles={(incoming) => {
           setFiles(incoming);
           void run(incoming);
         }}
       />
-      <Button disabled={files.length === 0} onClick={() => void run()}>
-        Update
-      </Button>
-      <pre className="text-preview" tabIndex={0}>
+      <pre className="text-preview" tabIndex={0} aria-live="polite" aria-busy={busy}>
         {note}
       </pre>
       {error ? (
@@ -178,11 +206,29 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
           {error}
         </p>
       ) : null}
-      {download ? (
-        <a className="download-button" href={download.url} download={download.name}>
-          Download
-        </a>
-      ) : null}
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          {downloads.length ? (
+            <div className="tool-downloads">
+              {downloads.map((item) => (
+                <a key={item.url} className="download-button" href={item.url} download={item.name}>
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button disabled={busy || files.length === 0} onClick={() => void run()}>
+            Update
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => abortRef.current?.abort()}>
+              Cancel
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>

@@ -163,7 +163,11 @@ export function StudioFileTool({
           />
           {file ? (
             <p className="tool-file-info">
-              {file.name} · {pageCount} pages · {(file.size / 1024).toFixed(1)} KiB
+              <span className="file-name">{file.name}</span>
+              <span className="file-meta">
+                {pageCount} {pageCount === 1 ? 'page' : 'pages'} · {(file.size / 1024).toFixed(1)}{' '}
+                KiB
+              </span>
             </p>
           ) : null}
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
@@ -174,7 +178,22 @@ export function StudioFileTool({
             {children}
             {summary}
           </PdfFileContext.Provider>
-          <div className="mt-4 flex flex-wrap gap-2">
+        </section>
+        <div className="tool-action-bar">
+          <div className="tool-action-copy">
+            <p role="status">{status}</p>
+            {error ? (
+              <p role="alert" className="text-danger">
+                {error}
+              </p>
+            ) : null}
+            {result ? (
+              <a className="download-button" href={result.url} download={result.name}>
+                {downloadLabel}
+              </a>
+            ) : null}
+          </div>
+          <div className="tool-actions">
             <Button disabled={!file || !!busy || !ready} onClick={() => void start()}>
               {action}
             </Button>
@@ -191,20 +210,7 @@ export function StudioFileTool({
               Remove from list
             </Button>
           </div>
-          <p className="mt-3" role="status">
-            {status}
-          </p>
-          {error ? (
-            <p role="alert" className="text-danger">
-              {error}
-            </p>
-          ) : null}
-          {result ? (
-            <a className="download-button mt-4" href={result.url} download={result.name}>
-              {downloadLabel}
-            </a>
-          ) : null}
-        </section>
+        </div>
       </div>
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>

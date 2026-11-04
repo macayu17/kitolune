@@ -18,6 +18,7 @@ const mime = {
   '.woff2': 'font/woff2',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.webp': 'image/webp',
   '.ico': 'image/x-icon',
   '.txt': 'text/plain',
   '.webmanifest': 'application/manifest+json',
@@ -80,9 +81,15 @@ const pack = (id, urls, capabilities) => {
 const packs = [
   pack(
     'merge-pdf',
-    [engineAssets.mergeWorker, engineAssets.stringWorker, engineAssets.imageWorker],
+    [
+      engineAssets.mergeWorker,
+      engineAssets.stringWorker,
+      engineAssets.imageWorker,
+      engineAssets.archiveWorker,
+    ],
     [
       'strings',
+      'archives',
       'merge',
       'split',
       'rotate',

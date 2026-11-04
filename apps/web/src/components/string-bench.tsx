@@ -193,23 +193,6 @@ export function StringBench({
           ))}
         </fieldset>
       ) : null}
-      <div className="merge-actions">
-        <Button disabled={busy || !ready} onClick={() => void run()}>
-          Run tool
-        </Button>
-        {busy ? (
-          <Button variant="quiet" onClick={() => pending.current?.abort()}>
-            Cancel processing
-          </Button>
-        ) : null}
-        {download ? (
-          <a className="button" href={download.url} download={`kitolune-${id}.${extension}`}>
-            Download result
-          </a>
-        ) : null}
-      </div>
-      {message ? <p role="status">{message}</p> : null}
-      {error ? <p role="alert">{error}</p> : null}
       {previewStyle ? <div className="bench-swatch" style={previewStyle} /> : null}
       {id === 'markdown-preview' || id === 'markdown-editor' ? (
         <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
@@ -218,6 +201,31 @@ export function StringBench({
           {result}
         </pre>
       )}
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          {message ? <p role="status">{message}</p> : null}
+          {error ? <p role="alert">{error}</p> : null}
+          {download ? (
+            <a
+              className="download-button"
+              href={download.url}
+              download={`kitolune-${id}.${extension}`}
+            >
+              Download result
+            </a>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button disabled={busy || !ready} onClick={() => void run()}>
+            Run tool
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => pending.current?.abort()}>
+              Cancel processing
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>
