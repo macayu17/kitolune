@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { tools, type ToolDefinition } from '@kitolune/tool-registry';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
+import { ToolIllustration } from './tool-illustration';
 
 export function ToolPageFrame({
   tool,
@@ -27,6 +28,7 @@ export function ToolPageFrame({
           <h1>{tool.title}</h1>
           <p>{intro}</p>
         </div>
+        <ToolIllustration id={tool.id} category={tool.category} />
         <a className="offline-label" href="/offline/">
           Offline after setup
         </a>

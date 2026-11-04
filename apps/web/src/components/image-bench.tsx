@@ -1,8 +1,10 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { useEffect, useRef, useState } from 'react';
 import { isJobError } from '@kitolune/processing-core';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import { decodeBase64 } from '../lib/binary-codec';
 import { runImageJob } from '../lib/image-job';
 import {

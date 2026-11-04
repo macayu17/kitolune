@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test.use({ serviceWorkers: 'block' });
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
 
 test('categories, search and availability distinguish real tools from coming-soon cards', async ({
   page,
@@ -13,12 +13,19 @@ test('categories, search and availability distinguish real tools from coming-soo
   });
   await page.goto('/');
   const catalogue = page.getByRole('region', { name: 'Find your next tool' });
-  const categories = catalogue.getByRole('group', { name: 'Tool categories' });
+  const categories = page.getByRole('group', { name: 'Tool categories' });
   await categories.getByRole('button', { name: 'PDF tools', exact: true }).click();
   await expect(catalogue.getByRole('heading', { name: 'Image tools', exact: true })).toHaveCount(0);
-  await expect(catalogue.getByRole('heading', { name: 'Page management', exact: true })).toBeVisible();
-  await expect(catalogue.getByRole('heading', { name: 'Repair & size', exact: true })).toBeVisible();
-  await expect(catalogue.getByRole('heading', { name: 'Security & privacy', exact: true })).toBeVisible();
+  await expect(
+    catalogue.getByRole('heading', { name: 'Page management', exact: true }),
+  ).toBeVisible();
+  await expect(
+    catalogue.getByRole('heading', { name: 'Repair & size', exact: true }),
+  ).toBeVisible();
+  await catalogue.getByRole('combobox', { name: 'Availability' }).selectOption('all');
+  await expect(
+    catalogue.getByRole('heading', { name: 'Security & privacy', exact: true }),
+  ).toBeVisible();
   const future = catalogue.getByRole('article').filter({ hasText: 'Word to PDF' });
   await expect(future).toContainText('Coming soon');
   await expect(future.getByRole('link')).toHaveCount(0);
@@ -33,7 +40,7 @@ test('categories, search and availability distinguish real tools from coming-soo
   await categories.getByRole('button', { name: 'Image tools', exact: true }).click();
   await expect(catalogue.getByRole('link').filter({ hasText: 'Resize image' })).toBeVisible();
   await catalogue.getByRole('combobox', { name: 'Availability' }).selectOption('soon');
-  await expect(catalogue.getByRole('link')).toHaveCount(0);
+  await expect(catalogue.locator('.catalog-grid a')).toHaveCount(0);
   await catalogue.getByRole('searchbox', { name: 'Search the catalogue' }).fill('HEIC');
   await expect(catalogue.getByRole('status')).toHaveText('1 tool shown');
   await expect(catalogue.getByRole('article')).toContainText('HEIC to JPG');
@@ -66,7 +73,9 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );
-      expect((await page.locator('main').boundingBox())!.width).toBeLessThanOrEqual(1080);
+      expect((await page.locator('.dashboard-main').boundingBox())!.width).toBeLessThanOrEqual(
+        1040,
+      );
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
         .analyze();
@@ -75,6 +84,19 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
       await page.screenshot({ path: testInfo.outputPath(`catalogue-${width}-${theme}.png`) });
     }
   }
+  await page
+    .getByRole('group', { name: 'Tool categories' })
+    .getByRole('button', { name: 'PDF tools', exact: true })
+    .click();
+  const aligned = await page.locator('.catalogue-item .compact-tile').evaluateAll((tiles) =>
+    tiles.slice(0, 12).map((tile) => {
+      const icon = tile.querySelector('.tool-symbol')!.getBoundingClientRect();
+      const title = tile.querySelector('.tool-link-title')!.getBoundingClientRect();
+      return Math.abs(icon.y + icon.height / 2 - title.y - title.height / 2);
+    }),
+  );
+  expect(aligned.length).toBeGreaterThan(0);
+  expect(Math.max(...aligned)).toBeLessThan(3);
   await page.getByRole('searchbox', { name: 'Search the catalogue' }).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox', { name: 'Availability' })).toBeFocused();

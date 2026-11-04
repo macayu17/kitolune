@@ -1,8 +1,10 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import { createMergeRunner, JobError, type MergeRunner } from '@kitolune/processing-core';
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';

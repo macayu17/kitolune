@@ -1,6 +1,6 @@
-import { runNumericTool } from './numeric-tools';
+import { randomInteger, runNumericTool } from './numeric-tools';
 import { runMathTool } from './math-tools';
-import { runDataTool } from './data-tools';
+import { readJsonTable, runDataTool } from './data-tools';
 import { decodeHTML } from 'entities';
 import { decodeBase64, encodeBase64 } from './binary-codec';
 
@@ -10,6 +10,21 @@ function linesOf(text: string): string[] {
 
 function words(text: string): string[] {
   return text.trim().split(/\s+/).filter(Boolean);
+}
+
+function hexBytes(text: string): Uint8Array {
+  const clean = text.replace(/\s/g, '');
+  if (!/^[0-9a-f]*$/i.test(clean) || clean.length % 2)
+    throw new Error('Use complete hexadecimal bytes, such as 48 65 6c 6c 6f.');
+  return Uint8Array.from(clean.match(/../g) ?? [], (pair) => Number.parseInt(pair, 16));
+}
+
+function utf8(bytes: Uint8Array): string {
+  try {
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+  } catch {
+    throw new Error('These bytes are not valid UTF-8 text.');
+  }
 }
 
 export function runStringTool(
@@ -110,7 +125,7 @@ export function runStringTool(
       : 'The JSON values differ.';
   }
   if (id === 'base64-encode') return encodeBase64(new TextEncoder().encode(text));
-  if (id === 'base64-decode') return new TextDecoder().decode(decodeBase64(text));
+  if (id === 'base64-decode') return utf8(decodeBase64(text));
   if (id === 'url-encode') return encodeURIComponent(text);
   if (id === 'url-decode') return decodeURIComponent(text);
   if (id === 'url-parser') {
@@ -154,9 +169,10 @@ export function runStringTool(
       id === 'password-generator'
         ? 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%'
         : 'abcdefghijklmnopqrstuvwxyz0123456789';
-    const bytes = new Uint8Array(id === 'nanoid-generator' ? 12 : 16);
-    crypto.getRandomValues(bytes);
-    return [...bytes].map((byte) => alphabet[byte % alphabet.length]).join('');
+    return Array.from(
+      { length: id === 'nanoid-generator' ? 12 : 16 },
+      () => alphabet[randomInteger(0, alphabet.length - 1)],
+    ).join('');
   }
   if (id === 'uuid-generator') return crypto.randomUUID();
   if (id === 'ulid-generator')
@@ -168,33 +184,28 @@ export function runStringTool(
       return new Date(number < 10_000_000_000 ? number * 1000 : number).toISOString();
     return `${Math.floor(Date.now() / 1000)}`;
   }
-  if (id === 'binary-to-hex')
-    return (
-      text
-        .replace(/\s/g, '')
-        .match(/.{1,8}/g)
-        ?.map((chunk) => Number.parseInt(chunk, 2).toString(16))
-        .join(' ') || ''
-    );
+  if (id === 'binary-to-hex') {
+    const clean = text.replace(/\s/g, '');
+    if (!/^[01]*$/.test(clean) || clean.length % 8)
+      throw new Error('Use complete 8-bit binary bytes, such as 01001000 01101001.');
+    return (clean.match(/.{8}/g) ?? [])
+      .map((byte) => Number.parseInt(byte, 2).toString(16).padStart(2, '0'))
+      .join(' ');
+  }
   if (id === 'hex-to-binary')
-    return (
-      text
-        .replace(/[^0-9a-f]/gi, '')
-        .match(/../g)
-        ?.map((pair) => Number.parseInt(pair, 16).toString(2).padStart(8, '0'))
-        .join(' ') || ''
-    );
+    return [...hexBytes(text)].map((byte) => byte.toString(2).padStart(8, '0')).join(' ');
   if (id === 'text-to-hex')
     return [...new TextEncoder().encode(text)]
       .map((byte) => byte.toString(16).padStart(2, '0'))
       .join(' ');
-  if (id === 'hex-to-text')
-    return new TextDecoder().decode(
-      new Uint8Array((text.match(/[0-9a-f]{2}/gi) ?? []).map((pair) => Number.parseInt(pair, 16))),
-    );
+  if (id === 'hex-to-text') return utf8(hexBytes(text));
   if (id === 'color-converter') {
+    let hex = text.trim().replace(/^#/, '');
+    if (!/^(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex))
+      throw new Error('Use a 3- or 6-digit hex color, such as #fff or #324378.');
+    if (hex.length === 3) hex = [...hex].map((digit) => digit.repeat(2)).join('');
     const [red, green, blue] = [0, 2, 4].map((offset) =>
-      Number.parseInt(text.replace('#', '').slice(offset, offset + 2), 16),
+      Number.parseInt(hex.slice(offset, offset + 2), 16),
     );
     return `rgb(${red}, ${green}, ${blue})`;
   }
@@ -248,22 +259,26 @@ export function runStringTool(
     if (parts.length !== 3 || !header || !payload) return 'Paste a JWT with two dots.';
     return `Header\n${readJwtPart(header, 'header')}\n\nPayload\n${readJwtPart(payload, 'payload')}\n\nThe signature is not checked.`;
   }
-  if (id === 'json-flatten')
-    return JSON.stringify(
-      Object.entries(JSON.parse(text) as Record<string, unknown>).flatMap(([key, value]) =>
-        typeof value === 'object' && value
-          ? Object.entries(value).map(([child, inner]) => [`${key}.${child}`, inner])
-          : [[key, value]],
-      ),
-    );
-  if (id === 'json-to-table') {
-    const rows = JSON.parse(text) as Record<string, unknown>[];
-    const keys = Object.keys(rows[0] ?? {});
-    return [
-      keys.join(' | '),
-      ...rows.map((row) => keys.map((key) => String(row[key] ?? '')).join(' | ')),
-    ].join('\n');
+  if (id === 'json-flatten') {
+    const value: unknown = JSON.parse(text);
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+      throw new Error('Use a JSON object.');
+    const entries = Object.entries(value).flatMap(([key, item]) => {
+      const children = item && typeof item === 'object' ? Object.entries(item) : [];
+      return children.length
+        ? children.map(([child, inner]) => [`${key}.${child}`, inner] as const)
+        : [[key, item] as const];
+    });
+    if (new Set(entries.map(([key]) => key)).size !== entries.length)
+      throw new Error('Flattening would create duplicate keys. Rename the conflicting keys first.');
+    return JSON.stringify(Object.fromEntries(entries), null, 2);
   }
+  if (id === 'json-to-table')
+    return readJsonTable(text)
+      .map((row) =>
+        row.map((cell) => (/[|\r\n]/.test(cell) ? JSON.stringify(cell) : cell)).join(' | '),
+      )
+      .join('\n');
   if (id === 'contrast-checker')
     return `Relative contrast is a screen preview. Colors ${text} and ${extra}.`;
   if (id === 'gradient-generator')
@@ -295,7 +310,7 @@ function stableJson(value: unknown): string {
 
 function readJwtPart(part: string, label: string): string {
   try {
-    return JSON.stringify(JSON.parse(new TextDecoder().decode(decodeBase64(part))), null, 2);
+    return JSON.stringify(JSON.parse(utf8(decodeBase64(part))), null, 2);
   } catch {
     throw new Error(`The JWT ${label} could not be read.`);
   }

@@ -26,8 +26,10 @@ export function ThemeToggle() {
   const ready = useClientReady();
   const [theme, setTheme] = useState<Preferences['theme']>('system');
   const userSelectedTheme = useRef(false);
+  const transition = useRef<ViewTransition | null>(null);
 
   useEffect(() => {
+    let active = true;
     let saved: string | null = null;
     try {
       saved = localStorage.getItem(STORAGE_KEY);
@@ -41,17 +43,47 @@ export function ThemeToggle() {
     setTheme(stored);
     void readPreferences()
       .then((preferences) => {
-        if (userSelectedTheme.current) return;
+        if (!active || userSelectedTheme.current) return;
         setTheme(preferences.theme);
         applyTheme(preferences.theme);
       })
       .catch(() => undefined);
+    return () => {
+      active = false;
+      transition.current?.skipTransition();
+    };
   }, []);
 
-  const choose = (next: Preferences['theme']) => {
+  const choose = (next: Preferences['theme'], control: HTMLElement) => {
     userSelectedTheme.current = true;
-    setTheme(next);
-    applyTheme(next);
+    const update = () => {
+      setTheme(next);
+      applyTheme(next);
+    };
+    transition.current?.skipTransition();
+    if (
+      document.startViewTransition &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      const bounds = control.getBoundingClientRect();
+      const x = bounds.left + bounds.width / 2;
+      const y = bounds.top + bounds.height / 2;
+      const style = document.documentElement.style;
+      style.setProperty('--theme-origin-x', `${x}px`);
+      style.setProperty('--theme-origin-y', `${y}px`);
+      style.setProperty(
+        '--theme-reveal-radius',
+        `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`,
+      );
+      const nextTransition = document.startViewTransition(update);
+      transition.current = nextTransition;
+      void nextTransition.ready.catch(() => undefined);
+      void nextTransition.finished
+        .catch(() => undefined)
+        .finally(() => {
+          if (transition.current === nextTransition) transition.current = null;
+        });
+    } else update();
     void writePreferences({ version: 1, theme: next }).catch(() => undefined);
   };
 
@@ -67,7 +99,9 @@ export function ThemeToggle() {
               name="theme"
               value={option}
               checked={theme === option}
-              onChange={() => choose(option)}
+              onChange={(event) =>
+                choose(option, event.currentTarget.closest('label') ?? event.currentTarget)
+              }
             />
             <span className="visually-hidden">{option}</span>
             {option === 'system' ? (
@@ -86,7 +120,10 @@ export function ThemeToggle() {
           disabled={!ready}
           value={theme}
           onChange={(event) =>
-            choose(normalizePreferences({ version: 1, theme: event.target.value }).theme)
+            choose(
+              normalizePreferences({ version: 1, theme: event.target.value }).theme,
+              event.currentTarget,
+            )
           }
         >
           <option value="system">System</option>

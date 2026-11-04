@@ -1,5 +1,7 @@
 'use client';
 
+import { FileDropzone, SaveLocalFiles } from '@/components/local-file-drop';
+
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useRef, useState } from 'react';
 import {
@@ -21,10 +23,9 @@ import {
 } from '@kitolune/processing-core';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { releasePagePreviews, renderDocumentPages, renderFirstPage } from '@/lib/page-preview';
-import { takePdfFiles } from '@/lib/pending-files';
 
 interface ListedFile {
   id: string;
@@ -66,14 +67,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
 
   useEffect(() => {
     runner.current = createMergeRunner(createMergeWorker);
-    let active = true;
-    queueMicrotask(() => {
-      if (!active) return;
-      const staged = takePdfFiles();
-      if (staged.length > 0) void addFiles(staged);
-    });
     return () => {
-      active = false;
       abortRef.current?.abort();
       resultRevoke.current?.();
       runner.current?.dispose();
@@ -319,6 +313,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   const activePage = stageUrls[safePage] ?? null;
   const picker = (
     <FileDropzone
+      allowSave={false}
       label={files.length > 0 ? 'Add PDFs' : 'Choose PDF files'}
       description={files.length > 0 ? 'Drop more files' : 'or drag and drop them here'}
       icon={<Upload size={24} strokeWidth={1.6} />}
@@ -330,65 +325,73 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   );
   const controls = (
     <div className="merge-controls">
-      <p className="merge-lead">
-        {files.length > 0
-          ? `${totalPages} pages · ${formatBytes(totalBytes)}`
-          : 'Add at least two PDFs.'}
-      </p>
-      <p className="file-order-hint">
-        {files.length > 0
-          ? 'Files merge from top to bottom. Changing the list clears the previous download.'
-          : 'The preview opens on the right after you add a PDF.'}
-      </p>
-      <p className="merge-status" role="status">
-        {status}
-      </p>
-      {error ? (
-        <p className="merge-error" role="alert">
-          {error}
+      <div className="merge-job-summary">
+        <p className="merge-lead">
+          {files.length > 0
+            ? `${totalPages} pages · ${formatBytes(totalBytes)}`
+            : 'Add at least two PDFs.'}
         </p>
-      ) : null}
-      {reading || running ? (
-        <progress
-          className="merge-progress"
-          aria-label={running ? 'Merging PDFs' : 'Reading PDFs'}
-        />
-      ) : null}
-      {result ? (
-        <a className="download-button" href={result.url} download={result.name}>
-          <Download size={17} aria-hidden="true" /> Download merged PDF
-        </a>
-      ) : null}
-      <Button
-        className="merge-submit"
-        variant={result ? 'quiet' : 'primary'}
-        disabled={running || reading || files.length < 2 || blocked}
-        onClick={() => void merge()}
-      >
-        {running || reading ? (
-          <LoaderCircle size={17} className="processing-spinner" aria-hidden="true" />
+        <p className="file-order-hint">
+          {files.length > 0
+            ? 'Files merge from top to bottom. Changing the list clears the previous download.'
+            : 'The preview opens on the right after you add a PDF.'}
+        </p>
+        <p className="merge-status" role="status">
+          {status}
+        </p>
+        {error ? (
+          <p className="merge-error" role="alert">
+            {error}
+          </p>
         ) : null}
-        Merge PDFs
-        {!running && !reading ? <ArrowRight size={17} aria-hidden="true" /> : null}
-      </Button>
-      {running || reading ? (
-        <Button variant="danger" className="merge-submit" onClick={() => abortRef.current?.abort()}>
-          {running ? 'Cancel merge' : 'Cancel reading'}
+        {reading || running ? (
+          <progress
+            className="merge-progress"
+            aria-label={running ? 'Merging PDFs' : 'Reading PDFs'}
+          />
+        ) : null}
+      </div>
+      <div className="merge-action-buttons">
+        {result ? (
+          <a className="download-button" href={result.url} download={result.name}>
+            <Download size={17} aria-hidden="true" /> Download merged PDF
+          </a>
+        ) : null}
+        <Button
+          className="merge-submit"
+          variant={result ? 'quiet' : 'primary'}
+          disabled={running || reading || files.length < 2 || blocked}
+          onClick={() => void merge()}
+        >
+          {running || reading ? (
+            <LoaderCircle size={17} className="processing-spinner" aria-hidden="true" />
+          ) : null}
+          Merge PDFs
+          {!running && !reading ? <ArrowRight size={17} aria-hidden="true" /> : null}
         </Button>
-      ) : null}
-      <Button
-        variant="quiet"
-        className="clear-files"
-        disabled={running || reading || (files.length === 0 && !result)}
-        onClick={() => (result ? setConfirmClear(true) : clear())}
-      >
-        Remove from list
-      </Button>
-      <p className="save-note">
-        {result
-          ? 'Save when you’re ready. Nothing downloads automatically.'
-          : 'Nothing is saved automatically.'}
-      </p>
+        {running || reading ? (
+          <Button
+            variant="danger"
+            className="merge-submit"
+            onClick={() => abortRef.current?.abort()}
+          >
+            {running ? 'Cancel merge' : 'Cancel reading'}
+          </Button>
+        ) : null}
+        <Button
+          variant="quiet"
+          className="clear-files"
+          disabled={running || reading || (files.length === 0 && !result)}
+          onClick={() => (result ? setConfirmClear(true) : clear())}
+        >
+          Remove from list
+        </Button>
+        <p className="save-note">
+          {result
+            ? 'Save when you’re ready. Nothing downloads automatically.'
+            : 'Nothing is saved automatically.'}
+        </p>
+      </div>
     </div>
   );
 
@@ -426,6 +429,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                     <button
                       type="button"
                       className="file-open"
+                      title={item.file.name}
                       aria-pressed={viewing}
                       onClick={() => {
                         setSelectedId(item.id);
@@ -433,6 +437,9 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                         setPageIndex(0);
                       }}
                     >
+                      <span className="file-order-number" aria-hidden="true">
+                        {index + 1}
+                      </span>
                       <span
                         className="file-preview"
                         aria-busy={
@@ -500,7 +507,6 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
               })}
             </ol>
           )}
-          {files.length > 0 ? controls : null}
           <p className="local-note">
             <LockKeyhole size={14} aria-hidden="true" /> Local processing. Your originals stay
             untouched.
@@ -610,6 +616,12 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
           </section>
         )}
       </div>
+      {files.length > 0 ? (
+        <section className="merge-action-bar" aria-label="Merge actions">
+          {controls}
+          <SaveLocalFiles files={files.map((item) => item.file)} disabled={running || reading} />
+        </section>
+      ) : null}
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>
         <ul>

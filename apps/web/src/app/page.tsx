@@ -5,7 +5,7 @@ import {
   type ToolDefinition,
 } from '@kitolune/tool-registry';
 import { ToolCatalogue } from '@/components/tool-catalogue';
-import { HomeDrop } from '@/components/home-drop';
+import { ToolIllustration } from '@/components/tool-illustration';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
 
@@ -19,21 +19,25 @@ export const metadata: Metadata = {
 const popularIds = [
   'merge-pdf',
   'split-pdf',
-  'rotate-pdf',
+  'compress-pdf',
   'images-to-pdf',
   'extract-pdf-pages',
-  'reorder-pdf',
+  'rotate-pdf',
 ];
 
 function ToolTile({ tool }: { tool: ToolDefinition }) {
   const presentation = toolPresentation[tool.id];
   const Icon = presentation?.icon ?? FileText;
   return (
-    <a className="tool-tile compact-tile" href={tool.route}>
+    <a
+      className={`illustrated-tile ${tool.id === 'merge-pdf' ? 'illustrated-lead' : ''}`}
+      href={tool.route}
+    >
       <span className="tool-symbol" aria-hidden="true">
         <Icon size={18} strokeWidth={1.75} />
       </span>
-      <span className="tool-tile-copy">
+      <ToolIllustration id={tool.id} />
+      <span className="illustrated-copy">
         <span className="tool-link-title">{tool.title}</span>
         <span className="tool-link-description">
           {presentation?.description ?? tool.seo.description}
@@ -84,23 +88,26 @@ export default function HomePage() {
 
   return (
     <main className="site-container home-page">
-      <section className="home-hero" aria-labelledby="home-title">
-        <h1 id="home-title">
-          Everyday tools. <span>All on your device.</span>
-        </h1>
-        <p className="home-lede">
-          PDFs, images, text and more. Find the tool you need, with your files kept local.
-        </p>
-        <HomeDrop />
-      </section>
-      <ToolSection
-        id="popular-tools"
-        title="Quick access"
-        note="Common PDF tasks"
-        tools={popular}
-        className="most-used-grid"
-      />
       <ToolCatalogue
+        intro={
+          <section className="home-hero" aria-labelledby="home-title">
+            <h1 id="home-title">
+              Everyday tools. <span>All on your device.</span>
+            </h1>
+            <p className="home-lede">
+              PDFs, images, text and more. Find the tool you need, with your files kept local.
+            </p>
+          </section>
+        }
+        featured={
+          <ToolSection
+            id="popular-tools"
+            title="Quick actions"
+            note="Common PDF tasks"
+            tools={popular}
+            className="quick-actions-grid"
+          />
+        }
         tools={registryTools.map((tool) => ({
           id: tool.id,
           category: tool.category,

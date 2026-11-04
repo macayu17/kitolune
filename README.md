@@ -11,6 +11,11 @@ search and availability filters. Unavailable tools carry a **Coming soon**
 badge and do not open a tool page. See [the catalogue update](docs/CATALOGUE_UI.md)
 for the current scope and verification limits.
 
+The dashboard has illustrated task shortcuts, category navigation, favorites,
+and a universal file drop with format-based suggestions. “Save session on this
+device” explicitly keeps original files in this browser so they can be reopened
+later. Unsaved files stay ephemeral. See [dashboard behavior](docs/DASHBOARD_UI.md).
+
 These page tools work locally:
 
 - Merge PDF

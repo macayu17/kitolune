@@ -413,3 +413,31 @@ are revoked when the image is replaced or the page closes, and the job can be
 cancelled. EXIF removal and image redaction stay unpublished. This is not a
 second image engine, and image bytes are not sent off the device. M0 gates
 stay open.
+
+
+### ADR 042 — Save original files locally only after an explicit action
+
+The owner requested recent files that can be reopened hours later. Keep ephemeral
+history by default; only the explicit “Save session on this device” action writes
+original files and their names to IndexedDB. The separate session database is
+bounded to five sessions and 64 MiB total, with restore and delete controls.
+No password, extracted content, result history or tool options are persisted.
+Favorites and sidebar preferences contain tool IDs/settings only. Saved files
+are not encrypted by Kitolune, and the UI and privacy page say so. Quota failure
+must leave the selected files usable and must not report a successful save.
+See DASHBOARD_UI.md.
+
+### ADR 043 — Serve the owner-requested static Vercel checkpoint
+
+The owner explicitly requested Vercel hosting and a simple link. Ship only the
+built static export; no runtime document server, source tree, credentials or
+private fixture data are deployed. Translate the fully rendered `_headers`
+policy into Vercel header rules, including worker network restrictions and
+service-worker cache lifetime. Keep robots noindex and the preview toolbar off.
+The new project is `kitolune` in the owner's existing Vercel team. The first CLI
+deployment was automatically assigned to production by Vercel despite omitting
+`--prod`; record that behavior rather than calling it a preview deployment.
+Vercel assigned `kitolune.vercel.app`; this does not establish a registered brand
+or approved canonical domain. Subsequent deployment targets are explicit. This
+hosting checkpoint does not close the project's release or tool output gates.
+See DEPLOYMENT_OPERATIONS.md and DASHBOARD_UI.md.

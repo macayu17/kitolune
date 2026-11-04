@@ -5,6 +5,8 @@ import { createOutputUrl, runStringJob, type OutputHandle } from '@kitolune/proc
 import { Button, useClientReady } from '@kitolune/ui';
 import type { ToolDefinition } from '@kitolune/tool-registry';
 import { createStringWorker } from '../lib/merge-worker';
+import { takeWorkspaceFiles, rememberFiles } from '../lib/workspace-files';
+import { usePathname } from 'next/navigation';
 
 export function StringBench({
   id,
@@ -18,6 +20,7 @@ export function StringBench({
   parameters?: ToolDefinition['parameters'];
 }) {
   const ready = useClientReady();
+  const pathname = usePathname();
   const fields: NonNullable<ToolDefinition['parameters']> = parameters ?? [
     { key: 'text', label: 'Input', kind: 'textarea' },
   ];
@@ -36,6 +39,33 @@ export function StringBench({
   const [message, setMessage] = useState('');
   const [download, setDownload] = useState<OutputHandle | null>(null);
   const pending = useRef<AbortController | null>(null);
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const files = takeWorkspaceFiles(pathname);
+      const file = files[0];
+      if (!file) return;
+      if (file.size > 1024 * 1024) {
+        setError('Text tools accept files up to 1 MiB.');
+        return;
+      }
+      void file
+        .arrayBuffer()
+        .then((buffer) => {
+          const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+          if (!active) return;
+          rememberFiles(files, pathname);
+          setValues((previous) => ({ ...previous, text }));
+        })
+        .catch(() => {
+          if (active) setError('This file could not be read.');
+        });
+    });
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
   const output = useRef<OutputHandle | null>(null);
   const extension =
     (

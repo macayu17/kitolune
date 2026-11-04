@@ -35,3 +35,23 @@ Versioned `_next/static/*` and pack assets: immutable long TTL with content hash
 
 ## Cost model (worksheet needed before launch)
 Input: monthly users/visits, initial HTML+JS MB, optional pack take rate, average pack MB, CDN and R2 requests, R2 storage GB-month, paid Worker requests if used, build minutes, domain cost. Produce low/medium/high traffic scenarios; pricing to be sourced from Cloudflare on calculation date. Avoid citing 'free forever' or 'zero cost' while traffic is unknown.
+
+
+## Owner-requested Vercel checkpoint (2026-11-03)
+
+The static site is linked to the `kitolune` project in the owner's existing team.
+Vercel assigned https://kitolune.vercel.app/ on its first deployment. Public
+source is disabled; search indexing and toolbar feedback remain disabled.
+This is a working checkpoint with open release gates, not release certification.
+
+For a fresh artifact, stop the local preview, run `pnpm build`, then
+`node scripts/prepare-vercel-preview.mjs`. The script prints a build-specific
+staging directory containing only exported files plus translated security and
+cache headers in `vercel.json`. Link that directory to the existing project and
+use an explicit deployment target; do not deploy the repository root as a Node
+application. The repository has no automatic push/deployment integration.
+No source commit or push is required to deploy the tested export.
+
+Local saved sessions belong to the exact browser origin. A session saved on
+localhost is not migrated to Vercel, and a different deployment hostname cannot
+read it. No automatic migration/upload is performed.

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { getTool } from '@kitolune/tool-registry';
 import { MergeTool } from '@/components/merge-tool';
+import { ToolIllustration } from '@/components/tool-illustration';
 import { ChevronRight, Laptop } from 'lucide-react';
 
 const tool = getTool('merge-pdf');
@@ -24,6 +25,7 @@ export default function MergePage() {
           <h1>Merge PDF</h1>
           <p>Bring your PDFs together, in the order that works for you.</p>
         </div>
+        <ToolIllustration id="merge-pdf" />
         <a className="offline-label" href="/offline/">
           <Laptop size={15} aria-hidden="true" /> Offline after setup
         </a>

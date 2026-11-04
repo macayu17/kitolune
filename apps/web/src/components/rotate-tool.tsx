@@ -1,8 +1,10 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import {
   createMergeRunner,
   JobError,

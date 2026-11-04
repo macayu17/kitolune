@@ -31,10 +31,17 @@ export default function PrivacyPage() {
         analytics are enabled.
       </p>
       <p className="mt-3 text-muted">
-        The theme choice can be saved in IndexedDB and mirrored to local storage so the next page
-        can paint before JavaScript starts. Documents are not saved. Closing or resetting the merge
-        tool drops the result from memory. Browser storage can also be cleared from the offline
-        page.
+        Theme, pinned tool IDs, and the sidebar preference can be saved in this browser. Documents
+        stay in memory unless you choose “Save session on this device.” That action stores the
+        original files and their names in this browser’s IndexedDB, up to five sessions and 64 MiB
+        total. Kitolune does not encrypt these saved files. Anyone with access to this browser
+        profile may be able to read them. The browser may also clear its storage.
+      </p>
+      <p className="mt-3 text-muted">
+        Reopen or delete saved files from Home → Recent &amp; saved. “Delete all saved sessions”
+        removes saved documents without changing your downloaded results, preferences, or installed
+        offline packs. A saved session contains original files, not tool settings or result history.
+        Unsaved recent files disappear when the tab reloads or closes.
       </p>
       <h2 className="mt-8 text-2xl font-semibold">What this page does not claim</h2>
       <p className="mt-3">
@@ -43,7 +50,9 @@ export default function PrivacyPage() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
         <li>A browser extension or the device itself can still see open files.</li>
         <li>Encryption, redaction, and metadata removal are not shipped.</li>
-        <li>No public web address is configured, so pages ask crawlers not to index this build.</li>
+        <li>
+          This work-in-progress build asks crawlers not to index it. Open release gates remain.
+        </li>
       </ul>
     </main>
   );

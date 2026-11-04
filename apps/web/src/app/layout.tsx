@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
 import { SiteHeader } from '@/components/site-header';
+import { PageHeader } from '@/components/page-header';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
 import { site } from '@/lib/site';
 import './globals.css';
+import './dashboard.css';
+import './workspace.css';
 
 const paperMono = localFont({
   src: '../fonts/PaperMono-Variable.woff2',
@@ -41,7 +44,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#content" tabIndex={0}>
           Skip to content
         </a>
-        <SiteHeader />
+        <PageHeader>
+          <SiteHeader />
+        </PageHeader>
         <div id="content">{children}</div>
         <footer className="site-container site-footer">
           <div>

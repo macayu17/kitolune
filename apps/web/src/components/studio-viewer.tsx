@@ -1,5 +1,7 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { createPluginRegistration } from '@embedpdf/core';
 import { EmbedPDF } from '@embedpdf/core/react';
 import {
@@ -14,7 +16,7 @@ import { Viewport, ViewportPluginPackage } from '@embedpdf/plugin-viewport/react
 import { useZoom, ZoomMode, ZoomPluginPackage } from '@embedpdf/plugin-zoom/react';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import { PackError, loadStudioWasm, type LoadedWasm } from '@/lib/studio-pack';
 import { createStudioEngine, type StudioEngine } from '@/lib/studio-engine';
 

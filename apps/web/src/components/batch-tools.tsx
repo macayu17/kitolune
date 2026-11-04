@@ -1,7 +1,9 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { useEffect, useRef, useState } from 'react';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import {
   createMergeRunner,
   JobError,
@@ -61,14 +63,25 @@ export function ReportTool({
   return (
     <section className="tool-panel">
       <h2>Your PDF</h2>
-      <FileDropzone label="Choose a PDF" description="It stays on this device." accept="application/pdf,.pdf" onFiles={(files) => void open(files)} />
+      <FileDropzone
+        label="Choose a PDF"
+        description="It stays on this device."
+        accept="application/pdf,.pdf"
+        onFiles={(files) => void open(files)}
+      />
       {file ? <AdjustPreview file={file} pageCount={1} note={status} /> : null}
       {text ? (
         <pre className="text-preview" tabIndex={0}>
           {text}
         </pre>
       ) : null}
-      {error ? <p role="alert" className="text-danger">{error}</p> : <p role="status">{status}</p>}
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : (
+        <p role="status">{status}</p>
+      )}
       {text && downloadUrl ? (
         <a className="download-button mt-4" href={downloadUrl} download="kitolune-report.txt">
           {action}
@@ -111,11 +124,23 @@ export function MarginTool({ limitations }: { limitations: string[] }) {
           ] as const
         ).map(([value, label]) => (
           <label key={value}>
-            <input type="radio" name="added-margin" checked={margin === value} onChange={() => setMargin(value)} /> {label}
+            <input
+              type="radio"
+              name="added-margin"
+              checked={margin === value}
+              onChange={() => setMargin(value)}
+            />{' '}
+            {label}
           </label>
         ))}
       </fieldset>
-      {pageCount ? <AdjustPreview pageCount={pageCount} pad={margin} note="The page sits inside the new margin." /> : null}
+      {pageCount ? (
+        <AdjustPreview
+          pageCount={pageCount}
+          pad={margin}
+          note="The page sits inside the new margin."
+        />
+      ) : null}
     </PdfSession>
   );
 }
@@ -171,7 +196,9 @@ export function MixTool({ limitations }: { limitations: string[] }) {
           </li>
         ))}
       </ol>
-      <p className="text-sm text-muted">Page 1 of the first file, then page 1 of the second, and so on.</p>
+      <p className="text-sm text-muted">
+        Page 1 of the first file, then page 1 of the second, and so on.
+      </p>
       <Button
         disabled={files.length !== 2}
         onClick={() => {
@@ -179,14 +206,21 @@ export function MixTool({ limitations }: { limitations: string[] }) {
             setError(null);
             setStatus('Mixing on this device.');
             try {
-              const output = await runner.save('mix', files, { order: 'alternate' }, {
-                signal: new AbortController().signal,
-                onProgress() {},
-              });
+              const output = await runner.save(
+                'mix',
+                files,
+                { order: 'alternate' },
+                {
+                  signal: new AbortController().signal,
+                  onProgress() {},
+                },
+              );
               setUrl(output.url);
               setStatus(`Ready: ${output.pageCount} pages. Nothing downloads automatically.`);
             } catch (caught) {
-              setError(caught instanceof JobError ? caught.safeMessage : 'The PDFs could not be mixed.');
+              setError(
+                caught instanceof JobError ? caught.safeMessage : 'The PDFs could not be mixed.',
+              );
             }
           })();
         }}
@@ -194,7 +228,11 @@ export function MixTool({ limitations }: { limitations: string[] }) {
         Alternate pages
       </Button>
       <p role="status">{status}</p>
-      {error ? <p role="alert" className="text-danger">{error}</p> : null}
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : null}
       {url ? (
         <a className="download-button" href={url} download="kitolune-mixed.pdf">
           Download mixed PDF
@@ -216,7 +254,8 @@ export function SignTool({ limitations }: { limitations: string[] }) {
   const [pageCount, setPageCount] = useState(0);
   const [text, setText] = useState('Signed');
   const trimmed = text.trim();
-  const problem = pageCount && (trimmed.length < 1 || trimmed.length > 40) ? 'Use 1 to 40 characters.' : null;
+  const problem =
+    pageCount && (trimmed.length < 1 || trimmed.length > 40) ? 'Use 1 to 40 characters.' : null;
   return (
     <PdfSession
       limitations={limitations}
@@ -233,12 +272,18 @@ export function SignTool({ limitations }: { limitations: string[] }) {
         Signature text
         <input value={text} maxLength={40} onChange={(event) => setText(event.target.value)} />
       </label>
-      {problem ? <p role="alert" className="text-danger">{problem}</p> : null}
+      {problem ? (
+        <p role="alert" className="text-danger">
+          {problem}
+        </p>
+      ) : null}
       {pageCount ? (
         <AdjustPreview
           pageCount={pageCount}
           note="The words sit at the bottom. This does not cryptographically sign the file."
-          marksFor={() => [{ text: trimmed || 'Signed', anchor: 'bottom', size: 14, inset: 28, color: '#1f294d' }]}
+          marksFor={() => [
+            { text: trimmed || 'Signed', anchor: 'bottom', size: 14, inset: 28, color: '#1f294d' },
+          ]}
         />
       ) : null}
     </PdfSession>
@@ -259,7 +304,12 @@ export function FlattenTool({ limitations }: { limitations: string[] }) {
       onFile={setPageCount}
       run={(file, runner, handlers) => runner.save('flatten', [file], { pages: 'all' }, handlers)}
     >
-      {pageCount ? <AdjustPreview pageCount={pageCount} note="Form values are drawn into the page. A file with no fields is refused." /> : null}
+      {pageCount ? (
+        <AdjustPreview
+          pageCount={pageCount}
+          note="Form values are drawn into the page. A file with no fields is refused."
+        />
+      ) : null}
     </PdfSession>
   );
 }
@@ -283,19 +333,40 @@ export function InsertTool({ limitations }: { limitations: string[] }) {
       <fieldset className="tool-options">
         <legend className="visually-hidden">Blank pages</legend>
         <label>
-          <input type="radio" name="blank-where" checked={where === 'start'} onChange={() => setWhere('start')} /> Start
+          <input
+            type="radio"
+            name="blank-where"
+            checked={where === 'start'}
+            onChange={() => setWhere('start')}
+          />{' '}
+          Start
         </label>
         <label>
-          <input type="radio" name="blank-where" checked={where === 'end'} onChange={() => setWhere('end')} /> End
+          <input
+            type="radio"
+            name="blank-where"
+            checked={where === 'end'}
+            onChange={() => setWhere('end')}
+          />{' '}
+          End
         </label>
         {([1, 2, 3] as const).map((value) => (
           <label key={value}>
-            <input type="radio" name="blank-count" checked={count === value} onChange={() => setCount(value)} /> {value}
+            <input
+              type="radio"
+              name="blank-count"
+              checked={count === value}
+              onChange={() => setCount(value)}
+            />{' '}
+            {value}
           </label>
         ))}
       </fieldset>
       {pageCount ? (
-        <AdjustPreview pageCount={pageCount} note={`${count} blank page${count === 1 ? '' : 's'} at the ${where}.`} />
+        <AdjustPreview
+          pageCount={pageCount}
+          note={`${count} blank page${count === 1 ? '' : 's'} at the ${where}.`}
+        />
       ) : null}
     </PdfSession>
   );
@@ -311,16 +382,36 @@ export function SizeSplitTool({ limitations }: { limitations: string[] }) {
   const [error, setError] = useState<string | null>(null);
   return (
     <section className="tool-panel">
-      <FileDropzone label="Choose a PDF" description="Up to 200 pages." accept="application/pdf,.pdf" onFiles={(files) => { setFile(files[0] ?? null); setUrl(null); }} />
+      <FileDropzone
+        label="Choose a PDF"
+        description="Up to 200 pages."
+        accept="application/pdf,.pdf"
+        onFiles={(files) => {
+          setFile(files[0] ?? null);
+          setUrl(null);
+        }}
+      />
       <fieldset className="tool-options">
         <legend className="visually-hidden">Part size</legend>
         {([128, 512, 2048] as const).map((value) => (
           <label key={value}>
-            <input type="radio" name="part-size" checked={maxKiB === value} onChange={() => setMaxKiB(value)} /> {value} KiB
+            <input
+              type="radio"
+              name="part-size"
+              checked={maxKiB === value}
+              onChange={() => setMaxKiB(value)}
+            />{' '}
+            {value} KiB
           </label>
         ))}
       </fieldset>
-      {file ? <AdjustPreview file={file} pageCount={1} note={`Parts stay under ${maxKiB} KiB. A larger single page stays whole.`} /> : null}
+      {file ? (
+        <AdjustPreview
+          file={file}
+          pageCount={1}
+          note={`Parts stay under ${maxKiB} KiB. A larger single page stays whole.`}
+        />
+      ) : null}
       <Button
         disabled={!file}
         onClick={() => {
@@ -329,12 +420,20 @@ export function SizeSplitTool({ limitations }: { limitations: string[] }) {
             setError(null);
             setStatus('Splitting on this device.');
             try {
-              const output = await runner.sized(file, { maxKiB }, { signal: new AbortController().signal, onProgress() {} });
+              const output = await runner.sized(
+                file,
+                { maxKiB },
+                { signal: new AbortController().signal, onProgress() {} },
+              );
               setUrl(output.url);
               setName(output.suggestedName);
-              setStatus(`Ready: ${output.outputCount} part${output.outputCount === 1 ? '' : 's'}. Nothing downloads automatically.`);
+              setStatus(
+                `Ready: ${output.outputCount} part${output.outputCount === 1 ? '' : 's'}. Nothing downloads automatically.`,
+              );
             } catch (caught) {
-              setError(caught instanceof JobError ? caught.safeMessage : 'The PDF could not be split.');
+              setError(
+                caught instanceof JobError ? caught.safeMessage : 'The PDF could not be split.',
+              );
             }
           })();
         }}
@@ -342,9 +441,24 @@ export function SizeSplitTool({ limitations }: { limitations: string[] }) {
         Split by size
       </Button>
       <p role="status">{status}</p>
-      {error ? <p role="alert" className="text-danger">{error}</p> : null}
-      {url ? <a className="download-button" href={url} download={name}>Download parts</a> : null}
-      <details className="merge-notes"><summary>Limits</summary><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : null}
+      {url ? (
+        <a className="download-button" href={url} download={name}>
+          Download parts
+        </a>
+      ) : null}
+      <details className="merge-notes">
+        <summary>Limits</summary>
+        <ul>
+          {limitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -379,11 +493,37 @@ export function WordCountTool({ limitations }: { limitations: string[] }) {
   }
   return (
     <section className="tool-panel">
-      <FileDropzone label="Choose a PDF" description="The first 40 pages are counted." accept="application/pdf,.pdf" onFiles={(files) => void open(files)} />
-      {file ? <AdjustPreview file={file} pageCount={1} note="Counts come from the text layer, not from a scan." /> : null}
-      {rows.length ? <pre className="text-preview" tabIndex={0}>{rows.join('\n')}</pre> : null}
-      {error ? <p role="alert" className="text-danger">{error}</p> : null}
-      <details className="merge-notes"><summary>Limits</summary><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>
+      <FileDropzone
+        label="Choose a PDF"
+        description="The first 40 pages are counted."
+        accept="application/pdf,.pdf"
+        onFiles={(files) => void open(files)}
+      />
+      {file ? (
+        <AdjustPreview
+          file={file}
+          pageCount={1}
+          note="Counts come from the text layer, not from a scan."
+        />
+      ) : null}
+      {rows.length ? (
+        <pre className="text-preview" tabIndex={0}>
+          {rows.join('\n')}
+        </pre>
+      ) : null}
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : null}
+      <details className="merge-notes">
+        <summary>Limits</summary>
+        <ul>
+          {limitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -395,8 +535,18 @@ export function CompareTool({ limitations }: { limitations: string[] }) {
   const [error, setError] = useState<string | null>(null);
   return (
     <section className="tool-panel">
-      <FileDropzone label="Choose two PDFs" description="Text layers are compared on this device." accept="application/pdf,.pdf" multiple onFiles={(next) => setFiles(next.slice(0, 2))} />
-      <ol className="page-order">{files.map((file) => <li key={file.name}>{file.name}</li>)}</ol>
+      <FileDropzone
+        label="Choose two PDFs"
+        description="Text layers are compared on this device."
+        accept="application/pdf,.pdf"
+        multiple
+        onFiles={(next) => setFiles(next.slice(0, 2))}
+      />
+      <ol className="page-order">
+        {files.map((file) => (
+          <li key={file.name}>{file.name}</li>
+        ))}
+      </ol>
       <Button
         disabled={files.length !== 2}
         onClick={() => {
@@ -434,9 +584,24 @@ export function CompareTool({ limitations }: { limitations: string[] }) {
       >
         Compare text
       </Button>
-      {rows.length ? <pre className="text-preview" tabIndex={0}>{rows.join('\n')}</pre> : null}
-      {error ? <p role="alert" className="text-danger">{error}</p> : null}
-      <details className="merge-notes"><summary>Limits</summary><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>
+      {rows.length ? (
+        <pre className="text-preview" tabIndex={0}>
+          {rows.join('\n')}
+        </pre>
+      ) : null}
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : null}
+      <details className="merge-notes">
+        <summary>Limits</summary>
+        <ul>
+          {limitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -455,8 +620,22 @@ export function GrayTool({ limitations }: { limitations: string[] }) {
           setPageCount(1);
         }}
       />
-      {file ? <AdjustPreview file={file} pageCount={pageCount} filter="grayscale(1)" note="Preview only. Nothing is exported or uploaded." /> : null}
-      <details className="merge-notes"><summary>Limits</summary><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>
+      {file ? (
+        <AdjustPreview
+          file={file}
+          pageCount={pageCount}
+          filter="grayscale(1)"
+          note="Preview only. Nothing is exported or uploaded."
+        />
+      ) : null}
+      <details className="merge-notes">
+        <summary>Limits</summary>
+        <ul>
+          {limitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }
@@ -502,12 +681,24 @@ export function BlankTool({ limitations }: { limitations: string[] }) {
       if (ink < 6) found.push(index + 1);
     }
     setBlank(found);
-    setStatus(found.length ? `Blank-looking pages: ${found.join(', ')}.` : 'No blank-looking pages in the first 30.');
+    setStatus(
+      found.length
+        ? `Blank-looking pages: ${found.join(', ')}.`
+        : 'No blank-looking pages in the first 30.',
+    );
   }
 
   return (
     <section className="tool-panel">
-      <FileDropzone label="Choose a PDF" description="Blank-looking pages are listed before anything is removed." accept="application/pdf,.pdf" onFiles={(files) => { const selected = files[0]; if (selected) void scan(selected); }} />
+      <FileDropzone
+        label="Choose a PDF"
+        description="Blank-looking pages are listed before anything is removed."
+        accept="application/pdf,.pdf"
+        onFiles={(files) => {
+          const selected = files[0];
+          if (selected) void scan(selected);
+        }}
+      />
       {file ? <AdjustPreview file={file} pageCount={1} note={status} /> : null}
       <Button
         disabled={!file || blank.length === 0}
@@ -515,11 +706,18 @@ export function BlankTool({ limitations }: { limitations: string[] }) {
           if (!file) return;
           void (async () => {
             try {
-              const output = await runner.save('delete', [file], { pages: blank.join(',') }, { signal: new AbortController().signal, onProgress() {} });
+              const output = await runner.save(
+                'delete',
+                [file],
+                { pages: blank.join(',') },
+                { signal: new AbortController().signal, onProgress() {} },
+              );
               setUrl(output.url);
               setStatus(`Ready: ${output.pageCount} pages remain.`);
             } catch (caught) {
-              setError(caught instanceof JobError ? caught.safeMessage : 'The pages could not be removed.');
+              setError(
+                caught instanceof JobError ? caught.safeMessage : 'The pages could not be removed.',
+              );
             }
           })();
         }}
@@ -527,9 +725,24 @@ export function BlankTool({ limitations }: { limitations: string[] }) {
         Remove blank pages
       </Button>
       <p role="status">{status}</p>
-      {error ? <p role="alert" className="text-danger">{error}</p> : null}
-      {url ? <a className="download-button" href={url} download="kitolune-trimmed.pdf">Download PDF</a> : null}
-      <details className="merge-notes"><summary>Limits</summary><ul>{limitations.map((item) => <li key={item}>{item}</li>)}</ul></details>
+      {error ? (
+        <p role="alert" className="text-danger">
+          {error}
+        </p>
+      ) : null}
+      {url ? (
+        <a className="download-button" href={url} download="kitolune-trimmed.pdf">
+          Download PDF
+        </a>
+      ) : null}
+      <details className="merge-notes">
+        <summary>Limits</summary>
+        <ul>
+          {limitations.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      </details>
     </section>
   );
 }

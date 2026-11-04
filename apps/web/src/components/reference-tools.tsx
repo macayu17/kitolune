@@ -1,7 +1,9 @@
 'use client';
 
+import { FileDropzone } from '@/components/local-file-drop';
+
 import { useEffect, useRef, useState } from 'react';
-import { Button, FileDropzone } from '@kitolune/ui';
+import { Button } from '@kitolune/ui';
 import { createMergeRunner, JobError, type OutputHandle } from '@kitolune/processing-core';
 import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { extractPageText } from '@/lib/page-preview';

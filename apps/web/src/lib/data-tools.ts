@@ -68,31 +68,32 @@ export function writeDelimited(rows: string[][], delimiter = ','): string {
     .join('\r\n');
 }
 
+export function readJsonTable(text: string): string[][] {
+  if (text.length > MAX_CHARACTERS) throw new Error('Input exceeds the 1 Mi-character limit.');
+  const value: unknown = JSON.parse(text);
+  if (
+    !Array.isArray(value) ||
+    !value.length ||
+    value.some((row) => !row || typeof row !== 'object' || Array.isArray(row))
+  )
+    throw new Error('Use a nonempty JSON array of objects.');
+  if (value.length >= MAX_ROWS) throw new Error('The table exceeds the 10,000-row limit.');
+  const records = value as Record<string, unknown>[];
+  const keys = [...new Set(records.flatMap(Object.keys))];
+  if (!keys.length || keys.length > MAX_COLUMNS) throw new Error('Use between 1 and 256 columns.');
+  return [
+    keys,
+    ...records.map((row) =>
+      keys.map((key) => {
+        const cell = row[key];
+        return cell == null ? '' : typeof cell === 'object' ? JSON.stringify(cell) : String(cell);
+      }),
+    ),
+  ];
+}
+
 export function runDataTool(id: string, text: string): string | undefined {
-  if (id === 'json-to-csv') {
-    if (text.length > MAX_CHARACTERS) throw new Error('Input exceeds the 1 Mi-character limit.');
-    const value: unknown = JSON.parse(text);
-    if (
-      !Array.isArray(value) ||
-      !value.length ||
-      value.some((row) => !row || typeof row !== 'object' || Array.isArray(row))
-    )
-      throw new Error('Use a nonempty JSON array of objects.');
-    if (value.length >= MAX_ROWS) throw new Error('The table exceeds the 10,000-row limit.');
-    const records = value as Record<string, unknown>[];
-    const keys = [...new Set(records.flatMap(Object.keys))];
-    if (!keys.length || keys.length > MAX_COLUMNS)
-      throw new Error('Use between 1 and 256 columns.');
-    return writeDelimited([
-      keys,
-      ...records.map((row) =>
-        keys.map((key) => {
-          const cell = row[key];
-          return cell == null ? '' : typeof cell === 'object' ? JSON.stringify(cell) : String(cell);
-        }),
-      ),
-    ]);
-  }
+  if (id === 'json-to-csv') return writeDelimited(readJsonTable(text));
   if (
     ![
       'csv-to-json',

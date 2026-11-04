@@ -13,6 +13,45 @@ import {
 } from './support';
 
 test.describe('merge PDF', () => {
+  test('keeps long filenames and actions readable on desktop and mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/pdf/merge/');
+    const names = Array.from(
+      { length: 6 },
+      (_, index) => `sample-document-with-a-long-readable-filename-number-${index + 1}.pdf`,
+    );
+    await addFilesToMerge(
+      page,
+      await Promise.all(names.map(async (name) => pdfFile(name, await createTextPdf([name])))),
+    );
+    await expectPageCounts(page, names.length);
+    const panel = page.locator('.files-panel.has-files');
+    await expect(panel).toHaveCSS('overflow-y', 'hidden');
+    await expect(page.locator('.merge-file-list')).toHaveCSS('overflow-y', 'auto');
+    for (const name of names) {
+      const filename = page.locator('.file-name').filter({ hasText: name });
+      await expect(filename).toHaveText(name);
+      expect(await filename.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
+    }
+    const actions = page.getByRole('region', { name: 'Merge actions', exact: true });
+    await expect(actions.getByRole('button', { name: 'Merge PDFs', exact: true })).toBeVisible();
+    expect((await actions.boundingBox())!.y).toBeGreaterThan((await panel.boundingBox())!.y);
+    if (await page.evaluate(() => typeof OffscreenCanvas !== 'undefined'))
+      await expect(page.locator('.preview-sheet img')).toBeVisible({ timeout: 60_000 });
+    await page.screenshot({ path: '.bench/merge-workspace-desktop.png' });
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await expect(panel).toHaveCSS('overflow-y', 'visible');
+    await actions.scrollIntoViewIfNeeded();
+    await page.screenshot({ path: '.bench/merge-workspace-mobile.png' });
+    await actions.getByRole('button', { name: 'Merge PDFs', exact: true }).click();
+    const link = actions.getByRole('link', { name: 'Download merged PDF', exact: true });
+    const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+    expect(await readPdfText(await download.path())).toEqual(names);
+  });
+
   test('accepts dropped files and preserves their page content in the download', async ({
     page,
   }) => {

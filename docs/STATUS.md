@@ -1,3 +1,8 @@
+> Dashboard continuation, 2026-11-03: see [DASHBOARD_UI.md](DASHBOARD_UI.md)
+> for the current interface, raster assets, explicit local sessions and browser
+> verification. Earlier tool counts and test totals below are historical.
+> No new tool status is promoted by the dashboard work.
+
 # M0 status — 2026-11-03
 
 Full expansion is now explicitly owner-authorized: see
