@@ -38,6 +38,25 @@ const ROUTES = [
 const UNPUBLISHED = ['pdf/encrypt-pdf/index.html', 'pdf/viewer/index.html'];
 const failures = [];
 
+// Both hosts must enforce the same document privacy and worker network policies.
+const vercel = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
+const exportedHeaders = [];
+for (const line of (await readFile(path.join(out, '_headers'), 'utf8')).split(/\r?\n/)) {
+  if (!line.trim()) continue;
+  if (!/^\s/.test(line))
+    exportedHeaders.push({ source: line.trim().replace(/\*/g, '(.*)'), headers: [] });
+  else {
+    const colon = line.indexOf(':');
+    if (colon < 0 || !exportedHeaders.length) throw new Error('Invalid exported headers.');
+    exportedHeaders.at(-1).headers.push({
+      key: line.slice(0, colon).trim(),
+      value: line.slice(colon + 1).trim(),
+    });
+  }
+}
+if (JSON.stringify(vercel.headers) !== JSON.stringify(exportedHeaders))
+  failures.push('Vercel response headers differ from the verified static export.');
+
 async function walk(dir) {
   const files = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {

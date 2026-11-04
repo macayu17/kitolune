@@ -89,3 +89,6 @@ Response headers are part of the product. `apps/web/public/_headers` sets the co
 - [docs/PRIVACY_SECURITY.md](docs/PRIVACY_SECURITY.md) — privacy rules
 - [docs/DEPLOYMENT_OPERATIONS.md](docs/DEPLOYMENT_OPERATIONS.md) — hosting, headers, and cache lifetime
 - [AGENTS.md](AGENTS.md) — instructions for changing the code
+
+Git pushes to `main` deploy the static export to the existing Vercel project. See
+[deployment settings and update behavior](docs/VERCEL_DEPLOYMENT.md).
