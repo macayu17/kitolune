@@ -6,6 +6,13 @@ the earlier catalogue-only slice. The saved inventory has 496 reference entries;
 the 276-entry local registry is a different count and must not be presented as
 full reference coverage.
 
+2026-11-04 checkpoint: the live registry has 585 capabilities: 226 implemented,
+357 planned, one experimental viewer and one blocked encryption capability.
+The new `/workflows/` builder composes nine existing PDF operations; it does not
+complete the remaining catalogue. AI summary/chat remain unavailable after the
+first real browser candidate failed factual quality checks. See WORKFLOW_ENGINE
+and `benchmarks/local-ai/README.md`. The older 276-entry count above is historical.
+
 Keep one implementation per capability. Map reference aliases explicitly;
 do not generate duplicate engines or pretend an approximate operation is a
 complete studio. The existing processing, registry and static-export boundaries

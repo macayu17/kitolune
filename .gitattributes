@@ -1,5 +1,7 @@
 # Preserve integrity-pinned license text across Windows and Unix checkouts.
 apps/web/src/licenses/*.txt text eol=lf
+# Preserve verbatim third-party license grants, including upstream trailing spaces.
+apps/web/public/licenses/THIRD_PARTY.txt -text -whitespace
 patches/*.patch text eol=lf -whitespace
 # Build evidence is hashed verbatim, including native tool line endings.
 benchmarks/results/**/qpdf-rebuild/*.log -text -whitespace

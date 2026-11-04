@@ -23,6 +23,9 @@ test('crop, watermark, and rotate show an adjustable page preview', async ({ pag
   await page.goto('/pdf/rotate/');
   await page.locator('input[type=file]').setInputFiles(file);
   await expect(page.getByRole('status')).toContainText('1 page ready');
-  await expect(page.getByRole('figure', { name: 'Adjustment preview' })).toBeVisible();
-  await expect(page.getByRole('figure', { name: 'Adjustment preview' }).locator('img')).toBeVisible();
+  await expect(page.getByRole('figure', { name: 'Adjustment preview' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Show page preview', exact: true }).click();
+  const turn = page.getByRole('figure', { name: 'Adjustment preview' });
+  await expect(turn).toBeVisible();
+  await expect(turn.locator('img')).toBeVisible({ timeout: 20_000 });
 });

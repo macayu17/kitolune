@@ -23,7 +23,8 @@ describe('universal file discovery', () => {
     expect(await identifyFile(new File(['notes'], 'notes.txt'))).toBe('Text');
   });
   it('suggests only operations that accept the whole selection', () => {
-    expect(suggestedToolIds(['PDF', 'PDF'])).toEqual(['merge-pdf']);
+    expect(suggestedToolIds(['PDF', 'PDF'])).toEqual(['merge-pdf', 'workflow-builder']);
+    expect(suggestedToolIds(['PDF'])).toContain('workflow-builder');
     expect(suggestedToolIds(['PNG', 'JPEG'])).toContain('images-to-pdf');
     expect(suggestedToolIds(['PNG', 'SVG'])).not.toContain('images-to-pdf');
     expect(suggestedToolIds(['PDF', 'PNG'])).toEqual(['file-size-analyzer']);

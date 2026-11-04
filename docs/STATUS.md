@@ -1,3 +1,34 @@
+> Full workflow workspace / OSS row motion, 2026-11-04: see
+> [WORKFLOW_CANVAS.md](WORKFLOW_CANVAS.md) and [DASHBOARD_UI.md](DASHBOARD_UI.md).
+> A viewport-height palette/canvas/inspector replaces the conventional tool-page
+> layout. The broader browser batch: 63 passed, one WebKit crop-preview failure,
+> two WebKit offline skips. Unit suite: 306 passed. The preview failure is retained
+> as an open gate; this does not certify every tool or physical browser/device.
+> Zoom preservation and the next visual refinement follow the owner-requested push.
+>
+> Highlight continuation: [DASHBOARD_UI.md](DASHBOARD_UI.md) records the sliding
+> theme/sidebar backgrounds and keyboard-focus correction. All thirty focused
+> Chromium/WebKit highlight/workspace checks and 306 unit tests pass. Cursor's
+> PDF tool edits are preserved; broader feature/release work remains unfinished.
+>
+> Visual workflow continuation: [WORKFLOW_CANVAS.md](WORKFLOW_CANVAS.md) adds
+> connected nodes, branching, an inspector and a shared Steps view over the
+> existing local processing engine. No new AI or PDF operation is promoted.
+> Canvas checkpoint: 306 unit cases and fifty combined Chromium/WebKit browser
+> checks pass, with two WebKit offline skips. Existing release gates remain open.
+>
+> Workflow checkpoint, 2026-11-04: [WORKFLOW_ENGINE.md](WORKFLOW_ENGINE.md)
+> describes the implemented local PDF builder and current tests. The first real
+> browser AI candidate failed factual quality checks and is not shipped; see
+> [the reproducible evidence](../benchmarks/local-ai/README.md). The full-tool
+> expansion request and release gates remain unfinished.
+> Rebuilt checks: 302 units and 45 Chromium/WebKit workflow/workspace tests pass,
+> with one WebKit offline skip; six focused Chrome/Edge workflow checks pass.
+> Types, lint, static build/export and registry checks pass. Global formatting
+> still reports thirty pre-existing files; changed-file formatting passes.
+> A focused Firefox attempt crashes creating a page before app navigation.
+> Firefox, real Safari/phones and the wider tool matrix remain open gates.
+>
 > Dashboard continuation, 2026-11-03: see [DASHBOARD_UI.md](DASHBOARD_UI.md)
 > for the current interface, raster assets, explicit local sessions and browser
 > verification. Earlier tool counts and test totals below are historical.

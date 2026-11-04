@@ -3,7 +3,17 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, Files, House, Menu, PanelLeft, ShieldCheck, WifiOff, X } from 'lucide-react';
+import {
+  ChevronDown,
+  Files,
+  House,
+  Menu,
+  PanelLeft,
+  ShieldCheck,
+  WifiOff,
+  Workflow,
+  X,
+} from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
 
 export function WorkspaceNavigation({
@@ -27,6 +37,7 @@ export function WorkspaceNavigation({
     data: 'Data tools',
     design: 'Design tools',
     utilities: 'Utilities',
+    workflows: 'Workflows & AI',
   };
   const toolLinks = (
     <div id={menuId} className="nav-tool-list" hidden={!toolsOpen}>
@@ -86,6 +97,14 @@ export function WorkspaceNavigation({
         {toolLinks}
       </div>
       <p className="nav-section-label">On this device</p>
+      <a
+        href="/workflows/"
+        aria-label="Workflow builder"
+        aria-current={current('/workflows/') ? 'page' : undefined}
+      >
+        <Workflow size={18} aria-hidden="true" />
+        <span className="nav-link-label">Workflows</span>
+      </a>
       <a
         href="/offline/"
         aria-label="Offline setup"

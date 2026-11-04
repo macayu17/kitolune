@@ -32,12 +32,18 @@ import {
   Scissors,
   Trash2,
   Type,
+  Workflow,
 } from 'lucide-react';
 
 export const toolPresentation: Record<
   string,
   { icon: LucideIcon; description: string; action: string }
 > = {
+  'workflow-builder': {
+    icon: Workflow,
+    description: 'Chain local PDF steps, reuse recipes and save the finished files.',
+    action: 'Build a workflow',
+  },
   'merge-pdf': {
     icon: Files,
     description: 'Bring separate files together. Keep every page in the order you choose.',
@@ -143,21 +149,81 @@ export const toolPresentation: Record<
     description: 'Turn the text you type into letter pages.',
     action: 'Create a PDF',
   },
-  'pdf-metadata': { icon: Info, description: 'Read the title, author, and dates.', action: 'Read details' },
-  'pdf-page-size': { icon: Ruler, description: 'See each page size and rotation.', action: 'Measure pages' },
-  'pdf-word-count': { icon: CaseSensitive, description: 'Count words in the text layer.', action: 'Count words' },
-  'pdf-font-inspector': { icon: Type, description: 'List the fonts named in the file.', action: 'List fonts' },
-  'pdf-outline': { icon: ListTree, description: 'Read the top-level bookmarks.', action: 'Read outline' },
-  'pdf-margins': { icon: Square, description: 'Add an even margin and preview it.', action: 'Add margin' },
-  'booklet-pdf': { icon: BookOpen, description: 'Lay pages out as a simple booklet.', action: 'Make a booklet' },
-  'alternate-mix-pdf': { icon: Shuffle, description: 'Interleave two PDFs.', action: 'Alternate pages' },
-  'sign-pdf': { icon: PenLine, description: 'Draw a signature line. Not a digital signature.', action: 'Add a line' },
-  'flatten-pdf': { icon: Layers, description: 'Draw form values into the page.', action: 'Flatten fields' },
-  'insert-blank-pdf': { icon: FilePlus, description: 'Add blank pages at the start or end.', action: 'Insert pages' },
-  'remove-blank-pdf-pages': { icon: Trash2, description: 'Find pages that look blank, then remove them.', action: 'Remove blanks' },
-  'split-pdf-by-size': { icon: Scissors, description: 'Pack pages into parts under a size you choose.', action: 'Split by size' },
-  'pdf-grayscale-preview': { icon: Contrast, description: 'Preview pages in grayscale. The file stays in color.', action: 'Preview gray' },
-  'compare-pdfs': { icon: GitCompare, description: 'See which pages have different text.', action: 'Compare text' },
+  'pdf-metadata': {
+    icon: Info,
+    description: 'Read the title, author, and dates.',
+    action: 'Read details',
+  },
+  'pdf-page-size': {
+    icon: Ruler,
+    description: 'See each page size and rotation.',
+    action: 'Measure pages',
+  },
+  'pdf-word-count': {
+    icon: CaseSensitive,
+    description: 'Count words in the text layer.',
+    action: 'Count words',
+  },
+  'pdf-font-inspector': {
+    icon: Type,
+    description: 'List the fonts named in the file.',
+    action: 'List fonts',
+  },
+  'pdf-outline': {
+    icon: ListTree,
+    description: 'Read the top-level bookmarks.',
+    action: 'Read outline',
+  },
+  'pdf-margins': {
+    icon: Square,
+    description: 'Add an even margin and preview it.',
+    action: 'Add margin',
+  },
+  'booklet-pdf': {
+    icon: BookOpen,
+    description: 'Lay pages out as a simple booklet.',
+    action: 'Make a booklet',
+  },
+  'alternate-mix-pdf': {
+    icon: Shuffle,
+    description: 'Interleave two PDFs.',
+    action: 'Alternate pages',
+  },
+  'sign-pdf': {
+    icon: PenLine,
+    description: 'Draw a signature line. Not a digital signature.',
+    action: 'Add a line',
+  },
+  'flatten-pdf': {
+    icon: Layers,
+    description: 'Draw form values into the page.',
+    action: 'Flatten fields',
+  },
+  'insert-blank-pdf': {
+    icon: FilePlus,
+    description: 'Add blank pages at the start or end.',
+    action: 'Insert pages',
+  },
+  'remove-blank-pdf-pages': {
+    icon: Trash2,
+    description: 'Find pages that look blank, then remove them.',
+    action: 'Remove blanks',
+  },
+  'split-pdf-by-size': {
+    icon: Scissors,
+    description: 'Pack pages into parts under a size you choose.',
+    action: 'Split by size',
+  },
+  'pdf-grayscale-preview': {
+    icon: Contrast,
+    description: 'Preview pages in grayscale. The file stays in color.',
+    action: 'Preview gray',
+  },
+  'compare-pdfs': {
+    icon: GitCompare,
+    description: 'See which pages have different text.',
+    action: 'Compare text',
+  },
   'pdf-studio': {
     icon: BookOpen,
     description: 'Open, zoom and search a PDF. A read-only viewer, right here.',

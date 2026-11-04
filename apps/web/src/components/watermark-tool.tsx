@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { JobError, type WatermarkFont } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { AdjustPreview, fontFamily } from './adjust-preview';
-import { pageIncluded } from './page-scope';
+import { OptionBreak, pageIncluded } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 const strengths = [
@@ -138,6 +138,7 @@ export function WatermarkTool({ limitations }: { limitations: string[] }) {
             {label}
           </label>
         ))}
+        <OptionBreak />
         {(
           [
             ['center', 'Center'],
@@ -155,6 +156,7 @@ export function WatermarkTool({ limitations }: { limitations: string[] }) {
             {label}
           </label>
         ))}
+        <OptionBreak />
         {(
           [
             [0, 'Horizontal'],
@@ -172,6 +174,7 @@ export function WatermarkTool({ limitations }: { limitations: string[] }) {
             {label}
           </label>
         ))}
+        <OptionBreak />
         <label>
           <input
             type="radio"

@@ -406,7 +406,7 @@ url-cleaner,social,URL Cleaner,/social/url-cleaner/,P2,text,planned,false,yes-af
 utm-builder,social,UTM Link Builder,/social/utm-builder/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 extract-hashtags,social,Extract Hashtags,/social/extract-hashtags/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 extract-mentions,social,Extract Mentions,/social/extract-mentions/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-workflow-builder,workflows,Visual Workflow Builder,/workflows/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+workflow-builder,workflows,Workflow Builder,/workflows/,P1,local-workflow,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,Canvas and Steps editors with validated DAGs; nine local PDF operations; Chromium offline and WebKit online tested; see docs/WORKFLOW_CANVAS.md
 batch-pdf,workflows,Batch PDF Processor,/workflows/batch-pdf/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 workflow-templates,workflows,Saved Workflow Templates,/workflows/workflow-templates/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 workflow-import-export,workflows,Workflow Import Export,/workflows/workflow-import-export/,P2,workflow,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release

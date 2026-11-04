@@ -1,5 +1,7 @@
 'use client';
 
+import { HoverRows } from './hover-rows';
+
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { Upload, ArrowUpRight, X } from 'lucide-react';
@@ -235,56 +237,59 @@ export function HomeDrop({
               No recent files yet. Drop a file above or open one in a tool.
             </p>
           ) : (
-            <ul className="session-list">
-              {entries.map((entry) => (
-                <li key={entry.id}>
-                  <button
-                    type="button"
-                    className="session-restore"
-                    disabled={busy}
-                    onClick={() => {
-                      void choose(entry.files, entry);
-                    }}
-                  >
-                    <strong>
-                      {entry.files[0]?.name}
-                      {entry.files.length > 1 ? ` + ${entry.files.length - 1}` : ''}
-                    </strong>
-                    <span>
-                      {saved.some((item) => item.id === entry.id)
-                        ? 'Saved on device'
-                        : 'This tab only'}{' '}
-                      ·{' '}
-                      <time dateTime={new Date(entry.createdAt).toISOString()}>
-                        {new Date(entry.createdAt).toLocaleString()}
-                      </time>
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    className="session-forget"
-                    disabled={busy}
-                    aria-label={`Forget session ${entry.files[0]?.name}`}
-                    onClick={() => {
-                      setBusy(true);
-                      void deleteLocalSession(entry.id)
-                        .then(() => {
-                          setSaved((items) => items.filter((item) => item.id !== entry.id));
-                          forgetRecent(entry.id);
-                          if (selected?.id === entry.id) {
-                            setSelected(null);
-                            setKinds([]);
-                          }
-                        })
-                        .catch(() => setError('This session could not be deleted.'))
-                        .finally(() => setBusy(false));
-                    }}
-                  >
-                    <X size={16} aria-hidden="true" />
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <HoverRows>
+              {' '}
+              <ul className="session-list">
+                {entries.map((entry) => (
+                  <li data-hover-row key={entry.id}>
+                    <button
+                      type="button"
+                      className="session-restore"
+                      disabled={busy}
+                      onClick={() => {
+                        void choose(entry.files, entry);
+                      }}
+                    >
+                      <strong>
+                        {entry.files[0]?.name}
+                        {entry.files.length > 1 ? ` + ${entry.files.length - 1}` : ''}
+                      </strong>
+                      <span>
+                        {saved.some((item) => item.id === entry.id)
+                          ? 'Saved on device'
+                          : 'This tab only'}{' '}
+                        ·{' '}
+                        <time dateTime={new Date(entry.createdAt).toISOString()}>
+                          {new Date(entry.createdAt).toLocaleString()}
+                        </time>
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      className="session-forget"
+                      disabled={busy}
+                      aria-label={`Forget session ${entry.files[0]?.name}`}
+                      onClick={() => {
+                        setBusy(true);
+                        void deleteLocalSession(entry.id)
+                          .then(() => {
+                            setSaved((items) => items.filter((item) => item.id !== entry.id));
+                            forgetRecent(entry.id);
+                            if (selected?.id === entry.id) {
+                              setSelected(null);
+                              setKinds([]);
+                            }
+                          })
+                          .catch(() => setError('This session could not be deleted.'))
+                          .finally(() => setBusy(false));
+                      }}
+                    >
+                      <X size={16} aria-hidden="true" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </HoverRows>
           )}
           {recentTools.length ? (
             <div className="recent-tool-chips">

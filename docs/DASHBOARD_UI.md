@@ -1,5 +1,47 @@
 # Dashboard and local sessions — 2026-11-03
 
+
+OSS row-motion extension — 2026-11-04: the same moving background now follows
+rows in curated tools, recent/saved files, the command palette, saved workflow
+recipes and the workflow step palette. It fades outside these lists; sidebar and
+theme groups still restore their selection. Content stays still and keyboard
+focus remains visible. Reduced motion disables the movement. The recording was
+inspected locally, without upload. `hover-rows.tsx` reuses the shared hook and
+keeps native list semantics, including conditionally mounted search dialogs.
+The combined browser checkpoint passes 63 checks with two WebKit offline skips;
+one unrelated WebKit crop-preview assertion fails, recorded in WORKFLOW_CANVAS.
+
+Highlight continuation — 2026-11-04: theme choices and the visible dashboard
+sidebar now share a moving background within each control group. Hover moves
+the highlight without changing the theme/category; leaving restores the focused
+keyboard target or selected option. Sidebar text/icons stay still. Geometry
+tracks scrolling, resize and collapsed navigation; mobile rows remain clipped
+to their scroll area. Reduced motion removes the transition.
+
+Pointer clicks no longer leave the theme label's old focus-within outline.
+Keyboard focus stays visible, including WebKit radio-arrow navigation, which
+does not consistently report `:focus-visible`. The shared hook tracks keyboard
+and pointer interaction locally and clears the keyboard outline on pointer
+presses. No dependency, network call or preference persistence path is added.
+The owner's recording was inspected locally; no recording data was uploaded.
+
+Cursor's additional PDF tool/page-scope/layout edits are retained. This pass
+changes the theme/sidebar components, their styles and a shared highlight hook;
+it does not claim independent verification of every Cursor feature.
+Verification: 306 unit tests and all thirty combined highlight/workspace tests
+pass in Chromium/WebKit. These cover hover/selection behavior, pointer versus
+keyboard focus, reduced motion, collapsed/mobile layout and the existing file,
+session and theme flows. Lint, build TypeScript, static export, focused formatting
+and diff checks pass. The export is 2,163 files / 56,312,179 bytes; core
+`f7fbe2daace58aee` is 32,519,477 bytes. The PDF tools pack remains 590,070 bytes.
+These artifact totals include the current Cursor worktree, not just this UI
+change. Registry statuses and architecture decisions are unchanged. Full
+physical-device/real Safari and older release gates remain open.
+
+```powershell
+pnpm exec playwright test e2e/sliding-highlight.spec.ts e2e/workspace.spec.ts --project=chromium --project=webkit --output=.bench/sliding-highlight-final
+```
+
 Latest continuation — 2026-11-04: all 226 available tools now have distinct
 tool-specific raster illustrations. The mapping contains 220 generated overrides
 and six original task images; twelve category fallbacks remain for unavailable

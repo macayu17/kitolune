@@ -4,6 +4,7 @@ import { moreTools } from './more-tools';
 import { pageTools } from './page-tools';
 import { plannedTools } from './planned-tools';
 import { toolDefinitionSchema, type ToolDefinition } from './schema';
+import { workflowBuilder } from './workflow-tools';
 
 const mergePdf: ToolDefinition = {
   id: 'merge-pdf',
@@ -177,6 +178,7 @@ const existingTools = [
   ...moreTools,
   ...localSectionTools,
   ...exportTools,
+  workflowBuilder,
   pdfStudio,
   encryptPdf,
 ];

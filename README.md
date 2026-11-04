@@ -16,6 +16,15 @@ and a universal file drop with format-based suggestions. “Save session on this
 device” explicitly keeps original files in this browser so they can be reopened
 later. Unsaved files stay ephemeral. See [dashboard behavior](docs/DASHBOARD_UI.md).
 
+The workflow builder at `/workflows/` chains nine local PDF operations, with presets,
+editable settings, cancellation and explicitly saved/imported JSON recipes.
+Its [node canvas](docs/WORKFLOW_CANVAS.md) supports draggable operations, connected
+branches in a full-height workspace, a searchable step palette and an adjacent
+inspector, with a shared Steps view for keyboard/mobile use.
+See [workflow support and checks](docs/WORKFLOW_ENGINE.md). AI summary/chat remain
+unavailable while model quality is evaluated; the first candidate failed its
+[browser quality test](benchmarks/local-ai/README.md).
+
 These page tools work locally:
 
 - Merge PDF

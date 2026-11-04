@@ -1,5 +1,7 @@
 'use client';
 
+import { HoverRows } from './hover-rows';
+
 import * as Dialog from '@radix-ui/react-dialog';
 import { useEffect, useMemo, useState } from 'react';
 import { Search, X } from 'lucide-react';
@@ -67,18 +69,21 @@ export function CommandPalette({
             placeholder="Merge, privacy, offline"
             aria-label="Search tools"
           />
-          <ul className="mt-3 space-y-2">
-            {matches.map((page) => (
-              <li key={page.id}>
-                <a className="search-result" href={page.route} onClick={() => setOpen(false)}>
-                  {page.title}
-                </a>
-              </li>
-            ))}
-            {matches.length === 0 ? (
-              <li className="text-sm text-muted">No matching tool.</li>
-            ) : null}
-          </ul>
+          <HoverRows>
+            {' '}
+            <ul className="mt-3 space-y-2">
+              {matches.map((page) => (
+                <li data-hover-row key={page.id}>
+                  <a className="search-result" href={page.route} onClick={() => setOpen(false)}>
+                    {page.title}
+                  </a>
+                </li>
+              ))}
+              {matches.length === 0 ? (
+                <li className="text-sm text-muted">No matching tool.</li>
+              ) : null}
+            </ul>
+          </HoverRows>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

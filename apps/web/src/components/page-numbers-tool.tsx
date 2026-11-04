@@ -8,7 +8,7 @@ import {
 } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { AdjustPreview, type PreviewMark } from './adjust-preview';
-import { pageIncluded } from './page-scope';
+import { OptionBreak, pageIncluded } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 const positions: Array<[PageNumberPosition, string]> = [
@@ -97,7 +97,11 @@ function pageMark(
         : String(current);
   const totalGlyph = String(scope === 'all' ? pageCount : total);
   const text =
-    format === 'page-n' ? `Page ${glyph}` : format === 'n-of-total' ? `${glyph} / ${totalGlyph}` : glyph;
+    format === 'page-n'
+      ? `Page ${glyph}`
+      : format === 'n-of-total'
+        ? `${glyph} / ${totalGlyph}`
+        : glyph;
   return { text, anchor: position, size: 11, inset: 24, color: '#1f1f24' };
 }
 
@@ -197,6 +201,7 @@ export function PageNumbersTool({ limitations }: { limitations: string[] }) {
             onChange={(event) => setStart(event.target.value)}
           />
         </label>
+        <OptionBreak />
         <label>
           <input
             type="radio"
@@ -232,7 +237,9 @@ export function PageNumbersTool({ limitations }: { limitations: string[] }) {
           pageCount={pageCount}
           included={(index) => pageIncluded(pageCount, scope, ranges, index)}
           note="The number is drawn on the page."
-          marksFor={(index) => [pageMark(position, format, startNumber, pageCount, scope, ranges, index)]}
+          marksFor={(index) => [
+            pageMark(position, format, startNumber, pageCount, scope, ranges, index),
+          ]}
         />
       ) : null}
     </PdfSession>

@@ -5700,16 +5700,16 @@
   {
     "id": "workflow-builder",
     "category": "workflows",
-    "name": "Visual Workflow Builder",
+    "name": "Workflow Builder",
     "route": "/workflows/",
-    "priority": "P2",
-    "engine_candidate": "workflow",
-    "status": "planned",
+    "priority": "P1",
+    "engine_candidate": "local-workflow",
+    "status": "implemented",
     "indexable": "false",
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "tool-specific",
-    "notes": "Requested backlog capability; test before release"
+    "notes": "Canvas and Steps editors with validated DAGs; nine local PDF operations; Chromium offline and WebKit online tested; see docs/WORKFLOW_CANVAS.md"
   },
   {
     "id": "batch-pdf",

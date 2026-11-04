@@ -76,8 +76,9 @@ export function suggestedToolIds(kinds: FileKind[]): string[] {
           'extract-pdf-pages',
           'pdf-to-images',
           'extract-pdf-text',
+          'workflow-builder',
         ]
-      : ['merge-pdf'];
+      : ['merge-pdf', 'workflow-builder'];
   if (kinds.every((kind) => imageKinds.includes(kind))) {
     const ids = single
       ? ['image-resize', 'image-compress', 'image-convert']

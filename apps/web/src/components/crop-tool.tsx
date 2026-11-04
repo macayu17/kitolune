@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { JobError } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { AdjustPreview } from './adjust-preview';
-import { pageIncluded } from './page-scope';
+import { OptionBreak, pageIncluded } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 const margins = [
@@ -49,12 +49,7 @@ export function CropTool({ limitations }: { limitations: string[] }) {
         ) : null
       }
       run={(file, runner, handlers) =>
-        runner.save(
-          'crop',
-          [file],
-          { margin, pages: scope === 'all' ? 'all' : ranges },
-          handlers,
-        )
+        runner.save('crop', [file], { margin, pages: scope === 'all' ? 'all' : ranges }, handlers)
       }
     >
       <fieldset className="tool-options" disabled={pageCount === 0}>
@@ -70,6 +65,7 @@ export function CropTool({ limitations }: { limitations: string[] }) {
             {label}
           </label>
         ))}
+        <OptionBreak />
         <label>
           <input
             type="radio"

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { JobError, type ResizeMode } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { AdjustPreview } from './adjust-preview';
-import { pageIncluded } from './page-scope';
+import { OptionBreak, pageIncluded } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 const modes = [
@@ -52,12 +52,7 @@ export function ResizeTool({ limitations }: { limitations: string[] }) {
         ) : null
       }
       run={(file, runner, handlers) =>
-        runner.save(
-          'resize',
-          [file],
-          { mode, pages: scope === 'all' ? 'all' : ranges },
-          handlers,
-        )
+        runner.save('resize', [file], { mode, pages: scope === 'all' ? 'all' : ranges }, handlers)
       }
     >
       <fieldset className="tool-options" disabled={pageCount === 0}>
@@ -73,6 +68,7 @@ export function ResizeTool({ limitations }: { limitations: string[] }) {
             {label}
           </label>
         ))}
+        <OptionBreak />
         <label>
           <input
             type="radio"
@@ -106,7 +102,11 @@ export function ResizeTool({ limitations }: { limitations: string[] }) {
       {pageCount ? (
         <AdjustPreview
           pageCount={pageCount}
-          scale={mode === '50' || mode === '75' || mode === '125' || mode === '150' ? Number(mode) / 100 : undefined}
+          scale={
+            mode === '50' || mode === '75' || mode === '125' || mode === '150'
+              ? Number(mode) / 100
+              : undefined
+          }
           fitPage={
             mode === 'a4'
               ? { width: 595.28, height: 841.89 }

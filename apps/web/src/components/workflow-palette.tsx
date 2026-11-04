@@ -1,0 +1,74 @@
+'use client';
+
+import { useState } from 'react';
+import type { WorkflowToolId } from '@kitolune/processing-core';
+import { workflowTools, workflowToolTitle } from '@/lib/workflow-templates';
+import { HoverRows } from './hover-rows';
+
+const descriptions: Record<WorkflowToolId, string> = {
+  'merge-pdf': 'Combine connected PDFs in input order.',
+  'rotate-pdf': 'Turn all or selected pages.',
+  'reverse-pdf-pages': 'Reverse the page order.',
+  'extract-pdf-pages': 'Keep the pages you choose.',
+  'delete-pdf-pages': 'Leave out selected pages.',
+  'watermark-pdf': 'Add a text watermark.',
+  'page-numbers-pdf': 'Number the pages.',
+  'compress-pdf': 'Reduce supported images when possible.',
+  'split-pdf': 'Finish with separate PDFs or a ZIP.',
+};
+
+export function WorkflowPalette({
+  disabled,
+  onAdd,
+  onInput,
+}: {
+  disabled: boolean;
+  onAdd: (id: WorkflowToolId) => void;
+  onInput: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const matches = workflowTools.filter((id) =>
+    `${workflowToolTitle(id)} ${descriptions[id]}`.toLowerCase().includes(query.toLowerCase()),
+  );
+  return (
+    <aside className="workflow-palette" aria-label="Step palette">
+      <label className="workflow-field">
+        <span className="sr-only">Search steps</span>
+        <input
+          type="search"
+          placeholder="Search steps…"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      </label>
+      <p className="collection-eyebrow">Input</p>
+      <button className="workflow-palette-input" type="button" onClick={onInput}>
+        Your PDFs <small>Choose and order original files</small>
+      </button>
+      <p className="collection-eyebrow">PDF operations · {matches.length}</p>
+      <HoverRows changes={matches.join()}>
+        <ul>
+          {matches.map((id) => (
+            <li key={id}>
+              <button
+                data-hover-row
+                type="button"
+                disabled={disabled}
+                title={`Add ${workflowToolTitle(id)}`}
+                onClick={() => onAdd(id)}
+              >
+                <strong>{workflowToolTitle(id)}</strong>
+                <small>{descriptions[id]}</small>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </HoverRows>
+      {!matches.length ? <p className="workflow-help">No matching step.</p> : null}
+      <p className="workflow-palette-note">
+        Click to add. Connect the output dot to the next input. Select a node for its settings.
+      </p>
+      <a href="/privacy/">Files stay on this device</a>
+    </aside>
+  );
+}

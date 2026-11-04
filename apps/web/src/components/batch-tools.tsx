@@ -14,6 +14,7 @@ import { extractPageText } from '@/lib/page-preview';
 import { renderPageFrame } from '@/lib/page-preview';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { AdjustPreview } from './adjust-preview';
+import { OptionBreak } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 function useRunner(): MergeRunner {
@@ -171,73 +172,129 @@ export function BookletTool({ limitations }: { limitations: string[] }) {
 
 export function MixTool({ limitations }: { limitations: string[] }) {
   const runner = useRunner();
+  const abort = useRef<AbortController | null>(null);
+  const release = useRef<(() => void) | null>(null);
+  const alive = useRef(true);
   const [files, setFiles] = useState<File[]>([]);
   const [status, setStatus] = useState('Choose two PDFs.');
   const [url, setUrl] = useState<string | null>(null);
+  const [downloadName, setDownloadName] = useState('kitolune-mixed.pdf');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      abort.current?.abort();
+      release.current?.();
+    };
+  }, []);
+
+  function forgetResult() {
+    release.current?.();
+    release.current = null;
+    setUrl(null);
+  }
+
+  async function mix() {
+    if (abort.current || files.length !== 2) return;
+    const controller = new AbortController();
+    abort.current = controller;
+    setBusy(true);
+    setError(null);
+    forgetResult();
+    setStatus('Mixing on this device.');
+    try {
+      const output = await runner.save(
+        'mix',
+        files,
+        { order: 'alternate' },
+        { signal: controller.signal, onProgress() {} },
+      );
+      if (!alive.current || controller.signal.aborted) {
+        output.revoke();
+        return;
+      }
+      release.current = output.revoke;
+      setUrl(output.url);
+      setDownloadName(output.suggestedName);
+      setStatus(
+        `Ready: ${output.pageCount} ${output.pageCount === 1 ? 'page' : 'pages'}. Nothing downloads automatically.`,
+      );
+    } catch (caught) {
+      if (!alive.current) return;
+      if (controller.signal.aborted) {
+        setStatus('Mixing cancelled. Your files are unchanged.');
+        return;
+      }
+      setError(caught instanceof JobError ? caught.safeMessage : 'The PDFs could not be mixed.');
+      setStatus('Check the files and try again.');
+    } finally {
+      if (abort.current === controller) abort.current = null;
+      if (alive.current) setBusy(false);
+    }
+  }
+
   return (
-    <section className="tool-panel">
-      <h2>Two PDFs</h2>
-      <FileDropzone
-        label="Choose two PDFs"
-        description="They stay on this device."
-        accept="application/pdf,.pdf"
-        multiple
-        onFiles={(next) => {
-          setFiles(next.slice(0, 2));
-          setUrl(null);
-          setStatus(next.length >= 2 ? 'Ready to alternate the pages.' : 'Choose two PDFs.');
-        }}
-      />
-      <ol className="page-order" aria-label="Mix order">
-        {files.map((file, index) => (
-          <li key={`${file.name}-${index}`}>
-            File {index + 1}: {file.name}
-          </li>
-        ))}
-      </ol>
-      <p className="text-sm text-muted">
-        Page 1 of the first file, then page 1 of the second, and so on.
-      </p>
-      <Button
-        disabled={files.length !== 2}
-        onClick={() => {
-          void (async () => {
+    <div className="tool-work">
+      <section className="tool-panel">
+        <h2>Your PDFs</h2>
+        <FileDropzone
+          label="Choose two PDFs"
+          description="They stay on this device."
+          accept="application/pdf,.pdf"
+          multiple
+          disabled={busy}
+          onFiles={(next) => {
+            const chosen = next.slice(0, 2);
+            setFiles(chosen);
+            forgetResult();
             setError(null);
-            setStatus('Mixing on this device.');
-            try {
-              const output = await runner.save(
-                'mix',
-                files,
-                { order: 'alternate' },
-                {
-                  signal: new AbortController().signal,
-                  onProgress() {},
-                },
-              );
-              setUrl(output.url);
-              setStatus(`Ready: ${output.pageCount} pages. Nothing downloads automatically.`);
-            } catch (caught) {
-              setError(
-                caught instanceof JobError ? caught.safeMessage : 'The PDFs could not be mixed.',
-              );
-            }
-          })();
-        }}
-      >
-        Alternate pages
-      </Button>
-      <p role="status">{status}</p>
-      {error ? (
-        <p role="alert" className="text-danger">
-          {error}
+            setStatus(chosen.length >= 2 ? 'Ready to alternate the pages.' : 'Choose two PDFs.');
+          }}
+        />
+        {files.map((file, index) => (
+          <p className="tool-file-info" key={`${file.name}-${file.size}-${index}`}>
+            <span className="file-name">{file.name}</span>
+            <span className="file-meta">
+              File {index + 1} · {(file.size / 1024).toFixed(1)} KiB
+            </span>
+          </p>
+        ))}
+        <p className="local-note">Both files stay on this device. Nothing is uploaded.</p>
+      </section>
+      <section className="tool-panel">
+        <h2>Options</h2>
+        <p className="text-sm text-muted">
+          Page 1 of the first file, then page 1 of the second, and so on. The shorter file stops
+          when its pages run out.
         </p>
-      ) : null}
-      {url ? (
-        <a className="download-button" href={url} download="kitolune-mixed.pdf">
-          Download mixed PDF
-        </a>
-      ) : null}
+      </section>
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          <p role="status">{status}</p>
+          {error ? (
+            <p role="alert" className="text-danger">
+              {error}
+            </p>
+          ) : null}
+          {url ? (
+            <a className="download-button" href={url} download={downloadName}>
+              Download mixed PDF
+            </a>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button disabled={busy || files.length !== 2} onClick={() => void mix()}>
+            Alternate pages
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => abort.current?.abort()}>
+              Cancel mix
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>
@@ -246,7 +303,7 @@ export function MixTool({ limitations }: { limitations: string[] }) {
           ))}
         </ul>
       </details>
-    </section>
+    </div>
   );
 }
 
@@ -350,6 +407,7 @@ export function InsertTool({ limitations }: { limitations: string[] }) {
           />{' '}
           End
         </label>
+        <OptionBreak />
         {([1, 2, 3] as const).map((value) => (
           <label key={value}>
             <input
@@ -374,83 +432,146 @@ export function InsertTool({ limitations }: { limitations: string[] }) {
 
 export function SizeSplitTool({ limitations }: { limitations: string[] }) {
   const runner = useRunner();
+  const abort = useRef<AbortController | null>(null);
+  const release = useRef<(() => void) | null>(null);
+  const alive = useRef(true);
   const [file, setFile] = useState<File | null>(null);
   const [maxKiB, setMaxKiB] = useState<128 | 512 | 2048>(512);
   const [status, setStatus] = useState('Choose one PDF.');
   const [url, setUrl] = useState<string | null>(null);
   const [name, setName] = useState('kitolune-parts.zip');
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    alive.current = true;
+    return () => {
+      alive.current = false;
+      abort.current?.abort();
+      release.current?.();
+    };
+  }, []);
+
+  function forgetResult() {
+    release.current?.();
+    release.current = null;
+    setUrl(null);
+  }
+
+  async function split() {
+    if (abort.current || !file) return;
+    const controller = new AbortController();
+    abort.current = controller;
+    setBusy(true);
+    setError(null);
+    forgetResult();
+    setStatus('Splitting on this device.');
+    try {
+      const output = await runner.sized(
+        file,
+        { maxKiB },
+        { signal: controller.signal, onProgress() {} },
+      );
+      if (!alive.current || controller.signal.aborted) {
+        output.revoke();
+        return;
+      }
+      release.current = output.revoke;
+      setUrl(output.url);
+      setName(output.suggestedName);
+      setStatus(
+        `Ready: ${output.outputCount} ${output.outputCount === 1 ? 'part' : 'parts'}. Nothing downloads automatically.`,
+      );
+    } catch (caught) {
+      if (!alive.current) return;
+      if (controller.signal.aborted) {
+        setStatus('Split cancelled. Your file is unchanged.');
+        return;
+      }
+      setError(caught instanceof JobError ? caught.safeMessage : 'The PDF could not be split.');
+      setStatus('Check the file and try again.');
+    } finally {
+      if (abort.current === controller) abort.current = null;
+      if (alive.current) setBusy(false);
+    }
+  }
+
   return (
-    <section className="tool-panel">
-      <FileDropzone
-        label="Choose a PDF"
-        description="Up to 200 pages."
-        accept="application/pdf,.pdf"
-        onFiles={(files) => {
-          setFile(files[0] ?? null);
-          setUrl(null);
-        }}
-      />
-      <fieldset className="tool-options">
-        <legend className="visually-hidden">Part size</legend>
-        {([128, 512, 2048] as const).map((value) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="part-size"
-              checked={maxKiB === value}
-              onChange={() => setMaxKiB(value)}
-            />{' '}
-            {value} KiB
-          </label>
-        ))}
-      </fieldset>
-      {file ? (
-        <AdjustPreview
-          file={file}
-          pageCount={1}
-          note={`Parts stay under ${maxKiB} KiB. A larger single page stays whole.`}
-        />
-      ) : null}
-      <Button
-        disabled={!file}
-        onClick={() => {
-          if (!file) return;
-          void (async () => {
+    <div className="tool-work">
+      <section className="tool-panel">
+        <h2>Your PDF</h2>
+        <FileDropzone
+          label="Choose a PDF"
+          description="Up to 200 pages."
+          accept="application/pdf,.pdf"
+          disabled={busy}
+          onFiles={(files) => {
+            setFile(files[0] ?? null);
+            forgetResult();
             setError(null);
-            setStatus('Splitting on this device.');
-            try {
-              const output = await runner.sized(
-                file,
-                { maxKiB },
-                { signal: new AbortController().signal, onProgress() {} },
-              );
-              setUrl(output.url);
-              setName(output.suggestedName);
-              setStatus(
-                `Ready: ${output.outputCount} part${output.outputCount === 1 ? '' : 's'}. Nothing downloads automatically.`,
-              );
-            } catch (caught) {
-              setError(
-                caught instanceof JobError ? caught.safeMessage : 'The PDF could not be split.',
-              );
-            }
-          })();
-        }}
-      >
-        Split by size
-      </Button>
-      <p role="status">{status}</p>
-      {error ? (
-        <p role="alert" className="text-danger">
-          {error}
-        </p>
-      ) : null}
-      {url ? (
-        <a className="download-button" href={url} download={name}>
-          Download parts
-        </a>
-      ) : null}
+            setStatus(files[0] ? 'Ready to split by size.' : 'Choose one PDF.');
+          }}
+        />
+        {file ? (
+          <p className="tool-file-info">
+            <span className="file-name">{file.name}</span>
+            <span className="file-meta">{(file.size / 1024).toFixed(1)} KiB</span>
+          </p>
+        ) : null}
+        <p className="local-note">Your original stays on this device and is never overwritten.</p>
+      </section>
+      <section className="tool-panel">
+        <h2>Options</h2>
+        <fieldset className="tool-options" disabled={busy || !file}>
+          <legend className="visually-hidden">Part size</legend>
+          {([128, 512, 2048] as const).map((value) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="part-size"
+                checked={maxKiB === value}
+                onChange={() => setMaxKiB(value)}
+              />{' '}
+              {value} KiB
+            </label>
+          ))}
+        </fieldset>
+        {file ? (
+          <AdjustPreview
+            file={file}
+            pageCount={1}
+            note={`Parts stay under ${maxKiB} KiB. A larger single page stays whole.`}
+          />
+        ) : (
+          <p className="text-sm text-muted">
+            The PDF is divided into parts that stay under the size you choose.
+          </p>
+        )}
+      </section>
+      <div className="tool-action-bar">
+        <div className="tool-action-copy">
+          <p role="status">{status}</p>
+          {error ? (
+            <p role="alert" className="text-danger">
+              {error}
+            </p>
+          ) : null}
+          {url ? (
+            <a className="download-button" href={url} download={name}>
+              Download parts
+            </a>
+          ) : null}
+        </div>
+        <div className="tool-actions">
+          <Button disabled={busy || !file} onClick={() => void split()}>
+            Split by size
+          </Button>
+          {busy ? (
+            <Button variant="danger" onClick={() => abort.current?.abort()}>
+              Cancel split
+            </Button>
+          ) : null}
+        </div>
+      </div>
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>
@@ -459,7 +580,7 @@ export function SizeSplitTool({ limitations }: { limitations: string[] }) {
           ))}
         </ul>
       </details>
-    </section>
+    </div>
   );
 }
 

@@ -1,0 +1,262 @@
+{
+  "requests": [
+    {
+      "url": "http://127.0.0.1:4188/",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/worker.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/transformers.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/tokenizer_config.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/config.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/tokenizer.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/tokenizer_config.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/onnx/encoder_model_quantized.onnx",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/onnx/decoder_model_merged_quantized.onnx",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/models/Xenova/flan-t5-small/generation_config.json",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.mjs",
+      "method": "GET"
+    },
+    {
+      "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.wasm",
+      "method": "GET"
+    }
+  ],
+  "console": [],
+  "results": [
+    {
+      "kind": "loaded",
+      "ms": 1223
+    },
+    {
+      "kind": "result",
+      "id": 0,
+      "result": [
+        {
+          "generated_text": "Maya"
+        }
+      ],
+      "ms": 145.90000000223517
+    },
+    {
+      "kind": "result",
+      "id": 1,
+      "result": [
+        {
+          "generated_text": "Friday at 14:00"
+        }
+      ],
+      "ms": 130.30000000074506
+    },
+    {
+      "kind": "result",
+      "id": 2,
+      "result": [
+        {
+          "generated_text": "The PRIVATE_AI_PILOT project is managed by Maya. The budget is 1200 dollars. The two tasks remain: test offline mode and prepare the release notes."
+        }
+      ],
+      "ms": 515.3999999985099
+    },
+    {
+      "kind": "result",
+      "id": 3,
+      "result": [
+        {
+          "generated_text": "Not found"
+        }
+      ],
+      "ms": 70.69999999925494
+    },
+    {
+      "kind": "result",
+      "id": 4,
+      "result": [
+        {
+          "generated_text": "a stipendiary"
+        }
+      ],
+      "ms": 137
+    },
+    {
+      "kind": "result",
+      "id": 5,
+      "result": [
+        {
+          "generated_text": "5000"
+        }
+      ],
+      "ms": 75.20000000298023
+    },
+    {
+      "kind": "result",
+      "id": 6,
+      "result": [
+        {
+          "generated_text": "a)."
+        }
+      ],
+      "ms": 82.19999999925494
+    },
+    {
+      "kind": "result",
+      "id": 7,
+      "result": [
+        {
+          "generated_text": "Omar"
+        }
+      ],
+      "ms": 70.89999999850988
+    },
+    {
+      "kind": "result",
+      "id": 8,
+      "result": [
+        {
+          "generated_text": "Not found"
+        }
+      ],
+      "ms": 72.5
+    },
+    {
+      "kind": "result",
+      "id": 9,
+      "result": [
+        {
+          "generated_text": "237.45 euros"
+        }
+      ],
+      "ms": 101
+    },
+    {
+      "kind": "result",
+      "id": 10,
+      "result": [
+        {
+          "generated_text": "Élodie"
+        }
+      ],
+      "ms": 89.70000000298023
+    },
+    {
+      "kind": "result",
+      "id": 11,
+      "result": [
+        {
+          "generated_text": "No"
+        }
+      ],
+      "ms": 57.599999997764826
+    },
+    {
+      "kind": "result",
+      "id": 12,
+      "result": [
+        {
+          "generated_text": "Using the fax machine, the board will be able to send a copy of the document to the bank."
+        }
+      ],
+      "ms": 355.8999999985099
+    }
+  ],
+  "errors": [],
+  "quality": {
+    "answered": 13,
+    "questions": [
+      {
+        "id": 0,
+        "expected": "Maya",
+        "actual": "Maya",
+        "passed": true
+      },
+      {
+        "id": 1,
+        "expected": "Friday at 14:00",
+        "actual": "Friday at 14:00",
+        "passed": true
+      },
+      {
+        "id": 3,
+        "expected": "Not found",
+        "actual": "Not found",
+        "passed": true
+      },
+      {
+        "id": 4,
+        "expected": "Not found",
+        "actual": "a stipendiary",
+        "passed": false
+      },
+      {
+        "id": 5,
+        "expected": "1200",
+        "actual": "5000",
+        "passed": false
+      },
+      {
+        "id": 6,
+        "expected": "July 21",
+        "actual": "a).",
+        "passed": false
+      },
+      {
+        "id": 7,
+        "expected": "Omar",
+        "actual": "Omar",
+        "passed": true
+      },
+      {
+        "id": 8,
+        "expected": "Monday",
+        "actual": "Not found",
+        "passed": false
+      },
+      {
+        "id": 9,
+        "expected": "237.45 euros",
+        "actual": "237.45 euros",
+        "passed": true
+      },
+      {
+        "id": 10,
+        "expected": "Élodie",
+        "actual": "Élodie",
+        "passed": true
+      },
+      {
+        "id": 11,
+        "expected": "No",
+        "actual": "No",
+        "passed": true
+      }
+    ],
+    "summariesRequireHumanReview": [2, 12]
+  }
+}

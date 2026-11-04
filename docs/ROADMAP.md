@@ -1,5 +1,12 @@
 # Roadmap and Execution Work Breakdown
 
+Current owner-authorized expansion checkpoint (2026-11-04): the local PDF
+[workflow builder](WORKFLOW_ENGINE.md) is implemented over nine existing tools.
+The first [local AI candidate](../benchmarks/local-ai/README.md) runs in a browser
+but fails factual quality checks; summary/chat remain unavailable. Continue in
+bounded verified batches under TOOL_EXPANSION_PLAN; this does not close earlier
+release gates or complete the remaining catalogue.
+
 ## Milestone structure
 **M0 / Gate G0–G3 — Foundation + spikes**
 - pnpm monorepo, Next static export, UI tokens, registry schema, state and worker/job contracts, offline PWA skeleton, privacy harness.

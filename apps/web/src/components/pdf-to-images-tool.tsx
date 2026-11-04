@@ -6,6 +6,7 @@ import { JobError } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { renderPageImages } from '@/lib/page-preview';
 import { AdjustPreview } from './adjust-preview';
+import { OptionBreak } from './page-scope';
 import { StudioFileTool } from './studio-file-tool';
 
 function pad(page: number): string {
@@ -115,6 +116,7 @@ export function PdfToImagesTool({
             {label}
           </label>
         ))}
+        <OptionBreak />
         <label>
           <input
             type="radio"
@@ -142,6 +144,7 @@ export function PdfToImagesTool({
           />{' '}
           Transparent background
         </label>
+        <OptionBreak />
         <label>
           <input
             type="radio"

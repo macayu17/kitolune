@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Monitor, Sun, Moon } from 'lucide-react';
 import { useClientReady } from '@kitolune/ui';
+import { useSlidingHighlight } from '@/lib/use-sliding-highlight';
 import {
   normalizePreferences,
   readPreferences,
@@ -25,6 +26,11 @@ function applyTheme(theme: Preferences['theme']): void {
 export function ThemeToggle() {
   const ready = useClientReady();
   const [theme, setTheme] = useState<Preferences['theme']>('system');
+  const highlight = useSlidingHighlight<HTMLFieldSetElement>(
+    'label',
+    'label:has(input:checked)',
+    theme,
+  );
   const userSelectedTheme = useRef(false);
   const transition = useRef<ViewTransition | null>(null);
 
@@ -89,8 +95,9 @@ export function ThemeToggle() {
 
   return (
     <>
-      <fieldset className="theme-switch" disabled={!ready}>
+      <fieldset className="theme-switch" disabled={!ready} {...highlight}>
         <legend className="visually-hidden">Theme</legend>
+        <span className="sliding-highlight" aria-hidden="true" />
         {(['system', 'light', 'dark'] as const).map((option) => (
           <label key={option} title={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
             <input

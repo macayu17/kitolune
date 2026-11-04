@@ -1,6 +1,18 @@
 export { JOB_ERROR_CODES, JobError, isJobError } from './errors';
 export { runStringJob } from './string-runner';
 export type { StringRequest } from './string-runner';
+export {
+  WORKFLOW_INPUT,
+  WORKFLOW_LIMITS,
+  workflowStepSchema,
+  parseWorkflow,
+  workflowExecutionOrder,
+  exportWorkflowRecipe,
+  importWorkflowRecipe,
+} from './workflow';
+export type { WorkflowV1, WorkflowStep, WorkflowToolId, WorkflowStepState } from './workflow';
+export { runWorkflow } from './workflow-runner';
+export type { WorkflowRunContext } from './workflow-runner';
 export { parseStringRequest } from './string-request';
 export type { JobErrorCode } from './errors';
 export {

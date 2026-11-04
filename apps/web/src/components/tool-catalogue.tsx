@@ -1,6 +1,9 @@
 'use client';
 
+import { HoverRows } from './hover-rows';
+
 import { useEffect, useState, type ReactNode } from 'react';
+import { useSlidingHighlight } from '@/lib/use-sliding-highlight';
 import {
   FileText,
   Search,
@@ -22,6 +25,7 @@ import {
   MessageSquare,
   ArrowRight,
   WifiOff,
+  Workflow,
 } from 'lucide-react';
 import { useClientReady } from '@kitolune/ui';
 import { toolPresentation } from '@/lib/tool-presentation';
@@ -86,6 +90,7 @@ const homeCollections = [
 ];
 
 const categories = [
+  ['workflows', 'Workflows & AI', Workflow],
   ['pdf', 'PDF tools', FileText],
   ['images', 'Image tools', Image],
   ['text', 'Text tools', FileText],
@@ -116,6 +121,11 @@ export function ToolCatalogue({
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoriteError, setFavoriteError] = useState('');
   const [collapsed, setCollapsed] = useState(false);
+  const highlight = useSlidingHighlight<HTMLDivElement>(
+    '.dashboard-views > button, .dashboard-views > a, .category-filters > button',
+    '[aria-pressed="true"]',
+    `${category}:${collapsed}`,
+  );
   useEffect(() => {
     try {
       setCollapsed(localStorage.getItem('kitolune-sidebar-collapsed') === 'true');
@@ -247,9 +257,19 @@ export function ToolCatalogue({
           </button>
         </div>
         <CommandPalette tools={tools.filter(isAvailable)} />
-        <div className="dashboard-navigation-scroll">
+        <div className="dashboard-navigation-scroll" {...highlight}>
+          <span className="sliding-highlight" aria-hidden="true" />
           <p className="nav-section-label">Your workspace</p>
           <div className="dashboard-views" role="group" aria-label="Workspace views">
+            <a
+              className="dashboard-workflow-link"
+              href="/workflows/"
+              aria-label="Workflow builder"
+              title="Workflow builder"
+            >
+              <Workflow size={17} aria-hidden="true" />
+              <span className="nav-button-label">Workflows</span>
+            </a>
             {(
               [
                 ['home', 'Home', House],
@@ -390,37 +410,40 @@ export function ToolCatalogue({
                     <h2 id="curated-heading">Good places to start</h2>
                     <p>A few useful tools, chosen by us. No usage tracking.</p>
                   </div>
-                  <ol>
-                    {[
-                      'merge-pdf',
-                      'image-compress',
-                      'split-pdf',
-                      'json-formatter',
-                      'word-counter',
-                      'csv-to-json',
-                      'image-resize',
-                      'percentage-calculator',
-                    ].flatMap((id, index) => {
-                      const tool = tools.find((tool) => tool.id === id && isAvailable(tool));
-                      return tool
-                        ? [
-                            <li key={id}>
-                              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-                              <a href={tool.route}>
-                                <ToolIllustration id={tool.id} category={tool.category} />
-                                <span>
-                                  <strong>{tool.title}</strong>
+                  <HoverRows>
+                    {' '}
+                    <ol>
+                      {[
+                        'merge-pdf',
+                        'image-compress',
+                        'split-pdf',
+                        'json-formatter',
+                        'word-counter',
+                        'csv-to-json',
+                        'image-resize',
+                        'percentage-calculator',
+                      ].flatMap((id, index) => {
+                        const tool = tools.find((tool) => tool.id === id && isAvailable(tool));
+                        return tool
+                          ? [
+                              <li data-hover-row key={id}>
+                                <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                                <a href={tool.route}>
+                                  <ToolIllustration id={tool.id} category={tool.category} />
                                   <span>
-                                    {categories.find(([id]) => id === tool.category)?.[1]}
+                                    <strong>{tool.title}</strong>
+                                    <span>
+                                      {categories.find(([id]) => id === tool.category)?.[1]}
+                                    </span>
                                   </span>
-                                </span>
-                                <ArrowRight size={16} aria-hidden="true" />
-                              </a>
-                            </li>,
-                          ]
-                        : [];
-                    })}
-                  </ol>
+                                  <ArrowRight size={16} aria-hidden="true" />
+                                </a>
+                              </li>,
+                            ]
+                          : [];
+                      })}
+                    </ol>
+                  </HoverRows>
                 </section>
                 <div className="home-collections" aria-label="More tools">
                   {homeCollections.map((collection) => {

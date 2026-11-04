@@ -129,7 +129,9 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   margin-top: 0;
 }
 .dashboard-views button,
+.dashboard-views .dashboard-workflow-link,
 .dashboard-sidebar .category-filters button {
+  text-decoration: none;
   position: relative;
   display: flex;
   align-items: center;
@@ -143,44 +145,22 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   color: var(--text-muted);
   font-size: 12px;
   text-align: left;
-  transition:
-    background 180ms ease,
-    color 180ms ease,
-    transform 180ms ease;
-}
-.dashboard-views button::before,
-.dashboard-sidebar .category-filters button::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-  border-radius: inherit;
-  opacity: 0;
-  transform: scale(0.97);
-  transition:
-    opacity 180ms ease,
-    transform 180ms ease;
+  transition: color 180ms ease;
 }
 .dashboard-views button:hover,
+.dashboard-views .dashboard-workflow-link:hover,
 .dashboard-sidebar .category-filters button:hover {
-  background: var(--surface-2);
   color: var(--text);
-  transform: translateX(2px);
-}
-.dashboard-views button:active,
-.dashboard-sidebar .category-filters button:active {
-  transform: translateX(2px) scale(0.985);
 }
 .dashboard-views button[aria-pressed='true'],
 .dashboard-sidebar .category-filters button[aria-pressed='true'] {
   color: var(--text);
-  background: var(--accent-soft);
 }
-.dashboard-views button[aria-pressed='true']::before,
-.dashboard-sidebar .category-filters button[aria-pressed='true']::before {
-  opacity: 1;
-  transform: scale(1);
+.dashboard-navigation-scroll .dashboard-views,
+.dashboard-navigation-scroll .category-filters,
+.dashboard-navigation-scroll .nav-section-label {
+  position: relative;
+  z-index: 1;
 }
 .dashboard-sidebar button > svg {
   flex: none;
@@ -233,12 +213,10 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
     box-shadow 180ms ease;
 }
 .dashboard-utilities .theme-switch label:hover {
-  background: var(--surface-2);
+  color: var(--text);
 }
 .dashboard-utilities .theme-switch label:has(input:checked) {
   color: var(--text);
-  background: var(--surface);
-  box-shadow: 0 1px 4px color-mix(in srgb, var(--text) 12%, transparent);
 }
 .dashboard-information-links {
   display: flex;
@@ -828,7 +806,8 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   .dashboard-sidebar[data-collapsed='true'] .category-filters {
     margin-top: 18px;
   }
-  .dashboard-sidebar[data-collapsed='true'] button {
+  .dashboard-sidebar[data-collapsed='true'] button,
+  .dashboard-sidebar[data-collapsed='true'] .dashboard-workflow-link {
     justify-content: center;
   }
   .dashboard-sidebar[data-collapsed='true'] .dashboard-information-links {
@@ -853,6 +832,7 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
 @media (max-width: 760px) {
   .home-page:has(.dashboard-layout) {
     padding: 0 16px;
+    transition: none;
   }
   body:has(.dashboard-layout) .site-footer {
     margin-left: auto;
@@ -868,6 +848,7 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
     background: transparent;
     gap: 12px;
     overflow: visible;
+    transition: none;
   }
   .dashboard-sidebar-heading {
     margin-bottom: 4px;
@@ -880,7 +861,7 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
     display: none;
   }
   .dashboard-navigation-scroll {
-    overflow: visible;
+    overflow: clip;
   }
   .dashboard-views,
   .dashboard-sidebar .category-filters {
@@ -895,6 +876,7 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
     margin-top: 4px;
   }
   .dashboard-views button,
+  .dashboard-views .dashboard-workflow-link,
   .dashboard-sidebar .category-filters button {
     width: auto;
     flex: none;

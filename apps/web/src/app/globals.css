@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import '@xyflow/react/dist/style.css';
 
 @source '../';
 @source '../../../../packages/ui/src';
@@ -236,6 +237,10 @@ label.tool-option-field {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+}
+.tool-options > .tool-option-break {
+  flex: 0 0 100%;
+  height: 0;
 }
 .tool-option-field input,
 .tool-option-field select,
@@ -694,6 +699,44 @@ body {
   background: var(--accent-strong);
   color: var(--on-accent);
 }
+.theme-switch,
+.dashboard-navigation-scroll {
+  position: relative;
+  isolation: isolate;
+}
+.sliding-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  width: var(--highlight-width, 0px);
+  height: var(--highlight-height, 0px);
+  transform: translate3d(var(--highlight-x, 0px), var(--highlight-y, 0px), 0);
+  border-radius: 9px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  opacity: 0;
+}
+[data-highlight-visible='true'] > .sliding-highlight {
+  opacity: 1;
+}
+[data-highlight-animate='true'] > .sliding-highlight {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 180ms ease,
+    height 180ms ease,
+    opacity 120ms ease;
+}
+.theme-switch label {
+  position: relative;
+  z-index: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-highlight-animate='true'] > .sliding-highlight {
+    transition: none;
+  }
+}
 .nav-link-label {
   white-space: nowrap;
 }
@@ -844,11 +887,14 @@ body {
 }
 .theme-switch label:has(input:checked) {
   color: var(--accent-strong);
-  background: var(--accent-soft);
 }
-.theme-switch label:focus-within {
+.theme-switch:not([data-highlight-pointer]) label:has(input:focus-visible),
+.theme-switch[data-highlight-keyboard] label:has(input:focus) {
   outline: 2px solid var(--accent-strong);
-  outline-offset: 3px;
+  outline-offset: 1px;
+}
+.theme-switch > .sliding-highlight {
+  border: 0;
 }
 .mobile-theme {
   display: none;
@@ -2984,4 +3030,46 @@ body:has(.workspace-sidebar[data-expanded='true']) {
   .home-hero h1 {
     font-size: 26px;
   }
+}
+
+.hover-rows {
+  position: relative;
+  isolation: isolate;
+  border-radius: 10px;
+}
+.hover-rows > :not(.sliding-highlight) {
+  position: relative;
+  z-index: 1;
+}
+.hover-rows .sliding-highlight {
+  background: var(--surface-2);
+  border: 0;
+  box-shadow: 0 2px 7px #00000008;
+}
+.hover-rows[data-highlight-visible] > .sliding-highlight {
+  opacity: 1;
+}
+.hover-rows[data-highlight-animate] > .sliding-highlight {
+  transition:
+    transform 220ms cubic-bezier(0.2, 0.75, 0.25, 1),
+    width 180ms ease,
+    height 180ms ease,
+    opacity 120ms ease;
+}
+.hover-rows .search-result:hover,
+.hover-rows .session-restore:hover,
+.curated-tools .hover-rows a:hover {
+  background: transparent;
+}
+.hover-rows .session-list li {
+  background: transparent;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hover-rows[data-highlight-animate] > .sliding-highlight {
+    transition: none;
+  }
+}
+
+.curated-tools .hover-rows a:hover {
+  transform: none;
 }

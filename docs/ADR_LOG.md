@@ -427,6 +427,12 @@ are not encrypted by Kitolune, and the UI and privacy page say so. Quota failure
 must leave the selected files usable and must not report a successful save.
 See DASHBOARD_UI.md.
 
+2026-11-04 compatibility correction: Windows WebKit rejects native IndexedDB
+Blob/File writes (`UnknownError: Error preparing Blob/File data`). Explicit saves
+now store bounded original ArrayBuffers with filename, MIME and modification
+time, and reconstruct Files when restored. Readers retain support for older
+File records; no database reset or automatic document save is introduced.
+
 ### ADR 043 — Serve the owner-requested static Vercel checkpoint
 
 The owner explicitly requested Vercel hosting and a simple link. Ship only the
@@ -454,3 +460,52 @@ timeouts and failures release its listeners, object URL and buffers. Enforce
 32 MiB per input, 64 MiB combined, 20 input files, and the existing 200-entry /
 64 MiB expanded ZIP limits. This introduces no remote API or new dependency and
 does not imply archive-integrity or full browser-matrix certification.
+
+### ADR 045 — Reuse validated local PDF operations in bounded workflows
+
+The owner requested repeatable workflows. Implement the independent WorkflowV1
+DAG validator/runner and accessible linear editor before a visual canvas, as in
+ADR 014. Reuse nine existing PDF operations and their verified local worker
+pack. Split is terminal because it can produce ZIP output. Bound recipes,
+files and retained intermediates; cancel terminates active work and discards
+partial results. Retry uses preserved originals. Persist only explicitly saved
+recipes; settings are disclosed and deletable. Do not introduce HTTP/code nodes,
+security operations or cloud AI. Independent output, privacy and Chromium offline
+tests pass; full browser/device and release gates remain open. See WORKFLOW_ENGINE.
+
+### ADR 046 — Reject the first local generative model on output quality
+
+A browser-only Transformers.js 4.3.2 / quantized flan-t5-small spike executes
+without remote model requests, but only seven of eleven short factual questions
+pass and one of two summaries invents unrelated content. Runtime feasibility is
+not document correctness. Keep PDF summary/chat unavailable; do not ship this
+candidate or substitute cloud processing (ADR 013). No model/runtime dependency
+is added to the application. Retain reproducible scripts, pinned artifact hashes
+and synthetic browser results in benchmarks/local-ai. A stronger local model must
+pass the retained cases plus grounding, memory, cancel, offline, device, license
+and static-pack integration gates before adoption. This is a failed candidate
+gate, not evidence that local AI as a whole is infeasible.
+
+### ADR 047 — Add a visual canvas over the existing workflow graph
+
+The owner requested component connections as in n8n/DaVinci Resolve. Adopt
+@xyflow/react 12.12.1 (MIT) as a lazily imported client editor, as anticipated
+in ADR 014. Keep WorkflowV1 and the existing local runner as the execution
+contract. React Flow coordinates are presentation state, not executable recipe
+options. Canvas and Steps edit the same draft; node settings and keyboard
+connection controls remain accessible. Explicit recipes preserve edges and
+input ordering; coordinates reset when the canvas reopens. No automatic save
+of documents, diagrams or preferences is introduced.
+
+Reject cycles, duplicate/self links, unknown endpoints and split consumers.
+Disconnected drafts remain editable but cannot execute or export as valid
+recipes. A terminal download node is derived from each graph leaf; deleting
+a real node/edge does not silently bypass it. Graph edits clear old output;
+selection, pan, zoom and node movement do not. Lock graph edits during a job.
+Existing worker isolation, cancellation, file limits and privacy rules apply.
+
+The dependency scan finds no AGPL/GPL packages and no new unresolved notices;
+six existing notice/review cases remain. Retain upstream license text verbatim,
+including whitespace, in the generated notice bundle. Package, lockfile, full
+notice output and license-scan evidence accompany the change. See WORKFLOW_ENGINE
+for browser/size results and open platform gates.

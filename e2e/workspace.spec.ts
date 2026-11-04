@@ -135,9 +135,10 @@ test('data file suggestions carry the input into a worker tool', async ({ page }
   );
 });
 
-test('files persist only after Save, restore offline, and can be forgotten', async ({
+test('files persist only after Save, restore, and can be forgotten', async ({
   page,
   context,
+  browserName,
 }) => {
   const network = await watchNetwork(context);
   const file = pdfFile('PRIVATE_SAVED_SESSION.pdf', await createTextPdf(['PRIVATE_SAVED_CONTENT']));
@@ -151,8 +152,11 @@ test('files persist only after Save, restore offline, and can be forgotten', asy
   await page.locator('input[type=file]').setInputFiles(file);
   await page.getByRole('button', { name: 'Save session on this device', exact: true }).click();
   await expect(page.locator('.home-drop-status')).toContainText('Session saved');
-  await waitForOfflineCore(page);
-  await context.setOffline(true);
+  // Windows Playwright WebKit has no usable service worker; reload/restore stays online there.
+  if (browserName !== 'webkit') {
+    await waitForOfflineCore(page);
+    await context.setOffline(true);
+  }
   await page.reload();
   await page.getByRole('button', { name: 'Recent & saved', exact: true }).click();
   await expect(page.locator('.session-restore')).toContainText('Saved on device');

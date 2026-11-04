@@ -1,5 +1,14 @@
 # Tool audit findings
 
+2026-11-04 browser checkpoint: `e2e/adjust-preview.spec.ts` fails in Windows
+WebKit because crop remains on “Preparing the page preview” beyond 20 seconds.
+The same test passes in Chromium. Root cause is not established; watermark and
+rotate assertions after crop are not reached in that WebKit run. Retained trace:
+`.bench/workflow-workspace-final/adjust-preview-crop-waterm-e725d--an-adjustable-page-preview-webkit/`.
+Workflow execution/output/privacy and the separate workspace layout tests pass
+in both engines. Do not treat this as full WebKit preview support.
+
+
 Persistent tracker for the owner's full-tool request. Reference-by-reference
 state and evidence live in `data/tool_verification.json`; keep a resolved issue
 in its history after fixing it. A passing route or dispatch check is not a
@@ -7,6 +16,9 @@ passing output test.
 
 | Finding | State | Evidence / next gate |
 | --- | --- | --- |
+| WebKit saved-session writes fail because IndexedDB cannot store Blob/File in the Windows test runtime | Fixed with ArrayBuffer persistence; all three failing save/restore regressions pass | Native probe reproduces `UnknownError` for Blob/File and succeeds for ArrayBuffer. Byte/metadata round-trip and older-record unit checks pass. The rebuilt Chromium/WebKit suite passes 45 tests with one offline skip; WebKit session reload/restore/delete remains online in this harness. No database reset or automatic persistence. |
+| Resizing a desktop dashboard to mobile briefly leaves 280px left padding and a shrinking desktop sidebar, causing horizontal overflow | Fixed by disabling desktop transitions at mobile breakpoints; existing regression passes | Native WebKit probe records 530px document width at 390px viewport during transition, then 390px after completion. Original assertion retained and passes after rebuild. |
+| First local generative PDF AI candidate gives false answers and unrelated summaries | Candidate rejected; AI remains unavailable | `benchmarks/local-ai/run.mjs` executes real Chromium WASM inference: 7/11 exact Q&A cases pass; rejected budget returned as approved; one summary invents a fax machine and bank. Retained results and model/runtime hashes in `benchmarks/local-ai/`. Stronger model plus grounding, memory, cancel, offline, device and pack gates required. |
 | WebKit accepted input before React attached, then ran with empty state; early theme clicks could also be lost | Shared client-readiness guard added; browser rerun pending | Slow-chunk hydration regression plus original failing WebKit cases |
 | Calculator audit: unsimplified ratios, zero-interest loan NaN, missing input checks and invalid-date normalization | 13 failures reproduced; 30 unit cases now pass | `tests/numeric-tools.test.ts`; per-tool browser checks pending |
 | Expanded global script-hash CSP exceeded the static host's 2000-character line limit; the host discarded the CSP entirely | Build fix under verification; expansion paused at privacy gate | Wrangler warning and actual response/trace lacked CSP; externalize generated inline scripts and enforce header limit at build |

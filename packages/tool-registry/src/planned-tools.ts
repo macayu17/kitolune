@@ -5,6 +5,24 @@ import { decodeHTML } from 'entities';
 
 // Backlog cards have no published route until an implementation passes its gates.
 const backlog: [string, string, string, string][] = [
+  [
+    'workflows',
+    'local-pdf-summary',
+    'On-device PDF summary',
+    'Summarize PDF text with an explicitly installed local AI model. Model feasibility and output quality are not yet verified.',
+  ],
+  [
+    'workflows',
+    'local-pdf-chat',
+    'On-device PDF chat',
+    'Ask grounded questions with page references using local AI. No cloud fallback; model support remains under investigation.',
+  ],
+  [
+    'workflows',
+    'local-document-search',
+    'Local document search',
+    'Search selected documents locally. Document indexing and model support are not yet verified.',
+  ],
   ['pdf', 'annotate-pdf', 'Annotate PDF', 'Highlight, draw and add comments.'],
   ['pdf', 'fill-pdf-form', 'Fill PDF forms', 'Complete interactive form fields.'],
   ['pdf', 'edit-pdf-text', 'Edit PDF text', 'Change existing text within a document.'],

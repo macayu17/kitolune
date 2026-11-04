@@ -213,6 +213,7 @@
   "weighted-average": "tools/weighted-average",
   "whitespace-cleaner": "tools/whitespace-cleaner",
   "word-counter": "tools/word-counter",
+  "workflow-builder": "tools/workflow-builder",
   "working-days": "tools/working-days",
   "x-header": "tools/x-header",
   "x-post": "tools/x-post",

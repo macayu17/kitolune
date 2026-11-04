@@ -34,6 +34,10 @@ export function pageSelection(
   }
 }
 
+export function OptionBreak() {
+  return <span className="tool-option-break" aria-hidden="true" />;
+}
+
 export function PageScopeFields({
   name,
   pageCount,
@@ -57,6 +61,7 @@ export function PageScopeFields({
     <fieldset className="tool-options" disabled={pageCount === 0}>
       <legend className="visually-hidden">{name}</legend>
       {children}
+      {children ? <OptionBreak /> : null}
       <label>
         <input
           type="radio"

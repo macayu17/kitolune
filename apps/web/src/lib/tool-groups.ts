@@ -38,6 +38,10 @@ const textGroups: Array<[string, RegExp]> = [
 ];
 
 const otherGroups: Record<string, Array<[string, RegExp]>> = {
+  workflows: [
+    ['Automation', /workflow/],
+    ['Local AI', /local-pdf|local-document/],
+  ],
   files: [
     ['Archives', /zip|archive/],
     [
@@ -75,6 +79,7 @@ const otherGroups: Record<string, Array<[string, RegExp]>> = {
 };
 
 const fallback: Record<string, string> = {
+  workflows: 'More workflows',
   pdf: 'More PDF tools',
   images: 'More image tools',
   text: 'More text tools',
