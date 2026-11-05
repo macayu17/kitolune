@@ -537,3 +537,16 @@ payloads are accepted; arbitrary URLs and SVG are refused. Signature, intrinsic
 size and design checks run before raster decoding and again at the worker
 boundary. Windows WebKit without worker canvas gets an unsupported message.
 Evidence, limitations and remaining editor scope: SCREENSHOT_STUDIO.md.
+
+### Local screenshot analysis and finishing controls — 2026-11-05
+
+Keep source analysis inside the existing network-disabled image worker. Bound
+its pixel sample and thumbnails to 128 × 128, validate returned metadata/PNG
+bounds, and use the renderer's own geometry for enlargement/clipping diagnostics.
+No OCR, generative inference, upload or remote asset service is involved. Retain
+version-1 project compatibility by normalizing absent finishing fields to neutral
+defaults. Presets, palette matching and canvas fitting are explicit undoable edits;
+source imports preserve selected presentation settings while resetting source-
+specific crop/rotation/annotations. Generic frames use original canvas geometry.
+The shared tool chrome now owns the visible H1; static-export checks continue to
+require a real H1 for every audited route. See SCREENSHOT_STUDIO.md.

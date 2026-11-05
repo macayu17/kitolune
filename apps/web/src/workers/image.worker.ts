@@ -17,10 +17,10 @@ scope.onmessage = (event) => {
     try {
       if ((event.data as { kind?: unknown } | null)?.kind === 'screenshot') {
         const result = await renderScreenshot(event.data);
-        scope.postMessage(
-          result,
-          result.shots.map((shot) => shot.buffer),
-        );
+        scope.postMessage(result, [
+          ...result.shots.map((shot) => shot.buffer),
+          ...(result.thumbnail ? [result.thumbnail.buffer] : []),
+        ]);
         return;
       }
       const request = readRequest(event.data);

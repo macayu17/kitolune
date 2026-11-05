@@ -26,6 +26,9 @@ import {
   type ScreenshotDesign,
 } from '@/lib/screenshot-project';
 import './screenshot-studio.css';
+import { ScreenshotLooks, ScreenshotFinishing, ScreenshotInsight } from './screenshot-finishing';
+import { screenshotBackgrounds } from '@/lib/screenshot-looks';
+import type { ScreenshotAnalysis } from '@/lib/screenshot-analysis';
 
 type History = { past: ScreenshotDesign[]; current: ScreenshotDesign; future: ScreenshotDesign[] };
 const initialHistory = (): History => ({
@@ -33,19 +36,15 @@ const initialHistory = (): History => ({
   current: structuredClone(defaultScreenshot),
   future: [],
 });
-const backgrounds = [
-  ['Mist', '#dce4ed', '#b6bdcf'],
-  ['Sage', '#dfe8d8', '#92ad9a'],
-  ['Sand', '#f6ead8', '#d0ad8b'],
-  ['Ink', '#293443', '#111720'],
-];
-
 export function ScreenshotStudio() {
   const [mounted, setMounted] = useState(false);
   const [history, setHistory] = useState<History>(initialHistory);
   const d = history.current;
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState('');
+  const [sourcePreview, setSourcePreview] = useState('');
+  const [sourceThumbnail, setSourceThumbnail] = useState<Blob | null>(null);
+  const [analysis, setAnalysis] = useState<ScreenshotAnalysis | null>(null);
   const [ready, setReady] = useState(false);
   const [message, setMessage] = useState('Drop a screenshot to start. Nothing is uploaded.');
   const [error, setError] = useState('');
@@ -60,6 +59,8 @@ export function ScreenshotStudio() {
   const importRevision = useRef(0);
   const importer = useRef<HTMLInputElement>(null);
   const projectImporter = useRef<HTMLInputElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [stageSize, setStageSize] = useState({ width: 0, height: 0 });
   const a = d.annotations.find((a) => a.id === selected);
 
   function commit(next: ScreenshotDesign) {
@@ -102,6 +103,21 @@ export function ScreenshotStudio() {
     };
   }, []);
   useEffect(() => {
+    const element = stage.current;
+    if (!element) return;
+    const resize = () => {
+      const s = getComputedStyle(element);
+      setStageSize({
+        width: element.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight),
+        height: element.clientHeight - parseFloat(s.paddingTop) - parseFloat(s.paddingBottom),
+      });
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(element);
+    resize();
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
     return () => {
       if (preview) URL.revokeObjectURL(preview);
     };
@@ -111,6 +127,15 @@ export function ScreenshotStudio() {
       if (output) URL.revokeObjectURL(output.url);
     };
   }, [output]);
+  useEffect(() => {
+    if (!sourceThumbnail) {
+      setSourcePreview('');
+      return;
+    }
+    const url = URL.createObjectURL(sourceThumbnail);
+    setSourcePreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [sourceThumbnail]);
   useEffect(() => {
     setOutput(null);
     setReady(false);
@@ -153,10 +178,20 @@ export function ScreenshotStudio() {
       assertImageFile(file.size);
       const mime = screenshotMime(new Uint8Array(await file.arrayBuffer()));
       const next = new File([file], file.name, { type: mime });
-      await render(next, defaultScreenshot, controller.signal, true, 'image/png', 1);
+      const design = {
+        ...d,
+        crop: { left: 0, top: 0, right: 0, bottom: 0 },
+        turn: 0,
+        annotations: [],
+      };
+      const inspected = await render(next, design, controller.signal, true, 'image/png', 1, true);
       if (revision !== importRevision.current || controller.signal.aborted) return;
       setImage(next);
-      setHistory(initialHistory());
+      setHistory({ past: [], current: design, future: [] });
+      setAnalysis(inspected.analysis ?? null);
+      setSourceThumbnail(
+        inspected.thumbnail ? new Blob([inspected.thumbnail.buffer], { type: 'image/png' }) : null,
+      );
       setSelected('');
       setError('');
       setMessage('Your original stays unchanged. Edits are kept only in this tab.');
@@ -168,6 +203,24 @@ export function ScreenshotStudio() {
         pending.current = null;
         setBusy(false);
       }
+    }
+  }
+
+  async function loadDemo() {
+    const revision = importRevision.current;
+    try {
+      const response = await fetch('/studio/demo.png');
+      if (!response.ok) throw new Error('Example unavailable. Choose your own screenshot instead.');
+      const bytes = await response.blob();
+      if (revision === importRevision.current)
+        await load(new File([bytes], 'kitolune-demo.png', { type: 'image/png' }));
+    } catch (e) {
+      if (revision === importRevision.current)
+        setError(
+          e instanceof Error
+            ? e.message
+            : 'Example unavailable. Choose your own screenshot instead.',
+        );
     }
   }
 
@@ -216,7 +269,7 @@ export function ScreenshotStudio() {
     pending.current?.abort();
     pending.current = null;
     setBusy(false);
-    setMessage('Export cancelled. Your edits are unchanged.');
+    setMessage('Action cancelled. Your edits are unchanged.');
   }
 
   async function saveProject() {
@@ -256,9 +309,21 @@ export function ScreenshotStudio() {
       assertImageFile(bytes.length);
       const mime = screenshotMime(bytes);
       const next = new File([bytes], 'screenshot', { type: mime });
-      await render(next, project.design, controller.signal, true, 'image/png', 1);
+      const inspected = await render(
+        next,
+        project.design,
+        controller.signal,
+        true,
+        'image/png',
+        1,
+        true,
+      );
       if (revision !== importRevision.current || controller.signal.aborted) return;
       setImage(next);
+      setAnalysis(inspected.analysis ?? null);
+      setSourceThumbnail(
+        inspected.thumbnail ? new Blob([inspected.thumbnail.buffer], { type: 'image/png' }) : null,
+      );
       setHistory({ past: [], current: project.design, future: [] });
       setSelected('');
       setError('');
@@ -348,10 +413,10 @@ export function ScreenshotStudio() {
         }}
       />
       <div className="shot-toolbar">
-        <div>
-          <span className="shot-eyebrow">SCREENSHOT STUDIO</span>
-          <strong>A little room for your work.</strong>
-        </div>
+        <span className="shot-document-status">
+          <span className="shot-local-indicator" />
+          {image ? 'Original preserved' : 'On-device workspace'}
+        </span>
         <button onClick={() => importer.current?.click()} disabled={!mounted || busy}>
           <ImagePlus size={16} /> {image ? 'Replace image' : 'Add image'}
         </button>
@@ -369,139 +434,171 @@ export function ScreenshotStudio() {
         </button>
       </div>
       <div className="shot-workspace">
-        <fieldset className="shot-inspector" disabled={!mounted || busy}>
-          <legend>Composition</legend>
-          <label>
-            Canvas preset
-            <select
-              value=""
-              onChange={(e) => {
-                const [w, h] = e.target.value.split('x').map(Number);
-                dimensions(w!, h!);
-              }}
-            >
-              <option value="" disabled>
-                Choose a size
-              </option>
-              <option value="1600x1000">Presentation · 8:5</option>
-              <option value="1920x1080">Wide · 16:9</option>
-              <option value="1080x1080">Square · 1:1</option>
-              <option value="1080x1350">Portrait · 4:5</option>
-            </select>
-          </label>
-          <div className="shot-pair">
-            <NumberField
-              label="Canvas width"
-              value={d.width}
-              min={128}
-              max={4096}
-              onChange={(v) => dimensions(v, d.height)}
-            />
-            <NumberField
-              label="Canvas height"
-              value={d.height}
-              min={128}
-              max={4096}
-              onChange={(v) => dimensions(d.width, v)}
-            />
-          </div>
-          <label>
-            Background
-            <select
-              value={d.background}
-              onChange={(e) =>
-                change({ background: e.target.value as ScreenshotDesign['background'] })
-              }
-            >
-              <option value="gradient">Gradient</option>
-              <option value="solid">Solid color</option>
-              <option value="transparent">Transparent</option>
-            </select>
-          </label>
-          <div className="shot-swatches">
-            {backgrounds.map(([name, color, secondary]) => (
-              <button
-                key={name}
-                aria-label={`${name} background`}
-                style={{ background: `linear-gradient(135deg,${color},${secondary})` }}
-                onClick={() =>
-                  change({ background: 'gradient', color: color!, secondary: secondary! })
+        <div
+          className="shot-controls-pane"
+          role="region"
+          aria-label="Composition controls"
+          tabIndex={0}
+        >
+          <fieldset className="shot-inspector" disabled={!mounted || busy}>
+            <legend>Composition</legend>
+            <ScreenshotLooks design={d} source={sourcePreview} onChange={commit} />
+            <label>
+              Canvas preset
+              <select
+                value={
+                  [
+                    '1600x1000',
+                    '1920x1080',
+                    '1080x1080',
+                    '1080x1350',
+                    '1080x1920',
+                    '1200x630',
+                    '2560x1440',
+                  ].includes(`${d.width}x${d.height}`)
+                    ? `${d.width}x${d.height}`
+                    : ''
                 }
-              />
-            ))}
-          </div>
-          <div className="shot-pair">
-            <label>
-              First color
-              <input
-                type="color"
-                value={d.color}
-                onChange={(e) => change({ color: e.target.value })}
-              />
+                onChange={(e) => {
+                  const [w, h] = e.target.value.split('x').map(Number);
+                  dimensions(w!, h!);
+                }}
+              >
+                <option value="" disabled>
+                  Custom size
+                </option>
+                <option value="1600x1000">Presentation · 8:5</option>
+                <option value="1920x1080">Wide · 16:9</option>
+                <option value="1080x1080">Square · 1:1</option>
+                <option value="1080x1350">Portrait · 4:5</option>
+                <option value="1080x1920">Story · 9:16</option>
+                <option value="1200x630">Social card · 1.91:1</option>
+                <option value="2560x1440">Desktop · 1440p</option>
+              </select>
             </label>
-            <label>
-              Second color
-              <input
-                type="color"
-                value={d.secondary}
-                onChange={(e) => change({ secondary: e.target.value })}
-              />
-            </label>
-          </div>
-          <NumberField
-            label="Padding"
-            value={d.padding}
-            min={0}
-            max={Math.floor(Math.min(d.width, d.height) * 0.4)}
-            onChange={(v) => change({ padding: v })}
-          />
-          <NumberField
-            label="Corner radius"
-            value={d.radius}
-            min={0}
-            max={120}
-            onChange={(v) => change({ radius: v })}
-          />
-          <NumberField
-            label="Shadow"
-            value={d.shadow}
-            min={0}
-            max={100}
-            onChange={(v) => change({ shadow: v })}
-          />
-          <label>
-            Window frame
-            <select
-              value={d.frame}
-              onChange={(e) => change({ frame: e.target.value as ScreenshotDesign['frame'] })}
-            >
-              <option value="browser">Browser window</option>
-              <option value="none">No frame</option>
-            </select>
-          </label>
-          <button onClick={() => change({ turn: (d.turn + 90) % 360 })}>
-            <RotateCw size={16} /> Rotate image · {d.turn}°
-          </button>
-          <details>
-            <summary>Crop original image</summary>
-            <p>Trim each edge by percent, before rotation.</p>
             <div className="shot-pair">
-              {(['left', 'top', 'right', 'bottom'] as const).map((k) => (
-                <NumberField
-                  key={k}
-                  label={`Crop ${k}`}
-                  value={d.crop[k]}
-                  min={0}
-                  max={90}
-                  onChange={(v) => change({ crop: { ...d.crop, [k]: v } })}
+              <NumberField
+                label="Canvas width"
+                value={d.width}
+                min={128}
+                max={4096}
+                onChange={(v) => dimensions(v, d.height)}
+              />
+              <NumberField
+                label="Canvas height"
+                value={d.height}
+                min={128}
+                max={4096}
+                onChange={(v) => dimensions(d.width, v)}
+              />
+            </div>
+            <label>
+              Background
+              <select
+                value={d.background}
+                onChange={(e) =>
+                  change({ background: e.target.value as ScreenshotDesign['background'] })
+                }
+              >
+                <option value="gradient">Gradient</option>
+                <option value="radial">Radial glow</option>
+                <option value="mesh">Soft mesh</option>
+                <option value="solid">Solid color</option>
+                <option value="transparent">Transparent</option>
+              </select>
+            </label>
+            <div className="shot-swatches">
+              {screenshotBackgrounds.map(({ name, color, secondary, mode }) => (
+                <button
+                  key={name}
+                  aria-label={`${name} background`}
+                  aria-pressed={d.color === color && d.secondary === secondary}
+                  style={{ background: `linear-gradient(135deg,${color},${secondary})` }}
+                  onClick={() => change({ background: mode, color, secondary })}
                 />
               ))}
             </div>
-            <button onClick={() => change({ crop: { left: 0, top: 0, right: 0, bottom: 0 } })}>
-              Reset crop
+            <div className="shot-pair">
+              <label>
+                First color
+                <input
+                  type="color"
+                  value={d.color}
+                  onChange={(e) => change({ color: e.target.value })}
+                />
+              </label>
+              <label>
+                Second color
+                <input
+                  type="color"
+                  value={d.secondary}
+                  onChange={(e) => change({ secondary: e.target.value })}
+                />
+              </label>
+            </div>
+            <NumberField
+              label="Padding"
+              value={d.padding}
+              min={0}
+              max={Math.floor(Math.min(d.width, d.height) * 0.4)}
+              onChange={(v) => change({ padding: v })}
+            />
+            <NumberField
+              label="Corner radius"
+              value={d.radius}
+              min={0}
+              max={120}
+              onChange={(v) => change({ radius: v })}
+            />
+            <NumberField
+              label="Shadow"
+              value={d.shadow}
+              min={0}
+              max={100}
+              onChange={(v) => change({ shadow: v })}
+            />
+            <label>
+              Window frame
+              <select
+                value={d.frame}
+                onChange={(e) => change({ frame: e.target.value as ScreenshotDesign['frame'] })}
+              >
+                <option value="browser">Browser window</option>
+                <option value="browser-dark">Browser · dark</option>
+                <option value="desktop">Desktop window</option>
+                <option value="desktop-dark">Desktop · dark</option>
+                <option value="glass">Glass edge</option>
+                <option value="polaroid">Paper frame</option>
+                <option value="phone">Phone mockup</option>
+                <option value="laptop">Laptop mockup</option>
+                <option value="none">No frame</option>
+              </select>
+            </label>
+            <ScreenshotFinishing design={d} onChange={commit} />
+            <button onClick={() => change({ turn: (d.turn + 90) % 360 })}>
+              <RotateCw size={16} /> Rotate image · {d.turn}°
             </button>
-          </details>
-        </fieldset>
+            <details>
+              <summary>Crop original image</summary>
+              <p>Trim each edge by percent, before rotation.</p>
+              <div className="shot-pair">
+                {(['left', 'top', 'right', 'bottom'] as const).map((k) => (
+                  <NumberField
+                    key={k}
+                    label={`Crop ${k}`}
+                    value={d.crop[k]}
+                    min={0}
+                    max={90}
+                    onChange={(v) => change({ crop: { ...d.crop, [k]: v } })}
+                  />
+                ))}
+              </div>
+              <button onClick={() => change({ crop: { left: 0, top: 0, right: 0, bottom: 0 } })}>
+                Reset crop
+              </button>
+            </details>
+          </fieldset>
+        </div>
         <div className="shot-center">
           <div className="shot-canvas-controls">
             <span>
@@ -518,6 +615,10 @@ export function ScreenshotStudio() {
           </div>
           <div
             className="shot-stage"
+            role="region"
+            aria-label="Screenshot canvas"
+            tabIndex={0}
+            ref={stage}
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
@@ -529,7 +630,12 @@ export function ScreenshotStudio() {
               <div
                 className="shot-preview-wrap"
                 style={{
-                  width: zoom === 'fit' ? '100%' : `${d.width * Number(zoom)}px`,
+                  width:
+                    zoom === 'fit'
+                      ? stageSize.width && stageSize.height
+                        ? `${Math.min(stageSize.width, (stageSize.height * d.width) / d.height)}px`
+                        : '100%'
+                      : `${d.width * Number(zoom)}px`,
                   maxWidth: zoom === 'fit' ? '100%' : 'none',
                   aspectRatio: `${d.width}/${d.height}`,
                 }}
@@ -564,6 +670,13 @@ export function ScreenshotStudio() {
                 <button disabled={!mounted || busy} onClick={() => importer.current?.click()}>
                   Choose screenshot
                 </button>
+                <button
+                  className="shot-demo-button"
+                  disabled={!mounted || busy}
+                  onClick={() => void loadDemo()}
+                >
+                  Try a demo screenshot
+                </button>
                 <small>Local editing · original preserved · up to 20 MiB</small>
               </div>
             )}
@@ -577,143 +690,157 @@ export function ScreenshotStudio() {
             <span>{d.annotations.length} layers</span>
           </div>
         </div>
-        <fieldset className="shot-inspector shot-layers" disabled={busy || !image}>
-          <legend>
-            <Layers size={16} /> Annotations
-          </legend>
-          <div className="shot-annotation-tools">
-            {(['text', 'arrow', 'rectangle', 'step'] as const).map((kind) => (
-              <button
-                key={kind}
-                aria-pressed={mode === kind}
-                onClick={() => {
-                  setMode(mode === kind ? 'select' : kind);
-                }}
-              >
-                {kind === 'step' ? 'Number' : kind[0]!.toUpperCase() + kind.slice(1)}
-              </button>
-            ))}
-          </div>
-          <p>Pick a tool and click the canvas, or add at the default position.</p>
-          {mode !== 'select' ? (
-            <button onClick={() => addAnnotation(mode)}>Add {mode} at center-left</button>
-          ) : null}
-          <div className="shot-layer-list">
-            {d.annotations.map((row, i) => (
-              <button
-                key={row.id}
-                aria-pressed={selected === row.id}
-                onClick={() => setSelected(row.id)}
-              >
-                <span>{String(i + 1).padStart(2, '0')}</span>{' '}
-                {row.kind === 'text' ? row.text || 'Text' : row.kind}
-              </button>
-            ))}
-          </div>
-          {a ? (
-            <div className="shot-layer-settings">
-              <strong>Edit {a.kind}</strong>
-              {a.kind === 'text' || a.kind === 'step' ? (
+        <div
+          className="shot-controls-pane shot-layers-pane"
+          role="region"
+          aria-label="Workspace controls"
+          tabIndex={0}
+        >
+          <fieldset className="shot-inspector shot-layers" disabled={busy || !image}>
+            <legend>
+              <Layers size={16} /> Workspace
+            </legend>
+            <ScreenshotInsight analysis={analysis} design={d} scale={scale} onChange={commit} />
+            <h2 className="shot-annotation-heading">Annotations</h2>
+            <div className="shot-annotation-tools">
+              {(['text', 'arrow', 'rectangle', 'step'] as const).map((kind) => (
+                <button
+                  key={kind}
+                  aria-pressed={mode === kind}
+                  onClick={() => {
+                    setMode(mode === kind ? 'select' : kind);
+                  }}
+                >
+                  {kind === 'step' ? 'Number' : kind[0]!.toUpperCase() + kind.slice(1)}
+                </button>
+              ))}
+            </div>
+            <p>Pick a tool and click the canvas, or add at the default position.</p>
+            {mode !== 'select' ? (
+              <button onClick={() => addAnnotation(mode)}>Add {mode} at center-left</button>
+            ) : null}
+            <div
+              className="shot-layer-list"
+              role="group"
+              aria-label="Annotation layers"
+              tabIndex={0}
+            >
+              {d.annotations.map((row, i) => (
+                <button
+                  key={row.id}
+                  aria-pressed={selected === row.id}
+                  onClick={() => setSelected(row.id)}
+                >
+                  <span>{String(i + 1).padStart(2, '0')}</span>{' '}
+                  {row.kind === 'text' ? row.text || 'Text' : row.kind}
+                </button>
+              ))}
+            </div>
+            {a ? (
+              <div className="shot-layer-settings">
+                <strong>Edit {a.kind}</strong>
+                {a.kind === 'text' || a.kind === 'step' ? (
+                  <label>
+                    Annotation text
+                    <input
+                      value={a.text}
+                      maxLength={a.kind === 'step' ? 3 : 200}
+                      onChange={(e) => updateAnnotation({ text: e.target.value })}
+                    />
+                  </label>
+                ) : null}
                 <label>
-                  Annotation text
+                  Annotation color
                   <input
-                    value={a.text}
-                    maxLength={a.kind === 'step' ? 3 : 200}
-                    onChange={(e) => updateAnnotation({ text: e.target.value })}
+                    type="color"
+                    value={a.color}
+                    onChange={(e) => updateAnnotation({ color: e.target.value })}
                   />
                 </label>
-              ) : null}
-              <label>
-                Annotation color
-                <input
-                  type="color"
-                  value={a.color}
-                  onChange={(e) => updateAnnotation({ color: e.target.value })}
-                />
-              </label>
-              <div className="shot-pair">
-                <NumberField
-                  label="Position X (%)"
-                  value={a.x}
-                  min={0}
-                  max={100}
-                  onChange={(v) => updateAnnotation({ x: v })}
-                />
-                <NumberField
-                  label="Position Y (%)"
-                  value={a.y}
-                  min={0}
-                  max={100}
-                  onChange={(v) => updateAnnotation({ y: v })}
-                />
-              </div>
-              <NumberField
-                label="Annotation size"
-                value={a.size}
-                min={12}
-                max={120}
-                onChange={(v) => updateAnnotation({ size: v })}
-              />
-              {a.kind === 'arrow' || a.kind === 'rectangle' ? (
                 <div className="shot-pair">
                   <NumberField
-                    label="Width (%)"
-                    value={a.width}
-                    min={1}
+                    label="Position X (%)"
+                    value={a.x}
+                    min={0}
                     max={100}
-                    onChange={(v) => updateAnnotation({ width: v })}
+                    onChange={(v) => updateAnnotation({ x: v })}
                   />
                   <NumberField
-                    label="Height (%)"
-                    value={a.height}
-                    min={1}
+                    label="Position Y (%)"
+                    value={a.y}
+                    min={0}
                     max={100}
-                    onChange={(v) => updateAnnotation({ height: v })}
+                    onChange={(v) => updateAnnotation({ y: v })}
                   />
                 </div>
-              ) : null}
-              <div className="shot-layer-actions">
-                <button
-                  aria-label="Move layer down"
-                  disabled={d.annotations[0]?.id === a.id}
-                  onClick={() => {
-                    const rows = [...d.annotations],
-                      i = rows.findIndex((r) => r.id === a.id);
-                    [rows[i - 1], rows[i]] = [rows[i]!, rows[i - 1]!];
-                    change({ annotations: rows });
-                  }}
-                >
-                  <ArrowDown size={16} />
-                </button>
-                <button
-                  aria-label="Move layer up"
-                  disabled={d.annotations.at(-1)?.id === a.id}
-                  onClick={() => {
-                    const rows = [...d.annotations],
-                      i = rows.findIndex((r) => r.id === a.id);
-                    [rows[i], rows[i + 1]] = [rows[i + 1]!, rows[i]!];
-                    change({ annotations: rows });
-                  }}
-                >
-                  <ArrowUp size={16} />
-                </button>
-                <button
-                  onClick={() => {
-                    change({ annotations: d.annotations.filter((row) => row.id !== a.id) });
-                    setSelected('');
-                  }}
-                >
-                  <Trash2 size={16} /> Remove
-                </button>
+                <NumberField
+                  label="Annotation size"
+                  value={a.size}
+                  min={12}
+                  max={120}
+                  onChange={(v) => updateAnnotation({ size: v })}
+                />
+                {a.kind === 'arrow' || a.kind === 'rectangle' ? (
+                  <div className="shot-pair">
+                    <NumberField
+                      label="Width (%)"
+                      value={a.width}
+                      min={1}
+                      max={100}
+                      onChange={(v) => updateAnnotation({ width: v })}
+                    />
+                    <NumberField
+                      label="Height (%)"
+                      value={a.height}
+                      min={1}
+                      max={100}
+                      onChange={(v) => updateAnnotation({ height: v })}
+                    />
+                  </div>
+                ) : null}
+                <div className="shot-layer-actions">
+                  <button
+                    aria-label="Move layer down"
+                    disabled={d.annotations[0]?.id === a.id}
+                    onClick={() => {
+                      const rows = [...d.annotations],
+                        i = rows.findIndex((r) => r.id === a.id);
+                      [rows[i - 1], rows[i]] = [rows[i]!, rows[i - 1]!];
+                      change({ annotations: rows });
+                    }}
+                  >
+                    <ArrowDown size={16} />
+                  </button>
+                  <button
+                    aria-label="Move layer up"
+                    disabled={d.annotations.at(-1)?.id === a.id}
+                    onClick={() => {
+                      const rows = [...d.annotations],
+                        i = rows.findIndex((r) => r.id === a.id);
+                      [rows[i], rows[i + 1]] = [rows[i + 1]!, rows[i]!];
+                      change({ annotations: rows });
+                    }}
+                  >
+                    <ArrowUp size={16} />
+                  </button>
+                  <button
+                    onClick={() => {
+                      change({ annotations: d.annotations.filter((row) => row.id !== a.id) });
+                      setSelected('');
+                    }}
+                  >
+                    <Trash2 size={16} /> Remove
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : (
-            <p className="shot-layer-hint">
-              Select a layer to change its label, position, color and size. Layer order controls
-              what appears on top.
-            </p>
-          )}
-        </fieldset>
+            ) : (
+              <p className="shot-layer-hint">
+                Select a layer to change its label, position, color and size. Layer order controls
+                what appears on top.
+              </p>
+            )}
+          </fieldset>
+        </div>
       </div>
       <div className="shot-export">
         <div>
@@ -827,6 +954,7 @@ async function render(
   preview: boolean,
   format: 'image/png' | 'image/jpeg' | 'image/webp',
   scale: number,
+  analyze = false,
 ) {
   if (typeof OffscreenCanvas === 'undefined')
     throw new Error(
@@ -837,6 +965,7 @@ async function render(
     createImageWorker,
     {
       kind: 'screenshot',
+      analyze,
       files: [{ name: 'screenshot', type: image.type, buffer }],
       options,
       preview,

@@ -34,6 +34,38 @@ const request: ImageRequest = {
 };
 
 describe('image jobs', () => {
+  it('rejects unbounded screenshot thumbnail payloads', async () => {
+    const fake = fakeWorker();
+    const promise = runImageJob(async () => fake.worker, request, new AbortController().signal);
+    const rejection = expect(promise).rejects.toThrow('Invalid screenshot thumbnail.');
+    await Promise.resolve();
+    fake.send({
+      note: 'ready',
+      shots: [],
+      thumbnail: { name: 'thumb.png', type: 'image/png', buffer: new ArrayBuffer(129 * 1024) },
+    });
+    await rejection;
+    expect(fake.worker.terminate).toHaveBeenCalledOnce();
+  });
+  it('rejects malformed analysis metadata and releases the worker', async () => {
+    const fake = fakeWorker();
+    const promise = runImageJob(async () => fake.worker, request, new AbortController().signal);
+    const rejection = expect(promise).rejects.toThrow('Invalid screenshot analysis result.');
+    await Promise.resolve();
+    fake.send({
+      note: 'ready',
+      shots: [],
+      analysis: {
+        width: 100,
+        height: 100,
+        palette: ['https://example.com'],
+        luminance: 50,
+        transparency: 0,
+      },
+    });
+    await rejection;
+    expect(fake.worker.terminate).toHaveBeenCalledOnce();
+  });
   it('returns a result and releases the worker', async () => {
     const fake = fakeWorker();
     const promise = runImageJob(async () => fake.worker, request, new AbortController().signal);

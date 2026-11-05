@@ -1,3 +1,13 @@
+> 2026-11-05 studio enhancement / compact chrome checkpoint: six looks, twelve
+> background palettes, nine frame options, finishing controls and automatic local
+> source/canvas analysis are implemented. Shared tool pages use the slim title
+> bar; duplicate breadcrumbs/title blocks are removed. Search results scroll
+> inside the viewport. Final focused browsers: 13 passed / 3 Windows WebKit skips;
+> no failed checks in the final run; 16 Chromium PDF/image regressions also pass.
+> Lint/types, 319 units, build/export and registry
+> checks pass. Image worker: 36,143 bytes. Export: 97,753,716 bytes. See
+> [scope, evidence and remaining gates](SCREENSHOT_STUDIO.md).
+>
 > 2026-11-05 Screenshot Studio checkpoint: the former fixed screenshot frame now
 > has a local composition/annotation editor, editable projects and three image
 > export formats. See [scope and evidence](SCREENSHOT_STUDIO.md). Focused browsers:

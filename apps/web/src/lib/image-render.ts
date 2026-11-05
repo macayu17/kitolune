@@ -1,5 +1,6 @@
 import { zipSync } from 'fflate';
 import { dataUri } from './file-tools';
+import type { ScreenshotAnalysis } from './screenshot-analysis';
 import {
   JPEG_QUALITY,
   assertGifUse,
@@ -18,7 +19,13 @@ export type ImageOptions = {
   straighten: number;
 };
 export type ImageShot = { name: string; type: string; buffer: ArrayBuffer };
-export type ImageResult = { note: string; shots: ImageShot[]; zip?: ImageShot };
+export type ImageResult = {
+  note: string;
+  shots: ImageShot[];
+  zip?: ImageShot;
+  analysis?: ScreenshotAnalysis;
+  thumbnail?: ImageShot;
+};
 export type ImageRequest = {
   kind: 'render';
   id: string;

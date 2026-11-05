@@ -2,6 +2,7 @@ import { JobError, type WorkerLike, type WorkerMessageEvent } from '@kitolune/pr
 import { IMAGE_COUNT_LIMIT, assertImageCount, assertImageFile } from './image-guard';
 import type { ImageRequest, ImageResult, ImageShot } from './image-render';
 import type { ScreenshotRequest } from './screenshot-render';
+import { parseScreenshotAnalysis } from './screenshot-analysis';
 
 export async function runImageJob(
   factory: (signal: AbortSignal) => Promise<WorkerLike>,
@@ -64,7 +65,14 @@ export async function runImageJob(
 
 function readResult(value: unknown): ImageResult {
   if (!value || typeof value !== 'object') throw new Error('The image could not be prepared.');
-  const row = value as { note?: unknown; shots?: unknown; zip?: unknown; error?: unknown };
+  const row = value as {
+    note?: unknown;
+    shots?: unknown;
+    zip?: unknown;
+    error?: unknown;
+    analysis?: unknown;
+    thumbnail?: unknown;
+  };
   if (typeof row.error === 'string') throw new Error(row.error);
   if (
     typeof row.note !== 'string' ||
@@ -77,7 +85,27 @@ function readResult(value: unknown): ImageResult {
     note: row.note,
     shots: row.shots.map(readShot),
     zip: row.zip === undefined ? undefined : readShot(row.zip),
+    ...(row.analysis === undefined ? {} : { analysis: parseScreenshotAnalysis(row.analysis) }),
+    ...(row.thumbnail === undefined ? {} : { thumbnail: readThumbnail(row.thumbnail) }),
   };
+}
+
+function readThumbnail(value: unknown): ImageShot {
+  const shot = readShot(value);
+  const bytes = new Uint8Array(shot.buffer);
+  if (
+    shot.type !== 'image/png' ||
+    bytes.length < 24 ||
+    bytes.length > 128 * 1024 ||
+    ![137, 80, 78, 71, 13, 10, 26, 10].every((b, i) => bytes[i] === b)
+  )
+    throw new Error('Invalid screenshot thumbnail.');
+  const view = new DataView(shot.buffer),
+    width = view.getUint32(16),
+    height = view.getUint32(20);
+  if (!width || !height || width > 128 || height > 128)
+    throw new Error('Invalid screenshot thumbnail.');
+  return shot;
 }
 
 function readShot(value: unknown): ImageShot {

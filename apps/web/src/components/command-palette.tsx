@@ -69,21 +69,27 @@ export function CommandPalette({
             placeholder="Merge, privacy, offline"
             aria-label="Search tools"
           />
-          <HoverRows>
-            {' '}
-            <ul className="mt-3 space-y-2">
-              {matches.map((page) => (
-                <li data-hover-row key={page.id}>
-                  <a className="search-result" href={page.route} onClick={() => setOpen(false)}>
-                    {page.title}
-                  </a>
-                </li>
-              ))}
-              {matches.length === 0 ? (
-                <li className="text-sm text-muted">No matching tool.</li>
-              ) : null}
-            </ul>
-          </HoverRows>
+          <div
+            className="search-results-scroll"
+            role="region"
+            aria-label="Matching tools"
+            tabIndex={0}
+          >
+            <HoverRows>
+              <ul className="mt-3 space-y-2">
+                {matches.map((page) => (
+                  <li data-hover-row key={page.id}>
+                    <a className="search-result" href={page.route} onClick={() => setOpen(false)}>
+                      {page.title}
+                    </a>
+                  </li>
+                ))}
+                {matches.length === 0 ? (
+                  <li className="text-sm text-muted">No matching tool.</li>
+                ) : null}
+              </ul>
+            </HoverRows>
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

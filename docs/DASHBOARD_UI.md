@@ -1,3 +1,10 @@
+> 2026-11-05 tool chrome / search follow-up: tool pages now show their title and
+> artwork in the existing compact global bar. Repeated breadcrumb/title blocks
+> are removed, including Merge, Split, Rotate and PDF Studio. Related tools use
+> a bounded dropdown. Search results scroll inside a viewport-sized dialog;
+> keyboard focus can reach the final result without moving its search field.
+> See SCREENSHOT_STUDIO.md for the related editor expansion and evidence.
+
 # Dashboard and local sessions — 2026-11-03
 
 

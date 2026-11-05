@@ -1,3 +1,5 @@
+import { frameInsets } from './screenshot-composition';
+
 export type Annotation = {
   id: string;
   kind: 'text' | 'arrow' | 'rectangle' | 'step';
@@ -12,13 +14,37 @@ export type Annotation = {
 export type ScreenshotDesign = {
   width: number;
   height: number;
-  background: 'solid' | 'gradient' | 'transparent';
+  background: 'solid' | 'gradient' | 'radial' | 'mesh' | 'transparent';
   color: string;
   secondary: string;
   padding: number;
   radius: number;
   shadow: number;
-  frame: 'none' | 'browser';
+  frame:
+    | 'none'
+    | 'browser'
+    | 'browser-dark'
+    | 'desktop'
+    | 'desktop-dark'
+    | 'glass'
+    | 'polaroid'
+    | 'phone'
+    | 'laptop';
+  frameTitle: string;
+  gradientAngle: number;
+  texture: 'none' | 'grain' | 'grid' | 'dots';
+  textureAmount: number;
+  imageScale: number;
+  offsetX: number;
+  offsetY: number;
+  tilt: number;
+  shadowColor: string;
+  shadowOpacity: number;
+  shadowOffset: number;
+  brightness: number;
+  contrast: number;
+  saturation: number;
+  grayscale: number;
   turn: number;
   crop: { left: number; top: number; right: number; bottom: number };
   annotations: Annotation[];
@@ -36,6 +62,21 @@ export const defaultScreenshot: ScreenshotDesign = {
   turn: 0,
   crop: { left: 0, top: 0, right: 0, bottom: 0 },
   annotations: [],
+  frameTitle: '',
+  gradientAngle: 135,
+  texture: 'none',
+  textureAmount: 12,
+  imageScale: 1,
+  offsetX: 0,
+  offsetY: 0,
+  tilt: 0,
+  shadowColor: '#000000',
+  shadowOpacity: 27,
+  shadowOffset: 28 / 3,
+  brightness: 100,
+  contrast: 100,
+  saturation: 100,
+  grayscale: 0,
 };
 
 const color = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
@@ -43,7 +84,33 @@ const number = (v: unknown, min: number, max: number): v is number =>
   typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
 
 export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
-  const v = value as ScreenshotDesign | null;
+  const input = value as Partial<ScreenshotDesign> | null;
+  if (
+    !input ||
+    ![
+      'width',
+      'height',
+      'background',
+      'color',
+      'secondary',
+      'padding',
+      'radius',
+      'shadow',
+      'frame',
+      'turn',
+      'crop',
+      'annotations',
+    ].every((key) => Object.hasOwn(input, key))
+  )
+    throw new Error('This project is missing screenshot composition settings.');
+  // Version-1 projects predate finishing controls; missing fields keep their original neutral rendering.
+  const v = input && {
+    ...defaultScreenshot,
+    ...input,
+    shadowOffset:
+      input.shadowOffset ??
+      (typeof input.shadow === 'number' ? input.shadow / 3 : defaultScreenshot.shadowOffset),
+  };
   if (
     !v ||
     !Number.isInteger(v.width) ||
@@ -51,14 +118,41 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
     !number(v.width, 128, 4096) ||
     !number(v.height, 128, 4096) ||
     v.width * v.height > 16_000_000 ||
-    !['solid', 'gradient', 'transparent'].includes(v.background) ||
+    !['solid', 'gradient', 'radial', 'mesh', 'transparent'].includes(v.background) ||
     !color(v.color) ||
     !color(v.secondary) ||
     !number(v.padding, 0, Math.min(v.width, v.height) * 0.4) ||
     !number(v.radius, 0, 120) ||
     !number(v.shadow, 0, 100) ||
-    !['none', 'browser'].includes(v.frame) ||
-    v.height - 2 * v.padding - (v.frame === 'browser' ? 40 : 0) < 1 ||
+    ![
+      'none',
+      'browser',
+      'browser-dark',
+      'desktop',
+      'desktop-dark',
+      'glass',
+      'polaroid',
+      'phone',
+      'laptop',
+    ].includes(v.frame) ||
+    v.height - 2 * v.padding - frameInsets(v.frame).top - frameInsets(v.frame).bottom < 1 ||
+    v.width - 2 * v.padding - 2 * frameInsets(v.frame).side < 1 ||
+    !number(v.gradientAngle, 0, 360) ||
+    !['none', 'grain', 'grid', 'dots'].includes(v.texture) ||
+    !number(v.textureAmount, 0, 40) ||
+    !number(v.imageScale, 0.5, 1) ||
+    !number(v.offsetX, -30, 30) ||
+    !number(v.offsetY, -30, 30) ||
+    !number(v.tilt, -15, 15) ||
+    !color(v.shadowColor) ||
+    !number(v.shadowOpacity, 0, 60) ||
+    !number(v.shadowOffset, 0, 80) ||
+    !number(v.brightness, 50, 150) ||
+    !number(v.contrast, 50, 150) ||
+    !number(v.saturation, 0, 200) ||
+    !number(v.grayscale, 0, 100) ||
+    typeof v.frameTitle !== 'string' ||
+    v.frameTitle.length > 80 ||
     ![0, 90, 180, 270].includes(v.turn) ||
     !v.crop ||
     !['left', 'right', 'top', 'bottom'].every((k) =>

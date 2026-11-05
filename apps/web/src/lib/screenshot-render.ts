@@ -1,6 +1,14 @@
 import { assertImageFile, assertImageGrid } from './image-guard';
 import { parseScreenshotDesign, screenshotMime, type ScreenshotDesign } from './screenshot-project';
 import type { ImageFile, ImageResult } from './image-render';
+import { analyzeScreenshotPixels } from './screenshot-analysis';
+import { screenshotLayout } from './screenshot-composition';
+import {
+  paintScreenshotBackground,
+  paintFrameBase,
+  paintFrameDetails,
+  frameRadius,
+} from './screenshot-paint';
 
 export type ScreenshotRequest = {
   kind: 'screenshot';
@@ -9,6 +17,7 @@ export type ScreenshotRequest = {
   format: 'image/png' | 'image/jpeg' | 'image/webp';
   scale: number;
   preview: boolean;
+  analyze?: boolean;
 };
 
 export async function renderScreenshot(value: unknown): Promise<ImageResult> {
@@ -24,7 +33,8 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     request.files.length !== 1 ||
     !['image/png', 'image/jpeg', 'image/webp'].includes(request.format) ||
     ![1, 2].includes(request.scale) ||
-    typeof request.preview !== 'boolean'
+    typeof request.preview !== 'boolean' ||
+    (request.analyze !== undefined && typeof request.analyze !== 'boolean')
   )
     throw new Error('Invalid studio export request.');
   const d = parseScreenshotDesign(request.options);
@@ -43,6 +53,31 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
   });
   try {
     assertImageGrid(bitmap.width, bitmap.height);
+    let analysis: ImageResult['analysis'];
+    let thumbnail: ImageResult['thumbnail'];
+    if (request.analyze) {
+      const factor = Math.min(1, 128 / Math.max(bitmap.width, bitmap.height));
+      const sample = new OffscreenCanvas(
+        Math.max(1, Math.round(bitmap.width * factor)),
+        Math.max(1, Math.round(bitmap.height * factor)),
+      );
+      const sampleContext = sample.getContext('2d');
+      if (!sampleContext) throw new Error('Screenshot analysis is unavailable.');
+      sampleContext.drawImage(bitmap, 0, 0, sample.width, sample.height);
+      analysis = analyzeScreenshotPixels(
+        sampleContext.getImageData(0, 0, sample.width, sample.height).data,
+        sample.width,
+        sample.height,
+        bitmap.width,
+        bitmap.height,
+      );
+      const blob = await sample.convertToBlob({ type: 'image/png' });
+      thumbnail = {
+        name: 'source-thumbnail.png',
+        type: 'image/png',
+        buffer: await blob.arrayBuffer(),
+      };
+    }
     const canvas = new OffscreenCanvas(width, height),
       ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('This browser could not draw the screenshot.');
@@ -50,59 +85,61 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     if (d.background === 'transparent' && request.format === 'image/jpeg') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, d.width, d.height);
-    } else if (d.background !== 'transparent') {
-      let fill: string | CanvasGradient = d.color;
-      if (d.background === 'gradient') {
-        fill = ctx.createLinearGradient(0, 0, d.width, d.height);
-        fill.addColorStop(0, d.color);
-        fill.addColorStop(1, d.secondary);
-      }
-      ctx.fillStyle = fill;
-      ctx.fillRect(0, 0, d.width, d.height);
-    }
+    } else paintScreenshotBackground(ctx, d);
     const crop = d.crop;
     const sx = (bitmap.width * crop.left) / 100,
       sy = (bitmap.height * crop.top) / 100;
     const sw = (bitmap.width * (100 - crop.left - crop.right)) / 100,
       sh = (bitmap.height * (100 - crop.top - crop.bottom)) / 100;
-    const quarter = d.turn === 90 || d.turn === 270;
-    const iw = quarter ? sh : sw,
-      ih = quarter ? sw : sh;
-    const bar = d.frame === 'browser' ? 40 : 0;
-    const fit = Math.min((d.width - 2 * d.padding) / iw, (d.height - 2 * d.padding - bar) / ih);
-    const w = iw * fit,
-      h = ih * fit,
-      x = (d.width - w) / 2,
-      y = (d.height - h - bar) / 2;
-    const radius = Math.min(d.radius, w / 2, (h + bar) / 2);
+    const layout = screenshotLayout(d, bitmap.width, bitmap.height);
+    const {
+      frameWidth: w,
+      frameHeight: h,
+      screenWidth,
+      screenHeight,
+      sourceScale: fit,
+      inset,
+    } = layout;
     const layer = new OffscreenCanvas(
       Math.max(1, Math.ceil(w * scale)),
-      Math.max(1, Math.ceil((h + bar) * scale)),
+      Math.max(1, Math.ceil(h * scale)),
     );
     const content = layer.getContext('2d');
     if (!content) throw new Error('This browser could not draw the screenshot frame.');
     content.scale(scale, scale);
     content.beginPath();
-    content.roundRect(0, 0, w, h + bar, radius);
+    content.roundRect(0, 0, w, h, frameRadius(d, layout));
     content.clip();
-    if (bar) {
-      content.fillStyle = '#f2f3f5';
-      content.fillRect(0, 0, w, bar);
-      ['#e58e97', '#d8bd7b', '#89b4a0'].forEach((c, i) => {
-        content.fillStyle = c;
-        content.beginPath();
-        content.arc(18 + i * 16, 20, 4, 0, Math.PI * 2);
-        content.fill();
-      });
-    }
-    content.translate(w / 2, bar + h / 2);
+    paintFrameBase(content, d, layout);
+    content.save();
+    content.beginPath();
+    content.roundRect(
+      inset.side,
+      inset.top,
+      screenWidth,
+      screenHeight,
+      d.frame === 'phone' ? 22 : 0,
+    );
+    content.clip();
+    content.translate(inset.side + screenWidth / 2, inset.top + screenHeight / 2);
     content.rotate((d.turn * Math.PI) / 180);
+    content.filter = `brightness(${d.brightness}%) contrast(${d.contrast}%) saturate(${d.saturation}%) grayscale(${d.grayscale}%)`;
     content.drawImage(bitmap, sx, sy, sw, sh, (-sw * fit) / 2, (-sh * fit) / 2, sw * fit, sh * fit);
+    content.restore();
+    paintFrameDetails(content, d, layout);
     ctx.save();
-    ctx.shadowColor = d.shadow ? '#00000044' : 'transparent';
+    ctx.translate(layout.centerX, layout.centerY);
+    ctx.rotate((d.tilt * Math.PI) / 180);
+    ctx.scale(layout.factor, layout.factor);
+    ctx.shadowColor = d.shadow
+      ? d.shadowColor +
+        Math.round((d.shadowOpacity / 100) * 255)
+          .toString(16)
+          .padStart(2, '0')
+      : 'transparent';
     ctx.shadowBlur = d.shadow * scale;
-    ctx.shadowOffsetY = (d.shadow * scale) / 3;
-    ctx.drawImage(layer, 0, 0, layer.width, layer.height, x, y, w, h + bar);
+    ctx.shadowOffsetY = d.shadowOffset * scale;
+    ctx.drawImage(layer, 0, 0, layer.width, layer.height, -w / 2, -h / 2, w, h);
     ctx.restore();
     for (const a of d.annotations) {
       const ax = (d.width * a.x) / 100,
@@ -159,6 +196,8 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     const extension = format === 'image/jpeg' ? 'jpg' : format.split('/')[1];
     return {
       note: `${width} × ${height} pixels. Original image unchanged.`,
+      ...(analysis ? { analysis } : {}),
+      ...(thumbnail ? { thumbnail } : {}),
       shots: [
         {
           name: `kitolune-screenshot.${extension}`,

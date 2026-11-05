@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { StudioLoader } from '@/components/studio-loader';
-import { ToolIllustration } from '@/components/tool-illustration';
+import { getTool } from '@kitolune/tool-registry';
+import { ToolPageFrame } from '@/components/tool-page-frame';
 
 export const metadata: Metadata = {
   title: 'Experimental PDF Studio',
@@ -11,14 +12,7 @@ export const metadata: Metadata = {
 
 export default function StudioPage() {
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8">
-      <div className="tool-page-heading">
-        <div>
-          <p className="text-sm font-medium text-danger">Experimental viewer · read only</p>
-          <h1 className="mt-2 text-4xl font-semibold">PDF Studio</h1>
-        </div>
-        <ToolIllustration id="pdf-studio" />
-      </div>
+    <ToolPageFrame tool={getTool('pdf-studio')!} intro="Experimental viewer · read only">
       <p className="mt-3 max-w-2xl">
         Open a PDF on this device. Navigate pages, zoom, and search its text without changing the
         original. Editing, forms, redaction, and encryption are unavailable.
@@ -28,6 +22,6 @@ export default function StudioPage() {
         not available; complex fonts and encrypted PDFs have limited support.
       </p>
       <StudioLoader />
-    </main>
+    </ToolPageFrame>
   );
 }

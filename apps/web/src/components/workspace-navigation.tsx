@@ -13,8 +13,10 @@ import {
   WifiOff,
   Workflow,
   X,
+  ArrowLeft,
 } from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
+import { ToolIllustration } from './tool-illustration';
 
 export function WorkspaceNavigation({
   mobile = false,
@@ -174,7 +176,11 @@ export function WorkspaceNavigation({
   );
 }
 
-export function WorkspaceLocation({ tools }: { tools: Array<{ route: string; title: string }> }) {
+export function WorkspaceLocation({
+  tools,
+}: {
+  tools: Array<{ id: string; category: string; route: string; title: string }>;
+}) {
   const pathname = usePathname();
   const page = tools.find((tool) => pathname === tool.route || `${pathname}/` === tool.route);
   const title =
@@ -184,5 +190,15 @@ export function WorkspaceLocation({ tools }: { tools: Array<{ route: string; tit
       : pathname.startsWith('/privacy')
         ? 'Privacy'
         : 'Workspace');
+  if (page)
+    return (
+      <div className="workspace-location tool-location">
+        <a href="/" aria-label="All tools" title="All tools">
+          <ArrowLeft size={18} />
+        </a>
+        <ToolIllustration id={page.id} category={page.category} />
+        <h1>{title}</h1>
+      </div>
+    );
   return <span className="workspace-location">{title}</span>;
 }

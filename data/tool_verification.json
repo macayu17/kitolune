@@ -600,12 +600,13 @@
       "verification": "partial-browser-pass",
       "evidence": [
         "2026-11-05 Chromium: e2e/screenshot-studio.spec.ts output pixels, project roundtrip, PNG/JPEG/WebP, alpha, limits, cancellation, privacy, cold offline, Axe and mobile layout.",
-        "2026-11-05 Windows WebKit: unsupported worker-canvas message, Axe and responsive layout; actual raster export is unsupported."
+        "2026-11-05 Windows WebKit: unsupported worker-canvas message, Axe and responsive layout; actual raster export is unsupported.",
+        "2026-11-05 enhancement: 13 focused Chromium/WebKit checks pass, 3 known WebKit skips. All nine frame options, six looks, source/canvas analysis, texture/color output, explicit projects, cold offline, compact headers, bounded search and keyboard/Axe checks. See docs/SCREENSHOT_STUDIO.md."
       ],
       "issues": [
         {
           "status": "open",
-          "finding": "Real Safari, Firefox, physical devices, peak memory and larger visual corpus remain unverified; multi-image/device mockups and photo backgrounds remain follow-up scope."
+          "finding": "Windows WebKit worker canvas is unsupported. Real Safari, Firefox, physical devices, peak memory and wider image corpus remain unverified. Multi-image/photo backgrounds, branded mockups, 3D and animation remain outside the current checkpoint."
         }
       ]
     },

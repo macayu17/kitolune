@@ -8,6 +8,7 @@ import { site } from '@/lib/site';
 import './globals.css';
 import './dashboard.css';
 import './workspace.css';
+import './tool-workspace.css';
 
 const paperMono = localFont({
   src: '../fonts/PaperMono-Variable.woff2',

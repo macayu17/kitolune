@@ -1747,7 +1747,7 @@
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "tool-specific",
-    "notes": "Local screenshot editor: crop/rotate; backgrounds and frame; annotation layers; undo/redo; explicit project saves; PNG/JPEG/WebP. Chromium output/offline/privacy checks pass; Windows WebKit canvas unsupported; physical-device/memory gates open. See docs/SCREENSHOT_STUDIO.md."
+    "notes": "Local screenshot editor with 6 looks; 12 palettes; 9 frames; textures/adjustments; pixel/canvas analysis; editable projects; PNG/JPEG/WebP. No upload or automatic document persistence. Chromium output/offline/privacy pass; WebKit raster and physical-device/memory gates remain open. See docs/SCREENSHOT_STUDIO.md."
   },
   {
     "id": "screenshot-border",
