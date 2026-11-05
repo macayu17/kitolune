@@ -29,6 +29,8 @@ test('a delayed saved preference cannot replace a newer theme selection', async 
     )
     .toBe('dark');
   await page.addInitScript(() => {
+    // Exercise legacy IndexedDB fallback when no synchronous theme preference exists.
+    localStorage.removeItem('kitolune.theme');
     const original = IDBObjectStore.prototype.get;
     let held = false;
     IDBObjectStore.prototype.get = function (key) {

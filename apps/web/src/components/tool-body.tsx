@@ -110,7 +110,8 @@ export function ToolBody({
       limitations={limitations}
       outputMime={outputMime}
       parameters={parameters}
-      calculation={category === 'utilities'}
+      calculation={category === 'utilities' || category === 'business'}
+      business={category === 'business'}
     />
   );
 }

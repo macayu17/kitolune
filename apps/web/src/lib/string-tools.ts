@@ -1,4 +1,5 @@
 import { randomInteger, runNumericTool } from './numeric-tools';
+import { runBusinessCalculator, amountInWords } from '@kitolune/processing-core';
 import { runMathTool } from './math-tools';
 import { readJsonTable, runDataTool } from './data-tools';
 import { decodeHTML } from 'entities';
@@ -34,6 +35,9 @@ export function runStringTool(
   second: string,
   values: Record<string, string> = {},
 ): string {
+  if (id === 'amount-in-words') return amountInWords(values);
+  const businessResult = runBusinessCalculator(id, values);
+  if (businessResult !== undefined) return businessResult;
   const mathResult = runMathTool(id, values);
   if (mathResult !== undefined) return mathResult;
   const numberResult = runNumericTool(id, text, extra, second, values);

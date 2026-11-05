@@ -162,6 +162,96 @@
 .calculation-bench .tool-action-bar {
   margin: 0;
 }
+.business-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.business-metrics > div {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--page);
+  min-width: 0;
+}
+.business-metrics dt {
+  color: var(--text-muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.business-metrics dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.business-empty {
+  padding: 24px;
+  color: var(--text-muted);
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+.business-results {
+  display: grid;
+  gap: 20px;
+}
+.business-results > .download-button,
+.business-bench .tool-action-copy .download-button {
+  width: fit-content;
+}
+.business-bench .tool-action-copy > p {
+  font-size: 12px;
+}
+.business-payment-split {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 12px;
+}
+.business-payment-split > div {
+  height: 12px;
+  background: var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.business-payment-split span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.business-payment-split p {
+  color: var(--text-muted);
+}
+.business-schedule {
+  max-height: 380px;
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.business-schedule table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.business-schedule caption {
+  text-align: left;
+  padding: 12px;
+  font-weight: 600;
+}
+.business-schedule th,
+.business-schedule td {
+  text-align: right;
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.business-schedule thead th {
+  background: var(--surface-2);
+  position: sticky;
+  top: 0;
+}
 @media (max-width: 600px) {
   .calculation-bench {
     grid-template-columns: minmax(0, 1fr);

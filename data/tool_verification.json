@@ -3771,9 +3771,14 @@
       "reference": "utilities/mortgage-calculator",
       "title": "Mortgage Calculator",
       "canonicalId": "mortgage-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
@@ -3951,9 +3956,14 @@
       "reference": "utilities/amount-in-words",
       "title": "Amount in Words (Cheque Writer)",
       "canonicalId": "amount-in-words",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
@@ -4050,27 +4060,42 @@
       "reference": "utilities/salary-calculator",
       "title": "Hourly ↔ Annual Salary",
       "canonicalId": "salary-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "utilities/roi-calculator",
       "title": "ROI Calculator",
       "canonicalId": "roi-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "utilities/freelance-rate-calculator",
       "title": "Freelance Rate Calculator",
       "canonicalId": "freelance-rate-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
@@ -4095,45 +4120,70 @@
       "reference": "business/profit-margin",
       "title": "Profit Margin Calculator",
       "canonicalId": "profit-margin",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/break-even-calculator",
       "title": "Break-even Calculator",
       "canonicalId": "break-even-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/revenue-calculator",
       "title": "Revenue Calculator",
       "canonicalId": "revenue-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/conversion-rate",
       "title": "Conversion Rate Calculator",
       "canonicalId": "conversion-rate",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/cpm-calculator",
       "title": "CPM Calculator",
       "canonicalId": "cpm-calculator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-calculators.test.ts",
+        "packages/processing-core/src/business-math.test.ts",
+        "e2e/business-tools.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {

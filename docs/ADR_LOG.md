@@ -571,3 +571,20 @@ isolated under benchmarks/local-categorization until its optional chunked-pack,
 privacy, input/output validation, cold-offline, memory and UI integration gates
 are verified. The pinned Apache-2.0 upstream NLI model is a candidate, not an
 approved production pack or a replacement for generative summary/chat.
+
+### Business calculators and theme consistency — 2026-11-05
+
+Reuse the network-disabled string worker, registry parameters, abort protocol
+and explicit download lifecycle for the first 16 business calculators. Use
+fixed-point decimal money and documented rounding; show mortgage schedules and
+export CSV without silently dropping rows. Keep all routes noindex/implemented,
+not released. Full business parity remains 35 reference capabilities and is
+tracked in BUSINESS_TOOLS; this batch does not certify GST/POS or document editors.
+
+Keep synchronous saved theme choices authoritative across navigation, with
+IndexedDB fallback only when no valid synchronous preference exists. Persist the
+choice before the view-transition callback. Scope palette declarations to root
+and body together after the reproducible WebKit inherited-token failure; keep
+the existing palette, wave animation and reduced-motion behavior. Browser
+regressions cover explicit/system modes, immediate navigation, legacy preference
+reads and conflicting saved preferences. No processing privacy policy changes.

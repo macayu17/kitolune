@@ -4,7 +4,9 @@
 @source '../';
 @source '../../../../packages/ui/src';
 
-:root {
+/* Keep the body's palette explicit: WebKit can cache stale inherited tokens. */
+:root,
+body {
   --page: #f5f2eb;
   --surface: #fffcf6;
   --surface-2: #eae6dc;
@@ -27,7 +29,8 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
+  :root:not([data-theme='light']),
+  :root:not([data-theme='light']) body {
     --page: #111319;
     --surface: #1b1e25;
     --surface-2: #252932;
@@ -49,7 +52,8 @@
   }
 }
 
-[data-theme='dark'] {
+[data-theme='dark'],
+[data-theme='dark'] body {
   --page: #111319;
   --surface: #1b1e25;
   --surface-2: #252932;

@@ -72,7 +72,12 @@ const otherGroups: Record<string, Array<[string, RegExp]>> = {
     ['Color', /color|contrast|gradient|palette/],
     ['Layout', /shadow|radius|type-scale|clamp|spacing/],
   ],
-  business: [['Documents', /invoice|receipt|billing|gst/]],
+  business: [
+    ['Documents', /invoice|receipt|billing|gst|packing|quote|credit-note|purchase-order|expense/],
+    ['Pricing & income', /profit|margin|markup|break-even|revenue|commission|salary|freelance/],
+    ['Marketing metrics', /roas|conversion|ctr|cpm|cpc|utm/],
+    ['Finance & tax', /roi|vat|mortgage|interest|amount-in-words/],
+  ],
   security: [['Local checks', /checksum|password|integrity|hash/]],
   media: [['Playback & capture', /audio|video|voice|webcam|screen|tone|metronome/]],
   social: [['Post frames', /instagram|linkedin|youtube|social|hashtag|caption|thread/]],

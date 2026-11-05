@@ -10,6 +10,13 @@ bounded verified batches under TOOL_EXPANSION_PLAN; this does not close earlier
 release gates or complete the remaining catalogue.
 
 ## Milestone structure
+
+2026-11-05 business checkpoint: 16 local calculators have synthetic output,
+privacy, responsive/accessibility and offline checks in Chromium/Windows WebKit.
+The three-site business target remains 35 capabilities, with 19 further feature
+audits/implementations, including document builders and GST/POS. See
+[BUSINESS_TOOLS](BUSINESS_TOOLS.md); this does not complete M5 or the AI request.
+
 **M0 / Gate G0–G3 — Foundation + spikes**
 - pnpm monorepo, Next static export, UI tokens, registry schema, state and worker/job contracts, offline PWA skeleton, privacy harness.
 - Working `/pdf/merge/` vertical slice; benchmark PDFium vs PDF.js; qpdf WASM proof; static route and offline smoke. No broad feature coding until results documented.

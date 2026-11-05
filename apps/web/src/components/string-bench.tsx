@@ -7,6 +7,7 @@ import type { ToolDefinition } from '@kitolune/tool-registry';
 import { createStringWorker } from '../lib/merge-worker';
 import { takeWorkspaceFiles, rememberFiles } from '../lib/workspace-files';
 import { usePathname } from 'next/navigation';
+import { BusinessResults } from './business-results';
 
 export function StringBench({
   id,
@@ -14,12 +15,14 @@ export function StringBench({
   outputMime,
   parameters,
   calculation = false,
+  business = false,
 }: {
   id: string;
   limitations: string[];
   outputMime: string;
   parameters?: ToolDefinition['parameters'];
   calculation?: boolean;
+  business?: boolean;
 }) {
   const ready = useClientReady();
   const pathname = usePathname();
@@ -141,7 +144,9 @@ export function StringBench({
             : undefined;
 
   return (
-    <section className={`tool-panel${calculation ? ' calculation-bench' : ''}`}>
+    <section
+      className={`tool-panel${calculation ? ' calculation-bench' : ''}${business ? ' business-bench' : ''}`}
+    >
       {fields.map((field) => (
         <div className="tool-option-field" key={field.key}>
           <label htmlFor={`${id}-${field.key}`}>{field.label}</label>
@@ -196,7 +201,9 @@ export function StringBench({
         </fieldset>
       ) : null}
       {previewStyle ? <div className="bench-swatch" style={previewStyle} /> : null}
-      {id === 'markdown-preview' || id === 'markdown-editor' ? (
+      {business ? (
+        <BusinessResults result={result} />
+      ) : id === 'markdown-preview' || id === 'markdown-editor' ? (
         <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
       ) : (
         <pre className="text-preview" tabIndex={0}>

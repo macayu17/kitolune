@@ -1,0 +1,498 @@
+{
+  "checkedAt": "2026-11-05",
+  "catalogueSources": [
+    "https://jellykit.site/business/",
+    "https://hellyeahpdf.vercel.app/tools/business",
+    "https://www.ihatepdf.cv/"
+  ],
+  "scope": "All 32 Jellykit business tools plus the 3 shared business tools on Hell Yeah PDF and ihatepdf.cv. Feature parity, not catalogue-name parity. Not a completion or compliance claim.",
+  "capabilities": [
+    {
+      "reference": "amount-in-words",
+      "canonicalId": "amount-in-words",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/amount-in-words/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "break-even-calculator",
+      "canonicalId": "break-even-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/break-even-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "commission-calculator",
+      "canonicalId": "commission-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/commission-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "conversion-rate",
+      "canonicalId": "conversion-rate",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/conversion-rate/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "cpc-calculator",
+      "canonicalId": "cpc-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/cpc-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "cpm-calculator",
+      "canonicalId": "cpm-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/cpm-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "ctr-calculator",
+      "canonicalId": "ctr-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/ctr-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "freelance-rate-calculator",
+      "canonicalId": "freelance-rate-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/freelance-rate-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "markup-calculator",
+      "canonicalId": "markup-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/markup-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "mortgage-calculator",
+      "canonicalId": "mortgage-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/mortgage-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "profit-margin",
+      "canonicalId": "profit-margin",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/profit-margin/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "revenue-calculator",
+      "canonicalId": "revenue-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/revenue-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "roas-calculator",
+      "canonicalId": "roas-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/roas-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "roi-calculator",
+      "canonicalId": "roi-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/roi-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "salary-calculator",
+      "canonicalId": "salary-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/salary-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "simple-interest",
+      "canonicalId": "simple-interest",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/simple-interest/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "vat-calculator",
+      "canonicalId": "vat-calculator",
+      "family": "calculator",
+      "sources": [
+        "https://jellykit.site/tools/vat-calculator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Initial control extraction does not certify all modes or output behavior.",
+      "implementationEvidence": [
+        "e2e/business-tools.spec.ts",
+        "tests/business-calculators.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
+    },
+    {
+      "reference": "barcode-generator",
+      "canonicalId": "barcode-generator",
+      "family": "codes",
+      "sources": [
+        "https://jellykit.site/tools/barcode-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "qr-generator",
+      "canonicalId": "qr-code-generator",
+      "family": "codes",
+      "sources": [
+        "https://jellykit.site/tools/qr-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "vcard-qr",
+      "canonicalId": "vcard-qr",
+      "family": "codes",
+      "sources": [
+        "https://jellykit.site/tools/vcard-qr/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "bill-generator",
+      "canonicalId": "bill-generator",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/bill-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "credit-note",
+      "canonicalId": "credit-note",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/credit-note/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "expense-report",
+      "canonicalId": "expense-report",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/expense-report/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "invoice-generator",
+      "canonicalId": "invoice-pdf",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/invoice-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "invoice-hours",
+      "canonicalId": "invoice-hours",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/invoice-hours/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "packing-slip",
+      "canonicalId": "packing-slip",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/packing-slip/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "proforma-invoice",
+      "canonicalId": "proforma-invoice",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/proforma-invoice/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "purchase-order",
+      "canonicalId": "purchase-order",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/purchase-order/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "quote-generator",
+      "canonicalId": "quote-generator",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/quote-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "receipt-generator",
+      "canonicalId": "receipt-generator",
+      "family": "document",
+      "sources": [
+        "https://jellykit.site/tools/receipt-generator/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "gst-filing-prep",
+      "canonicalId": "gst-filing-prep",
+      "family": "filing",
+      "sources": [
+        "https://hellyeahpdf.vercel.app/tools/gst-filing-prep",
+        "https://www.ihatepdf.cv/gst-filing-prep"
+      ],
+      "reportedFeatures": [
+        "Single, batch and annexure modes",
+        "SCN and appeal presets",
+        "Merge and split to attachment limits",
+        "Annexure labels and page numbering",
+        "Compression, measured size verification and ZIP export"
+      ],
+      "behaviorAudit": "pending",
+      "notes": "Features observed in initial UI or advertised by references; full interactive and independent output verification remain. Do not inherit legal compliance or portal limit claims."
+    },
+    {
+      "reference": "gst-invoice",
+      "canonicalId": "gst-invoice",
+      "family": "gst",
+      "sources": [
+        "https://hellyeahpdf.vercel.app/tools/gst-invoice",
+        "https://www.ihatepdf.cv/gst-invoice"
+      ],
+      "reportedFeatures": [
+        "Seller/buyer details and logo",
+        "GSTIN and PAN format checks",
+        "Itemized HSN/SAC and tax rates",
+        "CGST/SGST/IGST splits",
+        "Invoice types and adjustments",
+        "Preview, PDF and explicit templates"
+      ],
+      "behaviorAudit": "pending",
+      "notes": "Features observed in initial UI or advertised by references; full interactive and independent output verification remain. Do not inherit legal compliance or portal limit claims."
+    },
+    {
+      "reference": "utm-builder",
+      "canonicalId": "utm-builder",
+      "family": "marketing",
+      "sources": [
+        "https://jellykit.site/tools/utm-builder/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    },
+    {
+      "reference": "pos-billing",
+      "canonicalId": "pos-billing",
+      "family": "pos",
+      "sources": [
+        "https://hellyeahpdf.vercel.app/tools/pos-billing",
+        "https://www.ihatepdf.cv/pos-billing"
+      ],
+      "reportedFeatures": [
+        "Product catalogue and stock",
+        "Cart, quantities, item and bill discounts",
+        "Customer and payment details",
+        "Held bills and receipt history",
+        "Thermal receipt printing and PDF export"
+      ],
+      "behaviorAudit": "pending",
+      "notes": "Features observed in initial UI or advertised by references; full interactive and independent output verification remain. Do not inherit legal compliance or portal limit claims."
+    },
+    {
+      "reference": "signature-extractor",
+      "canonicalId": "signature-extractor",
+      "family": "signature",
+      "sources": [
+        "https://jellykit.site/tools/signature-extractor/"
+      ],
+      "controlsEvidence": "data/business-reference-controls.json",
+      "behaviorAudit": "pending",
+      "notes": "Initial control extraction does not certify all modes or output behavior."
+    }
+  ]
+}

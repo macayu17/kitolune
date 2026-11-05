@@ -1,0 +1,2978 @@
+{
+  "checkedAt": "2026-11-05",
+  "scope": "Observed initial controls, not certification of behavior or output correctness. Some editor side panels need additional full-DOM inspection.",
+  "tools": [
+    {
+      "slug": "amount-in-words",
+      "sourceURL": "https://jellykit.site/tools/amount-in-words/",
+      "title": "Amount in Words (Cheque Writer)",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Number",
+          "type": "text",
+          "value": "1234.56"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "British “and”",
+          "type": "checkbox",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Number bases",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Roman numerals",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Number to words",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Words",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Cheque / invoice",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy Amount in words",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "barcode-generator",
+      "sourceURL": "https://jellykit.site/tools/barcode-generator/",
+      "title": "Barcode Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Value",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Bar width",
+          "type": "range",
+          "value": "3",
+          "min": "1",
+          "max": "6",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Height",
+          "type": "range",
+          "value": "110",
+          "min": "40",
+          "max": "240",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Show text",
+          "type": "checkbox",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Bars",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Bars hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Code 128",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "EAN-13",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "UPC-A",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "EAN-8",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Code 39",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "bill-generator",
+      "sourceURL": "https://jellykit.site/tools/bill-generator/",
+      "title": "Simple Bill Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "break-even-calculator",
+      "sourceURL": "https://jellykit.site/tools/break-even-calculator/",
+      "title": "Break-even Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Fixed costs",
+          "type": "text",
+          "value": "12000"
+        },
+        {
+          "tag": "input",
+          "label": "Price per unit",
+          "type": "text",
+          "value": "50"
+        },
+        {
+          "tag": "input",
+          "label": "Variable cost per unit",
+          "type": "text",
+          "value": "20"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "commission-calculator",
+      "sourceURL": "https://jellykit.site/tools/commission-calculator/",
+      "title": "Commission Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Sale amount",
+          "type": "text",
+          "value": "18000"
+        },
+        {
+          "tag": "input",
+          "label": "Commission rate",
+          "type": "text",
+          "value": "5"
+        },
+        {
+          "tag": "input",
+          "label": "Base pay (optional)",
+          "type": "text",
+          "value": "0"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "conversion-rate",
+      "sourceURL": "https://jellykit.site/tools/conversion-rate/",
+      "title": "Conversion Rate Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Visitors",
+          "type": "text",
+          "value": "12500"
+        },
+        {
+          "tag": "input",
+          "label": "Conversions",
+          "type": "text",
+          "value": "310"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "cpc-calculator",
+      "sourceURL": "https://jellykit.site/tools/cpc-calculator/",
+      "title": "CPC Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Campaign cost",
+          "type": "text",
+          "value": "750"
+        },
+        {
+          "tag": "input",
+          "label": "Clicks",
+          "type": "text",
+          "value": "1200"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "cpm-calculator",
+      "sourceURL": "https://jellykit.site/tools/cpm-calculator/",
+      "title": "CPM Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Campaign cost",
+          "type": "text",
+          "value": "750"
+        },
+        {
+          "tag": "input",
+          "label": "Impressions",
+          "type": "text",
+          "value": "150000"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "credit-note",
+      "sourceURL": "https://jellykit.site/tools/credit-note/",
+      "title": "Credit Note",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "ctr-calculator",
+      "sourceURL": "https://jellykit.site/tools/ctr-calculator/",
+      "title": "CTR Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Impressions",
+          "type": "text",
+          "value": "48000"
+        },
+        {
+          "tag": "input",
+          "label": "Clicks",
+          "type": "text",
+          "value": "960"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "expense-report",
+      "sourceURL": "https://jellykit.site/tools/expense-report/",
+      "title": "Expense Report",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "full-rendered-dom",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "420"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "2"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "165"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "86.4"
+        },
+        {
+          "tag": "input",
+          "label": "Report no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "freelance-rate-calculator",
+      "sourceURL": "https://jellykit.site/tools/freelance-rate-calculator/",
+      "title": "Freelance Rate Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Desired yearly take-home",
+          "type": "text",
+          "value": "60000"
+        },
+        {
+          "tag": "input",
+          "label": "Yearly business costs",
+          "type": "text",
+          "value": "6000"
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate",
+          "type": "text",
+          "value": "25"
+        },
+        {
+          "tag": "input",
+          "label": "Billable hours per week",
+          "type": "text",
+          "value": "25"
+        },
+        {
+          "tag": "input",
+          "label": "Weeks off per year",
+          "type": "text",
+          "value": "6"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "invoice-generator",
+      "sourceURL": "https://jellykit.site/tools/invoice-generator/",
+      "title": "Invoice Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "full-rendered-dom",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Invoice no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Due date",
+          "type": "date",
+          "value": "2026-11-19"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "hasSampleText": true
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "invoice-hours",
+      "sourceURL": "https://jellykit.site/tools/invoice-hours/",
+      "title": "Timesheet to Invoice",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Hours",
+          "type": "text",
+          "value": "12.5"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "120"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Hours",
+          "type": "text",
+          "value": "20"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "140"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "markup-calculator",
+      "sourceURL": "https://jellykit.site/tools/markup-calculator/",
+      "title": "Markup Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Cost",
+          "type": "text",
+          "value": "40"
+        },
+        {
+          "tag": "input",
+          "label": "Markup",
+          "type": "text",
+          "value": "50"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "mortgage-calculator",
+      "sourceURL": "https://jellykit.site/tools/mortgage-calculator/",
+      "title": "Mortgage Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Loan amount",
+          "type": "text",
+          "value": "250000"
+        },
+        {
+          "tag": "input",
+          "label": "Annual interest rate",
+          "type": "text",
+          "value": "6.5"
+        },
+        {
+          "tag": "input",
+          "label": "Term",
+          "type": "text",
+          "value": "30"
+        },
+        {
+          "tag": "input",
+          "label": "Extra monthly payment",
+          "type": "text",
+          "value": "0"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Years",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Months",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "CSV",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "packing-slip",
+      "sourceURL": "https://jellykit.site/tools/packing-slip/",
+      "title": "Packing Slip",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "profit-margin",
+      "sourceURL": "https://jellykit.site/tools/profit-margin/",
+      "title": "Profit Margin Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Cost",
+          "type": "text",
+          "value": "40"
+        },
+        {
+          "tag": "input",
+          "label": "Selling price",
+          "type": "text",
+          "value": "65"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "proforma-invoice",
+      "sourceURL": "https://jellykit.site/tools/proforma-invoice/",
+      "title": "Proforma Invoice",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "purchase-order",
+      "sourceURL": "https://jellykit.site/tools/purchase-order/",
+      "title": "Purchase Order Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "qr-generator",
+      "sourceURL": "https://jellykit.site/tools/qr-generator/",
+      "title": "QR Code Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [],
+      "actions": []
+    },
+    {
+      "slug": "quote-generator",
+      "sourceURL": "https://jellykit.site/tools/quote-generator/",
+      "title": "Quote / Estimate Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "full-rendered-dom",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Quote no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Valid until",
+          "type": "date",
+          "value": "2026-12-05"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "receipt-generator",
+      "sourceURL": "https://jellykit.site/tools/receipt-generator/",
+      "title": "Receipt Generator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "full-rendered-dom",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Quantity column",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 1 price",
+          "type": "text",
+          "value": "2400"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 Qty",
+          "type": "text",
+          "value": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Item 2 price",
+          "type": "text",
+          "value": "900"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 description",
+          "type": "text",
+          "placeholder": "Description",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 Qty",
+          "type": "text",
+          "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Item 3 price",
+          "type": "text",
+          "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Receipt no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Payment method",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 1",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 2",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Remove item 3",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add item",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "revenue-calculator",
+      "sourceURL": "https://jellykit.site/tools/revenue-calculator/",
+      "title": "Revenue Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Units sold",
+          "type": "text",
+          "value": "1200"
+        },
+        {
+          "tag": "input",
+          "label": "Price per unit",
+          "type": "text",
+          "value": "29"
+        },
+        {
+          "tag": "input",
+          "label": "Average discount",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Monthly growth (projection)",
+          "type": "text",
+          "value": "5"
+        },
+        {
+          "tag": "input",
+          "label": "Project over",
+          "type": "text",
+          "value": "12"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "roas-calculator",
+      "sourceURL": "https://jellykit.site/tools/roas-calculator/",
+      "title": "ROAS Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Ad spend",
+          "type": "text",
+          "value": "2000"
+        },
+        {
+          "tag": "input",
+          "label": "Revenue from ads",
+          "type": "text",
+          "value": "7400"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "roi-calculator",
+      "sourceURL": "https://jellykit.site/tools/roi-calculator/",
+      "title": "ROI Calculator",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Amount invested",
+          "type": "text",
+          "value": "5000"
+        },
+        {
+          "tag": "input",
+          "label": "Amount returned",
+          "type": "text",
+          "value": "7250"
+        },
+        {
+          "tag": "input",
+          "label": "Holding period (optional)",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "salary-calculator",
+      "sourceURL": "https://jellykit.site/tools/salary-calculator/",
+      "title": "Hourly ↔ Annual Salary",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "select",
+          "label": "I know my",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "Hourly rate",
+              "value": "hourly"
+            },
+            {
+              "label": "Annual salary",
+              "value": "annual"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Amount",
+          "type": "text",
+          "value": "35"
+        },
+        {
+          "tag": "input",
+          "label": "Hours per week",
+          "type": "text",
+          "value": "40"
+        },
+        {
+          "tag": "input",
+          "label": "Paid weeks per year",
+          "type": "text",
+          "value": "52"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "signature-extractor",
+      "sourceURL": "https://jellykit.site/tools/signature-extractor/",
+      "title": "Signature Extractor",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": null,
+          "type": "file",
+          "value": "",
+          "accept": "image/*"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Dismiss tip",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Choose file",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "simple-interest",
+      "sourceURL": "https://jellykit.site/tools/simple-interest/",
+      "title": "Simple Interest",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Principal",
+          "type": "text",
+          "value": "10000"
+        },
+        {
+          "tag": "input",
+          "label": "Annual rate",
+          "type": "text",
+          "value": "6"
+        },
+        {
+          "tag": "input",
+          "label": "Time",
+          "type": "text",
+          "value": "5"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "utm-builder",
+      "sourceURL": "https://jellykit.site/tools/utm-builder/",
+      "title": "UTM Link Builder",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "input",
+          "label": "Website URL",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Source *",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Medium *",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Campaign *",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Campaign ID",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Term",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Content",
+          "type": "text",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "vat-calculator",
+      "sourceURL": "https://jellykit.site/tools/vat-calculator/",
+      "title": "VAT / GST / Sales Tax",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [
+        {
+          "tag": "select",
+          "label": "Amount is",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "Before tax (add tax)",
+              "value": "net"
+            },
+            {
+              "label": "Including tax (remove tax)",
+              "value": "gross"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Amount",
+          "type": "text",
+          "value": "100"
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate (VAT / GST / sales tax)",
+          "type": "text",
+          "value": "20"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy result",
+          "pressed": null,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "slug": "vcard-qr",
+      "sourceURL": "https://jellykit.site/tools/vcard-qr/",
+      "title": "Contact QR Code (vCard)",
+      "checkedAt": "2026-11-05",
+      "inspectionScope": "rendered-main-content",
+      "behaviorTests": "pending",
+      "fields": [],
+      "actions": []
+    }
+  ]
+}

@@ -57,6 +57,11 @@ Utility converters support metric and imperial unit choices, Celsius/Fahrenheit/
 Kelvin, and decimal/binary storage units through a shared local worker interface.
 See [supported conversions and verification limits](docs/UNIT_CONVERTERS.md).
 
+Business tools include 16 local pricing, income, marketing and finance calculators,
+with result cards, report downloads and mortgage CSV schedules. The remaining
+document/GST/POS and code-generation scope is tracked in
+[business tool coverage](docs/BUSINESS_TOOLS.md).
+
 Processing stays in the browser. The site downloads its own code, fonts, and engine files. It does not receive the PDF, its text, or its filename. Downloads happen only when you choose Save. The original file is left unchanged.
 
 ## Run it locally

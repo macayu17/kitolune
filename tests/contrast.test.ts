@@ -47,9 +47,9 @@ const TEXT_PAIRS: Array<[string, string]> = [
 ];
 
 const themes = {
-  light: tokens(':root {'),
-  dark: tokens("[data-theme='dark'] {"),
-  'system dark': tokens(":root:not([data-theme='light']) {"),
+  light: tokens(':root,'),
+  dark: tokens("[data-theme='dark'],"),
+  'system dark': tokens(":root:not([data-theme='light']),"),
 };
 
 describe('design token contrast (WCAG 2.2 AA)', () => {

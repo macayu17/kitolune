@@ -16,6 +16,9 @@ const STORAGE_KEY = 'kitolune.theme';
 function applyTheme(theme: Preferences['theme']): void {
   if (theme === 'system') delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = theme;
+}
+
+function persistLocalTheme(theme: Preferences['theme']): void {
   try {
     localStorage.setItem(STORAGE_KEY, theme);
   } catch {
@@ -47,13 +50,16 @@ export function ThemeToggle() {
       theme: saved,
     }).theme;
     setTheme(stored);
-    void readPreferences()
-      .then((preferences) => {
-        if (!active || userSelectedTheme.current) return;
-        setTheme(preferences.theme);
-        applyTheme(preferences.theme);
-      })
-      .catch(() => undefined);
+    if (saved === 'light' || saved === 'dark' || saved === 'system') applyTheme(stored);
+    else
+      void readPreferences()
+        .then((preferences) => {
+          if (!active || userSelectedTheme.current) return;
+          setTheme(preferences.theme);
+          applyTheme(preferences.theme);
+          persistLocalTheme(preferences.theme);
+        })
+        .catch(() => undefined);
     return () => {
       active = false;
       transition.current?.skipTransition();
@@ -62,6 +68,7 @@ export function ThemeToggle() {
 
   const choose = (next: Preferences['theme'], control: HTMLElement) => {
     userSelectedTheme.current = true;
+    persistLocalTheme(next);
     const update = () => {
       setTheme(next);
       applyTheme(next);
