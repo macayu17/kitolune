@@ -1,3 +1,7 @@
+> Follow-up 2026-11-05: the first local editor is implemented and tested;
+> see [current scope and remaining work](SCREENSHOT_STUDIO.md). This research
+> remains the broader requested scope, not a claim that every item below ships.
+
 # Screenshot Studio research — 2026-11-04
 
 Owner request: a refined, feature-rich Screenshot Studio, integrated into the

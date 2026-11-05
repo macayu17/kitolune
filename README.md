@@ -29,6 +29,10 @@ AI summary/chat remain
 unavailable while model quality is evaluated; the first candidate failed its
 [browser quality test](benchmarks/local-ai/README.md).
 
+[Screenshot Studio](/images/screenshot-studio/) adds a local composition canvas,
+annotation layers, editable projects and PNG/JPEG/WebP export. See
+[studio support and remaining work](docs/SCREENSHOT_STUDIO.md).
+
 These page tools work locally:
 
 - Merge PDF

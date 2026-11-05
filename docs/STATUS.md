@@ -1,3 +1,12 @@
+> 2026-11-05 Screenshot Studio checkpoint: the former fixed screenshot frame now
+> has a local composition/annotation editor, editable projects and three image
+> export formats. See [scope and evidence](SCREENSHOT_STUDIO.md). Focused browsers:
+> 6 passed, 2 Windows WebKit skips; no failed checks in the final run. Actual
+> WebKit raster support is unavailable. Units: 312 passed. Static export:
+> 2,197 files / 96,529,620 bytes; merge pack increases by 7,003 bytes. No new
+> dependency, upload path or automatic document persistence. Stronger generative
+> AI and the advanced Screenshot Studio backlog remain unfinished.
+>
 > 2026-11-05 AI / refinement checkpoint: two real, experimental on-device tools
 > now use an explicitly installed sentence model: [semantic search and text
 > similarity](LOCAL_AI_TOOLS.md). The model/runtime pack is 39,434,449 bytes and

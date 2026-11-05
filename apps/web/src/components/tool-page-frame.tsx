@@ -33,17 +33,19 @@ export function ToolPageFrame({
           Offline after setup
         </a>
       </div>
-      <nav className="workflow-switch" aria-label={group}>
-        {siblings.map((item) => (
-          <a
-            key={item.id}
-            href={item.route}
-            aria-current={item.id === tool.id ? 'page' : undefined}
-          >
-            {item.title}
-          </a>
-        ))}
-      </nav>
+      {tool.id !== 'screenshot-studio' ? (
+        <nav className="workflow-switch" aria-label={group}>
+          {siblings.map((item) => (
+            <a
+              key={item.id}
+              href={item.route}
+              aria-current={item.id === tool.id ? 'page' : undefined}
+            >
+              {item.title}
+            </a>
+          ))}
+        </nav>
+      ) : null}
       {children}
     </main>
   );

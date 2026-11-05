@@ -1,6 +1,10 @@
 'use client';
 
 import type { ToolDefinition } from '@kitolune/tool-registry';
+import dynamic from 'next/dynamic';
+const ScreenshotStudio = dynamic(() =>
+  import('./screenshot-studio').then((m) => m.ScreenshotStudio),
+);
 import { FileBench } from './file-bench';
 import { ImageBench } from './image-bench';
 import {
@@ -47,6 +51,7 @@ export function ToolBody({
   outputMime?: string;
   parameters?: ToolDefinition['parameters'];
 }) {
+  if (id === 'screenshot-studio') return <ScreenshotStudio />;
   if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
   if (category === 'files') return <FileBench id={id} limitations={limitations} />;
   if (id in reports) {

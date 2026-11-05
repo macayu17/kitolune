@@ -1,4 +1,5 @@
 import './network-lockdown';
+import { renderScreenshot } from '../lib/screenshot-render';
 import {
   renderImageBytes,
   type ImageFile,
@@ -14,6 +15,14 @@ const scope = self as unknown as {
 scope.onmessage = (event) => {
   void (async () => {
     try {
+      if ((event.data as { kind?: unknown } | null)?.kind === 'screenshot') {
+        const result = await renderScreenshot(event.data);
+        scope.postMessage(
+          result,
+          result.shots.map((shot) => shot.buffer),
+        );
+        return;
+      }
       const request = readRequest(event.data);
       const result = await renderImageBytes(request.id, request.files, request.options);
       const transfer = result.shots.map((shot) => shot.buffer);

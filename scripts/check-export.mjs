@@ -9,6 +9,7 @@ const out = path.join(root, 'apps/web/out');
 const MAX_FILE_BYTES = 25 * 1024 * 1024;
 const ROUTES = [
   'index.html',
+  'images/screenshot-studio/index.html',
   'pdf/merge/index.html',
   'pdf/split/index.html',
   'pdf/rotate/index.html',

@@ -1,0 +1,199 @@
+export type Annotation = {
+  id: string;
+  kind: 'text' | 'arrow' | 'rectangle' | 'step';
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  text: string;
+  color: string;
+  size: number;
+};
+export type ScreenshotDesign = {
+  width: number;
+  height: number;
+  background: 'solid' | 'gradient' | 'transparent';
+  color: string;
+  secondary: string;
+  padding: number;
+  radius: number;
+  shadow: number;
+  frame: 'none' | 'browser';
+  turn: number;
+  crop: { left: number; top: number; right: number; bottom: number };
+  annotations: Annotation[];
+};
+export const defaultScreenshot: ScreenshotDesign = {
+  width: 1600,
+  height: 1000,
+  background: 'gradient',
+  color: '#dce4ed',
+  secondary: '#b6bdcf',
+  padding: 100,
+  radius: 18,
+  shadow: 28,
+  frame: 'browser',
+  turn: 0,
+  crop: { left: 0, top: 0, right: 0, bottom: 0 },
+  annotations: [],
+};
+
+const color = (v: unknown): v is string => typeof v === 'string' && /^#[\da-f]{6}$/i.test(v);
+const number = (v: unknown, min: number, max: number): v is number =>
+  typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+
+export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
+  const v = value as ScreenshotDesign | null;
+  if (
+    !v ||
+    !Number.isInteger(v.width) ||
+    !Number.isInteger(v.height) ||
+    !number(v.width, 128, 4096) ||
+    !number(v.height, 128, 4096) ||
+    v.width * v.height > 16_000_000 ||
+    !['solid', 'gradient', 'transparent'].includes(v.background) ||
+    !color(v.color) ||
+    !color(v.secondary) ||
+    !number(v.padding, 0, Math.min(v.width, v.height) * 0.4) ||
+    !number(v.radius, 0, 120) ||
+    !number(v.shadow, 0, 100) ||
+    !['none', 'browser'].includes(v.frame) ||
+    v.height - 2 * v.padding - (v.frame === 'browser' ? 40 : 0) < 1 ||
+    ![0, 90, 180, 270].includes(v.turn) ||
+    !v.crop ||
+    !['left', 'right', 'top', 'bottom'].every((k) =>
+      number(v.crop[k as keyof typeof v.crop], 0, 90),
+    ) ||
+    v.crop.left + v.crop.right >= 95 ||
+    v.crop.top + v.crop.bottom >= 95 ||
+    !Array.isArray(v.annotations) ||
+    v.annotations.length > 40
+  )
+    throw new Error('Invalid studio settings. Use a canvas up to 4096 pixels / 16 million pixels.');
+  const ids = new Set<string>();
+  for (const a of v.annotations) {
+    if (
+      !a ||
+      typeof a.id !== 'string' ||
+      a.id.length > 80 ||
+      ids.has(a.id) ||
+      !['text', 'arrow', 'rectangle', 'step'].includes(a.kind) ||
+      !number(a.x, 0, 100) ||
+      !number(a.y, 0, 100) ||
+      !number(a.width, 1, 100) ||
+      !number(a.height, 1, 100) ||
+      !number(a.size, 12, 120) ||
+      !color(a.color) ||
+      typeof a.text !== 'string' ||
+      a.text.length > 200
+    )
+      throw new Error('Invalid annotation. Use up to 40 layers and 200 characters per label.');
+    ids.add(a.id);
+  }
+  return structuredClone(v);
+}
+
+export type ScreenshotProject = { version: 1; design: ScreenshotDesign; image: string };
+export function parseScreenshotProject(text: string): ScreenshotProject {
+  if (text.length > 29_000_000) throw new Error('This project exceeds 29 MB.');
+  let v: Partial<ScreenshotProject> | null;
+  try {
+    v = JSON.parse(text) as Partial<ScreenshotProject> | null;
+  } catch {
+    throw new Error('Choose a valid Kitolune Screenshot Studio JSON project.');
+  }
+  if (
+    !v ||
+    v.version !== 1 ||
+    typeof v.image !== 'string' ||
+    !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(v.image)
+  )
+    throw new Error('Choose a Kitolune Screenshot Studio project.');
+  return { version: 1, design: parseScreenshotDesign(v.design), image: v.image };
+}
+
+export function screenshotMime(bytes: Uint8Array): 'image/png' | 'image/jpeg' | 'image/webp' {
+  const dimensions = (w: number, h: number) => {
+    if (!w || !h || w > 8192 || h > 8192 || w * h > 16_000_000)
+      throw new Error('The image exceeds 8192 pixels / 16 million pixels.');
+  };
+  if (bytes.length >= 24 && [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v)) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const w = view.getUint32(16),
+      h = view.getUint32(20);
+    dimensions(w, h);
+    const viewLength = bytes.byteLength;
+    for (let offset = 8; offset + 12 <= viewLength;) {
+      const size = view.getUint32(offset);
+      if (String.fromCharCode(...bytes.subarray(offset + 4, offset + 8)) === 'acTL')
+        throw new Error('Animated PNG is not supported. Choose a still image.');
+      if (size > viewLength - offset - 12) break;
+      offset += size + 12;
+    }
+    return 'image/png';
+  }
+  if (bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let offset = 2; offset + 4 <= bytes.length;) {
+      if (bytes[offset] !== 255) break;
+      const marker = bytes[offset + 1]!;
+      if (marker === 255) {
+        offset++;
+        continue;
+      }
+      if (marker === 0xd9 || marker === 0xda) break;
+      if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      const size = view.getUint16(offset + 2);
+      if (size < 2 || size > bytes.length - offset - 2) break;
+      if (
+        [0xc0, 0xc1, 0xc2, 0xc3, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcd, 0xce, 0xcf].includes(
+          marker,
+        ) &&
+        size >= 7
+      ) {
+        dimensions(view.getUint16(offset + 7), view.getUint16(offset + 5));
+        return 'image/jpeg';
+      }
+      offset += 2 + size;
+    }
+    throw new Error('This JPEG has no readable image dimensions.');
+  }
+  if (
+    bytes.length >= 12 &&
+    String.fromCharCode(...bytes.subarray(0, 4)) === 'RIFF' &&
+    String.fromCharCode(...bytes.subarray(8, 12)) === 'WEBP'
+  ) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let offset = 12; offset + 8 <= bytes.length;) {
+      const type = String.fromCharCode(...bytes.subarray(offset, offset + 4));
+      const size = view.getUint32(offset + 4, true),
+        p = offset + 8;
+      if (size > bytes.length - p) break;
+      if (type === 'VP8X' && size >= 10) {
+        if (bytes[p]! & 2) throw new Error('Animated WebP is not supported. Choose a still image.');
+        dimensions(
+          1 + bytes[p + 4]! + (bytes[p + 5]! << 8) + (bytes[p + 6]! << 16),
+          1 + bytes[p + 7]! + (bytes[p + 8]! << 8) + (bytes[p + 9]! << 16),
+        );
+        return 'image/webp';
+      }
+      if (type === 'VP8 ' && size >= 10) {
+        dimensions(view.getUint16(p + 6, true) & 0x3fff, view.getUint16(p + 8, true) & 0x3fff);
+        return 'image/webp';
+      }
+      if (type === 'VP8L' && size >= 5 && bytes[p] === 0x2f) {
+        const b = view.getUint32(p + 1, true);
+        dimensions((b & 0x3fff) + 1, ((b >>> 14) & 0x3fff) + 1);
+        return 'image/webp';
+      }
+      offset = p + size + (size % 2);
+    }
+    throw new Error('This WebP has no readable image dimensions.');
+  }
+  throw new Error(
+    'Choose a valid PNG, JPEG or WebP image. SVG and animated formats are not supported.',
+  );
+}

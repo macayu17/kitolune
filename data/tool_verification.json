@@ -597,9 +597,17 @@
       "title": "Screenshot Studio",
       "canonicalId": "screenshot-studio",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
-      "issues": []
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-05 Chromium: e2e/screenshot-studio.spec.ts output pixels, project roundtrip, PNG/JPEG/WebP, alpha, limits, cancellation, privacy, cold offline, Axe and mobile layout.",
+        "2026-11-05 Windows WebKit: unsupported worker-canvas message, Axe and responsive layout; actual raster export is unsupported."
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Real Safari, Firefox, physical devices, peak memory and larger visual corpus remain unverified; multi-image/device mockups and photo backgrounds remain follow-up scope."
+        }
+      ]
     },
     {
       "reference": "images/image-compress",

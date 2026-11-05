@@ -1741,13 +1741,13 @@
     "name": "Screenshot Studio",
     "route": "/images/screenshot-studio/",
     "priority": "P2",
-    "engine_candidate": "image",
-    "status": "planned",
+    "engine_candidate": "browser-worker",
+    "status": "implemented",
     "indexable": "false",
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
     "gate": "tool-specific",
-    "notes": "Requested backlog capability; test before release"
+    "notes": "Local screenshot editor: crop/rotate; backgrounds and frame; annotation layers; undo/redo; explicit project saves; PNG/JPEG/WebP. Chromium output/offline/privacy checks pass; Windows WebKit canvas unsupported; physical-device/memory gates open. See docs/SCREENSHOT_STUDIO.md."
   },
   {
     "id": "screenshot-border",

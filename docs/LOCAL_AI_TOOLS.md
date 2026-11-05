@@ -86,5 +86,5 @@ and the wider quality corpus remain open. Windows WebKit offline reload is not
 certified. The earlier failing flan-t5-small generator stays rejected; these
 semantic tools do not replace generative PDF summary/chat. A stronger grounded
 model must pass its own quality, licensing, memory, cancellation and offline
-checks before those routes become available. Screenshot Studio is separately
-scoped in SCREENSHOT_STUDIO_RESEARCH and has not yet been implemented.
+checks before those routes become available. Screenshot Studio now has a separate implemented editor checkpoint in
+SCREENSHOT_STUDIO.md, with its remaining scope recorded there.

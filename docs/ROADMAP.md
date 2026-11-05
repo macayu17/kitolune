@@ -4,8 +4,8 @@ Current owner-authorized expansion checkpoint (2026-11-04): the local PDF
 [workflow builder](WORKFLOW_ENGINE.md) is implemented over nine existing tools.
 Two experimental [semantic AI tools](LOCAL_AI_TOOLS.md) pass local browser checks
 with an optional on-device model pack. The first generative candidate failed
-factual quality checks; summary/chat remain unavailable. Screenshot Studio is
-researched but still requires implementation. Continue in
+factual quality checks; summary/chat remain unavailable. Screenshot Studio has an implemented
+[local editor checkpoint](SCREENSHOT_STUDIO.md); advanced composition remains. Continue in
 bounded verified batches under TOOL_EXPANSION_PLAN; this does not close earlier
 release gates or complete the remaining catalogue.
 

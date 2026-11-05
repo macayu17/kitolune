@@ -40,7 +40,8 @@ function local(
     engineId: ['text', 'developer', 'data', 'design', 'utilities'].includes(category)
       ? 'strings'
       : 'browser',
-    ...(['text', 'developer', 'data', 'design', 'utilities'].includes(category)
+    ...(['text', 'developer', 'data', 'design', 'utilities'].includes(category) ||
+    id === 'screenshot-studio'
       ? { requiredPack: 'merge-pdf' }
       : {}),
     requiresNetwork: false,
@@ -339,11 +340,11 @@ export const imageTools: ToolDefinition[] = [
   local(
     'images',
     'screenshot-studio',
-    'Screenshot frame',
-    'Add padding and a light border around the image.',
-    'The preview shows the frame.',
-    imgIn,
-    ['image/png'],
+    'Screenshot Studio',
+    'Frame, crop and annotate a screenshot with editable layers and local image exports.',
+    'One still PNG/JPEG/WebP up to 20 MiB / 16 million pixels. Worker canvas required. Projects contain the original; no automatic saving or secure redaction.',
+    ['image/png', 'image/jpeg', 'image/webp'],
+    ['image/png', 'image/jpeg', 'image/webp'],
   ),
   local(
     'images',

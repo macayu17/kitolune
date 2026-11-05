@@ -1,10 +1,11 @@
 import { JobError, type WorkerLike, type WorkerMessageEvent } from '@kitolune/processing-core';
 import { IMAGE_COUNT_LIMIT, assertImageCount, assertImageFile } from './image-guard';
 import type { ImageRequest, ImageResult, ImageShot } from './image-render';
+import type { ScreenshotRequest } from './screenshot-render';
 
 export async function runImageJob(
   factory: (signal: AbortSignal) => Promise<WorkerLike>,
-  request: ImageRequest,
+  request: ImageRequest | ScreenshotRequest,
   signal: AbortSignal,
 ): Promise<ImageResult> {
   if (signal.aborted) throw new JobError('cancelled', 'The action was cancelled.');

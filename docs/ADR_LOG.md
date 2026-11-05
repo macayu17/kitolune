@@ -525,3 +525,15 @@ registry contracts serve both semantic tools.
 Evidence: LOCAL_AI_TOOLS.md and benchmarks/local-embeddings. This permits the
 experimental sentence-matching spike, not generative summary/chat or sensitive
 operations. Physical-device, wider quality and peak-memory gates remain open.
+
+### Screenshot Studio projects — 2026-11-05
+
+Extend the existing network-disabled image worker and cancellable image-job
+contract for the local composition editor; no second renderer, library or cloud
+service is introduced. Explicit version-1 JSON project downloads contain the
+original raster image plus validated composition/layer data. They are not
+silently stored in IndexedDB or localStorage. Only bounded still PNG/JPEG/WebP
+payloads are accepted; arbitrary URLs and SVG are refused. Signature, intrinsic
+size and design checks run before raster decoding and again at the worker
+boundary. Windows WebKit without worker canvas gets an unsupported message.
+Evidence, limitations and remaining editor scope: SCREENSHOT_STUDIO.md.
