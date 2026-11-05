@@ -1,0 +1,110 @@
+[
+  {
+    "text": "I fixed a JavaScript bug in the web application and added a unit test.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER I fixed a JavaScript bug in the web application and added a unit test.",
+      "labels": [
+        "Software development and programming",
+        "Travel, tourism and holidays",
+        "Cooking meals and baking food"
+      ],
+      "scores": [
+        0.8305243330435393,
+        0.011506386280111648,
+        0.0005017421249122568
+      ]
+    },
+    "ms": 446.59999999403954
+  },
+  {
+    "text": "The Python function reads JSON and writes the results to a database.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER The Python function reads JSON and writes the results to a database.",
+      "labels": [
+        "Software development and programming",
+        "Travel, tourism and holidays",
+        "Cooking meals and baking food"
+      ],
+      "scores": [
+        0.6318223781432001,
+        0.1020151181514484,
+        0.0009564326464121065
+      ]
+    },
+    "ms": 230.59999999403954
+  },
+  {
+    "text": "Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+      "labels": [
+        "Cooking meals and baking food",
+        "Software development and programming",
+        "Travel, tourism and holidays"
+      ],
+      "scores": [
+        0.9958553350668213,
+        0.0030492799018948095,
+        0.002375309057033972
+      ]
+    },
+    "ms": 259
+  },
+  {
+    "text": "Chop the onions and simmer them with tomatoes to make pasta sauce.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER Chop the onions and simmer them with tomatoes to make pasta sauce.",
+      "labels": [
+        "Travel, tourism and holidays",
+        "Cooking meals and baking food",
+        "Software development and programming"
+      ],
+      "scores": [
+        0.004038730626947347,
+        0.0033007056227517184,
+        0.0012650811814499607
+      ]
+    },
+    "ms": 242.70000000298023
+  },
+  {
+    "text": "We booked a hotel and flights for our summer vacation in Paris.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER We booked a hotel and flights for our summer vacation in Paris.",
+      "labels": [
+        "Travel, tourism and holidays",
+        "Software development and programming",
+        "Cooking meals and baking food"
+      ],
+      "scores": [
+        0.018053196233819832,
+        0.005773684288595174,
+        0.000594608856626047
+      ]
+    },
+    "ms": 233.29999999701977
+  },
+  {
+    "text": "Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+    "kind": "result",
+    "result": {
+      "sequence": "PRIVATE_CATEGORY_MARKER Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+      "labels": [
+        "Travel, tourism and holidays",
+        "Software development and programming",
+        "Cooking meals and baking food"
+      ],
+      "scores": [
+        0.9986799837960815,
+        0.000109083620024533,
+        0.00009232885836621566
+      ]
+    },
+    "ms": 243.90000000596046
+  }
+]

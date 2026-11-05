@@ -1,0 +1,33 @@
+{
+  "labels": [
+    "Software development and programming",
+    "Cooking meals and baking food",
+    "Travel, tourism and holidays"
+  ],
+  "cases": [
+    {
+      "text": "I fixed a JavaScript bug in the web application and added a unit test.",
+      "expected": "Software development and programming"
+    },
+    {
+      "text": "The Python function reads JSON and writes the results to a database.",
+      "expected": "Software development and programming"
+    },
+    {
+      "text": "Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+      "expected": "Cooking meals and baking food"
+    },
+    {
+      "text": "Chop the onions and simmer them with tomatoes to make pasta sauce.",
+      "expected": "Cooking meals and baking food"
+    },
+    {
+      "text": "We booked a hotel and flights for our summer vacation in Paris.",
+      "expected": "Travel, tourism and holidays"
+    },
+    {
+      "text": "Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+      "expected": "Travel, tourism and holidays"
+    }
+  ]
+}

@@ -88,3 +88,16 @@ semantic tools do not replace generative PDF summary/chat. A stronger grounded
 model must pass its own quality, licensing, memory, cancellation and offline
 checks before those routes become available. Screenshot Studio now has a separate implemented editor checkpoint in
 SCREENSHOT_STUDIO.md, with its remaining scope recorded there.
+
+## Categorization feasibility gate — 2026-11-05
+
+A separate real-browser spike in `benchmarks/local-categorization/` rejects
+MiniLM/cosine categorization (4/6 simple topic cases), and evaluates a pinned
+DeBERTa NLI classifier instead. Exclusive category choice passes the same six
+fixtures in Chromium and Windows WebKit, including warm offline inference and
+termination after model load. This is not a published third AI tool: the 95.9 MB
+model/tokenizer set needs a separate optional, integrity-checked chunked pack;
+the 87.2 MB ONNX file exceeds the host per-file limit. Wider quality, cold offline,
+peak-memory and device/UI gates remain open. Both failed approaches and observed
+scores are retained. See the benchmark README and browser evidence for exact
+limits; summary/chat remain separate unfinished work.

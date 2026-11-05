@@ -562,3 +562,12 @@ Keep tool pages compact without restoring a duplicate brand/title row. This
 artwork approval does not establish trademark or domain clearance. Asset details
 and conversion parameters: apps/web/public/branding/README.md. Tool registry
 capabilities and processing/privacy behavior are unchanged.
+
+### Categorization model feasibility gate — 2026-11-05
+
+Do not reuse sentence embeddings as a general classifier after the local
+six-case probe failed both software examples. Keep the candidate NLI classifier
+isolated under benchmarks/local-categorization until its optional chunked-pack,
+privacy, input/output validation, cold-offline, memory and UI integration gates
+are verified. The pinned Apache-2.0 upstream NLI model is a candidate, not an
+approved production pack or a replacement for generative summary/chat.

@@ -1,0 +1,458 @@
+{
+  "model": "Xenova/nli-deberta-v3-xsmall",
+  "revision": "2a4f614a701367a02d51389039afc998faeda637",
+  "runtime": {
+    "transformers": "4.3.2",
+    "onnxruntime": "1.31.1"
+  },
+  "browsers": [
+    {
+      "name": "chromium",
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4188/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/worker.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/transformers.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.wasm",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/worker.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/transformers.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.wasm",
+          "method": "GET"
+        }
+      ],
+      "console": [],
+      "errors": [],
+      "results": [
+        {
+          "text": "I fixed a JavaScript bug in the web application and added a unit test.",
+          "expected": "Software development and programming",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER I fixed a JavaScript bug in the web application and added a unit test.",
+            "labels": [
+              "Software development and programming",
+              "Travel, tourism and holidays",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.8872287501250694,
+              0.08880491832716893,
+              0.023966331547761722
+            ]
+          },
+          "ms": 255
+        },
+        {
+          "text": "The Python function reads JSON and writes the results to a database.",
+          "expected": "Software development and programming",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER The Python function reads JSON and writes the results to a database.",
+            "labels": [
+              "Software development and programming",
+              "Travel, tourism and holidays",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.8212575987404809,
+              0.1447778198086186,
+              0.033964581450900595
+            ]
+          },
+          "ms": 189.59999999403954
+        },
+        {
+          "text": "Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+          "expected": "Cooking meals and baking food",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+            "labels": [
+              "Cooking meals and baking food",
+              "Software development and programming",
+              "Travel, tourism and holidays"
+            ],
+            "scores": [
+              0.9850907969853291,
+              0.009090300104485551,
+              0.005818902910185506
+            ]
+          },
+          "ms": 201.59999999403954
+        },
+        {
+          "text": "Chop the onions and simmer them with tomatoes to make pasta sauce.",
+          "expected": "Cooking meals and baking food",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Chop the onions and simmer them with tomatoes to make pasta sauce.",
+            "labels": [
+              "Cooking meals and baking food",
+              "Travel, tourism and holidays",
+              "Software development and programming"
+            ],
+            "scores": [
+              0.386238099410127,
+              0.35714721275731487,
+              0.25661468783255814
+            ]
+          },
+          "ms": 164.20000000298023
+        },
+        {
+          "text": "We booked a hotel and flights for our summer vacation in Paris.",
+          "expected": "Travel, tourism and holidays",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER We booked a hotel and flights for our summer vacation in Paris.",
+            "labels": [
+              "Travel, tourism and holidays",
+              "Software development and programming",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.6282043370970694,
+              0.2947777607280513,
+              0.07701790217487942
+            ]
+          },
+          "ms": 160.40000000596046
+        },
+        {
+          "text": "Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+          "expected": "Travel, tourism and holidays",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+            "labels": [
+              "Travel, tourism and holidays",
+              "Software development and programming",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.9979777501446265,
+              0.0011552185102295092,
+              0.0008670313451440157
+            ]
+          },
+          "ms": 160.6000000089407
+        }
+      ],
+      "modelLoadMs": 1614.2999999970198,
+      "cancelAfterModelLoad": true,
+      "warmOffline": {
+        "kind": "result",
+        "result": {
+          "sequence": "PRIVATE_CATEGORY_MARKER We booked a flight for our vacation.",
+          "labels": [
+            "Travel",
+            "Software"
+          ],
+          "scores": [
+            0.9910370941989705,
+            0.008962905801029434
+          ]
+        },
+        "ms": 84.79999999701977
+      }
+    },
+    {
+      "name": "webkit",
+      "requests": [
+        {
+          "url": "http://127.0.0.1:4188/",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/worker.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/transformers.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.wasm",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/worker.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/transformers.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/tokenizer_config.json",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/models/Xenova/nli-deberta-v3-xsmall/onnx/model_quantized.onnx",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.mjs",
+          "method": "GET"
+        },
+        {
+          "url": "http://127.0.0.1:4188/runtime/ort-wasm-simd-threaded.wasm",
+          "method": "GET"
+        }
+      ],
+      "console": [],
+      "errors": [],
+      "results": [
+        {
+          "text": "I fixed a JavaScript bug in the web application and added a unit test.",
+          "expected": "Software development and programming",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER I fixed a JavaScript bug in the web application and added a unit test.",
+            "labels": [
+              "Software development and programming",
+              "Travel, tourism and holidays",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.8872287501250694,
+              0.08880491832716893,
+              0.023966331547761722
+            ]
+          },
+          "ms": 236
+        },
+        {
+          "text": "The Python function reads JSON and writes the results to a database.",
+          "expected": "Software development and programming",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER The Python function reads JSON and writes the results to a database.",
+            "labels": [
+              "Software development and programming",
+              "Travel, tourism and holidays",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.8212575987404809,
+              0.1447778198086186,
+              0.033964581450900595
+            ]
+          },
+          "ms": 200
+        },
+        {
+          "text": "Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+          "expected": "Cooking meals and baking food",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Preheat the oven, mix flour with eggs, and bake the cake for thirty minutes.",
+            "labels": [
+              "Cooking meals and baking food",
+              "Software development and programming",
+              "Travel, tourism and holidays"
+            ],
+            "scores": [
+              0.9850907969853291,
+              0.009090300104485551,
+              0.005818902910185506
+            ]
+          },
+          "ms": 190
+        },
+        {
+          "text": "Chop the onions and simmer them with tomatoes to make pasta sauce.",
+          "expected": "Cooking meals and baking food",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Chop the onions and simmer them with tomatoes to make pasta sauce.",
+            "labels": [
+              "Cooking meals and baking food",
+              "Travel, tourism and holidays",
+              "Software development and programming"
+            ],
+            "scores": [
+              0.386238099410127,
+              0.35714721275731487,
+              0.25661468783255814
+            ]
+          },
+          "ms": 172
+        },
+        {
+          "text": "We booked a hotel and flights for our summer vacation in Paris.",
+          "expected": "Travel, tourism and holidays",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER We booked a hotel and flights for our summer vacation in Paris.",
+            "labels": [
+              "Travel, tourism and holidays",
+              "Software development and programming",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.6282043370970694,
+              0.2947777607280513,
+              0.07701790217487942
+            ]
+          },
+          "ms": 170
+        },
+        {
+          "text": "Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+          "expected": "Travel, tourism and holidays",
+          "kind": "result",
+          "result": {
+            "sequence": "PRIVATE_CATEGORY_MARKER Our holiday itinerary includes sightseeing, museums and a guided walking tour.",
+            "labels": [
+              "Travel, tourism and holidays",
+              "Software development and programming",
+              "Cooking meals and baking food"
+            ],
+            "scores": [
+              0.9979777501446265,
+              0.0011552185102295092,
+              0.0008670313451440157
+            ]
+          },
+          "ms": 167
+        }
+      ],
+      "modelLoadMs": 1680,
+      "cancelAfterModelLoad": true,
+      "warmOffline": {
+        "kind": "result",
+        "result": {
+          "sequence": "PRIVATE_CATEGORY_MARKER We booked a flight for our vacation.",
+          "labels": [
+            "Travel",
+            "Software"
+          ],
+          "scores": [
+            0.9910370941989705,
+            0.008962905801029434
+          ]
+        },
+        "ms": 135
+      }
+    }
+  ]
+}
