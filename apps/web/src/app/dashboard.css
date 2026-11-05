@@ -166,9 +166,14 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   flex: none;
 }
 .nav-button-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 .nav-count {
+  flex-shrink: 0;
+  white-space: nowrap;
   margin-left: auto;
   min-width: 24px;
   padding: 2px 5px;

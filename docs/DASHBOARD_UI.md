@@ -262,3 +262,12 @@ Escape, and the mobile search button/hidden badge. Real macOS hardware is not
 verified. Real screenshots are in `.bench/search-shortcut/`. Lint, strict
 typechecking, the static build and export checks pass; no engine pack or registry
 status changes. Export: 2,212 files / 98,388,236 bytes; core shell 34,499,511 bytes.
+
+## Workspace order and category badges — 2026-11-05
+
+Workspace navigation is Home, Favorites, Workflows, Recent & saved. Status badges
+do not shrink or wrap; labels can ellipsize within their available width. This
+keeps Soon and numeric counts inside the row at narrower sidebar widths. The
+focused `e2e/sidebar-layout.spec.ts` protects order and badge bounds. Business
+engines require separate feature/output checks; this navigation change does not
+promote their status.

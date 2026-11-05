@@ -291,42 +291,47 @@ export function ToolCatalogue({
           <span className="sliding-highlight" aria-hidden="true" />
           <p className="nav-section-label">Your workspace</p>
           <div className="dashboard-views" role="group" aria-label="Workspace views">
-            <a
-              className="dashboard-workflow-link"
-              href="/workflows/"
-              aria-label="Workflow builder"
-              title="Workflow builder"
-            >
-              <Workflow size={17} aria-hidden="true" />
-              <span className="nav-button-label">Workflows</span>
-            </a>
             {(
               [
                 ['home', 'Home', House],
                 ['favorites', 'Favorites', Star],
+                ['workflows', 'Workflows', Workflow],
                 ['recent', 'Recent & saved', Clock],
               ] as const
-            ).map(([id, title, Icon]) => (
-              <button
-                type="button"
-                key={id}
-                disabled={!ready}
-                aria-label={title}
-                title={title}
-                aria-pressed={category === id}
-                onClick={() => {
-                  selectCategory(id);
-                }}
-              >
-                <Icon size={17} aria-hidden="true" />
-                <span className="nav-button-label">{title}</span>
-                {id === 'favorites' && favorites.length ? (
-                  <span className="nav-count" aria-hidden="true">
-                    {favorites.length}
-                  </span>
-                ) : null}
-              </button>
-            ))}
+            ).map(([id, title, Icon]) =>
+              id === 'workflows' ? (
+                <a
+                  key={id}
+                  className="dashboard-workflow-link"
+                  href="/workflows/"
+                  aria-label="Workflow builder"
+                  title="Workflow builder"
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  <span className="nav-button-label">{title}</span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  key={id}
+                  disabled={!ready}
+                  aria-label={title}
+                  title={title}
+                  aria-pressed={category === id}
+                  onClick={() => {
+                    selectCategory(id);
+                  }}
+                >
+                  <Icon size={17} aria-hidden="true" />
+                  <span className="nav-button-label">{title}</span>
+                  {id === 'favorites' && favorites.length ? (
+                    <span className="nav-count" aria-hidden="true">
+                      {favorites.length}
+                    </span>
+                  ) : null}
+                </button>
+              ),
+            )}
           </div>
           <p className="nav-section-label">Browse tools</p>
           <div className="category-filters" role="group" aria-label="Tool categories">
