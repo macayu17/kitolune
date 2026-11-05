@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/brand-logo';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -22,8 +23,8 @@ export function SiteHeader() {
             <div className="mobile-brand">
               <WorkspaceNavigation mobile tools={navigationTools} />
             </div>
-            <a href="/" className="wordmark">
-              Kitolune
+            <a href="/" className="wordmark" aria-label="Kitolune home">
+              <BrandLogo />
             </a>
             <WorkspaceLocation tools={navigationTools} />
           </div>

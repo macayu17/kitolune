@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from '@/components/brand-logo';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -162,7 +163,9 @@ export function WorkspaceNavigation({
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
         <Dialog.Content className="navigation-dialog">
-          <Dialog.Title className="wordmark">Kitolune</Dialog.Title>
+          <Dialog.Title className="wordmark" aria-label="Kitolune">
+            <BrandLogo />
+          </Dialog.Title>
           <Dialog.Description className="visually-hidden">
             Navigate your local document workspace.
           </Dialog.Description>

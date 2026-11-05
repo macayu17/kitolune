@@ -9,7 +9,7 @@
 - Lowercase string `kitolune` for internal package prefixes, CSS namespaces and Git repository suggestions where appropriate.
 - Product family: **Kitolune PDF Studio**, **Kitolune Images**, **Kitolune Developer Tools**, **Kitolune Workflows**. Page headings should normally prioritize the task (`Merge PDF`, `Compress Image`) instead of repeating the brand excessively.
 - Avoid a PDF-only company name, as it would misrepresent the product's wider scope.
-- No official logo, favicon, domain, slogan, trademark registration or social handle has been approved beyond the product name. Do not imply these exist or fabricate availability.
+- The owner supplied light and dark logo artwork on 2026-11-05. SVG paths preserve its lettering and symbol; the favicon uses only the symbol. This does not establish domain, slogan, trademark or social-handle clearance.
 
 ## Tagline (provisional, not legally cleared)
 `Your private digital toolkit.` Use sparingly and only as a conceptual placeholder until approved. The homepage should concretely state what the app does and its tested privacy scope. Avoid absolute claims such as `100% secure` or `never connects to the Internet`.
@@ -30,3 +30,6 @@ Before public launch, the owner must verify domain availability, obtain a domain
 - Site header/footer, page metadata, legal placeholders and offline manifest use the approved brand without domain invention.
 - Browser accessibility labels, manifest short_name/name, optional PWA install prompt and home-screen display are consistently branded.
 - Generated content/marketing pages must not claim name ownership or trademark registration without documented evidence.
+
+## Logo assets
+Original PNGs and locally traced SVGs are in `apps/web/public/branding/`. Light/dark variants follow the site theme; collapsed navigation and favicon use the symbol alone. Icons include adaptive SVG, ICO, Apple 180px and PWA 192/512px PNGs. No external font or asset service is used.

@@ -29,9 +29,8 @@ test('image tiles load locally and the edge sidebar collapses without a duplicat
   await expect(page.getByRole('dialog')).toHaveCount(1);
   await page.getByRole('button', { name: 'Close search', exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('link', { name: 'Kitolune home', exact: true })).toHaveText(
-    'KitoluneK',
-  );
+  await expect(page.getByRole('link', { name: 'Kitolune home', exact: true })).toBeVisible();
+  await expect(page.locator('.wordmark-full .brand-logo')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 

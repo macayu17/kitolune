@@ -1,3 +1,4 @@
+import { BrandLogo } from '@/components/brand-logo';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
@@ -32,7 +33,13 @@ export const metadata: Metadata = {
   applicationName: site.name,
   robots: { index: false, follow: false },
   manifest: '/manifest.webmanifest',
-  icons: { icon: '/icons/icon.svg' },
+  icons: {
+    icon: [
+      { url: '/icons/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
+    ],
+    apple: '/icons/icon-180.png',
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -51,7 +58,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <div id="content">{children}</div>
         <footer className="site-container site-footer">
           <div>
-            <span className="footer-wordmark">Kitolune</span>
+            <span className="footer-wordmark">
+              <BrandLogo />
+            </span>
             <span className="footer-note">Built for your browser.</span>
           </div>
           <nav aria-label="Information">

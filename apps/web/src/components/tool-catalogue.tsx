@@ -1,5 +1,6 @@
 'use client';
 
+import { BrandLogo } from '@/components/brand-logo';
 import { HoverRows } from './hover-rows';
 
 import { useEffect, useState, type ReactNode } from 'react';
@@ -260,9 +261,11 @@ export function ToolCatalogue({
       <aside className="dashboard-sidebar" aria-label="Browse toolkit" data-collapsed={collapsed}>
         <div className="dashboard-sidebar-heading">
           <a href="/" className="wordmark dashboard-wordmark" aria-label="Kitolune home">
-            <span className="wordmark-full">Kitolune</span>
+            <span className="wordmark-full">
+              <BrandLogo />
+            </span>
             <span className="wordmark-short" aria-hidden="true">
-              K
+              <BrandLogo compact />
             </span>
           </a>
           <button

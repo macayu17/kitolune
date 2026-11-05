@@ -550,3 +550,15 @@ source imports preserve selected presentation settings while resetting source-
 specific crop/rotation/annotations. Generic frames use original canvas geometry.
 The shared tool chrome now owns the visible H1; static-export checks continue to
 require a real H1 for every audited route. See SCREENSHOT_STUDIO.md.
+
+### Owner-supplied brand artwork — 2026-11-05
+
+Use the owner's supplied light/dark PNG artwork as the source of truth. Local
+palette-mask smoothing and MIT-licensed VTracer produce self-contained SVG paths;
+no embedded bitmap, remote font or runtime tracing dependency is introduced.
+Preserve the original PNGs. CSS selects the wordmark for explicit/system themes;
+collapsed navigation and browser/install icons use only the cropped symbol.
+Keep tool pages compact without restoring a duplicate brand/title row. This
+artwork approval does not establish trademark or domain clearance. Asset details
+and conversion parameters: apps/web/public/branding/README.md. Tool registry
+capabilities and processing/privacy behavior are unchanged.
