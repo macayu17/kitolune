@@ -1,5 +1,6 @@
 'use client';
 
+import { ToolIllustration } from '@/components/tool-illustration';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
@@ -413,10 +414,10 @@ export function ScreenshotStudio() {
         }}
       />
       <div className="shot-toolbar">
-        <span className="shot-document-status">
-          <span className="shot-local-indicator" />
-          {image ? 'Original preserved' : 'On-device workspace'}
-        </span>
+        <div className="tool-workspace-title">
+          <ToolIllustration id="screenshot-studio" category="images" />
+          <h1>Screenshot Studio</h1>
+        </div>
         <button onClick={() => importer.current?.click()} disabled={!mounted || busy}>
           <ImagePlus size={16} /> {image ? 'Replace image' : 'Add image'}
         </button>
@@ -426,11 +427,21 @@ export function ScreenshotStudio() {
         <button onClick={redo} disabled={!history.future.length || busy} aria-label="Redo">
           <Redo2 size={16} />
         </button>
-        <button onClick={() => projectImporter.current?.click()} disabled={!mounted || busy}>
-          <ArrowUpFromLine size={16} /> Open project
+        <button
+          onClick={() => projectImporter.current?.click()}
+          disabled={!mounted || busy}
+          aria-label="Open project"
+          title="Open project"
+        >
+          <ArrowUpFromLine size={16} /> <span className="shot-action-label">Open project</span>
         </button>
-        <button onClick={() => void saveProject()} disabled={!image || busy}>
-          <ArrowDownToLine size={16} /> Save project
+        <button
+          onClick={() => void saveProject()}
+          disabled={!image || busy}
+          aria-label="Save project"
+          title="Save project"
+        >
+          <ArrowDownToLine size={16} /> <span className="shot-action-label">Save project</span>
         </button>
       </div>
       <div className="shot-workspace">

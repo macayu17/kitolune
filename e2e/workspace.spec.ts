@@ -7,7 +7,19 @@ test('image tiles load locally and the edge sidebar collapses without a duplicat
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/');
   await expect(page.locator('.site-header')).toHaveCount(0);
+  await expect(page.locator('.dashboard-sidebar .search-control')).toHaveCount(0);
+  await expect(page.locator('.dashboard-utilities .search-control')).toBeVisible();
+  await expect(
+    page.locator(
+      '.dashboard-utilities a[href="/offline/"], .dashboard-utilities a[href="/privacy/"]',
+    ),
+  ).toHaveCount(0);
   const sidebar = page.getByRole('complementary', { name: 'Browse toolkit' });
+  const categoryShapes = await sidebar
+    .locator('[data-category] svg')
+    .evaluateAll((icons) => icons.map((icon) => icon.innerHTML));
+  expect(new Set(categoryShapes).size).toBe(categoryShapes.length);
+  expect(categoryShapes.length).toBeGreaterThan(10);
   expect((await sidebar.boundingBox())!.x).toBe(0);
   await expect(page.locator('.quick-actions-grid img.tool-illustration')).toHaveCount(6);
   await expect

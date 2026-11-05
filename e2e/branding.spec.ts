@@ -8,9 +8,10 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
   await expect(page).toHaveTitle('Kitolune — All on your device');
   const brand = page.locator('.dashboard-wordmark .wordmark-full');
   for (const theme of ['light', 'dark']) {
-    await page.evaluate((theme) => {
-      document.documentElement.dataset.theme = theme;
-    }, theme);
+    await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
+    await page
+      .locator(`.theme-switch label[title="${theme === 'dark' ? 'Dark' : 'Light'} theme"]`)
+      .click();
     await expect(brand.locator(`.brand-${theme}`)).toBeVisible();
     await expect
       .poll(() =>
@@ -19,9 +20,7 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
       .toBeGreaterThan(0);
     await expect(brand.locator(`.brand-${theme === 'light' ? 'dark' : 'light'}`)).toBeHidden();
   }
-  await page.evaluate(() => {
-    delete document.documentElement.dataset.theme;
-  });
+  await page.locator('.theme-switch label[title="System theme"]').click();
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(brand.locator('.brand-light')).toBeVisible();
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -56,6 +55,6 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
     expect((await page.request.get(asset)).ok()).toBe(true);
   }
   await page.goto('/images/screenshot-studio/');
-  await expect(page.locator('.header-brand > .wordmark')).toBeHidden();
+  await expect(page.locator('.header-brand > .wordmark')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Screenshot Studio', exact: true })).toBeVisible();
 });

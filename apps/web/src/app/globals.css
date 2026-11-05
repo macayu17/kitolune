@@ -3123,3 +3123,22 @@ body:has(.workspace-sidebar[data-expanded='true']) {
 .dashboard-wordmark {
   margin-left: 0;
 }
+
+.theme-switch {
+  padding: 2px;
+  gap: 1px;
+}
+.theme-switch label {
+  width: 28px;
+  min-height: 28px;
+}
+.theme-switch svg {
+  width: 14px;
+  height: 14px;
+}
+@media (pointer: coarse) {
+  .theme-switch label {
+    width: 44px;
+    min-height: 44px;
+  }
+}

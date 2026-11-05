@@ -7,7 +7,7 @@ import {
 import { ToolCatalogue } from '@/components/tool-catalogue';
 import { ToolIllustration } from '@/components/tool-illustration';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
-import { toolPresentation } from '@/lib/tool-presentation';
+import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = {
   title: { absolute: 'Kitolune — All on your device' },
@@ -27,7 +27,7 @@ const popularIds = [
 
 function ToolTile({ tool }: { tool: ToolDefinition }) {
   const presentation = toolPresentation[tool.id];
-  const Icon = presentation?.icon ?? FileText;
+  const Icon = presentation?.icon ?? categoryIcons[tool.category] ?? FileText;
   return (
     <a
       className={`illustrated-tile ${tool.id === 'merge-pdf' ? 'illustrated-lead' : ''}`}

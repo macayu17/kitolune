@@ -1,9 +1,11 @@
-> 2026-11-05 tool chrome / search follow-up: tool pages now show their title and
-> artwork in the existing compact global bar. Repeated breadcrumb/title blocks
-> are removed, including Merge, Split, Rotate and PDF Studio. Related tools use
-> a bounded dropdown. Search results scroll inside a viewport-sized dialog;
-> keyboard focus can reach the final result without moving its search field.
-> See SCREENSHOT_STUDIO.md for the related editor expansion and evidence.
+> 2026-11-05 owner-requested header revision: Kitolune branding stays in a slim
+> global bar; each tool's one H1 and artwork belong inside its workspace.
+> Screenshot Studio uses the existing editor toolbar for that title. Homepage
+> search now sits beside the compact theme control at the fixed top-right,
+> without duplicated Offline/Privacy controls. Those destinations remain in
+> navigation, footer and search. Category icons are distinct and lightly tinted;
+> unconfigured tool-card icons use their own category instead of a PDF fallback.
+> Search retains a viewport-bounded, keyboard-accessible results list.
 
 # Dashboard and local sessions — 2026-11-03
 
@@ -150,9 +152,9 @@ does not close PDF, licensing, browser support, or release gates.
 
 Changes | The dashboard opens with a two-column introduction and universal drop, followed by quick actions, recent files beside pinned tools, an explicitly hand-picked list, and seven category collections. The entire backlog stays behind category navigation. Categories, Home, Favorites, and Recent & saved live
 in a viewport-edge sidebar. The dashboard header is removed; search and theme
-controls are separated: search stays in the sidebar; compact theme, Offline and
-Privacy controls stay fixed at the viewport's top-right corner while scrolling.
-Other tool pages keep their existing header. Theme changes use a circular native
+controls stay together: search and a compact theme switch remain fixed at the
+viewport's top-right corner while scrolling. Tool pages use the same compact
+controls in their branded header; their title is inside the workspace. Theme changes use a circular native
 view transition when supported, with immediate switching for reduced motion.
 The sidebar collapses on desktop and becomes horizontal navigation on phones. It has distinct fixed header/footer regions, a scrollable category region, active/hover/press feedback, and 180–220 ms transitions that honor reduced motion. Category switches return to the top and select Coming soon automatically when no tool in that family is available.
 Available counts come from registry status, not analytics or verification counts.
@@ -218,3 +220,29 @@ competitor markup copied. Dashboard styles are consolidated in `dashboard.css`.
 The stable short preview alias is https://kitolune-preview.vercel.app/.
 The earlier https://kitolune.vercel.app/ address is a separate checkpoint;
 preview updates must not be described as production promotion.
+
+## Compact branded controls — 2026-11-05
+
+The global bar shows the owner's Kitolune logo; tool titles/artwork live inside
+workspaces, with Screenshot Studio using its existing editor toolbar. Homepage
+search moved from the sidebar to the left of the fixed theme switch. Repeated
+Offline/Privacy links were removed from those bars; navigation, footer and
+search retain access. Desktop theme targets are 28px, with 44px coarse-pointer
+targets. Category icons now have distinct shapes and restrained accents, and
+uncustomized tool cards use their category's icon. Sliding highlights and
+reduced-motion handling are preserved. Mobile editor project actions use
+labeled icon buttons to avoid an extra toolbar row.
+
+Verification: `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm check:export`
+and 325 unit tests pass (six additional exact-decimal business foundation tests
+are local work, not published business tools). The final targeted browser batch
+passes 10 tests in Chromium and Windows WebKit. Its route audit visits all 229
+exported tool pages at 1440px and 390px in both engines: one workspace H1, no
+page overflow, no repeated header utility links, maximum header height 49px.
+This is layout evidence, not a claim that every tool's processing was tested.
+Measurements and real screenshots: `.bench/compact-header-final/`.
+
+Static export: 2,212 files / 98,184,828 bytes; core shell 34,369,368 bytes.
+The merge, PDF Studio and optional AI packs are unchanged. No new runtime
+dependency or document processing/persistence path is introduced by this slice.
+Physical-device and real Safari checks remain open.

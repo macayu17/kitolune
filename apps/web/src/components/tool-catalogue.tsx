@@ -17,19 +17,15 @@ import {
   Image,
   CodeXml,
   Table2,
-  Folder,
   Palette,
   Calculator,
   BriefcaseBusiness,
   ShieldCheck,
-  AudioLines,
-  MessageSquare,
   ArrowRight,
-  WifiOff,
   Workflow,
 } from 'lucide-react';
 import { useClientReady } from '@kitolune/ui';
-import { toolPresentation } from '@/lib/tool-presentation';
+import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 import { groupNames, isAvailable, toolGroup } from '@/lib/tool-groups';
 import { HomeDrop } from './home-drop';
 import { CommandPalette } from './command-palette';
@@ -92,18 +88,18 @@ const homeCollections = [
 
 const categories = [
   ['workflows', 'Workflows & AI', Workflow],
-  ['pdf', 'PDF tools', FileText],
+  ['pdf', 'PDF tools', categoryIcons.pdf!],
   ['images', 'Image tools', Image],
-  ['text', 'Text tools', FileText],
-  ['files', 'File tools', Folder],
+  ['text', 'Text tools', categoryIcons.text!],
+  ['files', 'File tools', categoryIcons.files!],
   ['developer', 'Developer tools', CodeXml],
   ['data', 'Data tools', Table2],
   ['design', 'Design tools', Palette],
   ['utilities', 'Utilities', Calculator],
   ['business', 'Business tools', BriefcaseBusiness],
   ['security', 'Security tools', ShieldCheck],
-  ['media', 'Audio & video', AudioLines],
-  ['social', 'Social tools', MessageSquare],
+  ['media', 'Audio & video', categoryIcons.media!],
+  ['social', 'Social tools', categoryIcons.social!],
 ] as const;
 
 export function ToolCatalogue({
@@ -209,7 +205,7 @@ export function ToolCatalogue({
 
   function renderTool(tool: CatalogueTool) {
     const available = isAvailable(tool);
-    const Icon = toolPresentation[tool.id]?.icon ?? FileText;
+    const Icon = toolPresentation[tool.id]?.icon ?? categoryIcons[tool.category] ?? FileText;
     const content = (
       <>
         <ToolIllustration id={tool.id} category={tool.category} />
@@ -291,7 +287,6 @@ export function ToolCatalogue({
             )}
           </button>
         </div>
-        <CommandPalette tools={tools.filter(isAvailable)} />
         <div className="dashboard-navigation-scroll" {...highlight}>
           <span className="sliding-highlight" aria-hidden="true" />
           <p className="nav-section-label">Your workspace</p>
@@ -354,6 +349,7 @@ export function ToolCatalogue({
                 <button
                   type="button"
                   key={id}
+                  data-category={id}
                   disabled={!ready}
                   aria-label={title}
                   title={title}
@@ -368,7 +364,7 @@ export function ToolCatalogue({
                     selectCategory(id);
                   }}
                 >
-                  <Icon size={17} aria-hidden="true" />
+                  <Icon className="category-icon" size={17} aria-hidden="true" />
                   <span className="nav-button-label">{title}</span>
                   <span className="nav-count" aria-hidden="true">
                     {tools.filter((tool) => tool.category === id && isAvailable(tool)).length ||
@@ -389,20 +385,8 @@ export function ToolCatalogue({
       </aside>
       <div className="dashboard-main">
         <div className="dashboard-utilities" aria-label="Workspace settings">
-          {' '}
-          <div className="sidebar-appearance">
-            <ThemeToggle />
-          </div>
-          <div className="dashboard-information-links">
-            <a href="/offline/" aria-label="Offline setup">
-              <WifiOff size={15} aria-hidden="true" />
-              <span>Offline</span>
-            </a>
-            <a href="/privacy/" aria-label="Privacy">
-              <ShieldCheck size={15} aria-hidden="true" />
-              <span>Privacy</span>
-            </a>
-          </div>
+          <CommandPalette tools={tools.filter(isAvailable)} />
+          <ThemeToggle />
         </div>
         {category === 'home' ? (
           <HomeDrop

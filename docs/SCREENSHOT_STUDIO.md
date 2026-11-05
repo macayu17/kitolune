@@ -131,3 +131,12 @@ capture: `.bench/studio-enhanced-final-mobile.png` at 390×844. Search proof:
 `http://127.0.0.1:4186/`, 1280×720, `.bench/search-dialog-final.png`. Local server:
 `pnpm exec wrangler dev --ip 127.0.0.1 --port 4186 --persist-to .bench/dashboard-preview-state --log-level warn`.
 All were inspected as real browser/output images; no screenshot retouching.
+
+## Compact workspace heading follow-up
+
+The global bar now shows Kitolune branding and compact search/theme controls.
+The editor toolbar carries its single Screenshot Studio H1 and illustration in
+place of the generic On-device workspace label. On narrow screens, Open/Save
+project keep accessible names and use compact icon buttons. Layout evidence
+across the tool suite is recorded in DASHBOARD_UI.md; rendering, original-image
+preservation, project serialization and worker behavior are unchanged.

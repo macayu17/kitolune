@@ -24,7 +24,7 @@ test('new artwork is displayed on PDF cards and the matching tool pages', async 
     ['pdf-studio', '/pdf/studio/'],
   ]) {
     await page.goto(route!);
-    const image = page.locator('.tool-location img.tool-illustration');
+    const image = page.locator('.tool-workspace-title img.tool-illustration');
     await expect(image).toHaveAttribute('src', `/illustrations/tools/${id}.webp`);
     await expect
       .poll(() => image.evaluate((node) => (node as HTMLImageElement).naturalWidth))

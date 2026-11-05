@@ -17,23 +17,7 @@
   border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
 }
-.shot-document-status {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 11px;
-  color: var(--text-muted);
-  margin-right: auto;
-}
-.shot-local-indicator {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--success);
-}
-.shot-toolbar > div:first-child {
-  display: grid;
-  gap: 5px;
+.shot-toolbar > .tool-workspace-title {
   margin-right: auto;
 }
 .shot-eyebrow {
@@ -432,9 +416,6 @@
   .shot-inspector > .shot-section {
     grid-column: 1/-1;
   }
-  .shot-document-status {
-    width: 100%;
-  }
   .shot-look-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -645,9 +626,6 @@
   .shot-layer-list {
     grid-template-columns: 1fr;
   }
-  .shot-toolbar > div:first-child {
-    width: 100%;
-  }
   .shot-export label {
     flex: 1;
   }
@@ -677,5 +655,20 @@
 @media (max-width: 1150px) {
   .shot-layers-pane {
     grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 650px) {
+  .shot-toolbar .shot-action-label {
+    display: none;
+  }
+  .shot-toolbar > button {
+    min-width: 42px;
+  }
+}
+@media (pointer: coarse) {
+  .shot-toolbar > button {
+    min-height: 44px;
+    min-width: 44px;
   }
 }

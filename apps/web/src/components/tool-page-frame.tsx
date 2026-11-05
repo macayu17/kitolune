@@ -1,3 +1,4 @@
+import { ToolIllustration } from '@/components/tool-illustration';
 import type { ReactNode } from 'react';
 import { tools, type ToolDefinition } from '@kitolune/tool-registry';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
@@ -20,7 +21,17 @@ export function ToolPageFrame({
   return (
     <main className={`site-container tool-work-page ${className}`}>
       <div className={tool.id === 'screenshot-studio' ? 'visually-hidden' : 'tool-context-row'}>
-        <p>{intro}</p>
+        {tool.id === 'screenshot-studio' ? (
+          <p>{intro}</p>
+        ) : (
+          <div className="tool-workspace-title">
+            <ToolIllustration id={tool.id} category={tool.category} />
+            <div>
+              <h1>{tool.title}</h1>
+              <p>{intro}</p>
+            </div>
+          </div>
+        )}
         {tool.id !== 'screenshot-studio' ? (
           <details className="tool-related-menu">
             <summary>Related tools</summary>

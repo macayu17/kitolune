@@ -2,8 +2,7 @@ import { BrandLogo } from '@/components/brand-logo';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { WorkspaceLocation, WorkspaceNavigation } from '@/components/workspace-navigation';
-import { WifiOff, ShieldCheck } from 'lucide-react';
+import { WorkspaceNavigation } from '@/components/workspace-navigation';
 
 export function SiteHeader() {
   const tools = toolsWithRoutes();
@@ -26,18 +25,9 @@ export function SiteHeader() {
             <a href="/" className="wordmark" aria-label="Kitolune home">
               <BrandLogo />
             </a>
-            <WorkspaceLocation tools={navigationTools} />
           </div>
           <CommandPalette tools={navigationTools} />
           <div className="header-actions">
-            <a className="header-utility" href="/offline/" title="Offline setup">
-              <WifiOff size={15} />
-              <span>Offline</span>
-            </a>
-            <a className="header-utility" href="/privacy/" title="Privacy">
-              <ShieldCheck size={15} />
-              <span>Privacy</span>
-            </a>
             <ThemeToggle />
           </div>
         </div>

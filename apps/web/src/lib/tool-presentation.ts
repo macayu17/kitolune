@@ -33,6 +33,15 @@ import {
   Trash2,
   Type,
   Workflow,
+  FolderOpen,
+  CodeXml,
+  Table2,
+  Palette,
+  Calculator,
+  BriefcaseBusiness,
+  ShieldCheck,
+  Clapperboard,
+  MessagesSquare,
 } from 'lucide-react';
 
 export const toolPresentation: Record<
@@ -229,4 +238,20 @@ export const toolPresentation: Record<
     description: 'Open, zoom and search a PDF. A read-only viewer, right here.',
     action: 'Open the viewer',
   },
+};
+
+export const categoryIcons: Record<string, LucideIcon> = {
+  workflows: Workflow,
+  pdf: Files,
+  images: Image,
+  text: Type,
+  files: FolderOpen,
+  developer: CodeXml,
+  data: Table2,
+  design: Palette,
+  utilities: Calculator,
+  business: BriefcaseBusiness,
+  security: ShieldCheck,
+  media: Clapperboard,
+  social: MessagesSquare,
 };

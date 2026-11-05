@@ -1172,3 +1172,114 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   color: var(--text);
   font-weight: 600;
 }
+
+.dashboard-utilities {
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  gap: 6px;
+}
+.dashboard-utilities .search-control {
+  margin: 0;
+  width: 190px;
+}
+.dashboard-utilities .search-trigger {
+  min-height: 32px;
+}
+.dashboard-utilities .theme-switch {
+  width: auto;
+  min-width: 0;
+  gap: 1px;
+  padding: 2px;
+}
+.dashboard-utilities .theme-switch label {
+  width: 28px;
+  min-height: 28px;
+}
+@media (max-width: 760px) {
+  .dashboard-utilities .search-control {
+    width: 40px;
+    min-width: 40px;
+  }
+  .dashboard-utilities .search-trigger {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .dashboard-utilities .search-trigger > span,
+  .dashboard-utilities .search-control > kbd {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (min-width: 761px) {
+  .dashboard-utilities .theme-switch label {
+    width: 44px;
+    min-height: 44px;
+  }
+}
+
+.category-filters > button[data-category] {
+  --category-accent: #aab4c8;
+}
+.category-filters > button[data-category='pdf'] {
+  --category-accent: #a7b4ec;
+}
+.category-filters > button[data-category='images'] {
+  --category-accent: #c4a6dc;
+}
+.category-filters > button[data-category='text'] {
+  --category-accent: #d4bb85;
+}
+.category-filters > button[data-category='files'] {
+  --category-accent: #c6b598;
+}
+.category-filters > button[data-category='developer'] {
+  --category-accent: #a6c9d8;
+}
+.category-filters > button[data-category='data'] {
+  --category-accent: #9dcab8;
+}
+.category-filters > button[data-category='design'] {
+  --category-accent: #d4a5b6;
+}
+.category-filters > button[data-category='utilities'] {
+  --category-accent: #cabd94;
+}
+.category-filters > button[data-category='business'] {
+  --category-accent: #d0b29c;
+}
+.category-filters > button[data-category='security'] {
+  --category-accent: #97c7b4;
+}
+.category-filters > button[data-category='media'] {
+  --category-accent: #9cbcd6;
+}
+.category-filters > button[data-category='social'] {
+  --category-accent: #c5a3ba;
+}
+.category-filters .category-icon {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  color: color-mix(in srgb, var(--category-accent) 70%, var(--text) 30%);
+  background: color-mix(in srgb, var(--category-accent) 10%, transparent);
+  transition:
+    color 160ms ease,
+    background 160ms ease;
+}
+.dashboard-views > button > svg,
+.dashboard-views > a > svg,
+.category-filters > button:not([data-category]) > svg {
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .category-filters .category-icon {
+    transition: none;
+  }
+}
