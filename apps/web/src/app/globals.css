@@ -859,7 +859,9 @@ body {
 .search-control > kbd {
   position: absolute;
   right: 10px;
-  top: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
   font: 9px var(--font-mono);
   padding: 2px 4px;
   color: var(--text-muted);

@@ -246,3 +246,19 @@ Static export: 2,212 files / 98,184,828 bytes; core shell 34,369,368 bytes.
 The merge, PDF Studio and optional AI packs are unchanged. No new runtime
 dependency or document processing/persistence path is introduced by this slice.
 Physical-device and real Safari checks remain open.
+
+## Search shortcut alignment — 2026-11-05
+
+The search shortcut badge is vertically centered against its control instead of
+using a fixed 13px offset, so it aligns in both the compact homepage bar and the
+tool header. After hydration, Apple platforms show `⌘ K`; Windows/Linux show
+`Ctrl K`. Both modifiers open search, which focuses its input immediately. No
+platform value or search text is sent or persisted.
+
+`e2e/search-shortcut.spec.ts` passes six Chromium/Windows WebKit cases with
+Windows, Linux and macOS platform values simulated before hydration. It checks
+badge centers within 1px, no label overlap, actual keyboard opening/input focus,
+Escape, and the mobile search button/hidden badge. Real macOS hardware is not
+verified. Real screenshots are in `.bench/search-shortcut/`. Lint, strict
+typechecking, the static build and export checks pass; no engine pack or registry
+status changes. Export: 2,212 files / 98,388,236 bytes; core shell 34,499,511 bytes.

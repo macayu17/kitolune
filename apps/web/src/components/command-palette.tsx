@@ -3,7 +3,7 @@
 import { HoverRows } from './hover-rows';
 
 import * as Dialog from '@radix-ui/react-dialog';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
 import { useClientReady } from '@kitolune/ui';
 
@@ -15,8 +15,11 @@ export function CommandPalette({
   const ready = useClientReady();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [shortcut, setShortcut] = useState('');
+  const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    setShortcut(/Mac|iPhone|iPad|iPod/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
     const onKey = (event: KeyboardEvent) => {
       if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
         event.preventDefault();
@@ -50,11 +53,17 @@ export function CommandPalette({
           <Search size={17} aria-hidden="true" />
           <span>Search tools</span>
         </Dialog.Trigger>
-        <kbd aria-hidden="true">Ctrl K</kbd>
+        <kbd aria-hidden="true">{shortcut}</kbd>
       </div>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content search-dialog">
+        <Dialog.Content
+          className="dialog-content search-dialog"
+          onOpenAutoFocus={(event) => {
+            event.preventDefault();
+            input.current?.focus();
+          }}
+        >
           <Dialog.Title className="text-base font-semibold">Find a tool</Dialog.Title>
           <Dialog.Close className="dialog-close" aria-label="Close search">
             <X size={18} aria-hidden="true" />
@@ -63,6 +72,7 @@ export function CommandPalette({
             Find a tool or a page. Your search stays on this device.
           </Dialog.Description>
           <input
+            ref={input}
             className="mt-4 min-h-11 w-full rounded-control border border-line bg-page px-3"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
