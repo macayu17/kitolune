@@ -5,6 +5,7 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  await expect(page).toHaveTitle('Kitolune — All on your device');
   const brand = page.locator('.dashboard-wordmark .wordmark-full');
   for (const theme of ['light', 'dark']) {
     await page.evaluate((theme) => {

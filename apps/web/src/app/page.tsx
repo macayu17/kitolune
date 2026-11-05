@@ -10,7 +10,7 @@ import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { toolPresentation } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = {
-  title: 'Local PDF tools',
+  title: { absolute: 'Kitolune — All on your device' },
   description:
     'Merge, split, rearrange, and read PDFs on this device. Work locally, without an account or document uploads.',
   robots: { index: false, follow: false },
