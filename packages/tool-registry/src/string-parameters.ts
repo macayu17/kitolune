@@ -102,7 +102,20 @@ export const stringParameters: Record<string, Parameters> = {
   'date-difference': fields('date', 'Start date', 'End date'),
   'age-calculator': fields('date', 'Birth date'),
   'bmi-calculator': fields('number', 'Weight (kg)', 'Height (m)'),
-  'simple-interest': fields('number', 'Principal', 'Annual interest (%)', 'Years'),
+  'simple-interest': [
+    ...fields('number', 'Principal', 'Annual interest (%)', 'Time'),
+    {
+      key: 'timeunit',
+      label: 'Time unit',
+      kind: 'select',
+      defaultValue: 'years',
+      options: [
+        { value: 'years', label: 'Years' },
+        { value: 'months', label: 'Months' },
+        { value: 'days', label: 'Days (365-day year)' },
+      ],
+    },
+  ],
   'loan-calculator': fields('number', 'Principal', 'Annual interest (%)', 'Years'),
   'random-number-generator': fields('number', 'Minimum', 'Maximum'),
   'aspect-ratio': fields('number', 'Width', 'Height'),

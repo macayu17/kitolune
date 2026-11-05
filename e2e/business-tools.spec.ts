@@ -157,7 +157,7 @@ test('sidebar order and every status badge fit the navigation rows', async ({ pa
   }
   await page.getByRole('button', { name: 'Business tools', exact: true }).click();
   await expect(page.locator('.category-filters [data-category="business"] .nav-count')).toHaveText(
-    '16',
+    '18',
   );
   await expect(page.getByRole('link', { name: /Profit margin/ }).first()).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('business-sidebar.png') });

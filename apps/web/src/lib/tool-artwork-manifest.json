@@ -221,6 +221,7 @@
   "url-decode": "tools/url-decode",
   "url-encode": "tools/url-encode",
   "url-parser": "tools/url-parser",
+  "utm-builder": "tools/utm-builder",
   "uuid-generator": "tools/uuid-generator",
   "vat-calculator": "tools/vat-calculator",
   "volume-converter": "tools/volume-converter",

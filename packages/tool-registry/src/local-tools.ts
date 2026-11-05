@@ -954,7 +954,11 @@ export const utilityTools: ToolDefinition[] = [
   ['date-difference', 'Date difference', 'Count days between two dates.'],
   ['age-calculator', 'Age', 'Count years from a birth date to today.'],
   ['bmi-calculator', 'BMI', 'Calculate body mass from kilograms and meters.'],
-  ['simple-interest', 'Simple interest', 'Calculate simple interest.'],
+  [
+    'simple-interest',
+    'Simple interest',
+    'Calculate interest and total amount over years, months or days.',
+  ],
   ['loan-calculator', 'Loan payment', 'Estimate a monthly loan payment.'],
   ['random-number-generator', 'Random number', 'Pick a random integer in a range.'],
   ['dice-roller', 'Dice', 'Roll a six-sided die.'],
@@ -966,7 +970,7 @@ export const utilityTools: ToolDefinition[] = [
   ['volume-converter', 'Volume', 'Convert liters, cubic units, and US or imperial volumes.'],
 ].map((row) => {
   const [id, title, description] = triple(row);
-  return local(
+  const tool = local(
     'utilities',
     id,
     title,
@@ -977,6 +981,16 @@ export const utilityTools: ToolDefinition[] = [
     textIn,
     textOut,
   );
+  return id === 'simple-interest'
+    ? {
+        ...tool,
+        category: 'business',
+        limitations: [
+          'Simple interest, without compounding, taxes or fees. Principal accepts 2 decimals; rate and time accept 4. Days use a fixed 365-day year. Up to 1,000 years and 1,000% annual interest; estimates round half away from zero to 2 decimals.',
+          ...tool.limitations,
+        ],
+      }
+    : tool;
 });
 
 const mathRows: [string, string, string, string][] = [

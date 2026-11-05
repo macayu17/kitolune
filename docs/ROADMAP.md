@@ -11,9 +11,9 @@ release gates or complete the remaining catalogue.
 
 ## Milestone structure
 
-2026-11-05 business checkpoint: 16 local calculators have synthetic output,
+2026-11-06 business checkpoint: 17 local calculators and a UTM builder have synthetic output,
 privacy, responsive/accessibility and offline checks in Chromium/Windows WebKit.
-The three-site business target remains 35 capabilities, with 19 further feature
+The three-site business target remains 35 capabilities, with 17 further feature
 audits/implementations, including document builders and GST/POS. See
 [BUSINESS_TOOLS](BUSINESS_TOOLS.md); this does not complete M5 or the AI request.
 

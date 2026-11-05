@@ -110,8 +110,8 @@ export function ToolBody({
       limitations={limitations}
       outputMime={outputMime}
       parameters={parameters}
-      calculation={category === 'utilities' || category === 'business'}
-      business={category === 'business'}
+      calculation={id !== 'utm-builder' && (category === 'utilities' || category === 'business')}
+      business={id !== 'utm-builder' && (category === 'business' || id === 'simple-interest')}
     />
   );
 }

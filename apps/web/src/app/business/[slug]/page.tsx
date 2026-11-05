@@ -3,7 +3,9 @@ import { tools } from '@kitolune/tool-registry';
 import { notFound } from 'next/navigation';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 import { ToolBody } from '@/components/tool-body';
-const entries = tools.filter((tool) => tool.category === 'business' && tool.engineId === 'strings');
+const entries = tools.filter(
+  (tool) => tool.route.startsWith('/business/') && tool.engineId === 'strings',
+);
 export function generateStaticParams() {
   return entries.map((tool) => ({ slug: tool.id }));
 }

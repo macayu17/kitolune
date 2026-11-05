@@ -145,7 +145,7 @@ export function StringBench({
 
   return (
     <section
-      className={`tool-panel${calculation ? ' calculation-bench' : ''}${business ? ' business-bench' : ''}`}
+      className={`tool-panel${calculation || id === 'utm-builder' ? ' calculation-bench' : ''}${business ? ' business-bench' : ''}${id === 'utm-builder' ? ' utm-bench' : ''}`}
     >
       {fields.map((field) => (
         <div className="tool-option-field" key={field.key}>
@@ -207,11 +207,32 @@ export function StringBench({
         <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
       ) : (
         <pre className="text-preview" tabIndex={0}>
-          {result || (calculation ? 'Enter your values, then choose Calculate.' : '')}
+          {result ||
+            (id === 'utm-builder'
+              ? 'Enter a website and campaign details, then choose Build link.'
+              : calculation
+                ? 'Enter your values, then choose Calculate.'
+                : '')}
         </pre>
       )}
       <div className="tool-action-bar">
         <div className="tool-action-copy">
+          {id === 'utm-builder' && result ? (
+            <Button
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(result);
+                  setMessage('Link copied.');
+                } catch {
+                  setError(
+                    'Clipboard access is unavailable. Select the link or download the result.',
+                  );
+                }
+              }}
+            >
+              Copy link
+            </Button>
+          ) : null}
           {message ? <p role="status">{message}</p> : null}
           {error ? <p role="alert">{error}</p> : null}
           {download ? (
@@ -226,7 +247,7 @@ export function StringBench({
         </div>
         <div className="tool-actions">
           <Button disabled={busy || !ready} onClick={() => void run()}>
-            {calculation ? 'Calculate' : 'Run tool'}
+            {id === 'utm-builder' ? 'Build link' : calculation ? 'Calculate' : 'Run tool'}
           </Button>
           {busy ? (
             <Button variant="danger" onClick={() => pending.current?.abort()}>

@@ -57,8 +57,9 @@ Utility converters support metric and imperial unit choices, Celsius/Fahrenheit/
 Kelvin, and decimal/binary storage units through a shared local worker interface.
 See [supported conversions and verification limits](docs/UNIT_CONVERTERS.md).
 
-Business tools include 16 local pricing, income, marketing and finance calculators,
-with result cards, report downloads and mortgage CSV schedules. The remaining
+Business tools include 17 local pricing, income, marketing and finance calculators
+and a seven-field UTM link builder, with result cards, report downloads and mortgage
+CSV schedules. Simple interest also supports months and days. The remaining
 document/GST/POS and code-generation scope is tracked in
 [business tool coverage](docs/BUSINESS_TOOLS.md).
 

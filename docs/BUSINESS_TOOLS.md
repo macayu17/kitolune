@@ -14,7 +14,7 @@ observations. Initial controls and source marketing claims are not output tests.
 
 ## Current implemented batch
 
-Sixteen local calculators share the string worker and registry form schema:
+Sixteen pricing/finance calculators share the string worker and registry form schema:
 
 - Profit margin, markup, break-even and revenue projection
 - Commission, salary and freelance-rate calculation
@@ -49,21 +49,42 @@ tool has its own generated raster illustration, optimized to WebP and linked in
 the artwork manifest. The original generated PNGs are retained outside the repo;
 the actual referenced WebP assets are bundled locally.
 
+### Campaign links and simple interest
+
+The Business section also includes a seven-field UTM builder and an expanded
+simple-interest calculator. UTM was previously only a planned catalogue row,
+not a working developer tool. It now has a static `/business/utm-builder/` route,
+its own generated WebP, explicit copy/download, HTTP(S) validation and six named
+campaign parameters. Duplicate values of those campaign keys are replaced;
+empty optional fields remove their corresponding old values. Other query values
+and fragments survive URL normalization. The tool never visits the link.
+Parameter naming follows [Google Analytics documentation](https://support.google.com/analytics/answer/10917952).
+
+Simple interest remains at `/utilities/simple-interest/` to preserve existing
+links and now appears in Business discovery. It reports total amount, interest
+and yearly interest, with years/months/days, a stated 365-day year, nonnegative
+inputs and fixed-point cent rounding. This is not compounding or a simulation
+of repayments, lender fees or tax. Both reuse the network-disabled string worker;
+inputs are not saved. Limits and validation apply inside the worker as well as UI.
+
+Unit coverage: `tests/business-links-interest.test.ts`; browser evidence:
+`e2e/business-links-interest.spec.ts`. The initial browser run caught an ambiguous
+error locator that also matched Next's route announcer; the assertion is now
+scoped to the actual tool panel. No application assertion was removed.
+
 ## Remaining required work
 
 | Family | Required tools and behavior | State |
 | --- | --- | --- |
 | Business documents | Invoice, quote, receipt, bill, hourly invoice, purchase order, proforma invoice, credit note, packing slip, expense report | Remaining: shared structured editor/rendering; full fields, line items, currency, A4/Letter, discounts, shipping, notes/terms, multipage output and independent PDF checks |
-| Existing shared calculations | Simple interest | Existing utility route; complete reference options and Business discovery still need audit |
-| Marketing | UTM builder | Existing developer route; full reference fields and Business discovery still need audit |
 | Codes | QR generator, vCard QR, barcode generator | Remaining: inspect all modes, audited encoder and independent decode tests, output/style/format options |
 | Signature extraction | Signature extractor | Remaining: image processing, background/transparency controls and decoded-output tests |
 | GST Invoice | Supplier/buyer, GSTIN/PAN, invoice types, HSN/SAC, item tax split, bank/logo/signature, preview/PDF/templates | Remaining; format validation is not registration verification or a guarantee of legal compliance |
 | POS Billing | Product catalogue/stock, cart, customer, discounts, payment details, held bills/history and thermal receipts | Remaining; persistence must be explicit opt-in, and finalizing a local bill must not pretend to process a payment |
 | GST Filing Prep | Single/batch/annexure modes, attachment limits, labels, numbering, merge/split/compression, measured verification and ZIP export | Remaining; source portal-limit claims need authoritative validation or editable user-supplied limits |
 
-This is 19 remaining feature audits/implementations, including the two inherited
-shared tools. These are not redefined away by the 16 calculators. The simple
+This is 17 remaining feature audits/implementations. They are not redefined away
+by the calculators and link builder. The simple
 one-page `invoice-pdf` tool does not count as the full document editor: its
 truncation/character support must be replaced or accurately gated before claiming
 professional invoice parity. No reference document autosave behavior overrides
@@ -111,3 +132,16 @@ bytes. PDF Studio and optional AI packs remain 5,026,988 and 39,434,449 bytes.
 The 16 new WebP illustrations total 196,002 bytes (8,364–16,910 bytes each). No
 runtime dependency was added. Peak-memory and physical-device latency remain
 unmeasured. These figures describe this build, not full catalogue verification.
+
+Campaign/interest slice verification | Full unit suite: 409 passed across 44
+files; focused final calculation/artwork regression: 87 passed. Strict TypeScript
+and full ESLint passed. Chromium and Windows WebKit both passed the two-tool
+worker/output, required-field, privacy, mobile Axe and cold-offline test; sidebar
+order and badge-bound tests also passed in both browsers. Screenshots/traces:
+`.bench/business-links-interest-final/`; the final layout rerun also passes both
+browsers in `.bench/business-links-interest-layout-final/`.
+No private-marker URL was visited or stored in preferences. Export: 2,365 files / 104,106,134 bytes; core shell: 37,665,703 bytes;
+shared merge/string pack: 619,715 bytes. The UTM illustration
+is 11,978 bytes; the shared string worker is 69,408 bytes. No dependency was added.
+Physical devices, Firefox, real Safari, peak memory and the remaining 17 business
+capabilities are still open. This is implemented/noindex, not a release claim.

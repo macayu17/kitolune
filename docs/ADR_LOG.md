@@ -588,3 +588,13 @@ and body together after the reproducible WebKit inherited-token failure; keep
 the existing palette, wave animation and reduced-motion behavior. Browser
 regressions cover explicit/system modes, immediate navigation, legacy preference
 reads and conflicting saved preferences. No processing privacy policy changes.
+
+### Campaign links and explicit interest units — 2026-11-05
+
+Reuse the string-worker protocol for UTM URL construction. Never visit generated
+links; reject credentials, non-HTTP(S) schemes, controls and oversized values.
+Use URL/URLSearchParams for encoding and preserve unrelated query values/hash.
+Keep the existing simple-interest URL while categorizing it under Business;
+static route generation follows route prefixes so the old link remains exported.
+Use shared fixed-point helpers for interest and state the 365-day convention.
+Neither tool adds storage, a dependency, analytics or a new engine pack.

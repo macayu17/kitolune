@@ -318,7 +318,7 @@ time-zone-converter,utilities,Time Zone Converter,/utilities/time-zone-converter
 dpi-calculator,utilities,DPI Calculator,/utilities/dpi-calculator/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 resolution-calculator,utilities,Resolution Calculator,/utilities/resolution-calculator/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 scientific-calculator,utilities,Scientific Calculator,/utilities/scientific-calculator/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-simple-interest,utilities,Simple Interest Calculator,/utilities/simple-interest/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+simple-interest,business,Simple Interest Calculator,/utilities/simple-interest/,P2,strings,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,Years months and fixed 365-day years; two-decimal money; no compounding or fees
 sip-calculator,utilities,SIP Calculator,/utilities/sip-calculator/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 inflation-calculator,utilities,Inflation Calculator,/utilities/inflation-calculator/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 savings-goal,utilities,Savings Goal Calculator,/utilities/savings-goal/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
@@ -403,7 +403,7 @@ thread-splitter,social,Thread Splitter,/social/thread-splitter/,P2,text,planned,
 meme-generator,social,Meme Generator,/social/meme-generator/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 caption-image,social,Caption Image,/social/caption-image/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 url-cleaner,social,URL Cleaner,/social/url-cleaner/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-utm-builder,social,UTM Link Builder,/social/utm-builder/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+utm-builder,business,UTM Link Builder,/business/utm-builder/,P2,strings,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,Seven-field local link builder; HTTP(S) only; no navigation or analytics
 extract-hashtags,social,Extract Hashtags,/social/extract-hashtags/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 extract-mentions,social,Extract Mentions,/social/extract-mentions/,P2,text,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 workflow-builder,workflows,Workflow Builder,/workflows/,P1,local-workflow,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,Canvas and Steps editors with validated DAGs; nine local PDF operations; Chromium offline and WebKit online tested; see docs/WORKFLOW_CANVAS.md

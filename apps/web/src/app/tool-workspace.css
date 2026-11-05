@@ -196,6 +196,17 @@
   display: grid;
   gap: 20px;
 }
+.utm-bench > .tool-option-field:first-child {
+  grid-column: 1 / -1;
+}
+.utm-bench .text-preview {
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.utm-bench .tool-action-copy > button,
+.utm-bench .tool-action-copy > .download-button {
+  width: fit-content;
+}
 .business-results > .download-button,
 .business-bench .tool-action-copy .download-button {
   width: fit-content;

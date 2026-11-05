@@ -2224,9 +2224,13 @@
       "reference": "developer/utm-builder",
       "title": "UTM Link Builder",
       "canonicalId": "utm-builder",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-links-interest.spec.ts",
+        "tests/business-links-interest.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {
@@ -3619,8 +3623,12 @@
       "title": "Simple Interest",
       "canonicalId": "simple-interest",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-links-interest.spec.ts",
+        "tests/business-links-interest.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
       "issues": []
     },
     {

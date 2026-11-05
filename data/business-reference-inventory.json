@@ -255,8 +255,13 @@
         "https://jellykit.site/tools/simple-interest/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Seven-field UTM construction and simple-interest results verified in Chromium and WebKit, including cold offline. Reference initial controls inspected; physical devices and real Safari remain unverified.",
+      "implementationEvidence": [
+        "e2e/business-links-interest.spec.ts",
+        "tests/business-links-interest.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
     },
     {
       "reference": "vat-calculator",
@@ -462,8 +467,13 @@
         "https://jellykit.site/tools/utm-builder/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Seven-field UTM construction and simple-interest results verified in Chromium and WebKit, including cold offline. Reference initial controls inspected; physical devices and real Safari remain unverified.",
+      "implementationEvidence": [
+        "e2e/business-links-interest.spec.ts",
+        "tests/business-links-interest.test.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ]
     },
     {
       "reference": "pos-billing",

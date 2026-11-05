@@ -1,4 +1,5 @@
 import { converterFor } from '@kitolune/tool-registry/unit-converters';
+import { readFixedDecimal, formatFixedDecimal, roundedDivision } from '@kitolune/processing-core';
 
 const numericIds = new Set([
   'percentage-calculator',
@@ -91,6 +92,21 @@ export function runNumericTool(
   values: Record<string, string> = {},
 ): string | undefined {
   if (!numericIds.has(id)) return undefined;
+  if (id === 'simple-interest') {
+    const principal = readFixedDecimal(text, 2, 'Principal');
+    const rate = readFixedDecimal(extra, 4, 'Annual interest');
+    const time = readFixedDecimal(second, 4, 'Time');
+    const unit = values.timeunit ?? 'years';
+    const divisor = unit === 'years' ? 1n : unit === 'months' ? 12n : unit === 'days' ? 365n : 0n;
+    if (!divisor) throw new Error('Choose years, months or days.');
+    if (principal < 0n || rate < 0n || time < 0n || rate > 10000000n || time > 10000000n * divisor)
+      throw new Error(
+        'Use nonnegative values, at most 1,000% annual interest and a time equivalent to at most 1,000 years.',
+      );
+    const interest = roundedDivision(principal * rate * time, 10000000000n * divisor);
+    const yearly = roundedDivision(principal * rate, 1000000n);
+    return `Total amount: ${formatFixedDecimal(principal + interest, 2)}\nInterest: ${formatFixedDecimal(interest, 2)}\nInterest per year: ${formatFixedDecimal(yearly, 2)}`;
+  }
   const converter = converterFor(id, values.quantity);
   if (converter) {
     const value = readNumber(text);
@@ -188,7 +204,6 @@ export function runNumericTool(
   const years = readNumber(second, 'Years');
   if (first < 0 || other < 0 || years < 0)
     throw new Error('Principal, rate and years cannot be negative.');
-  if (id === 'simple-interest') return `${finite((first * other * years) / 100)}`;
   const months = Math.round(years * 12);
   if (!Number.isSafeInteger(months) || months < 1 || Math.abs(months - years * 12) > 1e-8)
     throw new Error('The term must contain a positive whole number of months.');

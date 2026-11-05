@@ -5,7 +5,7 @@ import { ToolPageFrame } from '@/components/tool-page-frame';
 
 export function generateStaticParams() {
   return tools
-    .filter((tool) => tool.category === 'utilities' && tool.status === 'implemented')
+    .filter((tool) => tool.route.startsWith('/utilities/') && tool.status === 'implemented')
     .map((tool) => ({ slug: tool.route.split('/').filter(Boolean).pop()! }));
 }
 
@@ -33,7 +33,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         category="utilities"
         id={tool.id}
         limitations={tool.limitations}
-        outputMime={tool.outputMime[0]} parameters={tool.parameters}
+        outputMime={tool.outputMime[0]}
+        parameters={tool.parameters}
       />
     </ToolPageFrame>
   );

@@ -35,6 +35,52 @@ export function runStringTool(
   second: string,
   values: Record<string, string> = {},
 ): string {
+  if (id === 'utm-builder') {
+    const input = values.url?.trim() ?? '';
+    if (
+      input.length > 8192 ||
+      [...input].some((char) => char.charCodeAt(0) <= 32 || char.charCodeAt(0) === 127)
+    )
+      throw new Error(
+        'Use a URL of at most 8,192 characters without spaces or control characters.',
+      );
+    let url: URL;
+    try {
+      url = new URL(input);
+    } catch {
+      throw new Error('Enter a complete HTTP or HTTPS website URL.');
+    }
+    if (
+      !/^https?:\/\//i.test(input) ||
+      input.includes('\\') ||
+      !['http:', 'https:'].includes(url.protocol) ||
+      !url.hostname ||
+      url.username ||
+      url.password
+    )
+      throw new Error('Use an HTTP or HTTPS URL without embedded credentials.');
+    const fields = ['source', 'medium', 'campaign', 'campaignid', 'term', 'content'];
+    const entries = fields.map((key, index) => {
+      const value = (values[key] ?? '').trim();
+      if (
+        (index < 3 && !value) ||
+        value.length > 500 ||
+        [...value].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
+      )
+        throw new Error(
+          'Source, medium and campaign are required. Each campaign field accepts up to 500 characters without control characters.',
+        );
+      return [key === 'campaignid' ? 'id' : key, value] as const;
+    });
+    for (const [key, value] of entries) {
+      url.searchParams.delete(`utm_${key}`);
+      if (value) url.searchParams.set(`utm_${key}`, value);
+    }
+    const result = url.href;
+    if (result.length > 8192)
+      throw new Error('The generated URL exceeds the 8,192-character limit.');
+    return result;
+  }
   if (id === 'amount-in-words') return amountInWords(values);
   const businessResult = runBusinessCalculator(id, values);
   if (businessResult !== undefined) return businessResult;

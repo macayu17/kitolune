@@ -20,6 +20,21 @@ const select = (
 });
 const definitions: Array<[string, string, string, Parameters, string]> = [
   [
+    'utm-builder',
+    'UTM link builder',
+    'Build a campaign link without visiting or uploading the destination.',
+    [
+      ['url', 'Website URL'],
+      ['source', 'Source'],
+      ['medium', 'Medium'],
+      ['campaign', 'Campaign'],
+      ['campaignid', 'Campaign ID (optional)'],
+      ['term', 'Term (optional)'],
+      ['content', 'Content (optional)'],
+    ].map(([key, label]) => ({ key: key!, label: label!, kind: 'text' as const })),
+    'HTTP(S) URLs only, up to 8,192 characters. Source, medium and campaign are required. Existing UTM fields are replaced; other query parameters and fragments are preserved. No visits, tracking or analytics are performed here.',
+  ],
+  [
     'profit-margin',
     'Profit margin',
     'Compare profit, gross margin and markup.',
@@ -260,7 +275,11 @@ export const businessTools: ToolDefinition[] = definitions.map(
     ],
     limitations: [
       limitation,
-      'Money inputs support 2 decimal places unless stated otherwise. Use one currency consistently. These estimates are not financial, tax or legal advice.',
+      ...(id === 'utm-builder'
+        ? []
+        : [
+            'Money inputs support 2 decimal places unless stated otherwise. Use one currency consistently. These estimates are not financial, tax or legal advice.',
+          ]),
       'Physical phones and real Safari remain unverified.',
     ],
     seo: { title: `${title} | Kitolune`, description, canonicalPath: `/business/${id}/` },
