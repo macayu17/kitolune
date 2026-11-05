@@ -22,6 +22,8 @@ import {
   WordCountTool,
 } from './batch-tools';
 import { StringBench } from './string-bench';
+import { converterFor } from '@kitolune/tool-registry';
+import { UnitConverter } from './unit-converter';
 import {
   FormatImagesTool,
   ImagePdfTool,
@@ -52,6 +54,7 @@ export function ToolBody({
   parameters?: ToolDefinition['parameters'];
 }) {
   if (id === 'screenshot-studio') return <ScreenshotStudio />;
+  if (converterFor(id)) return <UnitConverter key={id} id={id} limitations={limitations} />;
   if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
   if (category === 'files') return <FileBench id={id} limitations={limitations} />;
   if (id in reports) {
@@ -107,6 +110,7 @@ export function ToolBody({
       limitations={limitations}
       outputMime={outputMime}
       parameters={parameters}
+      calculation={category === 'utilities'}
     />
   );
 }

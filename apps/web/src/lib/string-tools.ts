@@ -36,7 +36,7 @@ export function runStringTool(
 ): string {
   const mathResult = runMathTool(id, values);
   if (mathResult !== undefined) return mathResult;
-  const numberResult = runNumericTool(id, text, extra, second);
+  const numberResult = runNumericTool(id, text, extra, second, values);
   if (numberResult !== undefined) return numberResult;
   const dataResult = runDataTool(id, text);
   if (dataResult !== undefined) return dataResult;

@@ -13,11 +13,13 @@ export function StringBench({
   limitations,
   outputMime,
   parameters,
+  calculation = false,
 }: {
   id: string;
   limitations: string[];
   outputMime: string;
   parameters?: ToolDefinition['parameters'];
+  calculation?: boolean;
 }) {
   const ready = useClientReady();
   const pathname = usePathname();
@@ -139,7 +141,7 @@ export function StringBench({
             : undefined;
 
   return (
-    <section className="tool-panel">
+    <section className={`tool-panel${calculation ? ' calculation-bench' : ''}`}>
       {fields.map((field) => (
         <div className="tool-option-field" key={field.key}>
           <label htmlFor={`${id}-${field.key}`}>{field.label}</label>
@@ -198,7 +200,7 @@ export function StringBench({
         <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
       ) : (
         <pre className="text-preview" tabIndex={0}>
-          {result}
+          {result || (calculation ? 'Enter your values, then choose Calculate.' : '')}
         </pre>
       )}
       <div className="tool-action-bar">
@@ -217,7 +219,7 @@ export function StringBench({
         </div>
         <div className="tool-actions">
           <Button disabled={busy || !ready} onClick={() => void run()}>
-            Run tool
+            {calculation ? 'Calculate' : 'Run tool'}
           </Button>
           {busy ? (
             <Button variant="danger" onClick={() => pending.current?.abort()}>

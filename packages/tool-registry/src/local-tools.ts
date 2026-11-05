@@ -1,5 +1,6 @@
 import type { ToolDefinition } from './schema';
 import { stringParameters } from './string-parameters';
+import { converterFor } from './unit-converters';
 
 const structuredOutputs: Record<string, string[]> = {
   'csv-to-json': ['application/json'],
@@ -937,11 +938,19 @@ export const utilityTools: ToolDefinition[] = [
   ['ratio-calculator', 'Ratio', 'Simplify two numbers as a ratio.'],
   ['tip-calculator', 'Tip', 'Calculate a tip and the total bill.'],
   ['discount-calculator', 'Discount', 'Apply a percent discount.'],
-  ['unit-converter', 'Units', 'Convert a length in meters to feet.'],
-  ['length-converter', 'Length', 'Convert meters to feet.'],
-  ['weight-converter', 'Weight', 'Convert kilograms and pounds.'],
-  ['temperature-converter', 'Temperature', 'Convert Celsius and Fahrenheit.'],
-  ['bytes-converter', 'Bytes', 'Convert bytes, KiB, and MiB.'],
+  [
+    'unit-converter',
+    'Units',
+    'Convert length, weight, temperature, speed, area, volume and data sizes.',
+  ],
+  ['length-converter', 'Length', 'Convert metric and imperial lengths, from nanometers to miles.'],
+  ['weight-converter', 'Weight', 'Convert grams, kilograms, pounds, ounces, stones and tons.'],
+  [
+    'temperature-converter',
+    'Temperature',
+    'Convert Celsius, Fahrenheit and Kelvin in either direction.',
+  ],
+  ['bytes-converter', 'Bytes', 'Convert bits, bytes and decimal or binary storage units.'],
   ['date-difference', 'Date difference', 'Count days between two dates.'],
   ['age-calculator', 'Age', 'Count years from a birth date to today.'],
   ['bmi-calculator', 'BMI', 'Calculate body mass from kilograms and meters.'],
@@ -952,9 +961,9 @@ export const utilityTools: ToolDefinition[] = [
   ['aspect-ratio', 'Aspect ratio', 'Reduce a width and height to a ratio.'],
   ['dpi-calculator', 'DPI', 'Convert pixels and inches into DPI.'],
   ['time-calculator', 'Add time', 'Add two minute counts.'],
-  ['speed-converter', 'Speed', 'Convert kilometers per hour to miles per hour.'],
-  ['area-converter', 'Area', 'Convert square meters to square feet.'],
-  ['volume-converter', 'Volume', 'Convert liters to US gallons.'],
+  ['speed-converter', 'Speed', 'Convert meters per second, km/h, mph, feet per second and knots.'],
+  ['area-converter', 'Area', 'Convert metric and imperial areas, acres and hectares.'],
+  ['volume-converter', 'Volume', 'Convert liters, cubic units, and US or imperial volumes.'],
 ].map((row) => {
   const [id, title, description] = triple(row);
   return local(
@@ -962,7 +971,9 @@ export const utilityTools: ToolDefinition[] = [
     id,
     title,
     description,
-    'The math runs on this device. It is an estimate, not financial or medical advice.',
+    converterFor(id)
+      ? 'Results use floating-point arithmetic and are rounded to 12 significant digits. Temperature conversions are absolute temperatures, not temperature differences.'
+      : 'The math runs on this device. It is an estimate, not financial or medical advice.',
     textIn,
     textOut,
   );

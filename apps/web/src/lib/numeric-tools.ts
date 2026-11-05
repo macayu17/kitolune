@@ -1,3 +1,5 @@
+import { converterFor } from '@kitolune/tool-registry/unit-converters';
+
 const numericIds = new Set([
   'percentage-calculator',
   'percentage-change',
@@ -86,8 +88,41 @@ export function runNumericTool(
   text: string,
   extra: string,
   second: string,
+  values: Record<string, string> = {},
 ): string | undefined {
   if (!numericIds.has(id)) return undefined;
+  const converter = converterFor(id, values.quantity);
+  if (converter) {
+    const value = readNumber(text);
+    const from = converter.units.find((unit) => unit.value === (values.from ?? converter.from));
+    const to = converter.units.find((unit) => unit.value === (values.to ?? converter.to));
+    if (!from || !to) throw new Error('Choose supported units for this measurement.');
+    let result: number;
+    const temperature =
+      id === 'temperature-converter' ||
+      (id === 'unit-converter' && values.quantity === 'temperature-converter');
+    if (temperature) {
+      const celsius =
+        from.value === 'c' ? value : from.value === 'f' ? (value - 32) / 1.8 : value - 273.15;
+      if (celsius < -273.15) throw new Error('Temperature cannot be below absolute zero (0 K).');
+      result =
+        from.value === to.value
+          ? value
+          : to.value === 'c'
+            ? celsius
+            : to.value === 'f'
+              ? celsius * 1.8 + 32
+              : celsius + 273.15;
+    } else {
+      if (value < 0) throw new Error('This measurement cannot be negative.');
+      result = value * (from.factor / to.factor);
+    }
+    finite(result);
+    if (value !== 0 && result === 0 && from.value !== to.value && converter.title !== 'Temperature')
+      throw new Error('The result is too small for the supported number range.');
+    return `${Number(result.toPrecision(12))} ${to.symbol}`;
+  }
+  if (id === 'unit-converter') throw new Error('Choose a supported measurement.');
   if (id === 'dice-roller') return `${randomInteger(1, 6)}`;
   if (id === 'date-difference')
     return `${(readCalendarDate(extra).getTime() - readCalendarDate(text).getTime()) / 86_400_000} days`;
@@ -118,21 +153,6 @@ export function runNumericTool(
     return `Standard deviation: ${Math.sqrt(variance)}`;
   }
   const first = readNumber(text, 'First value');
-  const conversions: Record<string, [number, string, number]> = {
-    'unit-converter': [3.28084, 'feet', 3],
-    'length-converter': [3.28084, 'feet', 3],
-    'weight-converter': [2.20462, 'pounds', 3],
-    'speed-converter': [0.621371, 'mph', 2],
-    'area-converter': [10.7639, 'square feet', 2],
-    'volume-converter': [0.264172, 'US gallons', 3],
-  };
-  const conversion = conversions[id];
-  if (conversion) return `${finite(first * conversion[0]).toFixed(conversion[2])} ${conversion[1]}`;
-  if (id === 'temperature-converter') return `${finite((first * 9) / 5 + 32).toFixed(2)} °F`;
-  if (id === 'bytes-converter') {
-    if (integer(first, 'Bytes') < 0) throw new Error('Bytes cannot be negative.');
-    return `${(first / 1024).toFixed(2)} KiB\n${(first / 1024 / 1024).toFixed(4)} MiB`;
-  }
   const other = readNumber(extra, 'Second value');
   if (id === 'percentage-calculator') return `${finite((first / 100) * other)}`;
   if (id === 'percentage-change') {

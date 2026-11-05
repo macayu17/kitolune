@@ -3449,8 +3449,13 @@
       "title": "Unit Converter",
       "canonicalId": "unit-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3458,8 +3463,13 @@
       "title": "Weight Converter",
       "canonicalId": "weight-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3467,8 +3477,13 @@
       "title": "Temperature Converter",
       "canonicalId": "temperature-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3476,8 +3491,13 @@
       "title": "Speed Converter",
       "canonicalId": "speed-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3485,8 +3505,13 @@
       "title": "Area Converter",
       "canonicalId": "area-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3494,8 +3519,13 @@
       "title": "Volume Converter",
       "canonicalId": "volume-converter",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {
@@ -3503,8 +3533,13 @@
       "title": "Percentage Calculator",
       "canonicalId": "percentage-calculator",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/unit-converters.test.ts",
+        "tests/numeric-tools.test.ts",
+        "e2e/unit-converters.spec.ts",
+        "docs/UNIT_CONVERTERS.md"
+      ],
       "issues": []
     },
     {

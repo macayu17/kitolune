@@ -80,6 +80,7 @@ test('every exported tool has bounded desktop and mobile chrome', async ({ page 
         const headings = [...document.querySelectorAll('h1')];
         return {
           headerHeight: header?.getBoundingClientRect().height ?? 0,
+          brandMentions: (document.title.match(/Kitolune/g) ?? []).length,
           pageWidth: document.documentElement.scrollWidth,
           headings: headings.length,
           headerHeadings: header?.querySelectorAll('h1').length ?? 0,
@@ -102,6 +103,8 @@ test('every exported tool has bounded desktop and mobile chrome', async ({ page 
         problems.push({ route: route, width, issue: `Header ${measured.headerHeight}px` });
       if (measured.pageWidth > width)
         problems.push({ route: route, width, issue: `Page width ${measured.pageWidth}px` });
+      if (measured.brandMentions !== 1)
+        problems.push({ route, width, issue: 'Repeated or missing brand in browser title.' });
       if (measured.utilities)
         problems.push({ route: route, width, issue: 'Repeated utility links in header.' });
     }

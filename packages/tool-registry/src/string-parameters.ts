@@ -1,4 +1,5 @@
 import type { ToolDefinition } from './schema';
+import { unitConverters } from './unit-converters';
 
 type Parameters = NonNullable<ToolDefinition['parameters']>;
 const keys = ['text', 'extra', 'second'] as const;
@@ -70,11 +71,34 @@ export const stringParameters: Record<string, Parameters> = {
   'ratio-calculator': fields('number', 'First number', 'Second number'),
   'tip-calculator': fields('number', 'Bill total', 'Tip (%)'),
   'discount-calculator': fields('number', 'Original price', 'Discount (%)'),
-  'unit-converter': fields('number', 'Meters'),
-  'length-converter': fields('number', 'Meters'),
-  'weight-converter': fields('number', 'Kilograms'),
-  'temperature-converter': fields('number', 'Celsius'),
-  'bytes-converter': fields('number', 'Bytes'),
+  ...Object.fromEntries(
+    Object.entries(unitConverters).map(([id, converter]) => [
+      id,
+      [
+        { key: 'text', label: 'Value', kind: 'number' },
+        ...(['from', 'to'] as const).map((key) => ({
+          key,
+          label: key === 'from' ? 'From' : 'To',
+          kind: 'select',
+          defaultValue: converter[key],
+          options: converter.units.map(({ value, label }) => ({ value, label })),
+        })),
+      ] as Parameters,
+    ]),
+  ),
+  'unit-converter': [
+    {
+      key: 'quantity',
+      label: 'Measurement',
+      kind: 'select',
+      defaultValue: 'length-converter',
+      options: Object.entries(unitConverters).map(([value, converter]) => ({
+        value,
+        label: converter.title,
+      })),
+    },
+    { key: 'text', label: 'Value', kind: 'number' },
+  ],
   'date-difference': fields('date', 'Start date', 'End date'),
   'age-calculator': fields('date', 'Birth date'),
   'bmi-calculator': fields('number', 'Weight (kg)', 'Height (m)'),
@@ -84,9 +108,6 @@ export const stringParameters: Record<string, Parameters> = {
   'aspect-ratio': fields('number', 'Width', 'Height'),
   'dpi-calculator': fields('number', 'Pixels', 'Inches'),
   'time-calculator': fields('number', 'First duration (minutes)', 'Second duration (minutes)'),
-  'speed-converter': fields('number', 'Kilometers per hour'),
-  'area-converter': fields('number', 'Square meters'),
-  'volume-converter': fields('number', 'Liters'),
   'find-replace': fields('textarea', 'Input', 'Find', 'Replace with'),
   'regex-tester': [
     { key: 'text', label: 'Input', kind: 'textarea' },

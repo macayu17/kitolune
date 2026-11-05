@@ -135,7 +135,7 @@ async function fillExample(page: Page, example: Example) {
     await page.getByLabel(label, { exact: true }).fill(value);
   if (example.select)
     await page.getByLabel(example.select[0], { exact: true }).selectOption(example.select[1]);
-  await page.getByRole('button', { name: 'Run tool', exact: true }).click();
+  await page.getByRole('button', { name: 'Calculate', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Result ready. Your input is unchanged.');
   expect(await page.locator('pre.text-preview').textContent()).toBe(example.expected);
 }
@@ -195,20 +195,21 @@ test.describe('math utility outputs', () => {
         : page.getByLabel(example.fields.at(-1)![0], { exact: true });
       await last.focus();
       await page.keyboard.press('Tab');
-      await expect(page.getByRole('button', { name: 'Run tool', exact: true })).toBeFocused();
+      await expect(page.locator('pre.text-preview')).toBeFocused();
+      await page.keyboard.press('Tab');
+      // WebKit can skip links in its native tab order; the action must still be reachable.
+      if (
+        await page
+          .getByRole('link', { name: 'Download result', exact: true })
+          .evaluate((link) => document.activeElement === link)
+      )
+        await page.keyboard.press('Tab');
+      await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeFocused();
     }
   });
 });
 
-test('all new math tools work offline after one verified install', async ({
-  page,
-  context,
-  browserName,
-}) => {
-  test.skip(
-    browserName === 'webkit',
-    'Service workers are unavailable in this Windows WebKit runtime.',
-  );
+test('all new math tools work offline after one verified install', async ({ page, context }) => {
   await page.goto('/');
   await waitForOfflineCore(page);
   await context.setOffline(true);

@@ -130,6 +130,134 @@
   font-size: 12px;
   min-height: 44px;
 }
+
+.unit-converter {
+  display: grid;
+  gap: 24px;
+}
+.calculation-bench {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.calculation-bench > :not(.tool-option-field),
+.calculation-bench > .tool-option-field:has(textarea) {
+  grid-column: 1 / -1;
+}
+.calculation-bench .tool-option-field {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+.calculation-bench .text-preview {
+  margin: 0;
+  padding: 24px;
+  min-height: 100px;
+  font-size: 18px;
+  line-height: 1.8;
+  background: var(--page);
+}
+.calculation-bench .tool-action-bar {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .calculation-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.converter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.converter-heading h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.converter-heading p,
+.converter-note {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+.converter-local {
+  color: var(--success);
+  font-size: 11px;
+  white-space: nowrap;
+}
+.converter-inputs {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(150px, 1.2fr) 44px minmax(150px, 1.2fr);
+  align-items: end;
+  gap: 12px;
+}
+.converter-inputs .tool-option-field {
+  min-width: 0;
+  margin: 0;
+}
+.converter-inputs input,
+.converter-inputs select {
+  width: 100%;
+  min-height: 48px;
+}
+.converter-swap {
+  padding: 0;
+  min-height: 48px;
+}
+.converter-result {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  background: var(--page);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(20px, 4vw, 36px);
+}
+.converter-result output {
+  display: block;
+  font-size: clamp(20px, 3vw, 34px);
+  font-weight: 600;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  user-select: text;
+}
+.converter-result p {
+  color: var(--text-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.unit-converter > [role='alert'] {
+  color: var(--danger);
+}
+@media (max-width: 850px) {
+  .converter-inputs {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+  }
+  .converter-value {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 500px) {
+  .converter-heading {
+    display: block;
+  }
+  .converter-local {
+    display: inline-block;
+    margin-top: 8px;
+  }
+  .converter-inputs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .converter-swap {
+    justify-self: start;
+    width: 44px;
+  }
+}
 @media (max-width: 650px) {
   .tool-context-row {
     align-items: flex-start;

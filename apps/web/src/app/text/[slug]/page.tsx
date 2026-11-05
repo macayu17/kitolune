@@ -17,7 +17,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const tool = tools.find((item) => item.route === `/text/${slug}/`);
   return {
-    title: tool?.seo.title ?? 'Kitolune',
+    title: { absolute: tool?.seo.title ?? 'Kitolune' },
     description: tool?.seo.description,
     robots: { index: false, follow: false },
   };

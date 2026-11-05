@@ -53,6 +53,10 @@ PDF Studio is an experimental viewer. Encrypt, unlock, and redaction are not pub
 
 ## Privacy
 
+Utility converters support metric and imperial unit choices, Celsius/Fahrenheit/
+Kelvin, and decimal/binary storage units through a shared local worker interface.
+See [supported conversions and verification limits](docs/UNIT_CONVERTERS.md).
+
 Processing stays in the browser. The site downloads its own code, fonts, and engine files. It does not receive the PDF, its text, or its filename. Downloads happen only when you choose Save. The original file is left unchanged.
 
 ## Run it locally

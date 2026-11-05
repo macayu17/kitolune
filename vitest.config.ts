@@ -7,6 +7,10 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   resolve: {
     alias: {
+      '@kitolune/tool-registry/unit-converters': path.join(
+        root,
+        'packages/tool-registry/src/unit-converters.ts',
+      ),
       '@kitolune/processing-core': path.join(root, 'packages/processing-core/src/index.ts'),
       '@kitolune/pdf-engine': path.join(root, 'packages/pdf-engine/src/index.ts'),
       '@kitolune/tool-registry': path.join(root, 'packages/tool-registry/src/index.ts'),
