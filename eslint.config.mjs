@@ -16,6 +16,7 @@ export default tseslint.config(
       '**/playwright-report/**',
       '**/public/workers/**',
       '**/public/pdfium/**',
+      '**/public/ai/**',
       '**/public/icons/**',
       'benchmarks/fixtures/generated/**',
       'benchmarks/results/**',

@@ -40,7 +40,7 @@ const textGroups: Array<[string, RegExp]> = [
 const otherGroups: Record<string, Array<[string, RegExp]>> = {
   workflows: [
     ['Automation', /workflow/],
-    ['Local AI', /local-pdf|local-document/],
+    ['Local AI', /local-pdf|local-document|local-text/],
   ],
   files: [
     ['Archives', /zip|archive/],

@@ -1167,3 +1167,8 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
     min-height: 44px;
   }
 }
+
+.category-filters > button[data-scroll-current='true'] {
+  color: var(--text);
+  font-weight: 600;
+}

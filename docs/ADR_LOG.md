@@ -509,3 +509,19 @@ six existing notice/review cases remain. Retain upstream license text verbatim,
 including whitespace, in the generated notice bundle. Package, lockfile, full
 notice output and license-scan evidence accompany the change. See WORKFLOW_ENGINE
 for browser/size results and open platform gates.
+
+
+### Local sentence-model pack — 2026-11-05 (Provisional)
+
+Use the integrity-pinned all-MiniLM-L6-v2 model with Transformers.js 4.3.2 and
+stable ONNX Runtime 1.31.1, packaged as optional static browser assets. The SDK
+browser distribution and runtime notices are verified during build, without a
+native Node inference dependency. Keep AI code/models out of automatic shell
+precaching; retain AI route HTML in the shell. A network-disabled processing
+worker receives only verified in-memory model/runtime buffers. Documents and
+embeddings remain ephemeral, with no cloud fallback. The same offline pack and
+registry contracts serve both semantic tools.
+
+Evidence: LOCAL_AI_TOOLS.md and benchmarks/local-embeddings. This permits the
+experimental sentence-matching spike, not generative summary/chat or sensitive
+operations. Physical-device, wider quality and peak-memory gates remain open.

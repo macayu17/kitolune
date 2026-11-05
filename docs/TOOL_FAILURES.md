@@ -1,5 +1,15 @@
 # Tool audit findings
 
+2026-11-05 resolution: the Windows WebKit preview failure was traced to missing
+OffscreenCanvas. The shared hook now distinguishes loading, unavailable and
+ready, hides an old frame when the source changes, and releases its old URL/file
+reference. Unsupported preview/sheet UI gives useful feedback instead of an
+endless preparation message. This fixes the UX failure, not missing rendering
+support. The capability-aware browser regression still requires real images and
+geometry in Chromium; it requires honest fallback in unsupported WebKit. No
+second PDF renderer or page-thread rendering workaround was introduced.
+
+
 2026-11-04 browser checkpoint: `e2e/adjust-preview.spec.ts` fails in Windows
 WebKit because crop remains on “Preparing the page preview” beyond 20 seconds.
 The same test passes in Chromium. Root cause is not established; watermark and

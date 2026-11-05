@@ -21,7 +21,11 @@ editable settings, cancellation and explicitly saved/imported JSON recipes.
 Its [node canvas](docs/WORKFLOW_CANVAS.md) supports draggable operations, connected
 branches in a full-height workspace, a searchable step palette and an adjacent
 inspector, with a shared Steps view for keyboard/mobile use.
-See [workflow support and checks](docs/WORKFLOW_ENGINE.md). AI summary/chat remain
+See [workflow support and checks](docs/WORKFLOW_ENGINE.md).
+[Semantic document search](/ai/document-search/) and [text similarity](/ai/text-similarity/)
+are experimental on-device AI tools with an explicit model download. They return
+source passages/similarity scores; see [support and privacy checks](docs/LOCAL_AI_TOOLS.md).
+AI summary/chat remain
 unavailable while model quality is evaluated; the first candidate failed its
 [browser quality test](benchmarks/local-ai/README.md).
 

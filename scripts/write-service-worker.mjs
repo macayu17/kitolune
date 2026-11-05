@@ -12,6 +12,7 @@ const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const mime = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',
+  '.mjs': 'text/javascript',
   '.css': 'text/css',
   '.json': 'application/json',
   '.wasm': 'application/wasm',
@@ -117,8 +118,24 @@ const packs = [
     ['render', 'search', 'raster', 'text'],
   ),
 ];
+const isAiEngineAsset = ({ url }) =>
+  url.startsWith('/ai/models/') ||
+  url.startsWith('/ai/runtime/') ||
+  ['/ai/transformers.mjs', '/ai/THIRD_PARTY.txt'].includes(url);
+packs.push(
+  pack(
+    'local-ai',
+    [engineAssets.embeddingWorker, ...all.filter(isAiEngineAsset).map((asset) => asset.url)],
+    ['semantic-search', 'text-similarity'],
+  ),
+);
 const coreAssets = all
-  .filter((item) => !item.url.startsWith('/workers/') && !item.url.startsWith('/pdfium/'))
+  .filter(
+    (item) =>
+      !item.url.startsWith('/workers/') &&
+      !item.url.startsWith('/pdfium/') &&
+      !isAiEngineAsset(item),
+  )
   .sort((a, b) => a.url.localeCompare(b.url));
 const discovered = all.map((item) => item.url).filter((url) => url.endsWith('/') && url !== '/');
 for (const url of [

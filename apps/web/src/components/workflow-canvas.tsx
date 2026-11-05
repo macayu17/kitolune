@@ -14,6 +14,7 @@ import {
   applyNodeChanges,
   useReactFlow,
   useNodesInitialized,
+  useViewport,
   type Node,
   type NodeProps,
   type Edge,
@@ -123,12 +124,56 @@ function Canvas(props: Props) {
   const { workflow, disabled, selectedId, onSelect, onConnect, onDisconnect } = props;
   const [nodes, setNodes] = useState<CardNode[]>([]);
   const [edgeId, setEdgeId] = useState<string | null>(null);
-  const { fitView } = useReactFlow<CardNode, Edge>();
+  const { fitView, getNode, getViewport, setCenter, zoomTo } = useReactFlow<CardNode, Edge>();
+  const { zoom } = useViewport();
+  const stage = useRef<HTMLDivElement>(null);
+  const overview = useRef<{ recipe: string; shape: string } | null>(null);
   const initialized = useNodesInitialized();
   const shape = nodes.map((node) => node.id).join('|');
   useEffect(() => {
-    if (initialized) void fitView({ padding: 0.16, duration: 0 });
-  }, [initialized, shape, fitView]);
+    if (!initialized) return;
+    const previous = overview.current;
+    // The draft gains a persistent ID on its first addition, not a new viewport.
+    const firstAddition = previous?.recipe === 'workflow-draft' && workflow.steps.length === 1;
+    if (!previous || (previous.recipe !== workflow.id && !firstAddition)) {
+      void fitView({ padding: 0.16, minZoom: 0.75, maxZoom: 1.15, duration: 0 });
+    } else if (
+      previous.shape !== shape &&
+      selectedId &&
+      !previous.shape.split('|').includes(selectedId)
+    ) {
+      const node = getNode(selectedId);
+      const bounds = stage.current?.getBoundingClientRect();
+      if (node && bounds) {
+        const view = getViewport();
+        const width = node.measured?.width ?? 220;
+        const height = node.measured?.height ?? 120;
+        const left = node.position.x * view.zoom + view.x;
+        const top = node.position.y * view.zoom + view.y;
+        if (
+          left < 24 ||
+          top < 24 ||
+          left + width * view.zoom > bounds.width - 24 ||
+          top + height * view.zoom > bounds.height - 24
+        )
+          void setCenter(node.position.x + width / 2, node.position.y + height / 2, {
+            zoom: view.zoom,
+            duration: 0,
+          });
+      }
+    }
+    overview.current = { recipe: workflow.id, shape };
+  }, [
+    initialized,
+    shape,
+    workflow.id,
+    workflow.steps.length,
+    selectedId,
+    fitView,
+    getNode,
+    getViewport,
+    setCenter,
+  ]);
   const graphId = useRef(workflow.id);
   const layouts = graphPositions(workflow);
   const terminals = workflow.steps.filter(
@@ -241,7 +286,14 @@ function Canvas(props: Props) {
   }
   return (
     <section className="workflow-canvas-panel" aria-label="Connected workflow canvas">
-      <div className="workflow-canvas-stage">
+      <div className="workflow-canvas-stage" ref={stage}>
+        <div className="workflow-canvas-overview" aria-label="Graph overview">
+          <span className="workflow-local-dot" aria-hidden="true" /> Local workflow
+          <span>
+            {workflow.steps.length} steps ·{' '}
+            {workflow.steps.reduce((count, step) => count + step.inputFrom.length, 0)} connections
+          </span>
+        </div>
         <ReactFlow<CardNode, Edge>
           nodes={nodes}
           edges={edges}
@@ -264,10 +316,8 @@ function Canvas(props: Props) {
           nodesConnectable={!disabled}
           edgesReconnectable={false}
           deleteKeyCode={null}
-          fitView
-          fitViewOptions={{ padding: 0.18 }}
           minZoom={0.25}
-          maxZoom={1.5}
+          maxZoom={2}
           zoomOnScroll={false}
           panOnScroll
           preventScrolling
@@ -275,8 +325,13 @@ function Canvas(props: Props) {
           aria-label="PDF workflow node editor"
         >
           <Background variant={BackgroundVariant.Dots} gap={20} size={1} />
-          <Controls showInteractive={false} position="bottom-left" />
-          <MiniMap pannable zoomable nodeColor="var(--accent-soft)" maskColor="var(--page)" />
+          <Controls showInteractive={false} showFitView={false} position="bottom-left" />
+          <MiniMap
+            pannable
+            zoomable
+            nodeColor="var(--accent)"
+            maskColor="var(--workflow-map-mask)"
+          />
         </ReactFlow>
         {!workflow.steps.length ? (
           <div className="workflow-canvas-empty">
@@ -287,6 +342,27 @@ function Canvas(props: Props) {
       </div>
       <div className="workflow-canvas-footer">
         <span>Drag from an output dot to an input dot. Select a node to edit.</span>
+        <label className="workflow-zoom">
+          <span className="sr-only">Canvas zoom</span>
+          <select
+            value={Math.round(zoom * 100)}
+            onChange={(event) => void zoomTo(Number(event.target.value) / 100, { duration: 0 })}
+          >
+            {[...new Set([50, 75, 100, 115, 125, 150, 200, Math.round(zoom * 100)])]
+              .sort((a, b) => a - b)
+              .map((value) => (
+                <option key={value} value={value}>
+                  {value}%
+                </option>
+              ))}
+          </select>
+        </label>
+        <button
+          type="button"
+          onClick={() => void fitView({ padding: 0.16, maxZoom: 1.15, duration: 0 })}
+        >
+          Fit
+        </button>
         <button type="button" onClick={arrange} disabled={!nodes.length}>
           <LayoutGrid size={15} aria-hidden="true" /> Arrange
         </button>

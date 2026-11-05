@@ -998,3 +998,84 @@ body:has(.workflow-page) .site-footer {
     z-index: 3;
   }
 }
+
+.workflow-canvas-overview {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  font-size: 10px;
+  pointer-events: none;
+}
+.workflow-canvas-overview > span:last-child {
+  color: var(--text-muted);
+  margin-left: 6px;
+}
+.workflow-local-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #47836a;
+}
+.workflow-canvas-stage .react-flow {
+  --xy-minimap-background-color: var(--surface);
+  --workflow-map-mask: color-mix(in srgb, var(--page) 80%, transparent);
+}
+.workflow-canvas-stage .react-flow__minimap {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 22px #00000012;
+}
+.workflow-zoom select {
+  min-height: 44px;
+  min-width: 76px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.workflow-node[data-kind='operation'] {
+  border-left: 3px solid var(--accent);
+}
+.workflow-node[data-state='done'] {
+  border-left-color: #47836a;
+}
+.workflow-node[data-state='failed'] {
+  border-left-color: var(--danger);
+}
+.workflow-workspace-toolbar {
+  box-shadow: 0 2px 12px #00000006;
+  z-index: 3;
+}
+.workflow-workspace-toolbar .workflow-view-switch {
+  border-radius: 9px;
+  padding: 2px;
+  background: var(--page);
+  border: 1px solid var(--border);
+}
+.workflow-workspace-toolbar .workflow-view-switch button {
+  border-color: transparent;
+  padding-inline: 10px;
+}
+.workflow-workspace-toolbar .workflow-view-switch button[aria-pressed='true'] {
+  box-shadow: 0 1px 4px #00000010;
+}
+@media (max-width: 800px) {
+  .workflow-canvas-overview {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    width: fit-content;
+  }
+}

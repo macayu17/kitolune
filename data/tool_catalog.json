@@ -5812,16 +5812,16 @@
   {
     "id": "local-document-search",
     "category": "workflows",
-    "name": "On-device Search",
-    "route": "/workflows/local-document-search/",
-    "priority": "P3",
-    "engine_candidate": "ai",
-    "status": "planned",
+    "name": "Semantic document search",
+    "route": "/ai/document-search/",
+    "priority": "P1",
+    "engine_candidate": "local-embeddings",
+    "status": "spike",
     "indexable": "false",
     "offline_after_pack": "yes-after-verified-install",
     "source_type": "scope_backlog",
-    "gate": "G3",
-    "notes": "Requires independent engine/security/fidelity gate"
+    "gate": "AI quality / privacy / offline / browser matrix",
+    "notes": "Real all-MiniLM-L6-v2 embeddings in a network-disabled worker; explicit model installation, exact source quotes and PDF page citations. Desktop Chromium/WebKit checks; physical devices and WebKit offline remain open."
   },
   {
     "id": "p2p-share",
@@ -5850,5 +5850,19 @@
     "source_type": "scope_backlog",
     "gate": "tool-specific",
     "notes": "Requires independent engine/security/fidelity gate"
+  },
+  {
+    "id": "local-text-similarity",
+    "category": "workflows",
+    "name": "Text similarity",
+    "route": "/ai/text-similarity/",
+    "priority": "P1",
+    "engine_candidate": "local-embeddings",
+    "status": "spike",
+    "indexable": "false",
+    "offline_after_pack": "yes-after-verified-install",
+    "source_type": "scope_backlog",
+    "gate": "AI quality / privacy / offline / browser matrix",
+    "notes": "Two short texts compared with a local sentence model. Similarity is not confidence or agreement verification. Explicit model installation and no persisted embeddings. Physical device and WebKit offline checks remain open."
   }
 ]

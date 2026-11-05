@@ -121,11 +121,43 @@ export function ToolCatalogue({
   const [favorites, setFavorites] = useState<string[]>([]);
   const [favoriteError, setFavoriteError] = useState('');
   const [collapsed, setCollapsed] = useState(false);
+  const [scrollCategory, setScrollCategory] = useState('');
   const highlight = useSlidingHighlight<HTMLDivElement>(
     '.dashboard-views > button, .dashboard-views > a, .category-filters > button',
-    '[aria-pressed="true"]',
-    `${category}:${collapsed}`,
+    category === 'all' && scrollCategory ? '[data-scroll-current="true"]' : '[aria-pressed="true"]',
+    `${category}:${collapsed}:${scrollCategory}`,
   );
+  useEffect(() => {
+    if (category !== 'all') {
+      setScrollCategory('');
+      return;
+    }
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-catalogue-category]')];
+    const update = () => {
+      const marker = innerHeight * 0.25;
+      const current = sections
+        .filter((section) => section.getBoundingClientRect().top <= marker)
+        .at(-1);
+      setScrollCategory(current?.dataset.catalogueCategory ?? '');
+    };
+    const observer = new IntersectionObserver(update, { rootMargin: '-25% 0px -74% 0px' });
+    sections.forEach((section) => observer.observe(section));
+    update();
+    return () => observer.disconnect();
+  }, [category, query, availability]);
+  useEffect(() => {
+    if (category !== 'all' || !scrollCategory) return;
+    const root = highlight.ref.current;
+    const row = root?.querySelector<HTMLElement>('[data-scroll-current="true"]');
+    if (!root || !row || root.scrollHeight <= root.clientHeight) return;
+    const bounds = root.getBoundingClientRect();
+    const item = row.getBoundingClientRect();
+    if (item.top < bounds.top || item.bottom > bounds.bottom)
+      root.scrollTo({
+        top: root.scrollTop + item.top - bounds.top - root.clientHeight / 2 + item.height / 2,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+  }, [category, scrollCategory, highlight.ref]);
   useEffect(() => {
     try {
       setCollapsed(localStorage.getItem('kitolune-sidebar-collapsed') === 'true');
@@ -322,6 +354,12 @@ export function ToolCatalogue({
                   disabled={!ready}
                   aria-label={title}
                   title={title}
+                  data-scroll-current={
+                    category === 'all' && scrollCategory === id ? 'true' : undefined
+                  }
+                  aria-current={
+                    category === 'all' && scrollCategory === id ? 'location' : undefined
+                  }
                   aria-pressed={category === id}
                   onClick={() => {
                     selectCategory(id);
@@ -541,7 +579,12 @@ export function ToolCatalogue({
               const section = matches.filter((tool) => tool.category === id);
               if (!section.length) return null;
               return (
-                <section className="home-tools" key={id} aria-labelledby={`${id}-tools`}>
+                <section
+                  className="home-tools"
+                  key={id}
+                  data-catalogue-category={id}
+                  aria-labelledby={`${id}-tools`}
+                >
                   <div className="section-heading">
                     <h3 id={`${id}-tools`}>{title}</h3>
                   </div>

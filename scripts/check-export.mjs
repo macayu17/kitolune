@@ -34,6 +34,8 @@ const ROUTES = [
   'privacy/index.html',
   'offline/index.html',
   'workflows/index.html',
+  'ai/document-search/index.html',
+  'ai/text-similarity/index.html',
 ];
 const UNPUBLISHED = ['pdf/encrypt-pdf/index.html', 'pdf/viewer/index.html'];
 const failures = [];

@@ -123,6 +123,8 @@
   "linkedin-banner": "tools/linkedin-banner",
   "linkedin-post": "tools/linkedin-post",
   "loan-calculator": "tools/loan-calculator",
+  "local-document-search": "tools/local-document-search",
+  "local-text-similarity": "tools/local-text-similarity",
   "logarithm-calculator": "tools/logarithm-calculator",
   "lorem-ipsum": "tools/lorem-ipsum",
   "markdown-editor": "tools/markdown-editor",

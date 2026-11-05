@@ -1,6 +1,15 @@
 # Dashboard and local sessions — 2026-11-03
 
 
+
+2026-11-05: All categories now tracks the section at the reading position.
+The matching sidebar category gains aria-current=location while All categories
+remains the selected filter. Its row is scrolled into the sidebar's own visible
+area without scrolling the main document or taking focus. Direct category clicks
+still filter normally. Both Chromium and WebKit regressions pass, including
+scrolling down to Utilities and back to PDF. Hover/keyboard highlights and
+reduced motion retain their earlier behavior.
+
 OSS row-motion extension — 2026-11-04: the same moving background now follows
 rows in curated tools, recent/saved files, the command palette, saved workflow
 recipes and the workflow step palette. It fades outside these lists; sidebar and

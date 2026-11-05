@@ -19,3 +19,5 @@ prompts/
 templates/
 data/
 benchmarks/*.md
+
+apps/web/public/ai

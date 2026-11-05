@@ -24,3 +24,5 @@ benchmarks/fixtures/generated/
 benchmarks/results/**/artifacts/
 benchmarks/results/**/screenshots/
 
+
+apps/web/public/ai/

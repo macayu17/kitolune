@@ -1,6 +1,17 @@
 # Workflow canvas — 2026-11-04
 
 
+
+## Viewport refinement — 2026-11-05
+
+Node additions and settings changes retain the chosen zoom. A newly added node
+outside the viewport is panned into view without changing scale. New recipes
+open with a readable fitted view; Fit and Arrange provide explicit overviews.
+The footer includes percentage selection, the canvas shows real graph counts,
+and the minimap follows the active theme. The 75-percent regression adds nodes
+and edits the recipe without resetting zoom in Chromium and WebKit. Connection
+editing/branch output tests explicitly use Fit to reach offscreen nodes.
+
 ## Full workspace checkpoint
 
 The workflow route now occupies the viewport: compact recipe/run/save/import/export

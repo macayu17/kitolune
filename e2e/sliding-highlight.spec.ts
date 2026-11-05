@@ -1,5 +1,46 @@
 import { test, expect, type Locator } from '@playwright/test';
 
+test('All categories tracks the reading position and keeps the current sidebar row visible', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 820 });
+  await page.goto('/');
+  const categories = page.getByRole('group', { name: 'Tool categories', exact: true });
+  await categories.getByRole('button', { name: 'All categories', exact: true }).click();
+  for (const [id, name] of [
+    ['images', 'Image tools'],
+    ['utilities', 'Utilities'],
+    ['pdf', 'PDF tools'],
+  ]) {
+    await page.locator(`[data-catalogue-category="${id}"]`).evaluate((section) =>
+      window.scrollTo({
+        top: section.getBoundingClientRect().top + scrollY - innerHeight * 0.15,
+      }),
+    );
+    const row = categories.getByRole('button', { name, exact: true });
+    await expect(row).toHaveAttribute('aria-current', 'location');
+    await expect(
+      categories.getByRole('button', { name: 'All categories', exact: true }),
+    ).toHaveAttribute('aria-pressed', 'true');
+    await expect
+      .poll(async () => {
+        const [item, root] = await Promise.all([
+          row.boundingBox(),
+          page.locator('.dashboard-navigation-scroll').boundingBox(),
+        ]);
+        return (
+          !!item &&
+          !!root &&
+          item.y >= root.y - 1 &&
+          item.y + item.height <= root.y + root.height + 1
+        );
+      })
+      .toBe(true);
+  }
+  await categories.getByRole('button', { name: 'PDF tools', exact: true }).click();
+  await expect(page.locator('[data-catalogue-category]')).toHaveCount(1);
+});
+
 test('OSS-style list highlight follows rows, fades outside and respects reduced motion', async ({
   page,
 }) => {

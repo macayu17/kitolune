@@ -36,7 +36,7 @@ const largest = [...byPackage].sort((a, b) => b[1] - a[1]).slice(0, 5);
 console.log(`merge.worker.js bundled: ${size} bytes`);
 console.log(largest.map(([name, bytes]) => `  ${name}: ${bytes}`).join('\n'));
 
-for (const name of ['studio', 'string', 'image', 'archive']) {
+for (const name of ['studio', 'string', 'image', 'archive', 'embedding']) {
   await build({
     absWorkingDir: web,
     entryPoints: [path.join(web, `src/workers/${name}.worker.ts`)],
@@ -54,7 +54,7 @@ for (const name of ['studio', 'string', 'image', 'archive']) {
   );
 }
 const assets = JSON.parse(await readFile(path.join(web, 'public/engine-assets.json'), 'utf8'));
-for (const name of ['merge', 'studio', 'string', 'image', 'archive']) {
+for (const name of ['merge', 'studio', 'string', 'image', 'archive', 'embedding']) {
   const file = path.join(web, `public/workers/${name}.worker.js`);
   const hash = createHash('sha256')
     .update(await readFile(file))

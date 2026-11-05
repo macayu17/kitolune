@@ -35,6 +35,7 @@ async function add(page: Page, _toolId: string, title: string) {
   await expect(node(page, title)).toBeVisible();
 }
 async function input(page: Page, title: string, index: number, source: string) {
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
   await node(page, title).getByRole('button').click();
   await page.getByLabel(`Input source for step ${index}`, { exact: true }).selectOption(source);
   await page.getByRole('button', { name: 'Connect input', exact: true }).focus();
@@ -66,12 +67,31 @@ test('workflow opens as a full-height palette, canvas and inspector workspace', 
   await expect(
     page.getByRole('button', { name: 'Prepare local tools', exact: true }),
   ).toBeVisible();
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
   await node(page, 'Download').getByRole('button').click();
   await expect(page.getByRole('heading', { name: 'Downloads', exact: true })).toBeVisible();
   await expect(page.locator('.workflow-output')).toContainText('only after every step succeeds');
   await page.getByRole('button', { name: 'Inputs (0)', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Your PDFs', exact: true })).toBeVisible();
   await page.screenshot({ path: '.bench/workflow-workspace.png', fullPage: true });
+});
+
+test('node additions and recipe edits preserve the chosen zoom', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto('/workflows/');
+  const zoom = page.getByRole('combobox', { name: 'Canvas zoom', exact: true });
+  await expect(zoom).toHaveValue('115');
+  await zoom.selectOption('75');
+  await page.getByTitle('Add Rotate PDF', { exact: true }).click();
+  await expect(node(page, 'Rotate PDF')).toBeVisible();
+  await expect(zoom).toHaveValue('75');
+  await page.getByTitle('Add Reverse pages', { exact: true }).click();
+  await expect(node(page, 'Reverse pages')).toBeVisible();
+  await expect(zoom).toHaveValue('75');
+  await page.getByRole('textbox', { name: 'Recipe name', exact: true }).fill('Keep my view');
+  await expect(zoom).toHaveValue('75');
+  await page.getByRole('button', { name: 'Fit', exact: true }).click();
+  await expect(zoom).not.toHaveValue('75');
 });
 
 test.describe('visual workflow editor', () => {

@@ -17,7 +17,11 @@ function NUpSheets({ slots, pageCount }: { slots: 2 | 4; pageCount: number }) {
   return (
     <div>
       <div className="adjust-toolbar">
-        <button type="button" disabled={start === 0} onClick={() => setSheet(Math.min(sheet, sheets - 1) - 1)}>
+        <button
+          type="button"
+          disabled={start === 0}
+          onClick={() => setSheet(Math.min(sheet, sheets - 1) - 1)}
+        >
           Previous sheet
         </button>
         <span>
@@ -31,7 +35,17 @@ function NUpSheets({ slots, pageCount }: { slots: 2 | 4; pageCount: number }) {
           Next sheet
         </button>
       </div>
-      <SheetPreview slots={slots} pages={slots === 2 ? [first, second] : [first, second, third, fourth]} />
+      <SheetPreview
+        slots={slots}
+        pages={(slots === 2 ? [first, second] : [first, second, third, fourth]).map(
+          (preview) => preview.frame,
+        )}
+      />
+      {[first, second, third, fourth].some((preview) => preview.status === 'unavailable') ? (
+        <p className="workflow-help">
+          Sheet preview is unavailable in this browser. Your PDF can still be processed locally.
+        </p>
+      ) : null}
     </div>
   );
 }

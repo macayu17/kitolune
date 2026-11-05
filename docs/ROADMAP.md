@@ -2,8 +2,10 @@
 
 Current owner-authorized expansion checkpoint (2026-11-04): the local PDF
 [workflow builder](WORKFLOW_ENGINE.md) is implemented over nine existing tools.
-The first [local AI candidate](../benchmarks/local-ai/README.md) runs in a browser
-but fails factual quality checks; summary/chat remain unavailable. Continue in
+Two experimental [semantic AI tools](LOCAL_AI_TOOLS.md) pass local browser checks
+with an optional on-device model pack. The first generative candidate failed
+factual quality checks; summary/chat remain unavailable. Screenshot Studio is
+researched but still requires implementation. Continue in
 bounded verified batches under TOOL_EXPANSION_PLAN; this does not close earlier
 release gates or complete the remaining catalogue.
 

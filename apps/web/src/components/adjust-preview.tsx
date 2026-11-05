@@ -5,29 +5,38 @@ import type { PageFrame } from '@/lib/page-preview';
 import { renderPageFrame } from '@/lib/page-preview';
 import { usePdfFile } from './pdf-session';
 
-export function usePageFrame(file: File | null, pageIndex: number): PageFrame | null {
-  const [frame, setFrame] = useState<PageFrame | null>(null);
+export function usePageFrame(file: File | null, pageIndex: number) {
+  const [preview, setPreview] = useState<{
+    file: File | null;
+    page: number;
+    frame: PageFrame | null;
+    status: 'idle' | 'loading' | 'ready' | 'unavailable';
+  }>({ file: null, page: -1, frame: null, status: 'idle' });
   useEffect(() => {
     if (!file || pageIndex < 0) {
-      setFrame(null);
+      setPreview({ file: null, page: -1, frame: null, status: 'idle' });
       return;
     }
     const controller = new AbortController();
     let url: string | null = null;
+    setPreview({ file, page: pageIndex, frame: null, status: 'loading' });
     void renderPageFrame(file, pageIndex, controller.signal).then((next) => {
       if (controller.signal.aborted) {
         if (next) URL.revokeObjectURL(next.url);
         return;
       }
       url = next?.url ?? null;
-      setFrame(next);
+      setPreview({ file, page: pageIndex, frame: next, status: next ? 'ready' : 'unavailable' });
     });
     return () => {
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
   }, [file, pageIndex]);
-  return frame;
+  if (!file || pageIndex < 0) return { frame: null, status: 'idle' as const };
+  return preview.file === file && preview.page === pageIndex
+    ? preview
+    : { frame: null, status: 'loading' as const };
 }
 
 function useShownPage(pageCount: number): [number, (page: number) => void] {
@@ -72,7 +81,7 @@ export function AdjustPreview({
   const session = usePdfFile();
   const source = file === undefined ? session.file : file;
   const [page, setPage] = useShownPage(pageCount);
-  const frame = usePageFrame(source, pageCount ? page : -1);
+  const { frame, status } = usePageFrame(source, pageCount ? page : -1);
   const pageActive = active && (included ? included(page) : true);
   const shownTurn = pageActive ? turn : 0;
   const shownMirror = pageActive ? mirror : undefined;
@@ -80,7 +89,10 @@ export function AdjustPreview({
   const fitted =
     pageActive && fitPage && frame
       ? frame.width > frame.height
-        ? { width: Math.max(fitPage.width, fitPage.height), height: Math.min(fitPage.width, fitPage.height) }
+        ? {
+            width: Math.max(fitPage.width, fitPage.height),
+            height: Math.min(fitPage.width, fitPage.height),
+          }
         : fitPage
       : pageActive && pad && frame
         ? { width: frame.width + pad * 2, height: frame.height + pad * 2 }
@@ -106,7 +118,7 @@ export function AdjustPreview({
       </div>
       <div
         className="adjust-slot"
-            style={
+        style={
           frame
             ? {
                 aspectRatio: fitted
@@ -138,7 +150,13 @@ export function AdjustPreview({
             }
           />
         ) : (
-          <p className="adjust-waiting">Preparing the page preview.</p>
+          <p className="adjust-waiting">
+            {status === 'unavailable'
+              ? 'Page preview is unavailable in this browser. Your PDF can still be processed locally.'
+              : status === 'idle'
+                ? 'Choose a PDF to preview its pages.'
+                : 'Preparing the page preview.'}
+          </p>
         )}
         {frame && pageActive && crop !== undefined && !tooSmall ? (
           <div
@@ -156,7 +174,11 @@ export function AdjustPreview({
         ) : null}
         {frame && pageActive
           ? marksFor?.(page).map((mark) => (
-              <span key={`${mark.anchor}-${mark.text}`} className="adjust-mark" style={markStyle(mark, frame)}>
+              <span
+                key={`${mark.anchor}-${mark.text}`}
+                className="adjust-mark"
+                style={markStyle(mark, frame)}
+              >
                 {mark.text}
               </span>
             ))
@@ -165,9 +187,9 @@ export function AdjustPreview({
       <figcaption>
         {tooSmall
           ? 'That margin leaves this page too small.'
-            : !pageActive
-              ? 'This page stays as it is.'
-              : note}
+          : !pageActive
+            ? 'This page stays as it is.'
+            : note}
         {frame && pageActive && crop !== undefined && !tooSmall
           ? ` Keeping ${Math.round(frame.width - crop * 2)} by ${Math.round(frame.height - crop * 2)} points.`
           : ''}
@@ -177,9 +199,7 @@ export function AdjustPreview({
         {frame && pageActive && fitted && !pad
           ? ` Fits on ${Math.round(fitted.width)} by ${Math.round(fitted.height)} points.`
           : ''}
-        {frame && pageActive && pad
-          ? ` ${pad} points of margin on each edge.`
-          : ''}
+        {frame && pageActive && pad ? ` ${pad} points of margin on each edge.` : ''}
       </figcaption>
     </figure>
   );
@@ -241,11 +261,26 @@ function markStyle(mark: PreviewMark, frame: PageFrame): CSSProperties {
   const x = `${(inset / frame.width) * 100}%`;
   const y = `${(inset / frame.height) * 100}%`;
   if (mark.anchor === 'center')
-    return { ...shared, left: '50%', top: '50%', transform: `translate(-50%, -50%) rotate(${-(mark.angle ?? 0)}deg)` };
+    return {
+      ...shared,
+      left: '50%',
+      top: '50%',
+      transform: `translate(-50%, -50%) rotate(${-(mark.angle ?? 0)}deg)`,
+    };
   if (mark.anchor === 'top' || mark.anchor === 'top-center')
-    return { ...shared, left: '50%', top: y, transform: `translateX(-50%) rotate(${-(mark.angle ?? 0)}deg)` };
+    return {
+      ...shared,
+      left: '50%',
+      top: y,
+      transform: `translateX(-50%) rotate(${-(mark.angle ?? 0)}deg)`,
+    };
   if (mark.anchor === 'bottom' || mark.anchor === 'bottom-center')
-    return { ...shared, left: '50%', bottom: y, transform: `translateX(-50%) rotate(${-(mark.angle ?? 0)}deg)` };
+    return {
+      ...shared,
+      left: '50%',
+      bottom: y,
+      transform: `translateX(-50%) rotate(${-(mark.angle ?? 0)}deg)`,
+    };
   if (mark.anchor === 'top-left') return { ...shared, left: x, top: y };
   if (mark.anchor === 'top-right') return { ...shared, right: x, top: y };
   if (mark.anchor === 'bottom-left') return { ...shared, left: x, bottom: y };
@@ -262,13 +297,7 @@ export function fontFamily(font: string): { fontFamily: string; fontWeight: numb
   return { fontFamily: face, fontWeight: bold ? 700 : 400 };
 }
 
-export function SheetPreview({
-  slots,
-  pages,
-}: {
-  slots: 2 | 4;
-  pages: Array<PageFrame | null>;
-}) {
+export function SheetPreview({ slots, pages }: { slots: 2 | 4; pages: Array<PageFrame | null> }) {
   return (
     <figure className="adjust-preview" aria-label="Adjustment preview">
       <div className={slots === 2 ? 'sheet-grid sheet-two' : 'sheet-grid sheet-four'}>
@@ -303,7 +332,8 @@ export function ImageFitPreview({
 }) {
   const [image, setImage] = useState<{ width: number; height: number } | null>(null);
   const landscape =
-    orientation === 'landscape' || (orientation === 'auto' && !!image && image.width > image.height);
+    orientation === 'landscape' ||
+    (orientation === 'auto' && !!image && image.width > image.height);
   const page =
     pageSize === 'fit'
       ? null

@@ -1,3 +1,14 @@
+> 2026-11-05 AI / refinement checkpoint: two real, experimental on-device tools
+> now use an explicitly installed sentence model: [semantic search and text
+> similarity](LOCAL_AI_TOOLS.md). The model/runtime pack is 39,434,449 bytes and
+> stays outside automatic shell precaching. Registry status is spike, not released.
+> The final combined Chromium/WebKit batch passes 34 checks with two Windows
+> WebKit offline skips. Units: 309 passed. Lint, types, build/export and registry
+> validation pass. Summary/chat, Screenshot Studio, memory/device gates and the
+> remaining catalogue are unfinished. Sidebar scroll tracking and preserved
+> workflow zoom are implemented. WebKit's endless preview message now settles
+> to an honest unsupported-preview message; actual rendering remains unsupported.
+>
 > Full workflow workspace / OSS row motion, 2026-11-04: see
 > [WORKFLOW_CANVAS.md](WORKFLOW_CANVAS.md) and [DASHBOARD_UI.md](DASHBOARD_UI.md).
 > A viewport-height palette/canvas/inspector replaces the conventional tool-page
