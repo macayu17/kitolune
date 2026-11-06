@@ -1,0 +1,118 @@
+import type { Metadata } from 'next';
+import {
+  publishedInformationPages,
+  toolSeoPage,
+  type ToolDefinition,
+} from '@kitolune/tool-registry';
+import { site } from './site';
+
+function socialImage() {
+  return {
+    url: new URL('/social.png', site.publicOrigin!).href,
+    width: 1200,
+    height: 630,
+    alt: 'Kitolune: private by design, ready offline',
+  };
+}
+
+export function informationMetadata(
+  pathname: string,
+  title: string,
+  description: string,
+): Metadata {
+  const canonical = site.publicOrigin ? new URL(pathname, site.publicOrigin).href : undefined;
+  return {
+    title: { absolute: title },
+    description,
+    robots: {
+      index: publishedInformationPages.some((page) => page.pathname === pathname),
+      follow: true,
+    },
+    ...(canonical
+      ? {
+          alternates: { canonical },
+          openGraph: {
+            type: 'website',
+            siteName: site.name,
+            title,
+            description,
+            url: canonical,
+            images: [socialImage()],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: [socialImage().url],
+          },
+        }
+      : {}),
+  };
+}
+
+export function toolMetadata(tool: ToolDefinition | undefined): Metadata {
+  if (!tool) return { title: 'Page not found | Kitolune', robots: { index: false, follow: false } };
+  const page = toolSeoPage(tool);
+  if (page.seoEligible && !site.publicOrigin)
+    throw new Error('Set the approved NEXT_PUBLIC_SITE_URL before publishing indexable tools.');
+  const canonical = site.publicOrigin
+    ? new URL(page.canonicalPath, site.publicOrigin).href
+    : undefined;
+  return {
+    title: { absolute: page.title },
+    description: page.description,
+    robots: { index: page.seoEligible, follow: true },
+    ...(canonical
+      ? {
+          alternates: { canonical },
+          openGraph: {
+            type: 'website',
+            siteName: site.name,
+            title: page.title,
+            description: page.description,
+            url: canonical,
+            images: [socialImage()],
+          },
+          twitter: {
+            card: 'summary_large_image',
+            title: page.title,
+            description: page.description,
+            images: [socialImage().url],
+          },
+        }
+      : {}),
+  };
+}
+
+/** Truthful app markup for released tools only. No ratings, so no software rich result is claimed. */
+export function toolStructuredData(tool: ToolDefinition) {
+  const page = toolSeoPage(tool);
+  if (!page.seoEligible || !site.publicOrigin) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: page.h1,
+    description: page.description,
+    url: new URL(page.canonicalPath, site.publicOrigin).href,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    browserRequirements: 'Requires JavaScript and WebAssembly.',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  };
+}
+
+export function homeStructuredData() {
+  if (!site.publicOrigin) return null;
+  const url = `${site.publicOrigin}/`;
+  return [
+    { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: site.name,
+      url,
+      logo: new URL('/icons/icon-512.png', site.publicOrigin).href,
+    },
+  ];
+}

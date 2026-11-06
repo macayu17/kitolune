@@ -9,6 +9,7 @@ import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { extractPageText } from '@/lib/page-preview';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { PdfToImagesTool } from './pdf-to-images-tool';
+import { PdfThumbnail } from './pdf-thumbnail';
 
 function useRunner() {
   const [runner] = useState(() => createMergeRunner(createMergeWorker));
@@ -56,12 +57,7 @@ export function RepackTool({
           setStatus(files[0] ? 'Ready on this device.' : 'Choose one PDF.');
         }}
       />
-      {file ? (
-        <p className="tool-file-info">
-          <span className="file-name">{file.name}</span>
-          <span className="file-meta">{(file.size / 1024).toFixed(1)} KiB</span>
-        </p>
-      ) : null}
+      {file ? <PdfThumbnail file={file} key={file.name + file.lastModified} /> : null}
       <p className="text-sm text-muted">
         {kind === 'repack'
           ? 'Supported JPEG photos are recompressed. Text, vectors, and page size stay. If the file would not get smaller, your original is kept.'
@@ -169,17 +165,80 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
   const [status, setStatus] = useState('Choose one PDF.');
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const pending = useRef<AbortController | null>(null);
+  const saved = useRef<OutputHandle | null>(null);
+  useEffect(() => {
+    saved.current?.revoke();
+    saved.current = null;
+    setUrl(null);
+    setError(null);
+    setStatus(file ? 'Ready. Edit the fields, then save a new copy.' : 'Choose one PDF.');
+  }, [file, title, author, subject, keywords]);
+  useEffect(
+    () => () => {
+      const controller = pending.current;
+      pending.current = null;
+      controller?.abort();
+      saved.current?.revoke();
+    },
+    [],
+  );
+  async function save() {
+    if (!file || pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setError(null);
+    setStatus('Saving PDF information on this device…');
+    saved.current?.revoke();
+    saved.current = null;
+    setUrl(null);
+    try {
+      const output = await runner.save(
+        'props',
+        [file],
+        { title, author, subject, keywords },
+        { signal: controller.signal, onProgress() {} },
+      );
+      if (pending.current !== controller || controller.signal.aborted) {
+        output.revoke();
+        return;
+      }
+      saved.current = output;
+      setUrl(output.url);
+      setStatus('Ready. Nothing downloads automatically.');
+    } catch (caught) {
+      if (pending.current !== controller) return;
+      if (controller.signal.aborted) setStatus('Cancelled. Your original is unchanged.');
+      else {
+        setError(caught instanceof JobError ? caught.safeMessage : 'The info could not be saved.');
+        setStatus('Check the PDF and try again.');
+      }
+    } finally {
+      if (pending.current === controller) {
+        pending.current = null;
+        setBusy(false);
+      }
+    }
+  }
   return (
     <section className="tool-panel">
       <FileDropzone
         label="Choose a PDF"
         description="Info fields stay on this device."
         accept="application/pdf,.pdf"
+        disabled={busy}
         onFiles={(files) => {
+          if (files.length !== 1 || !files[0]?.size || files[0].size > 32 * 1024 * 1024) {
+            setError('Choose one nonempty PDF up to 32 MiB. Your current file was kept.');
+            return;
+          }
           setFile(files[0] ?? null);
           setUrl(null);
         }}
       />
+      {file ? <PdfThumbnail file={file} /> : null}
       {(['Title', 'Author', 'Subject', 'Keywords'] as const).map((label) => {
         const value =
           label === 'Title'
@@ -200,7 +259,12 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
         return (
           <label key={label} className="tool-option-field">
             {label}
-            <input value={value} maxLength={200} onChange={(event) => set(event.target.value)} />
+            <input
+              disabled={busy}
+              value={value}
+              maxLength={200}
+              onChange={(event) => set(event.target.value)}
+            />
           </label>
         );
       })}
@@ -212,30 +276,14 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
           `Keywords: ${keywords || 'None'}`,
         ].join('\n')}
       </pre>
-      <Button
-        disabled={!file}
-        onClick={() => {
-          if (!file) return;
-          void (async () => {
-            try {
-              const output = await runner.save(
-                'props',
-                [file],
-                { title, author, subject, keywords },
-                { signal: new AbortController().signal, onProgress() {} },
-              );
-              setUrl(output.url);
-              setStatus('Ready. Nothing downloads automatically.');
-            } catch (caught) {
-              setError(
-                caught instanceof JobError ? caught.safeMessage : 'The info could not be saved.',
-              );
-            }
-          })();
-        }}
-      >
+      <Button disabled={!file || busy} onClick={() => void save()}>
         Save info
       </Button>
+      {busy ? (
+        <Button variant="danger" onClick={() => pending.current?.abort()}>
+          Cancel
+        </Button>
+      ) : null}
       <p role="status">{status}</p>
       {error ? (
         <p role="alert" className="text-danger">

@@ -130,6 +130,33 @@ test('watermark and page numbers stay with the original text', async ({ page }) 
   expect(numberedText).toContain('Page 5');
 });
 
+test('reorder, watermark, page numbers and images do not send document data', async ({
+  page,
+  context,
+}) => {
+  const network = await watchNetwork(context);
+  await openPdf(page, '/pdf/reorder/', 'PRIVATE_ORDER_NAME.pdf', ['PRIVATE_ORDER_1', 'TWO']);
+  await page.getByRole('button', { name: 'Reorder pages', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download reordered PDF' })).toBeVisible();
+  await openPdf(page, '/pdf/watermark/', 'PRIVATE_MARK_NAME.pdf', ['PRIVATE_MARK_1', 'TWO']);
+  await page.getByLabel('Watermark text', { exact: true }).fill('PRIVATE_MARK_TEXT');
+  await page.getByRole('button', { name: 'Add watermark', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download watermarked PDF' })).toBeVisible();
+  await openPdf(page, '/pdf/page-numbers/', 'PRIVATE_NUMBER_NAME.pdf', ['PRIVATE_NUMBER_1', 'TWO']);
+  await page.getByRole('button', { name: 'Add page numbers', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download numbered PDF' })).toBeVisible();
+  await page.goto('/pdf/images-to-pdf/');
+  await page
+    .locator('input[type=file]')
+    .setInputFiles([{ name: 'PRIVATE_IMAGE_NAME.png', mimeType: 'image/png', buffer: png }]);
+  await expect(page.getByRole('status')).toContainText('1 image');
+  await page.getByRole('button', { name: 'Create PDF', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download image PDF' })).toBeVisible();
+  expect(JSON.stringify(network.requests)).not.toContain('PRIVATE_');
+  expect(network.external).toEqual([]);
+  expect(network.requests.every((request) => request.method === 'GET')).toBe(true);
+});
+
 test('png images become one page each', async ({ page }) => {
   await page.goto('/pdf/images-to-pdf/');
   await page.locator('input[type=file]').setInputFiles([

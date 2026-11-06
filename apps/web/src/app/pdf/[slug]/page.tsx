@@ -1,5 +1,7 @@
+import { notFound } from 'next/navigation';
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
-import { tools } from '@kitolune/tool-registry';
+import { tools, hasToolRoute } from '@kitolune/tool-registry';
 import { ToolBody } from '@/components/tool-body';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 
@@ -33,7 +35,7 @@ const extra = new Set([
 
 export function generateStaticParams() {
   return tools
-    .filter((tool) => extra.has(tool.id))
+    .filter((tool) => extra.has(tool.id) && hasToolRoute(tool))
     .map((tool) => ({ slug: tool.route.split('/').filter(Boolean).pop()! }));
 }
 
@@ -44,24 +46,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = tools.find((item) => item.route === `/pdf/${slug}/`);
-  return {
-    title: { absolute: tool?.seo.title ?? 'Kitolune' },
-    description: tool?.seo.description,
-    robots: { index: false, follow: false },
-  };
+  return toolMetadata(tool);
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tool = tools.find((item) => item.route === `/pdf/${slug}/`);
-  if (!tool) return null;
+  if (!tool || !hasToolRoute(tool)) notFound();
   return (
     <ToolPageFrame tool={tool} intro={tool.seo.description}>
       <ToolBody
         category="pdf"
         id={tool.id}
         limitations={tool.limitations}
-        outputMime={tool.outputMime[0]} parameters={tool.parameters}
+        outputMime={tool.outputMime[0]}
+        parameters={tool.parameters}
       />
     </ToolPageFrame>
   );

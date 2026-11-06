@@ -10,6 +10,7 @@ import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { PdfFileContext } from './pdf-session';
+import { PdfThumbnail } from './pdf-thumbnail';
 
 export type StudioResult = { blob: Blob; name: string; detail: string };
 
@@ -161,15 +162,7 @@ export function StudioFileTool({
             disabled={!!busy || !!result}
             onFiles={(files) => void open(files)}
           />
-          {file ? (
-            <p className="tool-file-info">
-              <span className="file-name">{file.name}</span>
-              <span className="file-meta">
-                {pageCount} {pageCount === 1 ? 'page' : 'pages'} · {(file.size / 1024).toFixed(1)}{' '}
-                KiB
-              </span>
-            </p>
-          ) : null}
+          {file ? <PdfThumbnail file={file} pageCount={pageCount} /> : null}
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
         </section>
         <section className="tool-panel" aria-labelledby="pdf-options">

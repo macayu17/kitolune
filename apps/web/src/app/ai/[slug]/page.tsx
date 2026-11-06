@@ -1,10 +1,11 @@
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
-import { tools } from '@kitolune/tool-registry';
+import { tools, hasToolRoute } from '@kitolune/tool-registry';
 import { notFound } from 'next/navigation';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 import { SemanticTool } from '@/components/semantic-tool';
 import './semantic.css';
-const entries = tools.filter((tool) => tool.engineId === 'local-embeddings');
+const entries = tools.filter((tool) => tool.engineId === 'local-embeddings' && hasToolRoute(tool));
 export function generateStaticParams() {
   return entries.map((tool) => ({ slug: tool.route.split('/')[2]! }));
 }
@@ -15,11 +16,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = entries.find((tool) => tool.route === `/ai/${slug}/`);
-  return {
-    title: tool?.title,
-    description: tool?.seo.description,
-    robots: { index: false, follow: false },
-  };
+  return toolMetadata(tool);
 }
 export default async function SemanticPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

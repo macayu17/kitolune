@@ -327,14 +327,12 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
     <div className="merge-controls">
       <div className="merge-job-summary">
         <p className="merge-lead">
-          {files.length > 0
-            ? `${totalPages} pages · ${formatBytes(totalBytes)}`
-            : 'Add at least two PDFs.'}
+          {files.length > 0 ? `${totalPages} pages · ${formatBytes(totalBytes)}` : 'No files yet.'}
         </p>
         <p className="file-order-hint">
           {files.length > 0
             ? 'Files merge from top to bottom. Changing the list clears the previous download.'
-            : 'The preview opens on the right after you add a PDF.'}
+            : 'The preview opens after you add a PDF.'}
         </p>
         <p className="merge-status" role="status">
           {status}

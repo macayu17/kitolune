@@ -1,6 +1,10 @@
+import { JsonLd } from '@/components/json-ld';
+import { ToolGuideSection } from '@/components/tool-guide';
 import { ToolIllustration } from '@/components/tool-illustration';
 import type { ReactNode } from 'react';
-import { tools, type ToolDefinition } from '@kitolune/tool-registry';
+import { toolGuide, toolSeoName, tools, type ToolDefinition } from '@kitolune/tool-registry';
+import { categoryNames, hubs } from '@/lib/categories';
+import { toolStructuredData } from '@/lib/seo-metadata';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
 
 export function ToolPageFrame({
@@ -18,6 +22,7 @@ export function ToolPageFrame({
   const siblings = tools.filter(
     (item) => item.category === tool.category && toolGroup(item) === group && isAvailable(item),
   );
+  const guide = toolGuide(tool.id);
   return (
     <main className={`site-container tool-work-page ${className}`}>
       <div className={tool.id === 'screenshot-studio' ? 'visually-hidden' : 'tool-context-row'}>
@@ -27,8 +32,17 @@ export function ToolPageFrame({
           <div className="tool-workspace-title">
             <ToolIllustration id={tool.id} category={tool.category} />
             <div>
-              <h1>{tool.title}</h1>
+              <h1>{toolSeoName(tool)}</h1>
               <p>{intro}</p>
+              <p className="tool-trust">
+                <a href="/how-it-works/">Runs on your device</a>
+                {tool.offlineAfterInstall ? (
+                  <a href="/offline/">Works offline after setup</a>
+                ) : null}
+                {tool.category in hubs ? (
+                  <a href={`/${tool.category}/`}>All {categoryNames[tool.category]}</a>
+                ) : null}
+              </p>
             </div>
           </div>
         )}
@@ -50,6 +64,8 @@ export function ToolPageFrame({
         ) : null}
       </div>
       {children}
+      {guide ? <ToolGuideSection tool={tool} guide={guide} /> : null}
+      <JsonLd data={toolStructuredData(tool)} />
     </main>
   );
 }

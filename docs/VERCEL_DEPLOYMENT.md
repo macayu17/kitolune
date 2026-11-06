@@ -1,7 +1,8 @@
 # Vercel Git deployments
 
 The project `kitolune` uses the existing `kitolune.vercel.app` domain and the
-`main` production branch of `macayu17/kitolune`. No new domain is introduced.
+`main` production branch of `macayu17/kitolune`. The canonical domain has since
+been set to `kitolune.com`; see ADR_LOG.
 
 On 2026-11-04 the site served a manual redeployment of `f3b27ae`, while GitHub
 contained `5469dfc`. The project API showed `createDeployments: disabled`,

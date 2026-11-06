@@ -255,14 +255,6 @@
   .tool-page-heading .offline-label {
     grid-column: 1 / -1;
   }
-  body:has(.merge-page) {
-    height: auto;
-    overflow: auto;
-  }
-  body:has(.merge-page) #content {
-    overflow: visible;
-    display: block;
-  }
   .merge-page {
     width: 100%;
     padding: 20px 16px 28px;
@@ -270,6 +262,8 @@
   }
   .merge-stage {
     display: block;
+    height: auto;
+    min-height: 0;
   }
   .merge-workspace,
   .merge-workspace.has-files,

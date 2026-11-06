@@ -5,28 +5,30 @@ import { watchNetwork } from './support';
 const PAGES = [
   { path: '/pdf/split/', heading: 'Split PDF' },
   { path: '/pdf/rotate/', heading: 'Rotate PDF' },
-  { path: '/pdf/extract/', heading: 'Extract pages' },
-  { path: '/pdf/delete-pages/', heading: 'Delete pages' },
-  { path: '/pdf/reorder/', heading: 'Reorder pages' },
-  { path: '/pdf/reverse-pdf-pages/', heading: 'Reverse pages' },
-  { path: '/pdf/duplicate-pdf-pages/', heading: 'Duplicate pages' },
+  { path: '/pdf/extract/', heading: 'Extract PDF pages' },
+  { path: '/pdf/delete-pages/', heading: 'Delete PDF pages' },
+  { path: '/pdf/reorder/', heading: 'Reorder PDF pages' },
+  { path: '/pdf/reverse-pdf-pages/', heading: 'Reverse PDF pages' },
+  { path: '/pdf/duplicate-pdf-pages/', heading: 'Duplicate PDF pages' },
   { path: '/pdf/images-to-pdf/', heading: 'Images to PDF' },
   { path: '/pdf/watermark/', heading: 'Watermark PDF' },
-  { path: '/pdf/page-numbers/', heading: 'Page numbers' },
+  { path: '/pdf/page-numbers/', heading: 'Add page numbers to PDF' },
   { path: '/pdf/pdf-to-images/', heading: 'PDF to images' },
-  { path: '/pdf/extract-text/', heading: 'Extract text' },
+  { path: '/pdf/extract-text/', heading: 'Extract text from PDF' },
   { path: '/pdf/crop-pdf/', heading: 'Crop PDF' },
   { path: '/pdf/resize-pdf/', heading: 'Resize PDF' },
   { path: '/pdf/flip-pdf/', heading: 'Flip PDF' },
-  { path: '/pdf/split-pdf-in-half/', heading: 'Split in half' },
-  { path: '/pdf/n-up-pdf/', heading: 'Pages per sheet' },
-  { path: '/pdf/pdf-headers-footers/', heading: 'Headers and footers' },
-  { path: '/pdf/pdf-bates-numbering/', heading: 'Bates numbering' },
+  { path: '/pdf/split-pdf-in-half/', heading: 'Split PDF in half' },
+  { path: '/pdf/n-up-pdf/', heading: 'N-up PDF' },
+  { path: '/pdf/pdf-headers-footers/', heading: 'PDF headers and footers' },
+  { path: '/pdf/pdf-bates-numbering/', heading: 'PDF Bates numbering' },
   { path: '/pdf/text-to-pdf/', heading: 'Text to PDF' },
-  { path: '/', heading: 'Your PDFs. Your workspace.' },
+  { path: '/', heading: 'Private by design. Ready offline.' },
   { path: '/pdf/merge/', heading: 'Merge PDF' },
   { path: '/pdf/studio/', heading: 'PDF Studio' },
   { path: '/privacy/', heading: undefined },
+  { path: '/pdf/', heading: 'PDF tools' },
+  { path: '/how-it-works/', heading: 'How local processing works' },
   { path: '/offline/', heading: 'Offline' },
 ];
 
@@ -41,7 +43,7 @@ test.describe('routes', () => {
       expect(response?.status()).toBe(200);
       const html = await response!.text();
       expect(html).toContain('<h1');
-      expect(html).toContain('<meta name="robots" content="noindex, nofollow"/>');
+      expect(html).toMatch(/<meta name="robots" content="noindex(?:, [^"]*)?"\/>/);
       if (route.heading)
         await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
       await page.waitForLoadState('networkidle');

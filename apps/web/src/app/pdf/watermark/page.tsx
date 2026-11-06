@@ -1,3 +1,4 @@
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
 import { getTool } from '@kitolune/tool-registry';
 import { ToolPageFrame } from '@/components/tool-page-frame';
@@ -5,11 +6,7 @@ import { WatermarkTool } from '@/components/watermark-tool';
 
 const tool = getTool('watermark-pdf')!;
 
-export const metadata: Metadata = {
-  title: 'Watermark PDF privately',
-  description: tool.seo.description,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = toolMetadata(tool);
 
 export default function WatermarkPage() {
   return (

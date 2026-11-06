@@ -1,3 +1,4 @@
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
 import { getTool } from '@kitolune/tool-registry';
 import { PdfToImagesTool } from '@/components/pdf-to-images-tool';
@@ -5,11 +6,7 @@ import { ToolPageFrame } from '@/components/tool-page-frame';
 
 const tool = getTool('pdf-to-images')!;
 
-export const metadata: Metadata = {
-  title: 'PDF to images privately',
-  description: tool.seo.description,
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = toolMetadata(tool);
 
 export default function PdfToImagesPage() {
   return (

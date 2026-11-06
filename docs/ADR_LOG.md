@@ -658,3 +658,14 @@ rounded tax into two distinct plain-text components, with B as the exact
 remainder after rounding A. Keep included and added tax explicit. Do not infer
 GST rates or statutory component liability from this generic calculator; GST
 invoice remains a separate capability. No new engine or dependency.
+
+### Canonical domain kitolune.com — 2026-11-06
+
+The owner bought `kitolune.com` and attached it to the Vercel project. It is the
+canonical origin: use it for `NEXT_PUBLIC_SITE_URL`, and redirect
+`kitolune.ayushh.in` and `kitolune.vercel.app` to it before indexing begins. `www`
+and `http` already redirect to the apex. Preliminary WIPO screening found no exact
+record and several near marks, including KITSUNE in India (classes 9, 35, 42).
+That is not legal clearance: the IP India search, attorney review and social-handle
+checks remain open, and no page claims name ownership. Indexing stays gated on
+per-tool release approval.

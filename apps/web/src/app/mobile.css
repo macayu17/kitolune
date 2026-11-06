@@ -1,0 +1,274 @@
+/* Phone layout, loaded last. Google ranks the mobile page, so this is the primary view:
+   compact type and spacing that fit more on a screen, with tap targets that stay usable. */
+@media (max-width: 800px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-size: 14px;
+  }
+
+  /* iOS zooms the page when a focused control is under 16px. */
+  input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 20px;
+    height: 20px;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+
+  .site-container {
+    padding-inline: 12px;
+  }
+  .tool-panel {
+    padding: 14px;
+    border-radius: 12px;
+  }
+  .tool-panel h2 {
+    font-size: 16px;
+  }
+  .tool-panel textarea {
+    block-size: 120px;
+    min-block-size: 96px;
+  }
+  .tool-panel pre.text-preview {
+    min-height: 72px;
+  }
+
+  /* Tool header: the task and its proof, in as little height as possible. */
+  .tool-work-page {
+    gap: 10px;
+    padding-top: 10px;
+  }
+  .tool-context-row {
+    position: relative;
+    display: block;
+    padding-right: 0;
+  }
+  .tool-workspace-title {
+    display: block;
+  }
+  .tool-workspace-title .tool-illustration {
+    display: none;
+  }
+  .tool-workspace-title h1 {
+    padding-right: 110px;
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .tool-workspace-title p {
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .tool-workspace-title .tool-trust {
+    gap: 0 12px;
+    margin-top: 2px;
+  }
+  .tool-trust a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+  }
+  .tool-related-menu {
+    position: absolute;
+    top: -10px;
+    right: 0;
+    z-index: 3;
+    font-size: 12px;
+  }
+
+  /* Drop zones are a target, not a billboard. */
+  .file-drop,
+  .merge-page .file-drop,
+  .home-drop-panel .file-drop {
+    min-height: 0;
+    gap: 6px;
+    padding: 14px 12px;
+  }
+  .file-drop-icon,
+  .home-drop-panel .file-drop svg {
+    display: none;
+  }
+  .home-drop-status {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+
+  .tool-guide {
+    gap: 16px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .tool-guide h2 {
+    font-size: 16px;
+  }
+
+  /* Home: one scrolling row of navigation, then straight to the content. */
+  .dashboard-navigation-scroll {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-block: 2px;
+    scrollbar-width: none;
+  }
+  .dashboard-views,
+  .dashboard-sidebar .category-filters {
+    display: contents;
+  }
+  .dashboard-views button,
+  .dashboard-views .dashboard-workflow-link,
+  .dashboard-sidebar .category-filters button {
+    min-height: 40px;
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .dashboard-main {
+    padding-top: 12px;
+  }
+  .home-start {
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .home-start .home-hero h1 {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  .home-start .home-hero h1 span {
+    display: block;
+  }
+  .home-start .home-lede {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .illustrated-tile {
+    min-height: 56px;
+    padding: 6px 8px;
+  }
+  .illustrated-tile > .tool-illustration {
+    width: 36px;
+    height: 36px;
+  }
+  .home-collections {
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .collection-heading h2,
+  .recent-sessions h2 {
+    font-size: 16px;
+  }
+  .privacy-strip {
+    gap: 8px;
+    padding: 14px 12px;
+  }
+  .privacy-strip h2 {
+    font-size: 16px;
+  }
+
+  /* Directory and hubs: scan many tools per screen. */
+  .tools-directory {
+    padding-block: 14px;
+  }
+  .tools-directory > h1 {
+    font-size: 22px;
+  }
+  .tools-directory > p {
+    margin-block: 6px 12px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .directory-categories {
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .directory-categories a {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    min-height: 36px;
+    padding-inline: 10px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .tools-directory section {
+    margin-bottom: 20px;
+  }
+  .tools-directory h2 {
+    padding-bottom: 6px;
+    font-size: 16px;
+  }
+  .tools-directory ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tools-directory li a {
+    padding: 9px 0;
+  }
+  .tools-directory li strong {
+    font-size: 14px;
+  }
+  .tools-directory li p {
+    display: -webkit-box;
+    margin-top: 1px;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  .tools-directory:has(.directory-categories) ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .tools-directory:has(.directory-categories) li p {
+    display: none;
+  }
+
+  /* Information pages. */
+  main h1.text-4xl {
+    font-size: 25px;
+    line-height: 1.2;
+  }
+  main h2.text-2xl {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+  main p.text-lg {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding-block: 12px;
+  }
+  .site-footer .footer-wordmark svg,
+  .site-footer .footer-wordmark img {
+    height: 24px;
+    width: auto;
+  }
+  .site-footer a {
+    min-height: 36px;
+  }
+  .site-footer nav {
+    gap: 0 16px;
+  }
+}

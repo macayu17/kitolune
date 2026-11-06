@@ -1,24 +1,26 @@
+import { informationMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
-  title: 'Privacy',
-  description:
-    'How this Kitolune build handles files: local PDF assembly and viewing, same-origin assets, and no document upload.',
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = informationMetadata(
+  '/privacy/',
+  'Privacy | Kitolune',
+  'How Kitolune handles files, local processing, downloaded assets and optional browser storage.',
+);
 
 export default function PrivacyPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-10">
       <h1 className="text-4xl font-semibold">Privacy</h1>
       <p className="mt-4 text-lg">
-        Merge and the experimental viewer run in your browser. The PDF bytes, extracted text, and
-        filenames are not sent to Kitolune or to an account service. There is no account service in
-        this build.
+        Kitolune tools run in your browser. Document contents, extracted text, and filenames are not
+        sent to Kitolune or to an account service. There is no account service in this build.
       </p>
       <h2 className="mt-8 text-2xl font-semibold">What still uses the network</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
         <li>The first visit downloads the application, font, and merge worker from this site.</li>
+        <li>
+          The optional on-device AI tools download a model pack from this site after you ask for it.
+        </li>
         <li>
           Opening PDF Studio downloads the PDFium pack from this same site. It is not loaded for
           merge.

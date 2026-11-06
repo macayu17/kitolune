@@ -8,7 +8,7 @@ import { localSectionTools } from './local-tools';
 import { moreTools } from './more-tools';
 import { pageTools } from './page-tools';
 import { plannedTools } from './planned-tools';
-import { toolDefinitionSchema, type ToolDefinition } from './schema';
+import { hasToolRoute, toolDefinitionSchema, type ToolDefinition } from './schema';
 import { workflowBuilder } from './workflow-tools';
 
 const mergePdf: ToolDefinition = {
@@ -217,10 +217,7 @@ export function getTool(id: string): ToolDefinition | undefined {
 }
 
 export function toolsWithRoutes(): ToolDefinition[] {
-  return tools.filter(
-    (tool) =>
-      tool.status === 'implemented' || tool.status === 'verified' || tool.status === 'spike',
-  );
+  return tools.filter(hasToolRoute);
 }
 
 export function releasedTools(): ToolDefinition[] {

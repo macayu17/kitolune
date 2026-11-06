@@ -1,0 +1,53 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+
+const labels = {
+  setup: 'On-device tools',
+  ready: 'Ready offline',
+  offline: 'You are offline',
+} as const;
+
+/** Reports the real service worker and cache state, so "Ready offline" is never a promise. */
+export function OfflineStatus() {
+  const [state, setState] = useState<keyof typeof labels>('setup');
+
+  useEffect(() => {
+    let disposed = false;
+    const refresh = async () => {
+      try {
+        const { readOfflineManifest, verifyCache } = await import('@/lib/studio-pack');
+        const manifest = await readOfflineManifest();
+        const registration = await navigator.serviceWorker?.getRegistration();
+        const installed =
+          !!registration?.active &&
+          (await verifyCache(`kitolune-core-${manifest.coreVersion}`, manifest.coreAssets));
+        if (disposed) return;
+        setState(installed ? (navigator.onLine ? 'ready' : 'offline') : 'setup');
+      } catch {
+        if (!disposed) setState('setup');
+      }
+    };
+    void refresh();
+    void navigator.serviceWorker?.ready.then(refresh);
+    navigator.serviceWorker?.addEventListener('controllerchange', refresh);
+    window.addEventListener('online', refresh);
+    window.addEventListener('offline', refresh);
+    return () => {
+      disposed = true;
+      navigator.serviceWorker?.removeEventListener('controllerchange', refresh);
+      window.removeEventListener('online', refresh);
+      window.removeEventListener('offline', refresh);
+    };
+  }, []);
+
+  return (
+    <a className="dashboard-local-note" href="/offline/" data-offline-state={state}>
+      <span className="local-status-dot" aria-hidden="true" />
+      <span>
+        {labels[state]}
+        <span className="sidebar-local-detail">Your files stay with you.</span>
+      </span>
+    </a>
+  );
+}

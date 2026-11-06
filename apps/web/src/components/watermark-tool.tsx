@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { JobError, type WatermarkFont } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
 import { AdjustPreview, fontFamily } from './adjust-preview';
-import { OptionBreak, pageIncluded } from './page-scope';
+import { pageIncluded } from './page-scope';
 import { PdfSession } from './pdf-session';
 
 const strengths = [
@@ -127,54 +127,60 @@ export function WatermarkTool({ limitations }: { limitations: string[] }) {
             <option value="red">Red</option>
           </select>
         </label>
-        {strengths.map(([value, label]) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="watermark-strength"
-              checked={opacity === value}
-              onChange={() => setOpacity(value)}
-            />{' '}
-            {label}
-          </label>
-        ))}
-        <OptionBreak />
-        {(
-          [
-            ['center', 'Center'],
-            ['top', 'Top'],
-            ['bottom', 'Bottom'],
-          ] as const
-        ).map(([value, label]) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="watermark-position"
-              checked={position === value}
-              onChange={() => setPosition(value)}
-            />{' '}
-            {label}
-          </label>
-        ))}
-        <OptionBreak />
-        {(
-          [
-            [0, 'Horizontal'],
-            [30, '30 degrees'],
-            [45, '45 degrees'],
-          ] as const
-        ).map(([value, label]) => (
-          <label key={value}>
-            <input
-              type="radio"
-              name="watermark-angle"
-              checked={angle === value}
-              onChange={() => setAngle(value)}
-            />{' '}
-            {label}
-          </label>
-        ))}
-        <OptionBreak />
+        <fieldset className="option-group">
+          <legend>Strength</legend>
+          {strengths.map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="watermark-strength"
+                checked={opacity === value}
+                onChange={() => setOpacity(value)}
+              />{' '}
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="option-group">
+          <legend>Position</legend>
+          {(
+            [
+              ['center', 'Center'],
+              ['top', 'Top'],
+              ['bottom', 'Bottom'],
+            ] as const
+          ).map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="watermark-position"
+                checked={position === value}
+                onChange={() => setPosition(value)}
+              />{' '}
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        <fieldset className="option-group">
+          <legend>Angle</legend>
+          {(
+            [
+              [0, 'Horizontal'],
+              [30, '30 degrees'],
+              [45, '45 degrees'],
+            ] as const
+          ).map(([value, label]) => (
+            <label key={value}>
+              <input
+                type="radio"
+                name="watermark-angle"
+                checked={angle === value}
+                onChange={() => setAngle(value)}
+              />{' '}
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <label>
           <input
             type="radio"

@@ -1,11 +1,10 @@
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
-import { tools } from '@kitolune/tool-registry';
+import { tools, hasToolRoute } from '@kitolune/tool-registry';
 import { notFound } from 'next/navigation';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 import { ToolBody } from '@/components/tool-body';
-const entries = tools.filter(
-  (tool) => tool.route.startsWith('/business/') && tool.status === 'implemented',
-);
+const entries = tools.filter((tool) => tool.route.startsWith('/business/') && hasToolRoute(tool));
 export function generateStaticParams() {
   return entries.map((tool) => ({ slug: tool.id }));
 }
@@ -16,11 +15,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tool = entries.find((item) => item.id === slug);
-  return {
-    title: { absolute: tool?.seo.title ?? 'Kitolune' },
-    description: tool?.seo.description,
-    robots: { index: false, follow: false },
-  };
+  return toolMetadata(tool);
 }
 export default async function BusinessPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

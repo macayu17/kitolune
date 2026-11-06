@@ -13,6 +13,8 @@ import './workspace.css';
 import './tool-workspace.css';
 import './business-codes.css';
 import './signature.css';
+import './motion.css';
+import './mobile.css';
 
 const paperMono = localFont({
   src: '../fonts/PaperMono-Variable.woff2',
@@ -28,11 +30,13 @@ const doto = localFont({
 });
 
 export const metadata: Metadata = {
+  ...(site.publicOrigin ? { metadataBase: new URL(site.publicOrigin) } : {}),
   title: {
     default: site.name,
     template: '%s | Kitolune',
   },
-  description: 'Local document tools that keep files on this device.',
+  description:
+    'Private PDF, image and file tools that run on your device and work offline after setup.',
   applicationName: site.name,
   robots: { index: false, follow: false },
   manifest: '/manifest.webmanifest',
@@ -64,9 +68,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <span className="footer-wordmark">
               <BrandLogo />
             </span>
-            <span className="footer-note">Built for your browser.</span>
+            <span className="footer-note">{site.tagline}</span>
           </div>
           <nav aria-label="Information">
+            <a href="/tools/">All tools</a>
+            <a href="/about/">About</a>
+            <a href="/how-it-works/">How it works</a>
             <a href="/privacy/">Privacy</a>
             <a href="/offline/">Offline setup</a>
           </nav>

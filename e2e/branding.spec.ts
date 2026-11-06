@@ -5,7 +5,7 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  await expect(page).toHaveTitle('Kitolune — All on your device');
+  await expect(page).toHaveTitle('Kitolune – Private PDF and file tools that work offline');
   const brand = page.locator('.dashboard-wordmark .wordmark-full');
   for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();

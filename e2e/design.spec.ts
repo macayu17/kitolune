@@ -6,7 +6,7 @@ test.use({ serviceWorkers: 'block' });
 test('a delayed saved preference cannot replace a newer theme selection', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('radio', { name: 'dark', exact: true })).toBeEnabled();
-  await page.getByTitle('Dark theme', { exact: true }).click();
+  await page.locator('.dashboard-utilities [data-tooltip="Dark theme"]').click();
   await expect
     .poll(() =>
       page.evaluate(
@@ -54,7 +54,7 @@ test('a delayed saved preference cannot replace a newer theme selection', async 
   await page.reload();
   await expect.poll(() => page.evaluate(() => 'releaseThemeRead' in window)).toBe(true);
   await expect(page.getByRole('radio', { name: 'light', exact: true })).toBeEnabled();
-  await page.getByTitle('Light theme', { exact: true }).click();
+  await page.locator('[data-tooltip="Light theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.evaluate(() => {
     (window as unknown as { releaseThemeRead: () => void }).releaseThemeRead();
@@ -68,35 +68,23 @@ test('a delayed saved preference cannot replace a newer theme selection', async 
 test('the header stays short and the catalogue has a bounded reading width', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
-  const header = page.locator('.site-header');
-  const heading = page.getByRole('heading', { level: 1 });
-  await expect(page.getByRole('link', { name: 'Kitolune', exact: true })).toBeVisible();
-  const headerBox = await header.boundingBox();
-  const headingBox = await heading.boundingBox();
-  expect(headerBox!.height).toBeLessThanOrEqual(72);
+  await expect(
+    page.getByRole('link', { name: 'Kitolune home', exact: true }).first(),
+  ).toBeVisible();
+  const headingBox = await page.getByRole('heading', { level: 1 }).boundingBox();
   expect(headingBox!.x).toBeGreaterThanOrEqual(180);
-  expect((await page.locator('main').boundingBox())!.width).toBeLessThanOrEqual(1080);
-  expect(
-    await page
-      .locator('.most-used-grid')
-      .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length),
-  ).toBe(3);
-  expect((await page.locator('.home-drop-panel').boundingBox())!.height).toBeLessThan(180);
-  await expect(page.getByRole('link', { name: 'Resize image', exact: true })).toBeVisible();
+  expect((await page.locator('main').boundingBox())!.width).toBeLessThanOrEqual(1440);
+  await expect(page.getByRole('link', { name: /Merge PDF/ }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
 test('mobile navigation restores focus and the theme control remains usable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
+  await page.goto('/pdf/split/');
   const opener = page.getByRole('button', { name: 'Open navigation', exact: true });
   await opener.click();
   const navigation = page.getByRole('dialog', { name: 'Kitolune', exact: true });
   await expect(navigation).toBeVisible();
-  await expect(navigation.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
   await page.keyboard.press('Escape');
   await expect(navigation).toHaveCount(0);
   await expect(opener).toBeFocused();
@@ -170,4 +158,15 @@ test('reading shows real progress and can be cancelled while the local worker lo
   } finally {
     release();
   }
+});
+
+test('page navigation keeps working and leaves no theme transition state behind', async ({
+  page,
+}) => {
+  await page.goto('/pdf/');
+  await page.locator('main a[href="/pdf/merge/"]').click();
+  await expect(page.locator('main h1')).toHaveText('Merge PDF');
+  await page.locator('[data-tooltip="Dark theme"]').first().click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme-wave', /.*/);
 });

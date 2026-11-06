@@ -1,3 +1,5 @@
+import { JsonLd } from '@/components/json-ld';
+import { homeStructuredData, informationMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
 import {
   tools as registryTools,
@@ -9,12 +11,11 @@ import { ToolIllustration } from '@/components/tool-illustration';
 import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
 import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Kitolune — All on your device' },
-  description:
-    'Merge, split, rearrange, and read PDFs on this device. Work locally, without an account or document uploads.',
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = informationMetadata(
+  '/',
+  'Kitolune – Private PDF and file tools that work offline',
+  'Merge PDFs, compress images, format JSON and more on your own device. Free, no account, your files stay with you, and it works offline after setup.',
+);
 
 const popularIds = [
   'merge-pdf',
@@ -92,10 +93,11 @@ export default function HomePage() {
         intro={
           <section className="home-hero" aria-labelledby="home-title">
             <h1 id="home-title">
-              Everyday tools. <span>All on your device.</span>
+              Private by design. <span>Ready offline.</span>
             </h1>
             <p className="home-lede">
-              PDFs, images, text and more. Find the tool you need, with your files kept local.
+              PDF, image, text and file tools that run on your device, so your files stay with you.
+              After a one-time <a href="/offline/">offline setup</a>, they work without internet.
             </p>
           </section>
         }
@@ -121,12 +123,22 @@ export default function HomePage() {
         <ShieldCheck size={24} strokeWidth={1.6} aria-hidden="true" />
         <div>
           <h2 id="privacy-title">Your files stay with you.</h2>
-          <p>No document uploads. No account needed. Save your result when you are ready.</p>
+          <p>
+            Try it: finish <a href="/offline/">offline setup</a>, turn off your Wi-Fi, and merge a
+            PDF.
+          </p>
+          <ul className="proof-points">
+            <li>Runs on your device</li>
+            <li>No document uploads</li>
+            <li>No account</li>
+            <li>Works offline after setup</li>
+          </ul>
         </div>
-        <a href="/privacy/">
+        <a href="/how-it-works/">
           How it works <ArrowRight size={15} aria-hidden="true" />
         </a>
       </section>
+      <JsonLd data={homeStructuredData()} />
     </main>
   );
 }

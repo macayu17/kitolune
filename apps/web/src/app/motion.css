@@ -1,0 +1,332 @@
+/* Shared interaction layer. Motion reports state; it never gates content.
+   Every keyframe starts from a state the element reaches without animation,
+   and the global reduced-motion rule in globals.css shortens all of it. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 140ms;
+  --motion-base: 200ms;
+  --shadow-raised: 0 6px 20px rgb(36 51 86 / 12%);
+}
+
+/* Controls: one press and hover vocabulary for all 263 tools. */
+.kit-button,
+.download-button {
+  transition:
+    transform var(--motion-fast) var(--ease-out),
+    filter var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out);
+}
+.kit-button:not(:disabled):active,
+.download-button:active {
+  transform: scale(0.97);
+}
+.download-button:hover {
+  box-shadow: var(--shadow-raised);
+}
+.tool-panel input:not([type='checkbox'], [type='radio'], [type='file']),
+.tool-panel select,
+.tool-panel textarea {
+  transition:
+    border-color var(--motion-fast) var(--ease-out),
+    box-shadow var(--motion-fast) var(--ease-out);
+}
+
+/* Keep Run and Download in reach on long forms; the bar releases when the tool ends. */
+/* Sticks only once something can run, so an idle bar never covers the form. */
+.tool-action-bar:not(.tool-panel > *):has(.kit-button:not(:disabled)) {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  box-shadow: var(--shadow-raised);
+}
+@media (max-width: 800px) {
+  html {
+    scroll-padding-bottom: 200px;
+  }
+  .tool-action-bar:not(.tool-panel > *):has(.kit-button:not(:disabled)) {
+    gap: 10px 16px;
+    max-height: 45dvh;
+    padding: 12px 14px;
+    overflow-y: auto;
+  }
+}
+
+/* Drop zone: the target answers before the file lands. */
+.file-drop {
+  transition:
+    border-color var(--motion-fast) var(--ease-out),
+    background-color var(--motion-fast) var(--ease-out),
+    transform var(--motion-base) var(--ease-out);
+}
+.file-drop-icon {
+  transition: transform var(--motion-base) var(--ease-out);
+}
+.file-drop:hover .file-drop-icon {
+  transform: translateY(-2px);
+}
+.file-drop-active {
+  border-style: solid;
+  transform: scale(1.01);
+}
+.file-drop-active .file-drop-icon {
+  transform: translateY(-4px);
+}
+
+/* Disclosures open smoothly where the browser supports it; others open instantly. */
+.merge-notes,
+.tool-related-menu {
+  interpolate-size: allow-keywords;
+}
+.merge-notes::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--motion-base) var(--ease-out),
+    content-visibility var(--motion-base) allow-discrete;
+}
+.merge-notes[open]::details-content {
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The signature moment: a finished result arrives and invites the download. */
+  .tool-action-bar .download-button,
+  .merge-action-buttons .download-button,
+  .result-file {
+    animation:
+      result-arrive 240ms var(--ease-out),
+      result-ring 900ms 160ms var(--ease-out);
+  }
+  @keyframes result-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes result-ring {
+    from {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+    to {
+      box-shadow: 0 0 0 10px transparent;
+    }
+  }
+
+  [role='alert'] {
+    animation: notice-arrive 200ms var(--ease-out);
+  }
+  @keyframes notice-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+  }
+
+  /* New rows settle in, so added files and pages are easy to spot. */
+  .page-order > li,
+  .merge-file-list > li {
+    animation: row-arrive 200ms var(--ease-out);
+  }
+  @keyframes row-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+
+  .tool-related-menu[open] .workflow-switch {
+    animation: notice-arrive 160ms var(--ease-out);
+  }
+
+  .dialog-overlay[data-state='open'] {
+    animation: overlay-arrive var(--motion-base) var(--ease-out);
+  }
+  @keyframes overlay-arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Dialogs center with translateX(-50%), so the keyframe must keep it. */
+  .dialog-content[data-state='open'] {
+    animation: dialog-arrive var(--motion-base) var(--ease-out);
+  }
+  @keyframes dialog-arrive {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(8px) scale(0.98);
+    }
+  }
+
+  /* Tool links are real page loads, so the crossfade needs no router or script. */
+  @view-transition {
+    navigation: auto;
+  }
+  :root:not([data-theme-wave])::view-transition-old(root) {
+    animation: page-leave 120ms ease-out both;
+  }
+  :root:not([data-theme-wave])::view-transition-new(root) {
+    animation: page-enter 180ms var(--ease-out) both;
+  }
+  @keyframes page-leave {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Forms: stack every label over its control, so wide inputs never sit beside it. */
+.tool-option-field {
+  display: grid;
+  gap: 6px;
+}
+.tool-option-field > :is(textarea, input:not([type='checkbox'], [type='radio']), select) {
+  width: 100%;
+}
+.tool-panel pre.text-preview {
+  min-height: 96px;
+}
+.tool-panel pre.text-preview:empty::before {
+  content: 'Your result appears here.';
+  color: var(--text-muted);
+}
+
+/* Option groups keep the page's rhythm and show what each set of choices controls. */
+.option-group {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.option-group > legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* The finished download is a focused button, not a bar-wide stripe. */
+.tool-action-copy .download-button {
+  justify-self: start;
+  min-width: 260px;
+}
+
+/* One primary per state: once a result exists, Download leads and re-run steps back. */
+.tool-action-bar:has(.download-button) .tool-actions .kit-button:first-child:not(:disabled) {
+  border-color: var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Directory pages need a real top of hierarchy. */
+.tools-directory > h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.tools-directory > p > a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* An empty merge has nothing to fill the stage, so the guide moves up. */
+.merge-stage:has(.merge-workspace.is-empty) {
+  height: auto;
+  min-height: 0;
+}
+
+@media (max-width: 800px) {
+  .tool-action-copy {
+    flex-basis: 100%;
+  }
+  .tool-action-copy .download-button {
+    justify-self: stretch;
+  }
+  .tool-actions {
+    flex-flow: row wrap;
+    width: 100%;
+  }
+  .tool-actions .kit-button {
+    flex: 1 1 0;
+    width: auto;
+    min-width: max-content;
+  }
+}
+
+/* Two columns keep the phone homepage scannable instead of 10,000px long. */
+@media (max-width: 700px) {
+  .home-collection-grid:not(.pinned-collection .home-collection-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+/* A decorative count, kept out of the button's text so its label stays the visible name. */
+.nav-count[data-count]::before {
+  content: attr(data-count);
+}
+
+.home-lede a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Proof, not slogans: each line links to where the claim can be checked. */
+.tool-workspace-title .tool-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.tool-trust a {
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.tool-trust a:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+a.dashboard-local-note {
+  color: inherit;
+  text-decoration: none;
+}
+.dashboard-local-note[data-offline-state='setup'] .local-status-dot {
+  opacity: 0.45;
+}
+
+.privacy-strip p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.proof-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* Merge matches every other tool: soft panels, no hard offset shadow. */
+.files-panel,
+.merge-result {
+  border-width: 1px;
+  border-color: var(--border);
+  border-radius: 14px;
+  box-shadow: none;
+}

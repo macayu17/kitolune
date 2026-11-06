@@ -1303,7 +1303,9 @@ body {
 }
 .site-footer nav {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 0 24px;
   font-size: 12px;
 }
 .site-footer a {
@@ -1413,20 +1415,6 @@ body {
 .local-note svg {
   flex-shrink: 0;
 }
-body:has(.merge-page) {
-  height: 100dvh;
-  overflow: hidden;
-}
-body:has(.merge-page) #content {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  min-height: 0;
-  overflow: hidden;
-}
-body:has(.merge-page) .site-footer {
-  display: none;
-}
 .merge-page {
   display: flex;
   flex: 1;
@@ -1437,11 +1425,13 @@ body:has(.merge-page) .site-footer {
   margin-inline: 4px 16px;
   padding: 10px 8px 12px;
 }
+/* ponytail: 150px approximates the header and title row; the tool fills one screen and the guide follows. */
 .merge-stage {
   display: flex;
-  flex: 1;
+  flex: none;
   flex-direction: column;
-  min-height: 0;
+  height: calc(100dvh - 150px);
+  min-height: 520px;
 }
 .breadcrumb {
   display: flex;
@@ -2312,17 +2302,10 @@ body:has(.merge-page) .site-footer {
     gap: 7px;
   }
   .site-footer nav {
-    gap: 16px;
+    gap: 0 16px;
   }
   .footer-note {
     font-size: 11px;
-  }
-  body:has(.merge-page) {
-    height: auto;
-    overflow: auto;
-  }
-  body:has(.merge-page) #content {
-    overflow: visible;
   }
   .merge-page {
     padding-top: 12px;
@@ -3167,5 +3150,109 @@ body:has(.workspace-sidebar[data-expanded='true']) {
 @media print {
   .tool-hint {
     display: none !important;
+  }
+}
+
+.tools-directory {
+  padding-block: 32px;
+}
+.tools-directory > p {
+  max-width: 70ch;
+  margin-block: 12px 24px;
+}
+.directory-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 32px;
+}
+.directory-categories a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tools-directory section {
+  scroll-margin-top: 80px;
+  margin-bottom: 40px;
+}
+.tools-directory h2 {
+  font-size: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tools-directory ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+.tools-directory li {
+  min-width: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tools-directory li a {
+  display: block;
+  padding: 16px 0;
+  overflow-wrap: anywhere;
+}
+.tools-directory li a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.tools-directory li p {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  max-width: 70ch;
+}
+@media (max-width: 700px) {
+  .tools-directory ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tool-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.tool-guide > * {
+  min-width: 0;
+  max-width: 70ch;
+}
+.tool-guide h2 {
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+.tool-guide h3 {
+  margin-top: 12px;
+  font-size: 15px;
+}
+.tool-guide p,
+.tool-guide li {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.tool-guide ol {
+  padding-left: 28px;
+  list-style: decimal;
+}
+.tool-guide a {
+  display: inline-block;
+  min-height: 44px;
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 700px) {
+  .tool-guide {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

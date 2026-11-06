@@ -96,7 +96,9 @@ test.describe('business calculators', () => {
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.goto('/business/profit-margin/');
       await page
-        .locator(`.theme-switch label[data-tooltip="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
+        .locator(
+          `.theme-switch label[data-tooltip="${theme === 'light' ? 'Light' : 'Dark'} theme"]`,
+        )
         .click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       for (const width of [1440, 390]) {
@@ -156,9 +158,9 @@ test('sidebar order and every status badge fit the navigation rows', async ({ pa
     ).toBe(true);
   }
   await page.getByRole('button', { name: 'Business tools', exact: true }).click();
-  await expect(page.locator('.category-filters [data-category="business"] .nav-count')).toHaveText(
-    '28',
-  );
+  await expect(
+    page.locator('.category-filters [data-category="business"] .nav-count'),
+  ).toHaveAttribute('data-count', '35');
   await expect(page.getByRole('link', { name: /Profit margin/ }).first()).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('business-sidebar.png') });
 });

@@ -88,13 +88,16 @@ export function ThemeToggle() {
         '--theme-reveal-radius',
         `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`,
       );
+      document.documentElement.dataset.themeWave = '';
       const nextTransition = document.startViewTransition(update);
       transition.current = nextTransition;
       void nextTransition.ready.catch(() => undefined);
       void nextTransition.finished
         .catch(() => undefined)
         .finally(() => {
-          if (transition.current === nextTransition) transition.current = null;
+          if (transition.current !== nextTransition) return;
+          transition.current = null;
+          delete document.documentElement.dataset.themeWave;
         });
     } else update();
     void writePreferences({ version: 1, theme: next }).catch(() => undefined);

@@ -23,7 +23,11 @@
     "check:tools": "node scripts/sync-tool-verification.mjs --check",
     "update:tools": "node scripts/sync-tool-verification.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
-    "check:routing": "node scripts/check-cloudflare-routing.mjs"
+    "check:routing": "node scripts/check-cloudflare-routing.mjs",
+    "check:budgets": "node scripts/check-budgets.mjs",
+    "check:seo": "node scripts/tool-ux-inventory.mjs && python scripts/check-seo.py",
+    "audit:seo": "node scripts/tool-ux-inventory.mjs && python scripts/seo-inventory.py",
+    "test:seo": "python -m unittest discover -s tests/seo -p \"test_*.py\""
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

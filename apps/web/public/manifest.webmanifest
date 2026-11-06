@@ -1,7 +1,7 @@
 {
   "name": "Kitolune",
   "short_name": "Kitolune",
-  "description": "Local document tools that keep files on this device.",
+  "description": "Private PDF, image and file tools that run on your device and work offline after setup.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

@@ -1,5 +1,6 @@
 'use client';
 
+import { OfflineStatus } from '@/components/offline-status';
 import { BrandLogo } from '@/components/brand-logo';
 import { HoverRows } from './hover-rows';
 
@@ -226,7 +227,7 @@ export function ToolCatalogue({
     return (
       <li key={tool.id} className="catalogue-item">
         {available ? (
-          <a className="tool-tile compact-tile" href={tool.route} aria-label={tool.title}>
+          <a className="tool-tile compact-tile" href={tool.route}>
             {content}
           </a>
         ) : (
@@ -304,7 +305,7 @@ export function ToolCatalogue({
                   key={id}
                   className="dashboard-workflow-link"
                   href="/workflows/"
-                  aria-label="Workflow builder"
+                  aria-label="Workflows"
                   data-tooltip="Workflow builder"
                 >
                   <Icon size={17} aria-hidden="true" />
@@ -350,42 +351,39 @@ export function ToolCatalogue({
             </button>
             {categories
               .filter(([id]) => tools.some((tool) => tool.category === id))
-              .map(([id, title, Icon]) => (
-                <button
-                  type="button"
-                  key={id}
-                  data-category={id}
-                  disabled={!ready}
-                  aria-label={title}
-                  data-tooltip={title}
-                  data-scroll-current={
-                    category === 'all' && scrollCategory === id ? 'true' : undefined
-                  }
-                  aria-current={
-                    category === 'all' && scrollCategory === id ? 'location' : undefined
-                  }
-                  aria-pressed={category === id}
-                  onClick={() => {
-                    selectCategory(id);
-                  }}
-                >
-                  <Icon className="category-icon" size={17} aria-hidden="true" />
-                  <span className="nav-button-label">{title}</span>
-                  <span className="nav-count" aria-hidden="true">
-                    {tools.filter((tool) => tool.category === id && isAvailable(tool)).length ||
-                      'Soon'}
-                  </span>
-                </button>
-              ))}
+              .map(([id, title, Icon]) => {
+                const count =
+                  tools.filter((tool) => tool.category === id && isAvailable(tool)).length ||
+                  'Soon';
+                return (
+                  <button
+                    type="button"
+                    key={id}
+                    data-category={id}
+                    disabled={!ready}
+                    aria-label={title}
+                    data-tooltip={title}
+                    data-scroll-current={
+                      category === 'all' && scrollCategory === id ? 'true' : undefined
+                    }
+                    aria-current={
+                      category === 'all' && scrollCategory === id ? 'location' : undefined
+                    }
+                    aria-pressed={category === id}
+                    onClick={() => {
+                      selectCategory(id);
+                    }}
+                  >
+                    <Icon className="category-icon" size={17} aria-hidden="true" />
+                    <span className="nav-button-label">{title}</span>
+                    <span className="nav-count" data-count={count} aria-hidden="true" />
+                  </button>
+                );
+              })}
           </div>
         </div>
         <div className="dashboard-info">
-          <div className="dashboard-local-note">
-            <span className="local-status-dot" aria-hidden="true" />
-            <span>
-              On-device tools<span className="sidebar-local-detail">Your files stay with you.</span>
-            </span>
-          </div>
+          <OfflineStatus />
         </div>
       </aside>
       <div className="dashboard-main">

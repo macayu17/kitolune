@@ -11,6 +11,16 @@
 - Avoid a PDF-only company name, as it would misrepresent the product's wider scope.
 - The owner supplied light and dark logo artwork on 2026-11-05. SVG paths preserve its lettering and symbol; the favicon uses only the symbol. This does not establish domain, slogan, trademark or social-handle clearance.
 
+## Positioning (owner decision, 2026-11-06)
+Kitolune is the private, offline-ready toolkit. Lead with `Private by design. Ready offline.` and support it with the footer tagline below.
+
+Privacy and offline are claims, so each needs proof:
+
+- Say: "your files stay on your device", "runs on your device", "works offline after setup", "no account".
+- Do not say: "100% secure", "unlimited", "offline from the first visit", or "no upload" for a tool without a passing network test.
+- Show proof where people decide: the tool-page proof line, the live "Ready offline" sidebar status (real cache state only), and the Wi-Fi-off challenge.
+- Offline always means after setup. `e2e/offline.spec.ts` must keep passing for every tool page.
+
 ## Tagline (provisional, not legally cleared)
 `Your private digital toolkit.` Use sparingly and only as a conceptual placeholder until approved. The homepage should concretely state what the app does and its tested privacy scope. Avoid absolute claims such as `100% secure` or `never connects to the Internet`.
 

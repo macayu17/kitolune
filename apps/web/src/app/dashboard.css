@@ -1078,12 +1078,12 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root) {
+  :root[data-theme-wave]::view-transition-old(root) {
     animation: none;
     mix-blend-mode: normal;
     z-index: 1;
   }
-  ::view-transition-new(root) {
+  :root[data-theme-wave]::view-transition-new(root) {
     animation: theme-wave 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
     mix-blend-mode: normal;
     z-index: 2;

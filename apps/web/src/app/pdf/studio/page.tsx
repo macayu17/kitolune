@@ -1,14 +1,10 @@
+import { toolMetadata } from '@/lib/seo-metadata';
 import type { Metadata } from 'next';
 import { StudioLoader } from '@/components/studio-loader';
 import { getTool } from '@kitolune/tool-registry';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 
-export const metadata: Metadata = {
-  title: 'Experimental PDF Studio',
-  description:
-    'Open a PDF with the experimental on-device PDFium viewer. Editing, redaction, and encryption are not part of this spike.',
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = toolMetadata(getTool('pdf-studio'));
 
 export default function StudioPage() {
   return (

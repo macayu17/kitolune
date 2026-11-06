@@ -59,7 +59,7 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
       if (width === 1440) {
         await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
         await page
-          .getByTitle(`${theme[0]!.toUpperCase()}${theme.slice(1)} theme`, { exact: true })
+          .locator(`[data-tooltip="${theme[0]!.toUpperCase()}${theme.slice(1)} theme"]`)
           .click();
       } else {
         await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption(theme);

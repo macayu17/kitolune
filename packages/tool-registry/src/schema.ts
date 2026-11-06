@@ -95,3 +95,6 @@ export const toolDefinitionSchema = z
 
 export type ToolDefinition = z.infer<typeof toolDefinitionSchema>;
 export type ToolStatus = z.infer<typeof toolDefinitionSchema>['status'];
+export function hasToolRoute(tool: Pick<ToolDefinition, 'status'>): boolean {
+  return ['implemented', 'verified', 'released', 'spike'].includes(tool.status);
+}

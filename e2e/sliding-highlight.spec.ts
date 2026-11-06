@@ -101,8 +101,8 @@ test('theme highlight slides without changing theme on hover or leaving a mouse 
   await page.goto('/');
   const root = page.locator('.dashboard-utilities .theme-switch');
   const indicator = root.locator('.sliding-highlight');
-  const system = root.getByTitle('System theme', { exact: true });
-  const dark = root.getByTitle('Dark theme', { exact: true });
+  const system = root.locator('[data-tooltip="System theme"]');
+  const dark = root.locator('[data-tooltip="Dark theme"]');
   await aligned(indicator, system);
   await dark.hover();
   await aligned(indicator, dark);
@@ -121,9 +121,9 @@ test('theme highlight slides without changing theme on hover or leaving a mouse 
   await root.getByRole('radio', { name: 'dark', exact: true }).focus();
   await page.keyboard.press('ArrowLeft');
   await expect(root.getByRole('radio', { name: 'light', exact: true })).toBeChecked();
-  await expect(root.getByTitle('Light theme', { exact: true })).toHaveCSS('outline-style', 'solid');
-  await root.getByTitle('Light theme', { exact: true }).click();
-  await expect(root.getByTitle('Light theme', { exact: true })).toHaveCSS('outline-style', 'none');
+  await expect(root.locator('[data-tooltip="Light theme"]')).toHaveCSS('outline-style', 'solid');
+  await root.locator('[data-tooltip="Light theme"]').click();
+  await expect(root.locator('[data-tooltip="Light theme"]')).toHaveCSS('outline-style', 'none');
 });
 
 test('one sidebar highlight follows hovered rows and returns to the chosen tool category', async ({
@@ -168,10 +168,7 @@ test('reduced motion uses immediate theme and sidebar highlights', async ({ page
   await page.locator('.dashboard-utilities').hover();
   await aligned(indicator, current);
   const theme = page.locator('.dashboard-utilities .theme-switch');
-  await theme.getByTitle('Dark theme', { exact: true }).hover();
-  await aligned(
-    theme.locator('.sliding-highlight'),
-    theme.getByTitle('Dark theme', { exact: true }),
-  );
+  await theme.locator('[data-tooltip="Dark theme"]').hover();
+  await aligned(theme.locator('.sliding-highlight'), theme.locator('[data-tooltip="Dark theme"]'));
   await expect(theme.locator('.sliding-highlight')).toHaveCSS('transition-duration', '0s');
 });

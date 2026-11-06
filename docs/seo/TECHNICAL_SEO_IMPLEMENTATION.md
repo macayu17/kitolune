@@ -1,0 +1,118 @@
+# Technical SEO implementation
+
+Status on 2026-11-06: the infrastructure is built and locally verified. Nothing is
+deployed or committed, and no page is indexable until the owner approves a release
+set. The canonical domain is `https://kitolune.com`.
+
+## How publishing works
+
+A tool page is indexable only when all of these are true:
+
+1. `tools.ts` marks it `status: 'released'` and `indexable: true`.
+2. `toolSeoReviews` holds a record with test evidence, an editorial reviewer and an
+   owner approval reference.
+
+Either half alone keeps the page `noindex`, and an `indexable` flag without a valid
+review fails the build. Home, hubs and trust pages use `publishedInformationPages`.
+Both lists are empty today. `robots.txt`, `sitemap.xml`, canonicals, social tags and
+structured data all follow from them.
+
+## To publish a tool
+
+1. Close its gates in `AGENTS.md` under "Definition of Done for every tool".
+2. Set the status and `indexable` flag, and add the review record.
+3. Add `/`, `/tools/`, the hub, `/how-it-works/`, `/about/`, `/offline/`, `/privacy/`
+   and any guide to `publishedInformationPages`.
+4. Set `NEXT_PUBLIC_SITE_URL=https://kitolune.com` in Vercel and in the GitHub
+   repository variables, and redirect the other hosts to it.
+5. Run `pnpm build`, `pnpm check:export`, `pnpm check:seo` and the browser suite.
+6. Remove the "asks crawlers not to index it" line from `/privacy/`.
+7. Follow `OWNER_SEARCH_SETUP.md`.
+
+## What was added
+
+| Area | Implementation |
+| --- | --- |
+| Canonical host | `NEXT_PUBLIC_SITE_URL`, validated in `apps/web/src/lib/site-origin.ts`; no fallback domain |
+| Metadata | `apps/web/src/lib/seo-metadata.ts` |
+| Publishing gates | `packages/tool-registry/src/published-pages.ts` |
+| Search copy | `packages/tool-registry/src/tool-seo-copy.ts` sets each tool's searchable name, heading, title and description; interface labels stay short |
+| Social image | `apps/web/public/social.png`, 1200 by 630, used by every page |
+| Host redirects | `vercel.json` sends `kitolune.ayushh.in` and `kitolune.vercel.app` to `https://kitolune.com` |
+| Landing content | `packages/tool-registry/src/tool-guides.ts`, rendered by `tool-guide.tsx` for 10 PDF tools |
+| Privacy wording | `toolPrivacyNote` derives the engine from registry data |
+| Hubs | `/pdf/`, `/images/`, `/text/`, `/files/`, `/developer/`, `/data/`, `/design/`, `/utilities/`, `/business/` |
+| Directory and trust | `/tools/`, `/how-it-works/`, `/about/`, `/offline/` |
+| Original guide | `/guides/merge-pdf-without-uploading/`, linked from the merge guide |
+| Internal links | Each tool page links to its hub, `/how-it-works/` and `/offline/` |
+| Lab budgets | `scripts/check-budgets.mjs`, `pnpm check:budgets`, run in CI |
+| Structured data | `WebSite` and `Organization` on home; `WebApplication` on approved tools |
+| Quality gates | `scripts/check-budgets.mjs`, `scripts/check-seo.py`, `scripts/check-export.mjs`, `tests/seo/`, `tests/seo-publishing.test.ts`, `e2e/seo.spec.ts` |
+| CI | `.github/workflows/quality.yml` |
+
+## Decisions
+
+- **Static export stays.** Each route is real HTML with crawlable links.
+- **Trailing slashes everywhere.** Next, Vercel and Wrangler agree.
+- **No software rich results claimed.** Google's software app markup requires
+  `aggregateRating` or `review`, and Kitolune has neither. `WebApplication` markup
+  describes the page truthfully, without any eligibility claim.
+- **No FAQ schema.** The questions are for readers.
+- **No `BreadcrumbList`.** The visible breadcrumbs were removed in the compact tool
+  chrome, and markup should match what is visible. A hub link in each tool's proof
+  line carries the internal link instead.
+- **No `llms.txt`.** Google says it ignores these files and needs no special AI markup.
+- **Merge page scrolls.** Its desktop layout used to lock the page to the viewport.
+  The tool stage stays one screen tall, with the guide and footer below it.
+- **Privacy claims need a test.** Each guide names a browser test, and a unit test
+  fails if that file stops covering the route.
+
+## Verification on 2026-11-06
+
+Run on Windows under Node 24.16.0 with
+`NEXT_PUBLIC_SITE_URL=https://kitolune.ayushh.in`, used as a test value only. Run
+builds from PowerShell. In Git Bash, GNU `tar` reads `F:\` as a remote host and the
+asset step fails.
+
+| Check | Result |
+| --- | --- |
+| `pnpm typecheck`, `pnpm lint` | Pass |
+| Vitest | 584 passed |
+| `pnpm test:seo` | 10 passed |
+| `pnpm build`, `pnpm check:export` | Pass |
+| `pnpm check:seo` | 280 routes, 0 failures |
+| `pnpm check:routing`, `pnpm check:tools` | Pass |
+| Publish dry run | Pass: home and merge indexable, in sitemap and robots, correct JSON-LD; split stayed `noindex`; 0 failures |
+| Chromium, final focused set | 49 passed, 1 failed |
+
+On 2026-11-07, after the search copy, branding, phone layout and Workflow changes,
+two targeted Chromium runs passed 43 tests each, including every tool page opening offline,
+`workflows`, `workflow-canvas`, `workspace-layout`, `merge`, `split`, `rotate`,
+`page-tools`, `routes`, `seo` and `design`. A phone audit of all 263 tools found no
+horizontal overflow. These were not one complete suite run, and the final Workflow
+phone toolbar CSS was changed after them. Business, catalogue, compression,
+recovery, sliding-highlight and the remaining specs were not rerun after those
+changes. `pnpm check:budgets` passed on the last completed build.
+
+## Remaining gaps
+
+- No tool has reached `verified` or `released`. Firefox, real Safari and physical
+  phones are not covered.
+- These changes are not deployed. A 2026-11-06 probe of the older production build
+  found `www` and `http` redirecting to `https://kitolune.com/`, a real 404, and
+  trailing-slash redirects working. `kitolune.ayushh.in` and `kitolune.vercel.app`
+  returned 200 instead of redirecting, and that build still sends a site-wide
+  `X-Robots-Tag: noindex`, which the current code removes.
+- CI builds with no origin unless the repository variable is set, so the
+  origin-dependent paths are not exercised there until then.
+- Not built: real screenshots, Contact, Changelog, a feedback route. Contact and a
+  named maintainer on `/about/` need the owner's public name and contact address.
+- The tool registry ships to the browser on tool pages, about 58 KB gzipped. Moving it
+  out of client components would lower every tool page's first load.
+- Search results for rotate, watermark, page numbers and extract text were reviewed on
+  2026-11-06. Established PDF suites hold them, so expect slow ranking on these terms.
+- Converter pages: `/pdf/pdf-to-jpg/`, `/pdf/jpg-to-pdf/` and `/pdf/png-to-pdf/` target
+  their exact format queries, and `/pdf/pdf-to-images/` and `/pdf/images-to-pdf/` target
+  the general ones. Each needs its own guide before release.
+- Field Core Web Vitals, indexing and traffic do not exist yet. Measure them in
+  Search Console after launch.

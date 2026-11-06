@@ -3,6 +3,7 @@ import { readdir, readFile, stat, mkdir, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadRegistry } from './load-registry.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'apps/web/out');
@@ -40,6 +41,11 @@ const ROUTES = [
 ];
 const UNPUBLISHED = ['pdf/encrypt-pdf/index.html', 'pdf/viewer/index.html'];
 const failures = [];
+const { publishedToolPages, publishedInformationPages } = await loadRegistry();
+const indexablePaths = new Set(
+  [...publishedToolPages, ...publishedInformationPages].map((page) => page.pathname),
+);
+const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 
 // Both hosts must enforce the same document privacy and worker network policies.
 const vercel = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
@@ -95,11 +101,13 @@ for (const route of [...ROUTES, '404.html']) {
   const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   if (!title) failures.push(`${route} has no title`);
   if (!description) failures.push(`${route} has no description`);
-  if (!/<meta name="robots" content="noindex, nofollow"/.test(html))
-    failures.push(`${route} is not noindex`);
+  const pathname = route === 'index.html' ? '/' : `/${route.replace(/index\.html$/, '')}`;
+  const noindex = /<meta name="robots" content="noindex(?:, [^"]*)?"/.test(html);
+  if (noindex === indexablePaths.has(pathname))
+    failures.push(`${route} indexability differs from the approved publishing policy`);
   if (!/<h1[^>]*>/.test(html)) failures.push(`${route} has no h1 in static HTML`);
-  if (/rel="canonical"/.test(html))
-    failures.push(`${route} declares a canonical URL; no domain is approved`);
+  if (/rel="canonical"/.test(html) && !configuredOrigin)
+    failures.push(`${route} declares a canonical URL without NEXT_PUBLIC_SITE_URL`);
   if (title) {
     if (titles.has(title)) failures.push(`${route} reuses the title of ${titles.get(title)}`);
     titles.set(title, route);
@@ -118,6 +126,13 @@ for (const route of [...ROUTES, '404.html']) {
   for (const match of html.matchAll(
     /<(?:script|link|img|iframe)[^>]+(?:src|href)="(https?:)?\/\/[^"]+"/g,
   )) {
+    // A canonical is a signal, not a load; it may only name the approved origin.
+    if (
+      configuredOrigin &&
+      match[0].startsWith('<link rel="canonical"') &&
+      match[0].includes(`href="${configuredOrigin}/`)
+    )
+      continue;
     failures.push(`${route} loads an external resource: ${match[0].slice(0, 120)}`);
   }
 }

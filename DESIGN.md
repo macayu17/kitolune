@@ -73,3 +73,21 @@ registry command is executed and no framework/provider is added. Source patterns
 are adapted into the existing components; shadcn and Origin MIT notices are
 retained in `apps/web/src/licenses` and the generated public notice. No sample
 accounts, placeholder destinations or decorative notification counts are used.
+
+## Motion and shared interaction
+
+`apps/web/src/app/motion.css` loads last and holds the shared layer, so one rule
+reaches every tool. Motion reports state and stays within 120 to 240ms on an
+ease-out curve, with no bounce and no page-load sequences.
+
+- The result moment is the signature: Download arrives with a single ring.
+- Every keyframe starts from a state the element reaches without animation, so
+  content is never hidden behind one. `prefers-reduced-motion` removes the
+  decoration, and the theme wave stays scoped by `data-theme-wave`.
+- Tool links are real page loads, so page crossfades use `@view-transition` with no
+  router. Browsers without support navigate normally.
+- One primary action per state. Once a result exists, Download leads and the run
+  button steps back.
+- The action bar sticks only when something can run, so an idle bar never covers a
+  form. It releases at the end of the tool.
+- Each set of radio options needs a visible label stating what it controls.

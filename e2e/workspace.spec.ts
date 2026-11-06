@@ -294,10 +294,10 @@ test('theme controls live at the top right and reduced motion switches without a
       throw new Error('Reduced motion must not start a visual transition');
     };
   });
-  await utilities.getByTitle('Dark theme', { exact: true }).click();
+  await utilities.locator('[data-tooltip="Dark theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(231, 234, 241)');
-  await utilities.getByTitle('Light theme', { exact: true }).click();
+  await utilities.locator('[data-tooltip="Light theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(34, 39, 51)');
 });
@@ -307,7 +307,7 @@ test('mode switching reveals the new theme and falls back when view transitions 
 }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/');
-  await page.locator('.dashboard-utilities').getByTitle('Dark theme', { exact: true }).click();
+  await page.locator('.dashboard-utilities [data-tooltip="Dark theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   if (await page.evaluate(() => typeof document.startViewTransition === 'function')) {
     expect(
@@ -325,6 +325,6 @@ test('mode switching reveals the new theme and falls back when view transitions 
       value: undefined,
     });
   });
-  await page.locator('.dashboard-utilities').getByTitle('Light theme', { exact: true }).click();
+  await page.locator('.dashboard-utilities').locator('[data-tooltip="Light theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
