@@ -1,0 +1,365 @@
+/* Home: the night-sky band carries the brand. Files stay inside it; the crescent is the
+   lune in Kitolune. Nothing here gates content: every entrance starts from a visible state. */
+:root {
+  --night: #1b2547;
+  --night-2: #27366a;
+  --night-text: #f4f6fc;
+  --night-muted: #c6cfe8;
+  --night-accent: #aebcf0;
+  --night-line: rgb(255 255 255 / 16%);
+}
+[data-theme='dark'] {
+  --night: #181e35;
+  --night-2: #222c4f;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --night: #181e35;
+    --night-2: #222c4f;
+  }
+}
+
+.home-start {
+  position: relative;
+  isolation: isolate;
+  grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+  gap: 32px;
+  align-items: start;
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 36px 40px;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle 280px at calc(100% - 168px) 98px, rgb(174 188 240 / 18%), transparent),
+    linear-gradient(135deg, var(--night) 0%, var(--night-2) 100%);
+  color: var(--night-text);
+}
+/* A full moon rising behind the drop card. It brightens once the offline cache is verified. */
+.home-start::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 14px;
+  right: 84px;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 30%, rgb(120 134 190 / 34%) 0 7%, transparent 8%),
+    radial-gradient(circle at 34% 58%, rgb(120 134 190 / 26%) 0 11%, transparent 12%),
+    radial-gradient(circle at 70% 68%, rgb(120 134 190 / 30%) 0 5%, transparent 6%),
+    radial-gradient(circle at 42% 26%, rgb(120 134 190 / 20%) 0 4%, transparent 5%),
+    radial-gradient(circle at 36% 32%, #fbfcff, #cdd7f8 72%, #aebcf0);
+  opacity: 0.62;
+}
+/* Hand-scattered stars: one layer each, so nothing lines up. */
+.home-start::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image:
+    radial-gradient(0.7px 0.7px at 32.7% 16.5%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(1.5px 1.5px at 81.5% 11%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(0.7px 0.7px at 90.2% 22.6%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(1.5px 1.5px at 42% 25.1%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(0.9px 0.9px at 6.8% 56.3%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(1.5px 1.5px at 62.5% 93%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(0.7px 0.7px at 39.9% 95.7%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(0.9px 0.9px at 85.1% 29.8%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(0.9px 0.9px at 12.5% 31.6%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(1px 1px at 58% 63.3%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(0.7px 0.7px at 54.7% 8%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(1.2px 1.2px at 21.2% 67.3%, rgb(255 255 255 / 34%), transparent),
+    radial-gradient(1px 1px at 46.6% 90.7%, rgb(255 255 255 / 34%), transparent),
+    radial-gradient(0.9px 0.9px at 25.3% 19.3%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(1px 1px at 57.3% 52.4%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(0.7px 0.7px at 45% 60.5%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(1px 1px at 51.2% 17.8%, rgb(255 255 255 / 26%), transparent),
+    radial-gradient(0.7px 0.7px at 92.5% 42.5%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(1px 1px at 57.2% 86%, rgb(255 255 255 / 34%), transparent),
+    radial-gradient(1.5px 1.5px at 69.1% 59.1%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(1px 1px at 7.7% 11%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(1px 1px at 69.3% 8.2%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(1px 1px at 44.7% 70.8%, rgb(255 255 255 / 18%), transparent),
+    radial-gradient(0.9px 0.9px at 22.4% 29.6%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(0.7px 0.7px at 39.3% 85.7%, rgb(255 255 255 / 26%), transparent),
+    radial-gradient(1.5px 1.5px at 87.6% 80.7%, rgb(255 255 255 / 34%), transparent),
+    radial-gradient(1.2px 1.2px at 70.2% 96.7%, rgb(255 255 255 / 26%), transparent),
+    radial-gradient(0.9px 0.9px at 15.8% 18.9%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(1.5px 1.5px at 23.9% 48.6%, rgb(255 255 255 / 26%), transparent),
+    radial-gradient(1.2px 1.2px at 26.7% 2.4%, rgb(255 255 255 / 60%), transparent),
+    radial-gradient(0.9px 0.9px at 37.2% 56.4%, rgb(255 255 255 / 78%), transparent),
+    radial-gradient(0.7px 0.7px at 85.2% 93.2%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(0.7px 0.7px at 39.5% 40.3%, rgb(255 255 255 / 45%), transparent),
+    radial-gradient(0.9px 0.9px at 7.6% 22%, rgb(255 255 255 / 18%), transparent);
+  background-repeat: no-repeat;
+}
+
+.home-start .home-hero {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.home-start .home-hero h1,
+#home-title {
+  max-width: none;
+  margin: 0;
+  color: var(--night-text);
+  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.home-start .home-hero h1 span {
+  display: block;
+  margin-top: 6px;
+  color: var(--night-accent);
+}
+.home-start .home-lede {
+  max-width: 46ch;
+  margin-block: 18px 0;
+  color: var(--night-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.home-start .home-lede a {
+  color: var(--night-text);
+}
+.hero-proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-proof li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border: 1px solid var(--night-line);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 6%);
+  color: var(--night-text);
+  font-size: 12px;
+}
+.hero-proof svg {
+  color: var(--night-accent);
+}
+
+:root[data-offline='ready'] .home-start::before,
+:root[data-offline='offline'] .home-start::before {
+  opacity: 1;
+  box-shadow: 0 0 60px rgb(205 215 248 / 38%);
+}
+
+.home-start .home-drop-panel {
+  margin-top: 86px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 18px 44px rgb(8 12 30 / 34%);
+  color: var(--text);
+}
+.home-start .home-drop-panel .file-drop {
+  min-height: 150px;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+/* Quick actions: one lead task, five supporting ones. */
+.home-tools .section-heading {
+  margin-bottom: 12px;
+}
+.quick-actions-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.quick-actions-grid > li:has(.illustrated-lead) {
+  grid-row: span 2;
+  grid-column: span 2;
+}
+.illustrated-tile {
+  position: relative;
+  min-height: 112px;
+  overflow: hidden;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  transition:
+    transform var(--motion-base) var(--ease-out),
+    box-shadow var(--motion-base) var(--ease-out),
+    border-color var(--motion-fast) var(--ease-out);
+}
+.illustrated-tile:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-raised);
+  transform: translateY(-2px);
+}
+.illustrated-tile > .tool-illustration {
+  transition: transform var(--motion-base) var(--ease-out);
+}
+.illustrated-tile:hover > .tool-illustration {
+  transform: scale(1.05);
+}
+.illustrated-lead {
+  height: 100%;
+  padding: 22px;
+  background: var(--accent-soft);
+}
+.illustrated-lead > .tool-illustration {
+  width: 150px;
+  height: 120px;
+}
+.illustrated-lead .tool-link-title {
+  font-size: 19px;
+  font-weight: 600;
+}
+
+/* The brand's proof: a sequence anyone can try. */
+.offline-proof {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 32px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 30px 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+}
+.offline-proof h2 {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.offline-proof p {
+  margin: 10px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.offline-proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.offline-proof-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.offline-proof ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+.offline-proof li {
+  counter-increment: step;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--page);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.offline-proof li::before {
+  content: '';
+  display: block;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+}
+/* Three steps, filling as you go. */
+.offline-proof li:nth-child(1)::before {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.offline-proof li:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--accent-soft) 50%, var(--accent) 50%);
+}
+.offline-proof li:nth-child(3)::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.offline-proof li strong {
+  display: block;
+  font-weight: 600;
+}
+.offline-proof li span {
+  display: block;
+  margin-top: 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Sidebar status: an empty ring fills when offline is ready. */
+.local-status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--accent);
+  transition:
+    background-color 700ms var(--ease-out),
+    box-shadow 700ms var(--ease-out);
+}
+.dashboard-local-note[data-offline-state='setup'] .local-status-dot {
+  opacity: 1;
+}
+.dashboard-local-note:not([data-offline-state='setup']) .local-status-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-start::before {
+    transition:
+      opacity 1600ms var(--ease-out),
+      box-shadow 1600ms var(--ease-out);
+  }
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .quick-actions-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .quick-actions-grid > li:has(.illustrated-lead) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .home-start {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 32px;
+  }
+  .home-start .home-drop-panel {
+    margin-top: 0;
+  }
+  .offline-proof {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+}

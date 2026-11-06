@@ -14,6 +14,7 @@ import './tool-workspace.css';
 import './business-codes.css';
 import './signature.css';
 import './motion.css';
+import './home.css';
 import './mobile.css';
 
 const paperMono = localFont({

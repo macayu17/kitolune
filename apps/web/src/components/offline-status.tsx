@@ -23,7 +23,9 @@ export function OfflineStatus() {
           !!registration?.active &&
           (await verifyCache(`kitolune-core-${manifest.coreVersion}`, manifest.coreAssets));
         if (disposed) return;
-        setState(installed ? (navigator.onLine ? 'ready' : 'offline') : 'setup');
+        const next = installed ? (navigator.onLine ? 'ready' : 'offline') : 'setup';
+        document.documentElement.dataset.offline = next;
+        setState(next);
       } catch {
         if (!disposed) setState('setup');
       }

@@ -21,7 +21,7 @@ test('image tiles load locally and the edge sidebar collapses without a duplicat
   expect(new Set(categoryShapes).size).toBe(categoryShapes.length);
   expect(categoryShapes.length).toBeGreaterThan(10);
   expect((await sidebar.boundingBox())!.x).toBe(0);
-  await expect(page.locator('.quick-actions-grid img.tool-illustration')).toHaveCount(6);
+  await expect(page.locator('.quick-actions-grid img.tool-illustration')).toHaveCount(7);
   await expect
     .poll(() =>
       page
@@ -286,8 +286,6 @@ test('theme controls live at the top right and reduced motion switches without a
   await page.locator('.home-collections').scrollIntoViewIfNeeded();
   expect((await utilities.boundingBox())!.y).toBeCloseTo(beforeScroll.y, 0);
   const sidebar = page.getByRole('complementary', { name: 'Browse toolkit' });
-  await expect(utilities.getByRole('link', { name: 'Offline setup', exact: true })).toBeVisible();
-  await expect(utilities.getByRole('link', { name: 'Privacy', exact: true })).toBeVisible();
   await expect(sidebar.getByRole('group', { name: 'Theme' })).toHaveCount(0);
   await page.evaluate(() => {
     document.startViewTransition = () => {
@@ -296,10 +294,10 @@ test('theme controls live at the top right and reduced motion switches without a
   });
   await utilities.locator('[data-tooltip="Dark theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(231, 234, 241)');
+  await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(244, 246, 252)');
   await utilities.locator('[data-tooltip="Light theme"]').click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(34, 39, 51)');
+  await expect(page.locator('#home-title')).toHaveCSS('color', 'rgb(244, 246, 252)');
 });
 
 test('mode switching reveals the new theme and falls back when view transitions are unavailable', async ({

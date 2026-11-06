@@ -8,7 +8,7 @@ import {
 } from '@kitolune/tool-registry';
 import { ToolCatalogue } from '@/components/tool-catalogue';
 import { ToolIllustration } from '@/components/tool-illustration';
-import { ArrowRight, FileText, ShieldCheck } from 'lucide-react';
+import { ArrowRight, FileText, ShieldCheck, UserX, WifiOff } from 'lucide-react';
 import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = informationMetadata(
@@ -24,6 +24,7 @@ const popularIds = [
   'images-to-pdf',
   'extract-pdf-pages',
   'rotate-pdf',
+  'pdf-to-images',
 ];
 
 function ToolTile({ tool }: { tool: ToolDefinition }) {
@@ -99,16 +100,60 @@ export default function HomePage() {
               PDF, image, text and file tools that run on your device, so your files stay with you.
               After a one-time <a href="/offline/">offline setup</a>, they work without internet.
             </p>
+            <ul className="hero-proof">
+              <li>
+                <ShieldCheck size={14} aria-hidden="true" /> Runs on your device
+              </li>
+              <li>
+                <UserX size={14} aria-hidden="true" /> No account
+              </li>
+              <li>
+                <WifiOff size={14} aria-hidden="true" /> Works offline after setup
+              </li>
+            </ul>
           </section>
         }
         featured={
-          <ToolSection
-            id="popular-tools"
-            title="Quick actions"
-            note="Common PDF tasks"
-            tools={popular}
-            className="quick-actions-grid"
-          />
+          <>
+            <ToolSection
+              id="popular-tools"
+              title="Quick actions"
+              note="Common PDF tasks"
+              tools={popular}
+              className="quick-actions-grid"
+            />
+            <section className="offline-proof" aria-labelledby="offline-proof-title">
+              <div>
+                <h2 id="offline-proof-title">
+                  Turn off your <span className="nowrap">Wi-Fi.</span> It keeps working.
+                </h2>
+                <p>
+                  The work happens on your device, so you can check the promise yourself instead of
+                  taking our word for it.
+                </p>
+                <div className="offline-proof-links">
+                  <a href="/offline/">
+                    Set up offline <ArrowRight size={14} aria-hidden="true" />
+                  </a>
+                  <a href="/how-it-works/">How it works</a>
+                </div>
+              </div>
+              <ol>
+                <li>
+                  <strong>Open Kitolune once</strong>
+                  <span>Setup finishes in the background.</span>
+                </li>
+                <li>
+                  <strong>Disconnect</strong>
+                  <span>Turn off Wi-Fi or mobile data.</span>
+                </li>
+                <li>
+                  <strong>Keep working</strong>
+                  <span>Merge a PDF with no connection.</span>
+                </li>
+              </ol>
+            </section>
+          </>
         }
         tools={registryTools.map((tool) => ({
           id: tool.id,
@@ -119,25 +164,6 @@ export default function HomePage() {
           description: toolPresentation[tool.id]?.description ?? tool.seo.description,
         }))}
       />
-      <section className="privacy-strip" aria-labelledby="privacy-title">
-        <ShieldCheck size={24} strokeWidth={1.6} aria-hidden="true" />
-        <div>
-          <h2 id="privacy-title">Your files stay with you.</h2>
-          <p>
-            Try it: finish <a href="/offline/">offline setup</a>, turn off your Wi-Fi, and merge a
-            PDF.
-          </p>
-          <ul className="proof-points">
-            <li>Runs on your device</li>
-            <li>No document uploads</li>
-            <li>No account</li>
-            <li>Works offline after setup</li>
-          </ul>
-        </div>
-        <a href="/how-it-works/">
-          How it works <ArrowRight size={15} aria-hidden="true" />
-        </a>
-      </section>
       <JsonLd data={homeStructuredData()} />
     </main>
   );

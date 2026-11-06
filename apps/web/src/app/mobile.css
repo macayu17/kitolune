@@ -137,24 +137,90 @@
     padding-top: 12px;
   }
   .home-start {
-    gap: 12px;
-    margin-bottom: 16px;
+    gap: 14px;
+    margin-bottom: 14px;
+    padding: 20px 16px 16px;
+    border-radius: 16px;
   }
-  .home-start .home-hero h1 {
-    font-size: 25px;
-    line-height: 1.2;
+  .home-start::before {
+    top: 14px;
+    right: 14px;
+    width: 62px;
+    height: 62px;
+  }
+  .home-start .home-hero h1,
+  #home-title {
+    padding-right: 60px;
+    font-size: 27px;
+    line-height: 1.12;
   }
   .home-start .home-hero h1 span {
     display: block;
+    margin-top: 3px;
   }
   .home-start .home-lede {
-    margin-top: 8px;
+    margin-top: 10px;
     font-size: 13px;
     line-height: 1.5;
+  }
+  .hero-proof {
+    gap: 5px;
+    margin-top: 12px;
+  }
+  .hero-proof li {
+    padding: 3px 8px;
+    font-size: 11px;
+  }
+  .home-start .home-drop-panel {
+    padding: 8px;
+    border-radius: 12px;
+  }
+  .quick-actions-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .quick-actions-grid > li:has(.illustrated-lead) {
+    grid-row: auto;
+    grid-column: 1 / -1;
+  }
+  .illustrated-lead {
+    padding: 12px;
+  }
+  .illustrated-lead > .tool-illustration {
+    width: 64px;
+    height: 52px;
+  }
+  .illustrated-lead .tool-link-title {
+    font-size: 15px;
+  }
+  .offline-proof {
+    gap: 12px;
+    margin-top: 14px;
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+  .offline-proof h2 {
+    font-size: 18px;
+  }
+  .offline-proof ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .offline-proof li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    column-gap: 10px;
+    padding: 8px 10px;
+  }
+  .offline-proof li::before {
+    grid-row: span 2;
+    align-self: center;
+    margin: 0;
   }
   .illustrated-tile {
     min-height: 56px;
     padding: 6px 8px;
+    border-radius: 12px;
   }
   .illustrated-tile > .tool-illustration {
     width: 36px;
@@ -166,13 +232,6 @@
   }
   .collection-heading h2,
   .recent-sessions h2 {
-    font-size: 16px;
-  }
-  .privacy-strip {
-    gap: 8px;
-    padding: 14px 12px;
-  }
-  .privacy-strip h2 {
     font-size: 16px;
   }
 

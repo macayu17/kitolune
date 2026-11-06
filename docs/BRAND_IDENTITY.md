@@ -19,6 +19,7 @@ Privacy and offline are claims, so each needs proof:
 - Say: "your files stay on your device", "runs on your device", "works offline after setup", "no account".
 - Do not say: "100% secure", "unlimited", "offline from the first visit", or "no upload" for a tool without a passing network test.
 - Show proof where people decide: the tool-page proof line, the live "Ready offline" sidebar status (real cache state only), and the Wi-Fi-off challenge.
+- The home moon is always full, never a crescent beside a star, so it cannot be read as a religious symbol. It brightens only once the offline cache is verified.
 - Offline always means after setup. `e2e/offline.spec.ts` must keep passing for every tool page.
 
 ## Tagline (provisional, not legally cleared)
