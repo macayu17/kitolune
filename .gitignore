@@ -26,3 +26,5 @@ benchmarks/results/**/screenshots/
 
 
 apps/web/public/ai/
+
+.claude/
