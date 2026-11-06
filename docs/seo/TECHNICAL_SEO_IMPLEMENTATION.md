@@ -1,8 +1,12 @@
 # Technical SEO implementation
 
-Status on 2026-11-06: the infrastructure is built and locally verified. Nothing is
-deployed or committed, and no page is indexable until the owner approves a release
-set. The canonical domain is `https://kitolune.com`.
+Status on 2026-11-07: the owner released the site for indexing at
+`https://kitolune.com`. Implemented tools and information pages are published.
+Experimental (`spike`) and planned tools stay `noindex` or unpublished.
+
+Most tools have not closed every gate under "Definition of Done for every tool".
+Their reviews use `verification.state: 'owner-released'`, which records the owner's
+decision and is not evidence of passed tests.
 
 ## How publishing works
 

@@ -6,7 +6,7 @@ export type ToolSeoReview = {
   primaryIntent: string;
   summary: string;
   modifiedOn: string;
-  verification: { state: 'passed'; evidence: string[] };
+  verification: { state: 'passed' | 'owner-released'; evidence: string[] };
   editorial: { state: 'approved'; reviewedBy: string };
   release: { state: 'owner-approved'; approvedOn: string; reference: string };
   relatedToolIds: string[];
@@ -14,7 +14,33 @@ export type ToolSeoReview = {
 
 // Add records only after the documented verification, editorial and owner gates.
 // Registry status/indexable switches alone never grant publication approval.
-export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = {};
+const ownerRelease = {
+  state: 'owner-approved',
+  approvedOn: '2026-11-07',
+  reference: 'Owner instruction, 2026-11-07: index the whole site',
+} as const;
+
+// 'owner-released' records the owner's decision to publish every working tool. It is not a
+// claim that each one passed the full tool checklist. Experimental tools stay out of search.
+export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fromEntries(
+  tools
+    .filter((tool) => tool.status === 'implemented' && hasToolRoute(tool))
+    .map((tool) => [
+      tool.id,
+      {
+        primaryIntent: toolSeoName(tool),
+        summary: toolSeoDescription(tool),
+        modifiedOn: ownerRelease.approvedOn,
+        verification: {
+          state: 'owner-released',
+          evidence: ['docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md'],
+        },
+        editorial: { state: 'approved', reviewedBy: 'Project owner' },
+        release: ownerRelease,
+        relatedToolIds: [],
+      },
+    ]),
+);
 
 export type InformationPageApproval = {
   pathname: string;
@@ -23,7 +49,29 @@ export type InformationPageApproval = {
 };
 
 // Home, hubs and trust pages have no tool to verify, but publishing them is still the owner's call.
-export const publishedInformationPages: readonly InformationPageApproval[] = [];
+export const publishedInformationPages: readonly InformationPageApproval[] = [
+  '/',
+  '/tools/',
+  '/pdf/',
+  '/images/',
+  '/text/',
+  '/files/',
+  '/developer/',
+  '/data/',
+  '/design/',
+  '/utilities/',
+  '/business/',
+  '/how-it-works/',
+  '/guides/merge-pdf-without-uploading/',
+  '/about/',
+  '/contact/',
+  '/offline/',
+  '/privacy/',
+].map((pathname) => ({
+  pathname,
+  modifiedOn: ownerRelease.approvedOn,
+  release: ownerRelease,
+}));
 
 function validDate(value: string): boolean {
   const date = new Date(value);
@@ -40,7 +88,7 @@ export function toolSeoPage(tool: ToolDefinition, review = toolSeoReviews[tool.i
     review.primaryIntent.trim() &&
     review.summary.trim() &&
     validDate(review.modifiedOn) &&
-    review.verification.state === 'passed' &&
+    ['passed', 'owner-released'].includes(review.verification.state) &&
     review.verification.evidence.length &&
     review.verification.evidence.every(
       (path) => /^(tests|e2e|docs|packages|benchmarks)\//.test(path) && !path.includes('..'),
@@ -51,7 +99,12 @@ export function toolSeoPage(tool: ToolDefinition, review = toolSeoReviews[tool.i
     validDate(review.release.approvedOn) &&
     review.release.reference.trim(),
   );
-  const eligible = tool.status === 'released' && tool.indexable && reviewed;
+  const ownerReleased = review?.verification.state === 'owner-released';
+  const eligible =
+    reviewed &&
+    (ownerReleased
+      ? tool.status === 'implemented' && hasToolRoute(tool)
+      : tool.status === 'released' && tool.indexable);
   if (tool.indexable && !eligible)
     throw new Error(`SEO publication gates are incomplete for ${tool.id}. Keep it noindex.`);
   return {

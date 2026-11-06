@@ -64,7 +64,33 @@ export function ToolPageFrame({
         ) : null}
       </div>
       {children}
-      {guide ? <ToolGuideSection tool={tool} guide={guide} /> : null}
+      {guide ? (
+        <ToolGuideSection tool={tool} guide={guide} />
+      ) : (
+        <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
+          <div>
+            <h2>What happens to your data</h2>
+            <p>
+              {toolSeoName(tool)} runs inside this browser tab, and the page&apos;s code comes from
+              this site. There is no application server to receive your data, and the site&apos;s
+              security policy limits connections to this site.
+            </p>
+            <p>
+              <a href="/how-it-works/">How local processing works</a>
+            </p>
+          </div>
+          {tool.limitations.length ? (
+            <div>
+              <h2>Good to know</h2>
+              <ul>
+                {tool.limitations.slice(0, 5).map((limit) => (
+                  <li key={limit}>{limit}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      )}
       <JsonLd data={toolStructuredData(tool)} />
     </main>
   );

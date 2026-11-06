@@ -74,6 +74,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <nav aria-label="Information">
             <a href="/tools/">All tools</a>
             <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
             <a href="/how-it-works/">How it works</a>
             <a href="/privacy/">Privacy</a>
             <a href="/offline/">Offline setup</a>

@@ -52,9 +52,7 @@ export default function PrivacyPage() {
       <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
         <li>A browser extension or the device itself can still see open files.</li>
         <li>Encryption, redaction, and metadata removal are not shipped.</li>
-        <li>
-          This work-in-progress build asks crawlers not to index it. Open release gates remain.
-        </li>
+        <li></li>
       </ul>
     </main>
   );

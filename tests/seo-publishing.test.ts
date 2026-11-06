@@ -11,6 +11,7 @@ import {
   toolGuides,
   toolPrivacyNote,
   toolSeoPage,
+  toolSeoReviews,
   toolsWithRoutes,
   type ToolSeoReview,
 } from '../packages/tool-registry/src';
@@ -30,10 +31,19 @@ const approval: ToolSeoReview = {
   relatedToolIds: [],
 };
 describe('SEO publication is gated independently of registry switches', () => {
-  it('keeps the current incomplete release set out of search', () => {
-    expect(publishedToolPages).toEqual([]);
-    expect(toolSeoPage(merge).seoEligible).toBe(false);
-    expect(toolSeoPage(merge).lastSubstantialModification).toBeNull();
+  it('publishes owner-released tools and keeps experimental and planned ones out', () => {
+    expect(toolSeoPage(merge)).toMatchObject({
+      seoEligible: true,
+      lastSubstantialModification: '2026-11-07',
+    });
+    expect(publishedToolPages.every((page) => page.featureStatus === 'implemented')).toBe(true);
+    expect(toolsWithRoutes().filter((tool) => tool.status === 'spike').length).toBeGreaterThan(0);
+    for (const tool of toolsWithRoutes().filter((item) => item.status === 'spike'))
+      expect(toolSeoPage(tool).seoEligible).toBe(false);
+  });
+  it('records an owner release as a decision, not as passed tests', () => {
+    expect(toolSeoReviews['merge-pdf']!.verification.state).toBe('owner-released');
+    expect(toolSeoReviews['merge-pdf']!.release.reference).toContain('Owner instruction');
   });
   it('rejects an indexable toggle even after status promotion without evidence and owner approval', () => {
     const promoted = toolDefinitionSchema.parse({ ...merge, status: 'released', indexable: true });
@@ -86,8 +96,8 @@ describe('tool guides stay backed by real capability', () => {
     expect(toolPrivacyNote(getTool('pdf-to-images')!)).toContain('PDFium');
     expect(toolPrivacyNote(merge)).toContain('pdf-lib');
   });
-  it('has no approved information pages without an owner decision', () =>
-    expect(publishedInformationPages).toEqual([]));
+  it('publishes the owner-approved information pages', () =>
+    expect(publishedInformationPages.map((page) => page.pathname)).toContain('/how-it-works/'));
 });
 describe('search copy', () => {
   const pages = toolsWithRoutes().map((tool) => toolSeoPage(tool));

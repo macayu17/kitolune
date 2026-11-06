@@ -38,7 +38,14 @@ export default function AboutPage() {
         ·{' '}
         <a className="underline" href="/privacy/">
           Privacy
+        </a>{' '}
+        ·{' '}
+        <a className="underline" href="/contact/">
+          Contact
         </a>
+      </p>
+      <p className="mt-8 text-sm text-muted">
+        Moon artwork rendered from imagery by NASA&apos;s Scientific Visualization Studio.
       </p>
     </main>
   );

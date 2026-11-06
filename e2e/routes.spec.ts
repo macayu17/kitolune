@@ -34,7 +34,7 @@ const PAGES = [
 
 test.describe('routes', () => {
   for (const route of PAGES) {
-    test(`${route.path} is static, noindex, accessible, and loads nothing external`, async ({
+    test(`${route.path} is static, accessible, and loads nothing external`, async ({
       page,
       context,
     }) => {
@@ -43,7 +43,7 @@ test.describe('routes', () => {
       expect(response?.status()).toBe(200);
       const html = await response!.text();
       expect(html).toContain('<h1');
-      expect(html).toMatch(/<meta name="robots" content="noindex(?:, [^"]*)?"\/>/);
+      expect(html).toMatch(/<meta name="robots" content="(?:no)?index, follow"\/>/);
       if (route.heading)
         await expect(page.getByRole('heading', { level: 1, name: route.heading })).toBeVisible();
       await page.waitForLoadState('networkidle');

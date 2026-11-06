@@ -669,3 +669,11 @@ record and several near marks, including KITSUNE in India (classes 9, 35, 42).
 That is not legal clearance: the IP India search, attorney review and social-handle
 checks remain open, and no page claims name ownership. Indexing stays gated on
 per-tool release approval.
+
+### Owner release of the whole site — 2026-11-07
+
+The owner chose to index every working tool before each one closes the full
+Definition of Done, and set the public contact to an email address with no name.
+Reviews record this as `owner-released`, separate from `passed`, so the registry
+never claims test evidence it lacks. Experimental tools stay out of search. The
+risk is many short pages at launch; expand thin pages from Search Console data.

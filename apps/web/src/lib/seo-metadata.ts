@@ -95,7 +95,7 @@ export function toolStructuredData(tool: ToolDefinition) {
     description: page.description,
     url: new URL(page.canonicalPath, site.publicOrigin).href,
     applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Any',
+    operatingSystem: 'Web browser',
     browserRequirements: 'Requires JavaScript and WebAssembly.',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -106,13 +106,20 @@ export function homeStructuredData() {
   if (!site.publicOrigin) return null;
   const url = `${site.publicOrigin}/`;
   return [
-    { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: site.name,
+      url,
+      description: 'Private PDF, image and file tools that run on your device.',
+    },
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
       name: site.name,
       url,
       logo: new URL('/icons/icon-512.png', site.publicOrigin).href,
+      email: 'ayushhoff@gmail.com',
     },
   ];
 }

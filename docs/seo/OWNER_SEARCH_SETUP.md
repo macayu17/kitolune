@@ -79,3 +79,8 @@ Reference: [Google's Search Console introduction](https://developers.google.com/
 - Whether to adopt analytics or monetization at all, and which lawful consent,
   vendor, terms and placement model to approve. No advertising or live payments
   are enabled by this SEO infrastructure.
+
+## After each deploy with new pages
+
+Run `node scripts/indexnow.mjs`. It notifies Bing and other IndexNow engines. Google
+does not use IndexNow, so Google still depends on the Search Console sitemap.
