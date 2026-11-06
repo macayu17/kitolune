@@ -25,6 +25,8 @@ export function SignatureTool({ limitations }: { limitations: string[] }) {
   const [original, setOriginal] = useState(false);
   const [picking, setPicking] = useState(false);
   const pending = useRef<AbortController | null>(null);
+  const importFiles = useRef(load);
+  importFiles.current = load;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const urls = useRef(new Set<string>());
   function ownUrl(blob: Blob) {
@@ -57,6 +59,18 @@ export function SignatureTool({ limitations }: { limitations: string[] }) {
     },
     [result],
   );
+  useEffect(() => {
+    if (!ready || loading) return;
+    const paste = (event: ClipboardEvent) => {
+      if (event.target instanceof Element && event.target.closest('[role="dialog"]')) return;
+      const files = Array.from(event.clipboardData?.files ?? []);
+      if (!files.length) return;
+      event.preventDefault();
+      void importFiles.current(files);
+    };
+    window.addEventListener('paste', paste);
+    return () => window.removeEventListener('paste', paste);
+  }, [ready, loading]);
 
   async function load(files: File[]) {
     pending.current?.abort();

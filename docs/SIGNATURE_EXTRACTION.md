@@ -71,3 +71,11 @@ bytes; the shared tools pack is 903,381 bytes. The distinct WebP illustration is
 Real Safari, physical scanners/phones/printers, peak memory and uneven-paper
 photography quality remain unverified. Fine ink can be lost at high tolerance;
 inspect the result. Status is implemented/noindex, not released.
+
+Paste correction (2026-11-06): the advertised image-paste action now imports
+files from an explicit native paste event. It never requests clipboard access
+or reads clipboard text; text-only paste retains normal field behavior. The
+listener is removed when leaving the tool and ignores modal dialogs/loading.
+Chromium and Windows WebKit both pass pasted PNG export with independently
+decoded transparency, text-only non-replacement and network-marker checks in
+`.bench/signature-paste/`. Static build and focused ESLint pass.

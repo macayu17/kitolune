@@ -25,6 +25,47 @@ const artwork = (width = 320, height = 180) =>
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="white"/><path d="M50 100 Q80 20 100 90 Q130 130 165 85" stroke="#142030" stroke-width="6" fill="none"/><circle cx="230" cy="90" r="30" stroke="#142030" stroke-width="6" fill="none"/></svg>`,
   );
 
+test('signature accepts pasted images without reading clipboard text', async ({
+  page,
+  context,
+}) => {
+  const network = await watchNetwork(context);
+  await installEgressTrap(context);
+  await page.goto('/business/signature-extractor/');
+  await expect(page.locator('input[type="file"]')).toBeEnabled();
+  const png = await sharp(artwork()).png().toBuffer();
+  await page.evaluate(
+    (bytes) => {
+      const clipboardData = new DataTransfer();
+      clipboardData.items.add(
+        new File([new Uint8Array(bytes)], 'private-paste-73192846.png', { type: 'image/png' }),
+      );
+      document.body.dispatchEvent(
+        new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }),
+      );
+    },
+    [...png],
+  );
+  const link = page.getByRole('link', { name: 'Download PNG', exact: true });
+  await expect(link).toBeVisible();
+  const [download] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  const output = await rasterCode(await readFile((await download.path())!), false);
+  expect(output.info.width).toBeLessThan(320);
+  expect([...output.data].some((v, i) => i % 4 === 3 && v === 0)).toBe(true);
+  const before = await link.getAttribute('href');
+  await page.evaluate(() => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData('text/plain', 'private-text-73192846');
+    document.body.dispatchEvent(
+      new ClipboardEvent('paste', { clipboardData, bubbles: true, cancelable: true }),
+    );
+  });
+  await expect(link).toHaveAttribute('href', before!);
+  expect(network.external).toEqual([]);
+  expect(JSON.stringify(network.requests)).not.toContain('73192846');
+  expect(JSON.stringify(await readTrap(page))).not.toContain('73192846');
+});
+
 test('signature tools preserve ink, export alpha, refine controls and reopen offline', async ({
   page,
   context,
