@@ -30,6 +30,7 @@ test('compression keeps the original when structural repacking cannot reduce its
   const original = minimalPdf();
   expect((await PDFDocument.load(original)).getPageCount()).toBe(1);
   await page.goto('/pdf/compress-pdf/');
+  await page.getByText('Related tools', { exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Repair & size' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Repair PDF', exact: true })).toBeVisible();
   await expect(page.locator('input[type=file]')).toBeEnabled();
@@ -65,7 +66,10 @@ test('a successful structural compression is actually smaller and preserves ever
   expect(JSON.stringify(network.requests)).not.toContain('PRIVATE_COMPRESSION');
 });
 
-test('a JPEG photo becomes smaller while its text and page size stay', async ({ page, context }) => {
+test('a JPEG photo becomes smaller while its text and page size stay', async ({
+  page,
+  context,
+}) => {
   const network = await watchNetwork(context);
   const width = 1800;
   const height = 900;
@@ -80,7 +84,9 @@ test('a JPEG photo becomes smaller while its text and page size stay', async ({ 
     }
   }
   const document = await PDFDocument.create();
-  const image = await document.embedJpg(new Uint8Array(encode({ data: pixels, width, height }, 95).data));
+  const image = await document.embedJpg(
+    new Uint8Array(encode({ data: pixels, width, height }, 95).data),
+  );
   const sheet = document.addPage([612, 792]);
   sheet.drawImage(image, { x: 72, y: 180, width: 468, height: 360 });
   sheet.drawText('PRIVATE_JPEG_TEXT', {

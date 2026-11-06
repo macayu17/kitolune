@@ -117,3 +117,21 @@ Found and fixed during verification:
 
 The approved publish path was exercised with a temporary merge and home approval,
 which was then reverted. Keyword evidence is in `KEYWORD_OPPORTUNITIES.csv`.
+
+## After owner release, 2026-11-07
+
+Measured on the live site and the matching production export. Field Core Web Vitals,
+indexed URL counts and traffic do not exist yet and are not estimated here.
+
+| Measure | 2026-11-06 | 2026-11-07 |
+| --- | --- | --- |
+| HTML routes | 280 | 283 |
+| Indexable routes | 0 | 277 |
+| Sitemap URLs | 0 | 277 |
+| Static-link orphans | 0 | 0 |
+| Canonical host | Not set | `https://kitolune.com` |
+| Alternate hosts | Served 200 | 308 to `kitolune.com` |
+| Site-wide `X-Robots-Tag: noindex` | Present live | Removed |
+
+Experimental tools stay `noindex`. Most published tools are `owner-released`, which
+records the owner's decision and is not evidence that the full tool checklist passed.

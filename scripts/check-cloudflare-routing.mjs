@@ -10,12 +10,17 @@ const PORT = 8798;
 const base = `http://127.0.0.1:${PORT}`;
 const engineAssets = JSON.parse(await readFile(path.join(root, 'apps/web/out/engine-assets.json')));
 
-const child = spawn(`pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --persist-to .bench/routing-state --log-level warn`, {
-  cwd: root,
-  shell: true,
-  stdio: ['ignore', 'pipe', 'pipe'],
-  env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' },
-});
+const child = spawn(
+  `pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT} --persist-to .bench/routing-state --log-level warn`,
+  {
+    cwd: root,
+    shell: true,
+    // A separate process group lets stop() reach wrangler, not only the shell around it.
+    detached: process.platform !== 'win32',
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' },
+  },
+);
 let log = '';
 child.stdout.on('data', (chunk) => (log += chunk));
 child.stderr.on('data', (chunk) => (log += chunk));
@@ -27,7 +32,13 @@ function stop() {
     } catch {
       // already exited
     }
-  } else child.kill('SIGTERM');
+  } else {
+    try {
+      process.kill(-child.pid, 'SIGTERM');
+    } catch {
+      // already exited
+    }
+  }
 }
 
 async function waitForServer() {
@@ -122,7 +133,9 @@ try {
     });
   }
   const csp = (await fetch(`${base}/`)).headers.get('content-security-policy');
-  const protectedScripts = Boolean(csp?.includes("form-action 'none'")) && !/script-src[^;]*'unsafe-inline'/.test(csp ?? '');
+  const protectedScripts =
+    Boolean(csp?.includes("form-action 'none'")) &&
+    !/script-src[^;]*'unsafe-inline'/.test(csp ?? '');
   results.push({
     path: '/ (CSP from _headers)',
     status: csp ? 'present' : 'absent',
@@ -140,3 +153,4 @@ for (const result of results) {
 }
 if (results.some((result) => !result.ok)) process.exit(1);
 console.log('Local Workers static-assets routing check passed.');
+process.exit(0);

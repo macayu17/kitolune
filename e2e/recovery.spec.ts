@@ -17,6 +17,10 @@ test('home picker hands local files to merge offline where supported', async ({
       pdfFile('home-a.pdf', await createTextPdf(['HOME-A'])),
       pdfFile('home-b.pdf', await createTextPdf(['HOME-B'])),
     ]);
+  await page
+    .getByLabel('Suggested tools')
+    .getByRole('button', { name: 'Merge PDF', exact: true })
+    .click();
   await expect(page).toHaveURL(/\/pdf\/merge\/$/);
   await expectPageCounts(page, 2);
   await page.getByRole('button', { name: 'Merge PDFs', exact: true }).click();

@@ -13,7 +13,7 @@
   input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
   select,
   textarea {
-    font-size: 16px;
+    font-size: 16px !important;
   }
   input[type='checkbox'],
   input[type='radio'] {
@@ -24,7 +24,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 44px;
+    min-height: 44px !important;
   }
 
   .site-container {
