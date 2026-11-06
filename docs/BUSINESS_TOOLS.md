@@ -104,8 +104,21 @@ export: 2,458 files / 107,893,665 bytes. These are build sizes, not peak memory.
 Seven reference capabilities remain. The owner backlog also includes delivery
 note, timesheet, attendance sheet, business card and tax split: five additional
 business tools, not removed from the goal. This makes 40 named business targets
-across the reference union and owner backlog, with 28 implemented and 12 still
-open. No reference autosave behavior overrides explicit local-save consent.
+across the reference union and owner backlog. The document batch reached 28
+implemented; the code-generator batch adds three, reaching 31 with nine still
+open: signature extraction, GST invoice, POS, GST filing preparation and the five
+owner-backlog tools. No reference autosave behavior overrides explicit local-save consent.
+
+### Local code generators
+
+QR, Contact QR and Barcode use a dedicated network-disabled worker with the
+audited bwip-js generic distribution. The unused separately licensed OCR-A font
+is excluded from the shipped bundle. Eight QR content types, four error-correction
+levels, rounded modules, quiet zones, colors and five barcode formats have local
+SVG/PNG exports. Separate ZXing decoding checks the actual generated outputs;
+no redirect/tracking service or content persistence is involved. See
+BUSINESS_CODES for tests, exact limits and font provenance. Each has its own WebP
+illustration; the three files total 37,692 bytes.
 
 ## Verification and release boundaries
 

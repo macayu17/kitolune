@@ -3811,10 +3811,18 @@
       "reference": "utilities/vcard-qr",
       "title": "Contact QR Code (vCard)",
       "canonicalId": "vcard-qr",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
-      "issues": []
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-06: tests/business-codes.test.ts (35 cases), e2e/business-codes.spec.ts (Chromium and Windows WebKit)",
+        "docs/BUSINESS_CODES.md"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Real Safari, physical scanner and printer tests, and peak-memory measurements remain unverified."
+        }
+      ]
     },
     {
       "reference": "utilities/qr-scanner",
@@ -3829,10 +3837,18 @@
       "reference": "utilities/barcode-generator",
       "title": "Barcode Generator",
       "canonicalId": "barcode-generator",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
-      "issues": []
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-06: tests/business-codes.test.ts (35 cases), e2e/business-codes.spec.ts (Chromium and Windows WebKit)",
+        "docs/BUSINESS_CODES.md"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Real Safari, physical scanner and printer tests, and peak-memory measurements remain unverified."
+        }
+      ]
     },
     {
       "reference": "utilities/ean-barcode",

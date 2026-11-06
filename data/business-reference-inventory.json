@@ -287,8 +287,13 @@
         "https://jellykit.site/tools/barcode-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local SVG/PNG outputs independently decoded in Chromium and Windows WebKit. Physical scanner tests and real Safari remain open.",
+      "implementationEvidence": [
+        "tests/business-codes.test.ts",
+        "e2e/business-codes.spec.ts",
+        "docs/BUSINESS_CODES.md"
+      ]
     },
     {
       "reference": "qr-generator",
@@ -298,8 +303,13 @@
         "https://jellykit.site/tools/qr-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local SVG/PNG outputs independently decoded in Chromium and Windows WebKit. Physical scanner tests and real Safari remain open.",
+      "implementationEvidence": [
+        "tests/business-codes.test.ts",
+        "e2e/business-codes.spec.ts",
+        "docs/BUSINESS_CODES.md"
+      ]
     },
     {
       "reference": "vcard-qr",
@@ -309,8 +319,13 @@
         "https://jellykit.site/tools/vcard-qr/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local SVG/PNG outputs independently decoded in Chromium and Windows WebKit. Physical scanner tests and real Safari remain open.",
+      "implementationEvidence": [
+        "tests/business-codes.test.ts",
+        "e2e/business-codes.spec.ts",
+        "docs/BUSINESS_CODES.md"
+      ]
     },
     {
       "reference": "bill-generator",

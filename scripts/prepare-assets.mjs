@@ -15,7 +15,7 @@ for (const folder of ['pdfium', 'workers']) {
   await mkdir(directory, { recursive: true });
   for (const name of await readdir(directory)) {
     if (
-      /^(?:pdfium(?:\.[a-f0-9]{16})?\.wasm|(?:merge|studio|string|image|archive)(?:\.[a-f0-9]{16})?\.worker\.js)$/.test(
+      /^(?:pdfium(?:\.[a-f0-9]{16})?\.wasm|(?:merge|studio|string|image|archive|codes)(?:\.[a-f0-9]{16})?\.worker\.js)$/.test(
         name,
       )
     )
@@ -35,6 +35,8 @@ const notices = [
   ['Doto font (SIL Open Font License)', path.join(web, 'src/fonts/Doto-OFL.txt')],
   ['shadcn/ui navigation patterns (MIT)', path.join(web, 'src/licenses/shadcn-MIT.txt')],
   ['Origin UI navbar composition (MIT)', path.join(web, 'src/licenses/origin-MIT.txt')],
+  ['bwip-js and BWIPP (MIT)', path.join(web, 'src/licenses/bwip-js-MIT.txt')],
+  ['OCR-B font permission (Norbert Schwarz)', path.join(web, 'src/licenses/OCR-B-permission.txt')],
   ['pdf-lib (MIT)', path.join(path.dirname(require.resolve('pdf-lib/package.json')), 'LICENSE.md')],
 ];
 await mkdir(path.join(web, 'public/licenses'), { recursive: true });

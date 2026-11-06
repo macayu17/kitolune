@@ -1,4 +1,5 @@
 {
+  "qr-generator": "qr-code-generator",
   "pdf-viewer": "pdf-studio",
   "pdf-compress": "compress-pdf",
   "pdf-merge": "merge-pdf",

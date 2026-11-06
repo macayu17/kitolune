@@ -87,9 +87,11 @@ const packs = [
       engineAssets.stringWorker,
       engineAssets.imageWorker,
       engineAssets.archiveWorker,
+      engineAssets.codesWorker,
     ],
     [
       'strings',
+      'codes',
       'archives',
       'merge',
       'split',

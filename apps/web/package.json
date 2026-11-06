@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@bwip-js/generic": "4.11.4",
     "@embedpdf/core": "2.15.1",
     "@embedpdf/engines": "2.15.1",
     "@embedpdf/models": "2.15.1",

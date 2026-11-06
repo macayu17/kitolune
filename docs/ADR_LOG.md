@@ -613,3 +613,15 @@ retaining the 720-edge default for existing page tools. Windows WebKit lacks the
 required page-image canvas support; retain live layout and correct PDF downloads.
 No second renderer, cloud service or runtime dependency was added. See
 BUSINESS_DOCUMENTS for evidence and limits.
+
+### Local codes — 2026-11-06
+
+The isolated bwip-js/ZXing spike independently round-tripped QR, Unicode,
+contacts and five barcode formats before SDK adoption. Use the generic MIT
+distribution, six named encoders and a dedicated network-disabled worker;
+reuse the integrity-checked tools pack and cancellation protocol. Keep ZXing
+test-only. Retain both bwip-js and BWIPP copyright notices. No remote QR redirect
+or visitor tracking, input persistence or generated HTML injection is added.
+Reject invalid check digits, weak color contrast and insufficient PNG resolution.
+See BUSINESS_CODES for limits and the distinction between ideal-grid decoding
+and automatic finder detection. Physical scanner certification remains open.

@@ -9,6 +9,9 @@ const ScreenshotStudio = dynamic(() =>
 const BusinessDocumentTool = dynamic(() =>
   import('./business-document-tool').then((m) => m.BusinessDocumentTool),
 );
+const BusinessCodeTool = dynamic(() =>
+  import('./business-code-tool').then((m) => m.BusinessCodeTool),
+);
 import { FileBench } from './file-bench';
 import { ImageBench } from './image-bench';
 import {
@@ -56,6 +59,8 @@ export function ToolBody({
   outputMime?: string;
   parameters?: ToolDefinition['parameters'];
 }) {
+  if (['qr-code-generator', 'vcard-qr', 'barcode-generator'].includes(id))
+    return <BusinessCodeTool key={id} id={id} limitations={limitations} />;
   if (Object.hasOwn(businessDocumentKinds, id) || id === 'invoice-pdf')
     return (
       <BusinessDocumentTool

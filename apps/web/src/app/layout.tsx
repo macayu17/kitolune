@@ -10,6 +10,7 @@ import './globals.css';
 import './dashboard.css';
 import './workspace.css';
 import './tool-workspace.css';
+import './business-codes.css';
 
 const paperMono = localFont({
   src: '../fonts/PaperMono-Variable.woff2',

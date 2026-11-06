@@ -9,6 +9,10 @@ export async function createStringWorker(signal: AbortSignal): Promise<WorkerLik
   return createLocalWorker(signal, 'string');
 }
 
+export async function createCodesWorker(signal: AbortSignal): Promise<WorkerLike> {
+  return createLocalWorker(signal, 'codes');
+}
+
 export async function createImageWorker(signal: AbortSignal): Promise<WorkerLike> {
   return createLocalWorker(signal, 'image');
 }
@@ -19,7 +23,7 @@ export async function createArchiveWorker(signal: AbortSignal): Promise<WorkerLi
 
 async function createLocalWorker(
   signal: AbortSignal,
-  name: 'merge' | 'string' | 'image' | 'archive',
+  name: 'merge' | 'string' | 'image' | 'archive' | 'codes',
 ): Promise<WorkerLike> {
   try {
     const manifest = await readOfflineManifest(signal);
