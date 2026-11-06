@@ -15,6 +15,7 @@ import {
   type WorkflowToolId,
 } from '@kitolune/processing-core';
 import type { OfflinePack } from '@kitolune/offline-manager';
+import { Download, FolderOpen, Plus, Save, Upload } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import { HoverRows } from './hover-rows';
 import { WorkflowPalette } from './workflow-palette';
@@ -298,8 +299,28 @@ export function WorkflowBuilder() {
       setError(caught instanceof Error ? caught.message : 'These nodes cannot connect.');
     }
   }
+  function removeStep(id: string) {
+    if (busy) return;
+    edit(removeGraphStep(workflow, id));
+    setSelectedId('$input');
+  }
+  function clearInputs(id: string) {
+    if (busy) return;
+    edit({
+      ...workflow,
+      steps: workflow.steps.map((step) => (step.id === id ? { ...step, inputFrom: [] } : step)),
+    });
+  }
+  function duplicateStep(id: string) {
+    const source = workflow.steps.find((step) => step.id === id);
+    if (busy || !source || workflow.steps.length >= WORKFLOW_LIMITS.steps) return undefined;
+    const step = { ...source, id: crypto.randomUUID(), options: { ...source.options } };
+    edit({ ...workflow, steps: [...workflow.steps, step as WorkflowStep] });
+    setSelectedId(step.id);
+    return step.id;
+  }
   function addNode(toolId: WorkflowToolId) {
-    if (busy || workflow.steps.length >= WORKFLOW_LIMITS.steps) return;
+    if (busy || workflow.steps.length >= WORKFLOW_LIMITS.steps) return undefined;
     const step = newWorkflowStep(toolId);
     step.inputFrom = view === 'canvas' || !linear ? [] : [workflow.steps.at(-1)?.id ?? '$input'];
     edit({
@@ -309,6 +330,7 @@ export function WorkflowBuilder() {
     });
     setSelectedId(step.id);
     setShowSaved(false);
+    return step.id;
   }
   const outputSelected = selectedId.startsWith('$download-');
   const completed = Object.values(states).filter((state) => state === 'done').length;
@@ -374,29 +396,11 @@ export function WorkflowBuilder() {
             Prepare local tools
           </Button>
         ) : null}
-        <div className="tool-actions">
-          <Button
-            disabled={
-              busy ||
-              !files.length ||
-              !workflow.steps.length ||
-              Boolean(validation.error) ||
-              !packReady
-            }
-            onClick={() => void run()}
-          >
-            Run workflow
-          </Button>
-          {['running', 'preparing'].includes(phase) ? (
-            <Button variant="danger" onClick={() => abortRef.current?.abort()}>
-              Cancel workflow
-            </Button>
-          ) : null}
-        </div>
         <div className="workflow-recipe-actions">
           <Button
             variant="quiet"
             aria-label="Save recipe on this device"
+            data-tooltip="Save on this device"
             disabled={busy || Boolean(validation.error)}
             onClick={() =>
               void recipeAction(async () => {
@@ -408,11 +412,12 @@ export function WorkflowBuilder() {
               })
             }
           >
-            Save
+            <Save size={16} aria-hidden="true" />
           </Button>
           <Button
             variant="quiet"
             aria-label="Export recipe"
+            data-tooltip="Export recipe"
             disabled={busy || Boolean(validation.error)}
             onClick={() =>
               void recipeAction(async () => {
@@ -427,10 +432,10 @@ export function WorkflowBuilder() {
               })
             }
           >
-            Export
+            <Download size={16} aria-hidden="true" />
           </Button>
-          <label className="workflow-import">
-            Import recipe
+          <label className="workflow-import" data-tooltip="Import recipe">
+            <Upload size={16} aria-hidden="true" />
             <input
               type="file"
               aria-label="Import recipe"
@@ -452,23 +457,49 @@ export function WorkflowBuilder() {
               }}
             />
           </label>
+          <Button
+            variant="quiet"
+            aria-label="Load"
+            data-tooltip="Saved recipes"
+            aria-pressed={showSaved}
+            onClick={() => setShowSaved(!showSaved)}
+          >
+            <FolderOpen size={16} aria-hidden="true" />
+          </Button>
+          <Button
+            variant="quiet"
+            aria-label="New workflow"
+            data-tooltip="New workflow"
+            disabled={busy}
+            onClick={() => {
+              edit({ ...initial, id: crypto.randomUUID() });
+              setSelectedId('$input');
+              setShowSaved(false);
+            }}
+          >
+            <Plus size={16} aria-hidden="true" />
+          </Button>
         </div>
-
-        <Button variant="quiet" aria-pressed={showSaved} onClick={() => setShowSaved(!showSaved)}>
-          Load
-        </Button>
-        <Button
-          variant="quiet"
-          disabled={busy}
-          onClick={() => {
-            edit({ ...initial, id: crypto.randomUUID() });
-            setSelectedId('$input');
-            setShowSaved(false);
-          }}
-        >
-          New workflow
-        </Button>
         <ThemeToggle />
+        <div className="tool-actions">
+          <Button
+            disabled={
+              busy ||
+              !files.length ||
+              !workflow.steps.length ||
+              Boolean(validation.error) ||
+              !packReady
+            }
+            onClick={() => void run()}
+          >
+            Run workflow
+          </Button>
+          {['running', 'preparing'].includes(phase) ? (
+            <Button variant="danger" onClick={() => abortRef.current?.abort()}>
+              Cancel workflow
+            </Button>
+          ) : null}
+        </div>
       </header>
       <div className={view === 'canvas' ? 'workflow-studio-grid' : 'workflow-editor-grid'}>
         {view === 'canvas' ? (
@@ -487,6 +518,10 @@ export function WorkflowBuilder() {
               onSelect={selectNode}
               onConnect={connect}
               onDisconnect={(source, target) => edit(disconnectSteps(workflow, source, target))}
+              onAdd={addNode}
+              onRemove={removeStep}
+              onDuplicate={duplicateStep}
+              onClearInputs={clearInputs}
             />
           </>
         ) : null}

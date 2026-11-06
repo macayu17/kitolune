@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { WorkflowToolId } from '@kitolune/processing-core';
 import { workflowTools, workflowToolTitle } from '@/lib/workflow-templates';
+import { toolArtwork } from '@/lib/tool-artwork';
 import { HoverRows } from './hover-rows';
 
 const descriptions: Record<WorkflowToolId, string> = {
@@ -49,7 +50,14 @@ export function WorkflowPalette({
       <HoverRows changes={matches.join()}>
         <ul>
           {matches.map((id) => (
-            <li key={id}>
+            <li
+              key={id}
+              draggable={!disabled}
+              onDragStart={(event) => {
+                event.dataTransfer.setData('application/x-kitolune-step', id);
+                event.dataTransfer.effectAllowed = 'copy';
+              }}
+            >
               <button
                 data-hover-row
                 type="button"
@@ -57,8 +65,11 @@ export function WorkflowPalette({
                 data-tooltip={`Add ${workflowToolTitle(id)}`}
                 onClick={() => onAdd(id)}
               >
-                <strong>{workflowToolTitle(id)}</strong>
-                <small>{descriptions[id]}</small>
+                <img src={toolArtwork(id)} alt="" width={30} height={26} />
+                <span>
+                  <strong>{workflowToolTitle(id)}</strong>
+                  <small>{descriptions[id]}</small>
+                </span>
               </button>
             </li>
           ))}
@@ -66,7 +77,7 @@ export function WorkflowPalette({
       </HoverRows>
       {!matches.length ? <p className="workflow-help">No matching step.</p> : null}
       <p className="workflow-palette-note">
-        Click to add. Connect the output dot to the next input. Select a node for its settings.
+        Drag a step onto the canvas or click to add it. Right-click the canvas for more options.
       </p>
       <a href="/privacy/">Files stay on this device</a>
     </aside>

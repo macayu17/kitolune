@@ -61,12 +61,15 @@ test('workflow opens as a full-height palette, canvas and inspector workspace', 
   );
   await page.getByRole('searchbox', { name: 'Search steps' }).fill('rotate');
   await expect(page.locator('.workflow-palette [data-hover-row]')).toHaveCount(1);
-  await page.getByTitle('Add Rotate PDF', { exact: true }).click();
+  await page.locator('[data-tooltip="Add Rotate PDF"]').click();
   await expect(page.getByRole('heading', { name: 'Rotate PDF', exact: true })).toBeVisible();
   await expect(page.getByLabel('Input source for step 1', { exact: true })).toBeVisible();
   await expect(
     page.getByRole('button', { name: 'Prepare local tools', exact: true }),
   ).toBeVisible();
+  await expect(node(page, 'Download')).toHaveCount(0);
+  await page.getByLabel('Input source for step 1', { exact: true }).selectOption('$input');
+  await page.getByRole('button', { name: 'Connect input', exact: true }).click();
   await page.getByRole('button', { name: 'Fit', exact: true }).click();
   await node(page, 'Download').getByRole('button').click();
   await expect(page.getByRole('heading', { name: 'Downloads', exact: true })).toBeVisible();
@@ -76,16 +79,45 @@ test('workflow opens as a full-height palette, canvas and inspector workspace', 
   await page.screenshot({ path: '.bench/workflow-workspace.png', fullPage: true });
 });
 
+test('steps drag in from the palette and the right-click menu edits the graph', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1600, height: 1000 });
+  await page.goto('/workflows/');
+  await expect(page.locator('.react-flow')).toBeVisible();
+  await page
+    .locator('.workflow-palette li', { hasText: 'Rotate PDF' })
+    .dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: 500, y: 420 } });
+  await expect(node(page, 'Rotate PDF')).toBeVisible();
+
+  await node(page, 'Rotate PDF').locator('.workflow-node-body').click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Duplicate step', exact: true }).click();
+  await expect(page.locator('.workflow-node[data-kind=operation]')).toHaveCount(2);
+
+  await page.locator('.react-flow__pane').click({ button: 'right', position: { x: 300, y: 560 } });
+  await expect(page.getByRole('menu', { name: 'Workflow actions' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('menu')).toHaveCount(0);
+  await page.locator('.react-flow__pane').click({ button: 'right', position: { x: 300, y: 560 } });
+  await page.getByRole('menuitem', { name: 'Reverse pages', exact: true }).click();
+  await expect(node(page, 'Reverse pages')).toBeVisible();
+
+  await node(page, 'Reverse pages').locator('.workflow-node-body').click({ button: 'right' });
+  await page.getByRole('menuitem', { name: 'Delete step', exact: true }).click();
+  await expect(node(page, 'Reverse pages')).toHaveCount(0);
+  await expect(page.locator('.workflow-node[data-kind=operation]')).toHaveCount(2);
+});
+
 test('node additions and recipe edits preserve the chosen zoom', async ({ page }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto('/workflows/');
   const zoom = page.getByRole('combobox', { name: 'Canvas zoom', exact: true });
   await expect(zoom).toHaveValue('115');
   await zoom.selectOption('75');
-  await page.getByTitle('Add Rotate PDF', { exact: true }).click();
+  await page.locator('[data-tooltip="Add Rotate PDF"]').click();
   await expect(node(page, 'Rotate PDF')).toBeVisible();
   await expect(zoom).toHaveValue('75');
-  await page.getByTitle('Add Reverse pages', { exact: true }).click();
+  await page.locator('[data-tooltip="Add Reverse pages"]').click();
   await expect(node(page, 'Reverse pages')).toBeVisible();
   await expect(zoom).toHaveValue('75');
   await page.getByRole('textbox', { name: 'Recipe name', exact: true }).fill('Keep my view');
@@ -135,7 +167,7 @@ test.describe('visual workflow editor', () => {
       (await new AxeBuilder({ page }).include('.workflow-builder').analyze()).violations,
     ).toEqual([]);
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.getByTitle('Dark theme', { exact: true }).click();
+    await page.locator('[data-tooltip="Dark theme"]').click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(
       (await new AxeBuilder({ page }).include('.workflow-builder').analyze()).violations,
