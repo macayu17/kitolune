@@ -51,6 +51,16 @@ const documents = [
     'Expense report',
     'Prepare a dated expense report with employee, organization and itemized amounts.',
   ],
+  [
+    'delivery-note',
+    'Delivery note',
+    'List delivered goods, quantities, addresses and an optional receiver acknowledgment without showing prices.',
+  ],
+  [
+    'timesheet-generator',
+    'Timesheet generator',
+    'Record dated tasks and decimal hours for one person, total the hours and export a local PDF.',
+  ],
 ] as const;
 
 export const businessDocumentTools: ToolDefinition[] = documents.map(
@@ -75,7 +85,15 @@ export const businessDocumentTools: ToolDefinition[] = documents.map(
     ],
     limitations: [
       'Up to 200 items and 100 PDF pages. Three templates, two standard PDF fonts and A4/Letter. Western European text only; unsupported characters are rejected without deleting them.',
-      'Sixteen currencies with no exchange-rate conversion. JPY uses whole yen. Discount applies before tax; shipping is not taxed. Calculations are estimates, not a guarantee of tax or legal compliance.',
+      ...(['packing-slip', 'delivery-note', 'timesheet-generator'].includes(id)
+        ? [
+            id === 'timesheet-generator'
+              ? 'One person per sheet. Enter decimal hours, not hours:minutes. Every entry needs a date inside the selected period; no more than 24 hours per date. No payroll, overtime or attendance-law calculation.'
+              : 'Quantities only; prices, tax, discounts and shipping costs are omitted. A typed receiver name is an acknowledgment field, not a verified digital signature.',
+          ]
+        : [
+            'Sixteen currencies with no exchange-rate conversion. JPY uses whole yen. Discount applies before tax; shipping is not taxed. Calculations are estimates, not a guarantee of tax or legal compliance.',
+          ]),
       'Project imports accept valid version-1 Kitolune JSON files up to 1 MiB. No automatic document persistence.',
       'Physical phones, real Safari and independent legal/compliance review remain open.',
       'PDF page-image previews require browser support; live layout and PDF download remain available when page previews are unsupported.',

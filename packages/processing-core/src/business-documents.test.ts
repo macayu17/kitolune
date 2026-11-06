@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   businessDocumentKinds,
+  isQuantityOnlyDocument,
   calculateBusinessDocument,
   emptyBusinessDocument,
   parseBusinessDocument,
@@ -23,6 +24,51 @@ const fixture = (kind: BusinessDocumentKind = 'invoice-generator') => ({
 });
 
 describe('shared business document accounting and project boundary', () => {
+  it('validates timesheet periods and exact daily hours without payroll calculations', () => {
+    const draft = {
+      ...fixture('timesheet-generator'),
+      due: '2026-11-07',
+      items: [
+        { description: 'Morning', quantity: '12.25', price: '777.55', date: '2026-11-06' },
+        { description: 'Evening', quantity: '11.75', price: '777.55', date: '2026-11-06' },
+        { description: 'Next day', quantity: '0.0001', price: '777.55', date: '2026-11-07' },
+      ],
+    };
+    const result = validateBusinessDocumentForExport(draft);
+    expect(result.quantityTotal).toBe('24.0001');
+    expect(result.total).toBe('0.00');
+    expect(() => validateBusinessDocumentForExport({ ...draft, due: '' })).toThrow('period end');
+    expect(() =>
+      validateBusinessDocumentForExport({
+        ...draft,
+        items: draft.items.map((item, index) =>
+          index === 1 ? { ...item, quantity: '11.7501' } : item,
+        ),
+      }),
+    ).toThrow('24 hours');
+    for (const date of ['2026-11-05', '2026-11-08', '2026-02-30', 'bad'])
+      expect(() =>
+        validateBusinessDocumentForExport({ ...draft, items: [{ ...draft.items[0]!, date }] }),
+      ).toThrow();
+    expect(
+      validateBusinessDocumentForExport({
+        ...fixture('invoice-hours'),
+        items: [{ description: 'Monthly hours', quantity: '160', price: '10', date: '' }],
+      }).quantityTotal,
+    ).toBe('160');
+  });
+  it('preserves delivery acknowledgments while excluding all pricing data', () => {
+    const draft = { ...fixture('delivery-note'), payment: 'RECEIVER_MARK' };
+    const result = validateBusinessDocumentForExport(draft);
+    expect(result.document.payment).toBe('RECEIVER_MARK');
+    expect(result.quantityTotal).toBe('3.5');
+    expect(result).toMatchObject({
+      subtotal: '0.00',
+      total: '0.00',
+      tax: '0.00',
+      shipping: '0.00',
+    });
+  });
   it.each(Object.keys(businessDocumentKinds) as BusinessDocumentKind[])(
     '%s preserves fields and validates independently specified money',
     (kind) => {
@@ -30,7 +76,7 @@ describe('shared business document accounting and project boundary', () => {
       const original = JSON.stringify(input);
       const result = validateBusinessDocumentForExport(input);
       expect(result.document).toEqual(input);
-      if (kind === 'packing-slip') {
+      if (isQuantityOnlyDocument(kind)) {
         expect(result.total).toBe('0.00');
         expect(result.quantityTotal).toBe('3.5');
       } else

@@ -2,16 +2,18 @@
 
 This implementation shares one structured editor and one local PDF worker
 across invoice, quote, receipt, bill, hourly invoice, purchase order, proforma
-invoice, credit note, packing slip and expense report. It replaces the old
+invoice, credit note, packing slip, expense report, delivery note and timesheet.
+It replaces the old
 one-page invoice interface at `/pdf/invoice-pdf/` while preserving that URL.
-The ten dedicated routes live under `/business/`.
+The twelve dedicated routes live under `/business/`.
 
 ## Fields and output
 
 Documents have editable parties, multiline addresses/contact details, document
 number/date, applicable due/validity/delivery date, reference, receipt payment
 method, quantity-column label, line items, notes and terms/payment details.
-Expense rows include dates; packing slips omit prices and show total quantity.
+Expense and timesheet rows include dates. Packing slips and delivery notes omit
+prices and show total quantity; timesheets show total hours.
 Items can be added, duplicated, removed and reordered.
 
 Sixteen currency choices match the observed reference editor controls. Currency
@@ -60,7 +62,7 @@ their automatic persistence were not copied into Kitolune's private drafts.
 ## Verification
 
 - `packages/processing-core/src/business-documents.test.ts` checks accounting,
-  all ten kinds, project round trips, JPY, fractional quantities, input limits,
+  all twelve kinds, project round trips, JPY, fractional quantities, input limits,
   unsupported fields and date validation.
 - `packages/pdf-engine/src/business-document.test.ts` independently extracts
   PDF text with PDF.js, checks every kind and expected totals, all 200 row/end
@@ -73,7 +75,7 @@ their automatic persistence were not copied into Kitolune's private drafts.
 - Ten unique generated WebP illustrations total 151,584 bytes. Source PNGs are
   retained outside the repository; the actual linked assets are bundled locally.
 
-The final browser run in `.bench/business-documents-release/` passed ten cases
+The original ten-designer browser run in `.bench/business-documents-release/` passed ten cases
 across Chromium and Windows WebKit. It covers the ten-tool output loop, editing,
 light/dark accessibility, responsive layout, cold offline, 200-item cancel/retry
 and sidebar bounds in both browsers. Chromium also verifies native print output
@@ -84,6 +86,41 @@ ESLint, static build/export and registry-ledger checks pass. Export size is
 2,458 files / 107,893,665 bytes; the core shell is 39,840,681 bytes and the
 shared merge/string pack is 631,457 bytes. No runtime dependency was added.
 These tools remain implemented/noindex, not released.
+
+## Delivery notes and timesheets
+
+The owner-requested `/business/delivery-note/` and
+`/business/timesheet-generator/` reuse the same editor, project schema, print
+layout, PDF pagination and local worker. A shared quantity-only predicate governs
+accounting, fields and output. Delivery notes include dispatch/delivery parties,
+quantities, date/reference and an optional typed receiver acknowledgment. That
+field is not a verified digital signature. Prices/tax/discount/shipping costs
+are excluded from PDF and print output. Editable JSON projects retain their
+source fields; use the PDF for a price-free document.
+
+Timesheets record one person, client/organization, period start/end, task dates,
+descriptions and decimal hours. Every entry needs a valid date within the period.
+Daily recorded hours are limited to 24; totals use exact four-decimal quantities.
+This is a manually entered timesheet, without payroll, overtime or labor-law
+calculation. Existing hourly invoices still support aggregate monthly hours.
+
+Both inherit 200 rows, three designs, two fonts, A4/Letter, explicit JSON
+save/open and cancellation. They have distinct generated WebPs (21,570 bytes
+together). No dependency or engine was added. Dates, description widths and
+alignment now have proper quantity-only layouts; their previews omit currency.
+The description alignment fix also applies to the existing expense table.
+
+The expanded unit suite passes 521 cases across 48 files. Independent PDF.js
+tests verify every dated row in a 200-entry multi-page timesheet, exact totals,
+dates, omitted monetary columns and receiver text. The ten-case browser suite
+passes all twelve designers' exports/project round trips and offline use,
+existing invoice editing/styles/cancellation and the two new editing flows in
+Chromium and Windows WebKit (`.bench/quantity-documents-browser/`). Strict
+TypeScript and full ESLint pass. The final preview-alignment/invoice regression
+passes four additional browser cases in `.bench/quantity-documents-release/`.
+Screenshots were inspected. Export: 2,514 files / 110,398,843 bytes; core shell:
+41,113,023 bytes; shared tools pack: 904,214 bytes. PDF Studio and local AI packs
+are unchanged. Peak memory remains unmeasured. Release/platform limitations below apply.
 
 ## Known limitations
 

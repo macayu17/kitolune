@@ -259,6 +259,21 @@
 .document-paper th:not(:first-child) {
   text-align: right;
 }
+.document-paper :is(th, td).document-description {
+  text-align: left;
+}
+.document-paper[data-quantity-only='true'] th:first-child {
+  width: 80%;
+}
+.document-paper[data-document-kind='timesheet-generator'] th:first-child {
+  width: 22%;
+}
+.document-paper[data-document-kind='timesheet-generator'] th:nth-child(2) {
+  width: 60%;
+}
+.document-paper[data-document-kind='timesheet-generator'] th:last-child {
+  width: 18%;
+}
 .document-totals {
   max-width: 300px;
   margin: 22px 0 24px auto;

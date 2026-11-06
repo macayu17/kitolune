@@ -14,7 +14,8 @@ release gates or complete the remaining catalogue.
 2026-11-06 business checkpoint: 17 calculators, a UTM builder and ten document
 designers have local output, privacy, accessibility and offline checks in
 Chromium/Windows WebKit. QR/contact/barcode and signature extraction add four
-implemented capabilities. Three reference capabilities and five additional owner
+implemented capabilities. Delivery notes and timesheets add two owner tools.
+Three reference capabilities and three additional owner
 backlog tools remain; full business scope is 40 named targets. See
 [BUSINESS_TOOLS](BUSINESS_TOOLS.md); this does not complete M5 or the AI request.
 

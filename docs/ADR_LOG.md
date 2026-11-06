@@ -637,3 +637,16 @@ a second rendering engine. Keep optional WebP an explicit browser-native export
 with an accurate unsupported message. Originals stay unchanged and ephemeral.
 See SIGNATURE_EXTRACTION for tests, limits and the separately preserved general
 image-compressor limitation. No security-redaction or signature-validity claim.
+
+### Quantity-only delivery and time documents — 2026-11-06
+
+Extend the shared document schema/editor/renderer rather than copying a new
+invoice engine. A shared quantity-only predicate excludes monetary columns and
+totals; a dated-lines predicate covers expenses and timesheets. Validate each
+timesheet date inside its selected period and sum daily decimal hours exactly,
+with an explicit 24-hour recorded-day limit. Keep receiver acknowledgment as
+plain text, without digital-signature or payroll claims. Existing hourly
+invoices can still aggregate monthly hours. Preserve source JSON fields and
+explicit save behavior. Preview description alignment applies to dated tables;
+currency labels are omitted for quantity-only documents. No new engine or
+dependency; see BUSINESS_DOCUMENTS for output and browser evidence.

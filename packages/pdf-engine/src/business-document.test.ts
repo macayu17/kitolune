@@ -3,6 +3,7 @@ import { PDFDocument } from 'pdf-lib';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import {
   businessDocumentKinds,
+  isQuantityOnlyDocument,
   emptyBusinessDocument,
   type BusinessDocumentKind,
 } from '@kitolune/processing-core';
@@ -43,6 +44,44 @@ const fixture = (kind: BusinessDocumentKind = 'invoice-generator') => ({
 });
 
 describe('business document PDF outputs', () => {
+  it('exports every dated timesheet row across page breaks', async () => {
+    const source = {
+      ...fixture('timesheet-generator'),
+      date: '2026-01-01',
+      due: '2026-12-31',
+      items: Array.from({ length: 200 }, (_, index) => ({
+        description: `TASK_${String(index).padStart(3, '0')}_MARK`,
+        date: new Date(Date.UTC(2026, 0, index + 1)).toISOString().slice(0, 10),
+        quantity: '1',
+        price: '',
+      })),
+    };
+    const result = await renderBusinessDocument(source);
+    expect(result.pageCount).toBeGreaterThan(1);
+    const text = await extracted(result.bytes);
+    for (let index = 0; index < 200; index++)
+      expect(text).toContain(`TASK_${String(index).padStart(3, '0')}_MARK`);
+    expect(text).toContain('Total hours: 200');
+    expect(text).not.toContain('Unit price');
+  });
+  it('prints dated timesheet hours and a delivery acknowledgment without monetary columns', async () => {
+    const timesheet = fixture('timesheet-generator');
+    const text = await extracted((await renderBusinessDocument(timesheet)).bytes);
+    expect(text).toContain('Timesheet');
+    expect(text).toContain('Hours');
+    expect(text).toContain('2026-11-06');
+    expect(text).toContain('Total hours: 3.5');
+    expect(text).not.toContain('Unit price');
+    expect(text).not.toContain('100.25');
+    const delivery = await extracted(
+      (await renderBusinessDocument({ ...fixture('delivery-note'), payment: 'RECEIVER_MARK' }))
+        .bytes,
+    );
+    expect(delivery).toContain('Delivery note');
+    expect(delivery).toContain('Received by: RECEIVER_MARK');
+    expect(delivery).toContain('Total quantity: 3.5');
+    expect(delivery).not.toContain('Unit price');
+  });
   it.each(Object.keys(businessDocumentKinds) as BusinessDocumentKind[])(
     '%s exports every party, item and note with independently specified totals',
     async (kind) => {
@@ -60,7 +99,7 @@ describe('business document PDF outputs', () => {
         'FINAL_TERMS_MARK',
       ])
         expect(text).toContain(marker);
-      if (kind !== 'packing-slip')
+      if (!isQuantityOnlyDocument(kind))
         for (const amount of ['300.00', '-30.00', '48.60', '5.40', 'USD 324.00'])
           expect(text).toContain(amount);
       else {

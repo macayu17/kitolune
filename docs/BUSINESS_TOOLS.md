@@ -91,23 +91,22 @@ long output; the ten unique new WebPs total 151,584 bytes. No runtime dependency
 was added. Core shell: 39,840,681 bytes; shared merge/string pack: 631,457 bytes;
 export: 2,458 files / 107,893,665 bytes. These are build sizes, not peak memory.
 
-## Remaining required work
+## Business capability checkpoint
 
 | Family | Required tools and behavior | State |
 | --- | --- | --- |
 | Codes | QR generator, vCard QR, barcode generator | Implemented/noindex; independent SVG/PNG decoding, styles, privacy/offline and two-browser checks. See BUSINESS_CODES. |
 | Signature extraction | Signature extractor | Implemented/noindex; background controls, exact PNG/alpha tests, privacy/offline and two-browser checks. See SIGNATURE_EXTRACTION. |
+| Quantity documents | Delivery note and dated timesheet | Implemented/noindex; receiver acknowledgment, exact hours, no monetary columns, JSON/PDF/print and independent output tests. See BUSINESS_DOCUMENTS. |
 | GST Invoice | Supplier/buyer, GSTIN/PAN, invoice types, HSN/SAC, item tax split, bank/logo/signature, preview/PDF/templates | Remaining; format validation is not registration verification or a guarantee of legal compliance |
 | POS Billing | Product catalogue/stock, cart, customer, discounts, payment details, held bills/history and thermal receipts | Remaining; persistence must be explicit opt-in, and finalizing a local bill must not pretend to process a payment |
 | GST Filing Prep | Single/batch/annexure modes, attachment limits, labels, numbering, merge/split/compression, measured verification and ZIP export | Remaining; source portal-limit claims need authoritative validation or editable user-supplied limits |
 
-Three reference capabilities remain. The owner backlog also includes delivery
-note, timesheet, attendance sheet, business card and tax split: five additional
-business tools, not removed from the goal. This makes 40 named business targets
-across the reference union and owner backlog. The document batch reached 28
-implemented; code generators and signature extraction bring this to 32 with eight
-open: GST invoice, POS, GST filing preparation and the five
-owner-backlog tools. No reference autosave behavior overrides explicit local-save consent.
+Three reference capabilities remain. Of five owner-backlog tools, delivery notes
+and timesheets are implemented; attendance sheet, business card and tax split
+remain. Across the reference union and owner backlog there are 40 named targets:
+34 implemented and six open. No reference autosave behavior overrides explicit
+local-save consent.
 
 ### Local code generators
 

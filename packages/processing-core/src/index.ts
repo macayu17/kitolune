@@ -83,6 +83,8 @@ export {
 export { amountInWords } from './amount-words';
 export {
   businessDocumentKinds,
+  isQuantityOnlyDocument,
+  hasDatedDocumentLines,
   businessCurrencies,
   emptyBusinessDocument,
   parseBusinessDocument,

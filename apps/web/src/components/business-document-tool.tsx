@@ -6,6 +6,8 @@ import { Button, useClientReady } from '@kitolune/ui';
 import {
   businessCurrencies,
   businessDocumentKinds,
+  isQuantityOnlyDocument,
+  hasDatedDocumentLines,
   calculateBusinessDocument,
   createMergeRunner,
   createOutputUrl,
@@ -93,6 +95,7 @@ export function BusinessDocumentTool({
     setDraft((previous) => ({
       ...previous,
       date,
+      due: previous.kind === 'timesheet-generator' ? date : previous.due,
       items: previous.items.map((item) => ({ ...item, date })),
     }));
     return () => {
@@ -242,7 +245,8 @@ export function BusinessDocumentTool({
     }
   };
   const labels = businessDocumentKinds[kind];
-  const packed = kind === 'packing-slip';
+  const packed = isQuantityOnlyDocument(kind);
+  const dated = hasDatedDocumentLines(kind);
   let totals: ReturnType<typeof calculateBusinessDocument> | null = null;
   try {
     totals = calculateBusinessDocument(draft);
@@ -385,11 +389,21 @@ export function BusinessDocumentTool({
                   <summary>Document details</summary>
                   <div className="document-fields">
                     {plain('number', `${labels.title} number`, 'text', 64)}
-                    {plain('date', 'Document date', 'date', 10)}
+                    {plain(
+                      'date',
+                      kind === 'timesheet-generator' ? 'Period start' : 'Document date',
+                      'date',
+                      10,
+                    )}
                     {labels.due ? plain('due', labels.due, 'date', 10) : null}
                     {plain('reference', 'Reference (optional)', 'text', 200)}
-                    {kind === 'receipt-generator'
-                      ? plain('payment', 'Payment method', 'text', 200)
+                    {kind === 'receipt-generator' || kind === 'delivery-note'
+                      ? plain(
+                          'payment',
+                          kind === 'delivery-note' ? 'Received by (optional)' : 'Payment method',
+                          'text',
+                          200,
+                        )
                       : null}
                     {!packed ? (
                       <div className="document-field">
@@ -423,7 +437,7 @@ export function BusinessDocumentTool({
                     {draft.items.map((item, index) => (
                       <fieldset className="document-item" key={index}>
                         <legend>Item {index + 1}</legend>
-                        {kind === 'expense-report' ? (
+                        {dated ? (
                           <Field
                             label={`Item ${index + 1} date`}
                             type="date"
@@ -545,7 +559,12 @@ export function BusinessDocumentTool({
                   <summary>Notes & terms</summary>
                   <div className="document-fields">
                     {plain('notes', 'Notes', 'textarea', 8000)}
-                    {plain('terms', 'Terms / payment details', 'textarea', 8000)}
+                    {plain(
+                      'terms',
+                      packed ? 'Terms / acknowledgment' : 'Terms / payment details',
+                      'textarea',
+                      8000,
+                    )}
                   </div>
                 </details>
               </>
@@ -621,7 +640,8 @@ export function BusinessDocumentTool({
               </Button>
             </div>
             <span>
-              {draft.paper === 'a4' ? 'A4' : 'US Letter'} · {draft.currency}
+              {draft.paper === 'a4' ? 'A4' : 'US Letter'}
+              {!packed ? ` · ${draft.currency}` : ''}
             </span>
           </div>
           {view === 'pdf' && preview ? (
@@ -635,6 +655,7 @@ export function BusinessDocumentTool({
           <article
             data-view-hidden={view === 'pdf' && Boolean(preview)}
             data-document-kind={kind}
+            data-quantity-only={packed}
             className={`document-paper document-paper-${draft.template}`}
             style={
               {
@@ -659,7 +680,11 @@ export function BusinessDocumentTool({
               </div>
             </header>
             {draft.reference ? <p>Reference: {draft.reference}</p> : null}
-            {draft.payment ? <p>Payment method: {draft.payment}</p> : null}
+            {draft.payment ? (
+              <p>
+                {kind === 'delivery-note' ? 'Received by' : 'Payment method'}: {draft.payment}
+              </p>
+            ) : null}
             {kind === 'proforma-invoice' ? <p>Preliminary estimate — not a tax invoice.</p> : null}
             {kind === 'credit-note' ? <p>Positive amounts show the credit issued.</p> : null}
             <div className="document-parties">
@@ -678,8 +703,10 @@ export function BusinessDocumentTool({
               <table>
                 <thead>
                   <tr>
-                    {kind === 'expense-report' ? <th scope="col">Date</th> : null}
-                    <th scope="col">Description</th>
+                    {dated ? <th scope="col">Date</th> : null}
+                    <th scope="col" className="document-description">
+                      Description
+                    </th>
                     <th scope="col">{draft.quantityLabel || 'Qty'}</th>
                     {!packed ? (
                       <>
@@ -692,8 +719,10 @@ export function BusinessDocumentTool({
                 <tbody>
                   {draft.items.map((item, index) => (
                     <tr key={index}>
-                      {kind === 'expense-report' ? <td>{item.date}</td> : null}
-                      <td>{item.description || 'Item description'}</td>
+                      {dated ? <td>{item.date}</td> : null}
+                      <td className="document-description">
+                        {item.description || 'Item description'}
+                      </td>
                       <td>{item.quantity}</td>
                       {!packed ? (
                         <>
@@ -725,7 +754,10 @@ export function BusinessDocumentTool({
                 ))}
               </dl>
             ) : (
-              <p>Total quantity: {totals?.quantityTotal ?? '—'}</p>
+              <p>
+                {kind === 'timesheet-generator' ? 'Total hours' : 'Total quantity'}:{' '}
+                {totals?.quantityTotal ?? '—'}
+              </p>
             )}
             {draft.notes ? (
               <section className="document-paper-notes">
@@ -735,7 +767,7 @@ export function BusinessDocumentTool({
             ) : null}
             {draft.terms ? (
               <section className="document-paper-notes">
-                <h3>Terms / payment details</h3>
+                <h3>{packed ? 'Terms / acknowledgment' : 'Terms / payment details'}</h3>
                 <p>{draft.terms}</p>
               </section>
             ) : null}

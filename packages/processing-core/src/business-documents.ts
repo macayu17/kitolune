@@ -21,8 +21,24 @@ export const businessDocumentKinds = {
   'credit-note': { title: 'Credit note', from: 'From', to: 'Credit to', due: '' },
   'packing-slip': { title: 'Packing slip', from: 'Ship from', to: 'Ship to', due: 'Delivery date' },
   'expense-report': { title: 'Expense report', from: 'Employee', to: 'Organization', due: '' },
+  'delivery-note': {
+    title: 'Delivery note',
+    from: 'Dispatch from',
+    to: 'Deliver to',
+    due: 'Delivery date',
+  },
+  'timesheet-generator': {
+    title: 'Timesheet',
+    from: 'Employee / contractor',
+    to: 'Client / organization',
+    due: 'Period end',
+  },
 } as const;
 export type BusinessDocumentKind = keyof typeof businessDocumentKinds;
+export const isQuantityOnlyDocument = (kind: BusinessDocumentKind) =>
+  ['packing-slip', 'delivery-note', 'timesheet-generator'].includes(kind);
+export const hasDatedDocumentLines = (kind: BusinessDocumentKind) =>
+  ['expense-report', 'timesheet-generator'].includes(kind);
 export const businessCurrencies = [
   'USD',
   'EUR',
@@ -75,7 +91,7 @@ export function emptyBusinessDocument(kind: BusinessDocumentKind, date: string):
     kind,
     number: '',
     date,
-    due: '',
+    due: kind === 'timesheet-generator' ? date : '',
     reference: '',
     payment: '',
     currency: 'USD',
@@ -83,7 +99,7 @@ export function emptyBusinessDocument(kind: BusinessDocumentKind, date: string):
     senderDetails: '',
     recipient: '',
     recipientDetails: '',
-    quantityLabel: kind === 'invoice-hours' ? 'Hours' : 'Qty',
+    quantityLabel: ['invoice-hours', 'timesheet-generator'].includes(kind) ? 'Hours' : 'Qty',
     items: [{ description: '', quantity: '1', price: '', date }],
     taxLabel: 'Tax',
     taxRate: '0',
@@ -232,7 +248,7 @@ export function calculateBusinessDocument(value: unknown) {
     if (amount < 0n) throw new Error(`${label} cannot be negative.`);
     return amount;
   };
-  const packed = document.kind === 'packing-slip';
+  const packed = isQuantityOnlyDocument(document.kind);
   let quantityTotal = 0n;
   const quantityText = (value: bigint) => formatFixedDecimal(value, 4).replace(/\.?0+$/, '');
   const lines = document.items.map((item, index) => {
@@ -297,7 +313,21 @@ export function validateBusinessDocumentForExport(value: unknown) {
     );
   if (!doc.quantityLabel.trim() || result.lines.some((item) => !item.description.trim()))
     throw new Error('Enter a quantity label and a description for every item.');
-  if (doc.kind === 'expense-report' && result.lines.some((item) => !date(item.date)))
-    throw new Error('Enter a valid expense date for every item.');
+  if (hasDatedDocumentLines(doc.kind) && result.lines.some((item) => !date(item.date)))
+    throw new Error('Enter a valid date for every item.');
+  if (doc.kind === 'timesheet-generator') {
+    if (!doc.due) throw new Error('Choose the timesheet period end.');
+    const daily = new Map<string, bigint>();
+    for (const item of result.lines) {
+      if (item.date < doc.date || item.date > doc.due)
+        throw new Error('Every timesheet entry must fall within the selected period.');
+      const hours = (daily.get(item.date) ?? 0n) + readFixedDecimal(item.quantity, 4, 'Hours');
+      if (hours > 240000n)
+        throw new Error(
+          'Daily entries are limited to 24 hours. Split multi-day work into dated entries.',
+        );
+      daily.set(item.date, hours);
+    }
+  }
   return result;
 }

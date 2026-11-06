@@ -591,5 +591,29 @@
     "attendance-sheet",
     "business-card",
     "tax-split"
-  ]
+  ],
+  "ownerBacklogEvidence": {
+    "delivery-note": {
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "docs/BUSINESS_DOCUMENTS.md",
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts"
+      ],
+      "limitations": "Implemented/noindex. Real Safari and physical devices remain unverified."
+    },
+    "timesheet-generator": {
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "docs/BUSINESS_DOCUMENTS.md",
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts"
+      ],
+      "limitations": "Implemented/noindex. Real Safari and physical devices remain unverified."
+    }
+  }
 }

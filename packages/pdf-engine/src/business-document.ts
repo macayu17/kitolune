@@ -1,6 +1,8 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from 'pdf-lib';
 import {
   businessDocumentKinds,
+  isQuantityOnlyDocument,
+  hasDatedDocumentLines,
   JobError,
   validateBusinessDocumentForExport,
 } from '@kitolune/processing-core';
@@ -148,7 +150,10 @@ export async function renderBusinessDocument(
   write(`${doc.number}  |  ${doc.date}`, { color: muted });
   if (doc.due && kind.due) write(`${kind.due}: ${doc.due}`, { color: muted });
   if (doc.reference) write(`Reference: ${doc.reference}`, { color: muted });
-  if (doc.payment) write(`Payment method: ${doc.payment}`, { color: muted });
+  if (doc.payment)
+    write(`${doc.kind === 'delivery-note' ? 'Received by' : 'Payment method'}: ${doc.payment}`, {
+      color: muted,
+    });
   if (doc.kind === 'proforma-invoice')
     write('Preliminary estimate - not a tax invoice.', { color: muted });
   if (doc.kind === 'credit-note')
@@ -164,9 +169,9 @@ export async function renderBusinessDocument(
     if (details) write(details);
     y -= 14;
   }
-  const packed = doc.kind === 'packing-slip';
-  const expense = doc.kind === 'expense-report';
-  const descriptionX = margin + (expense ? 70 : 0);
+  const packed = isQuantityOnlyDocument(doc.kind);
+  const dated = hasDatedDocumentLines(doc.kind);
+  const descriptionX = margin + (dated ? 70 : 0);
   const quantityX = width - margin - (packed ? 70 : 250);
   const priceX = width - margin - 180;
   const totalX = width - margin - 100;
@@ -183,7 +188,7 @@ export async function renderBusinessDocument(
         height: headingHeight - 2,
         color: rgb(0.94, 0.95, 0.96),
       });
-    if (expense) draw('Date', margin + 4, y, 8, bold);
+    if (dated) draw('Date', margin + 4, y, 8, bold);
     draw('Description', descriptionX + 4, y, 8, bold);
     for (const [text, x, max] of [
       [doc.quantityLabel, quantityX, 62],
@@ -208,7 +213,7 @@ export async function renderBusinessDocument(
       nextPage();
       tableHeader();
     }
-    if (expense) draw(item.date, margin + 4, y, 8);
+    if (dated) draw(item.date, margin + 4, y, 8);
     draw(
       item.quantity,
       quantityX,
@@ -239,7 +244,10 @@ export async function renderBusinessDocument(
   if (packed) {
     y -= 18;
     need(30);
-    write(`Total quantity: ${result.quantityTotal}`, { font: bold });
+    write(
+      `${doc.kind === 'timesheet-generator' ? 'Total hours' : 'Total quantity'}: ${result.quantityTotal}`,
+      { font: bold },
+    );
   }
   if (!packed) {
     y -= 18;
@@ -275,7 +283,10 @@ export async function renderBusinessDocument(
   }
   for (const [label, value] of [
     ['Notes', doc.notes],
-    ['Terms / payment details', doc.terms],
+    [
+      isQuantityOnlyDocument(doc.kind) ? 'Terms / acknowledgment' : 'Terms / payment details',
+      doc.terms,
+    ],
   ]) {
     if (!value) continue;
     y -= 18;

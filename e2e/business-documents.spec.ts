@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import {
   businessDocumentKinds,
+  isQuantityOnlyDocument,
   emptyBusinessDocument,
   type BusinessDocumentKind,
 } from '../packages/processing-core/src/business-documents';
@@ -53,7 +54,7 @@ async function textFromPdf(bytes: Uint8Array) {
   }
 }
 
-test('all ten document tools export real PDFs, preserve projects and keep private text local', async ({
+test('all registered document designers export real PDFs, preserve projects and keep private text local', async ({
   page,
   context,
   browserName,
@@ -97,7 +98,7 @@ test('all ten document tools export real PDFs, preserve projects and keep privat
       'FINAL_TERMS_73192846',
     ])
       expect(text).toContain(marker);
-    if (kind === 'packing-slip') {
+    if (isQuantityOnlyDocument(kind)) {
       expect(text).not.toContain('100.25');
       expect(text).not.toContain('USD 324.00');
     } else expect(text).toContain('USD 324.00');
@@ -235,7 +236,7 @@ test('invoice designer edits, orders items, styles, validates and discards stale
   await expect(page.getByLabel('From name', { exact: true })).toHaveValue('');
 });
 
-test('all ten documents work on cold offline pages after installation and drafts reset on reload', async ({
+test('all registered documents work on cold offline pages after installation and drafts reset on reload', async ({
   page,
   context,
 }) => {
@@ -253,7 +254,11 @@ test('all ten documents work on cold offline pages after installation and drafts
     await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toBeVisible();
   }
   await page.reload();
-  await expect(page.getByLabel('Expense report number', { exact: true })).toHaveValue('');
+  await expect(
+    page.getByLabel(`${Object.values(businessDocumentKinds).at(-1)!.title} number`, {
+      exact: true,
+    }),
+  ).toHaveValue('');
   await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toHaveCount(0);
 });
 
@@ -290,4 +295,83 @@ test('a 200-item invoice cancels cleanly and can then export every row', async (
   for (let index = 0; index < 200; index++)
     expect(text).toContain(`ROW_${String(index).padStart(3, '0')}_MARK`);
   expect(text).toContain('USD 200.00');
+});
+
+test('delivery acknowledgments and dated timesheets edit and export without prices', async ({
+  page,
+}, testInfo) => {
+  await page.goto('/business/timesheet-generator/');
+  await expect(page.getByRole('button', { name: 'Generate PDF', exact: true })).toBeEnabled();
+  const initialDate = await page.getByLabel('Period start', { exact: true }).inputValue();
+  await expect(page.getByLabel('Period end', { exact: true })).toHaveValue(initialDate);
+  await importProject(page, fixture('timesheet-generator'));
+  await expect(page.locator('.document-preview-toolbar')).not.toContainText('USD');
+  expect(
+    await page
+      .locator('.document-paper .document-description')
+      .first()
+      .evaluate((node) => getComputedStyle(node).textAlign),
+  ).toBe('left');
+  await expect(page.getByLabel('Item 1 unit price', { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('Currency', { exact: true })).toHaveCount(0);
+  await page.getByLabel('Item 1 quantity', { exact: true }).fill('20.25');
+  await page.getByLabel('Item 2 quantity', { exact: true }).fill('4');
+  await page.getByRole('button', { name: 'Generate PDF', exact: true }).click();
+  await expect(page.locator('.document-status').getByRole('alert')).toContainText('24 hours');
+  await expect(page.getByLabel('Item 1 quantity', { exact: true })).toHaveValue('20.25');
+  await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toHaveCount(0);
+  await page.getByLabel('Item 2 quantity', { exact: true }).fill('3.75');
+  await page.getByLabel('Period end', { exact: true }).fill('2026-11-07');
+  await page.getByLabel('Item 2 date', { exact: true }).fill('2026-11-07');
+  await page.getByRole('button', { name: 'Generate PDF', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toBeVisible();
+  const event = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PDF', exact: true }).click();
+  const text = await textFromPdf(new Uint8Array(await readFile((await (await event).path())!)));
+  for (const expected of ['Timesheet', '2026-11-06', '2026-11-07', 'Total hours: 24'])
+    expect(text).toContain(expected);
+  expect(text).not.toContain('100.25');
+  expect(text).not.toContain('Unit price');
+  await page.getByLabel('Item 2 date', { exact: true }).fill('2026-11-08');
+  await page.getByRole('button', { name: 'Generate PDF', exact: true }).click();
+  await expect(page.locator('.document-status').getByRole('alert')).toContainText(
+    'within the selected period',
+  );
+  await page.getByLabel('Item 2 date', { exact: true }).fill('2026-11-07');
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect(
+    (await new AxeBuilder({ page }).include('.document-designer').analyze()).violations,
+  ).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath('timesheet-desktop.png'), fullPage: true });
+
+  await page.goto('/business/delivery-note/');
+  await importProject(page, fixture('delivery-note'));
+  await expect(page.locator('.document-preview-toolbar')).not.toContainText('USD');
+  await page.getByLabel('Received by (optional)', { exact: true }).fill('RECEIVED_73192846');
+  await expect(page.getByLabel('Item 1 unit price', { exact: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Generate PDF', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Download PDF', exact: true })).toBeVisible();
+  const deliveryEvent = page.waitForEvent('download');
+  await page.getByRole('link', { name: 'Download PDF', exact: true }).click();
+  const delivery = await textFromPdf(
+    new Uint8Array(await readFile((await (await deliveryEvent).path())!)),
+  );
+  expect(delivery).toContain('Received by: RECEIVED_73192846');
+  expect(delivery).toContain('Total quantity: 3.5');
+  expect(delivery).not.toContain('100.25');
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+  expect(
+    (await new AxeBuilder({ page }).include('.document-designer').analyze()).violations,
+  ).toEqual([]);
+  await page.screenshot({ path: testInfo.outputPath('delivery-mobile.png'), fullPage: true });
+  await page.goto('/business/expense-report/');
+  await importProject(page, fixture('expense-report'));
+  await expect(page.locator('.document-preview-toolbar')).toContainText('USD');
+  expect(
+    await page
+      .locator('.document-paper .document-description')
+      .first()
+      .evaluate((node) => getComputedStyle(node).textAlign),
+  ).toBe('left');
 });
