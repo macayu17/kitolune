@@ -34,7 +34,7 @@ export function ScreenshotLooks({
           return (
             <button
               key={look.name}
-              title={look.description}
+              data-tooltip={look.description}
               onClick={() => onChange(applyScreenshotLook(look.name, design))}
               aria-label={`Apply ${look.name} look`}
             >
@@ -271,7 +271,16 @@ export function ScreenshotInsight({
           </dl>
           <div className="shot-detected-palette" role="group" aria-label="Detected source colors">
             {analysis.palette.length ? (
-              analysis.palette.map((c) => <span key={c} title={c} style={{ background: c }} />)
+              analysis.palette.map((c) => (
+                <span
+                  key={c}
+                  role="img"
+                  aria-label={`Source color ${c}`}
+                  tabIndex={0}
+                  data-tooltip={c}
+                  style={{ background: c }}
+                />
+              ))
             ) : (
               <small>No opaque colors detected.</small>
             )}

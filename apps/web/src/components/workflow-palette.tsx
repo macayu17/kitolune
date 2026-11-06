@@ -54,7 +54,7 @@ export function WorkflowPalette({
                 data-hover-row
                 type="button"
                 disabled={disabled}
-                title={`Add ${workflowToolTitle(id)}`}
+                data-tooltip={`Add ${workflowToolTitle(id)}`}
                 onClick={() => onAdd(id)}
               >
                 <strong>{workflowToolTitle(id)}</strong>

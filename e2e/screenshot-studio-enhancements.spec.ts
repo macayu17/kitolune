@@ -57,7 +57,7 @@ test('source analysis, built-in frames, finishing controls and saved projects af
   await ready(page);
   const insight = page.getByRole('region', { name: 'Canvas analysis' });
   await expect(insight).toContainText('100 × 50');
-  await expect(insight.locator('[title="#ff0000"]')).toHaveCount(1);
+  await expect(insight.locator('[data-tooltip="#ff0000"]')).toHaveCount(1);
   await insight.getByRole('button', { name: 'Fit canvas to screenshot', exact: true }).click();
   await expect(insight).toContainText('Original detail retained');
   await insight.getByRole('button', { name: 'Match background', exact: true }).click();

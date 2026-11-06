@@ -61,7 +61,7 @@ function WorkflowNode({ data, selected }: NodeProps<CardNode>) {
         type="button"
         className="nopan workflow-node-body"
         onClick={data.onSelect}
-        title={
+        data-tooltip={
           data.kind === 'operation'
             ? `Edit ${data.title} settings`
             : data.kind === 'input'

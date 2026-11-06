@@ -84,7 +84,7 @@ test('converter fits both themes and mobile, has accessible controls, and runs a
   for (const theme of ['light', 'dark']) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page
-      .locator(`.theme-switch label[title="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
+      .locator(`.theme-switch label[data-tooltip="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
       .click();
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: 900 });

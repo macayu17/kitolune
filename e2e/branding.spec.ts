@@ -10,7 +10,7 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
   for (const theme of ['light', 'dark']) {
     await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
     await page
-      .locator(`.theme-switch label[title="${theme === 'dark' ? 'Dark' : 'Light'} theme"]`)
+      .locator(`.theme-switch label[data-tooltip="${theme === 'dark' ? 'Dark' : 'Light'} theme"]`)
       .click();
     await expect(brand.locator(`.brand-${theme}`)).toBeVisible();
     await expect
@@ -20,7 +20,7 @@ test('supplied SVG branding follows explicit and system themes and uses a symbol
       .toBeGreaterThan(0);
     await expect(brand.locator(`.brand-${theme === 'light' ? 'dark' : 'light'}`)).toBeHidden();
   }
-  await page.locator('.theme-switch label[title="System theme"]').click();
+  await page.locator('.theme-switch label[data-tooltip="System theme"]').click();
   await page.emulateMedia({ colorScheme: 'light' });
   await expect(brand.locator('.brand-light')).toBeVisible();
   await page.emulateMedia({ colorScheme: 'dark' });

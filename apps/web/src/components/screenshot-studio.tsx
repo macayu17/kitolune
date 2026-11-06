@@ -431,7 +431,7 @@ export function ScreenshotStudio() {
           onClick={() => projectImporter.current?.click()}
           disabled={!mounted || busy}
           aria-label="Open project"
-          title="Open project"
+          data-tooltip="Open project"
         >
           <ArrowUpFromLine size={16} /> <span className="shot-action-label">Open project</span>
         </button>
@@ -439,7 +439,7 @@ export function ScreenshotStudio() {
           onClick={() => void saveProject()}
           disabled={!image || busy}
           aria-label="Save project"
-          title="Save project"
+          data-tooltip="Save project"
         >
           <ArrowDownToLine size={16} /> <span className="shot-action-label">Save project</span>
         </button>

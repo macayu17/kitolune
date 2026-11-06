@@ -14,7 +14,7 @@ test('a theme choice is saved before its transition callback runs', async ({ pag
       }),
     }),
   );
-  await page.locator('.theme-switch label[title="Dark theme"]').click();
+  await page.locator('.theme-switch label[data-tooltip="Dark theme"]').click();
   expect(await page.evaluate(() => localStorage.getItem('kitolune.theme'))).toBe('dark');
   await page.goto('/business/profit-margin/');
   await expect(page.getByRole('radio', { name: 'dark', exact: true })).toBeChecked();
@@ -59,7 +59,7 @@ test('the palette stays consistent across explicit and system themes after reloa
     await page.goto('/utilities/length-converter/');
     for (const theme of ['light', 'dark', 'system']) {
       await page
-        .locator(`.theme-switch label[title="${theme[0]!.toUpperCase() + theme.slice(1)} theme"]`)
+        .locator(`.theme-switch label[data-tooltip="${theme[0]!.toUpperCase() + theme.slice(1)} theme"]`)
         .click();
       await expect(page.getByRole('radio', { name: theme, exact: true })).toBeChecked();
       await page.reload();

@@ -429,7 +429,7 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                     <button
                       type="button"
                       className="file-open"
-                      title={item.file.name}
+                      data-tooltip={item.file.name}
                       aria-pressed={viewing}
                       onClick={() => {
                         setSelectedId(item.id);

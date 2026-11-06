@@ -197,7 +197,7 @@ test('invoice designer edits, orders items, styles, validates and discards stale
   for (const theme of ['light', 'dark']) {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await page
-      .locator(`.theme-switch label[title="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
+      .locator(`.theme-switch label[data-tooltip="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
       .click();
     await expect
       .poll(() =>

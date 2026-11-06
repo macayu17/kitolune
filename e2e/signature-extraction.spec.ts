@@ -143,7 +143,7 @@ test('signature tools preserve ink, export alpha, refine controls and reopen off
     .toBe(2);
   for (const theme of ['dark', 'light']) {
     await page
-      .locator(`.theme-switch label[title="${theme === 'dark' ? 'Dark' : 'Light'} theme"]`)
+      .locator(`.theme-switch label[data-tooltip="${theme === 'dark' ? 'Dark' : 'Light'} theme"]`)
       .click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect

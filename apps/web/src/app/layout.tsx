@@ -5,6 +5,7 @@ import localFont from 'next/font/local';
 import { SiteHeader } from '@/components/site-header';
 import { PageHeader } from '@/components/page-header';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
+import { Tooltips } from '@/components/tooltips';
 import { site } from '@/lib/site';
 import './globals.css';
 import './dashboard.css';
@@ -71,6 +72,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </nav>
         </footer>
         <ServiceWorkerRegistration />
+        <Tooltips />
       </body>
     </html>
   );

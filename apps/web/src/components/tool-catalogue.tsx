@@ -269,7 +269,7 @@ export function ToolCatalogue({
             className="dashboard-collapse"
             disabled={!ready}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+            data-tooltip={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-expanded={!collapsed}
             onClick={() => {
               setCollapsed(!collapsed);
@@ -305,7 +305,7 @@ export function ToolCatalogue({
                   className="dashboard-workflow-link"
                   href="/workflows/"
                   aria-label="Workflow builder"
-                  title="Workflow builder"
+                  data-tooltip="Workflow builder"
                 >
                   <Icon size={17} aria-hidden="true" />
                   <span className="nav-button-label">{title}</span>
@@ -316,7 +316,7 @@ export function ToolCatalogue({
                   key={id}
                   disabled={!ready}
                   aria-label={title}
-                  title={title}
+                  data-tooltip={title}
                   aria-pressed={category === id}
                   onClick={() => {
                     selectCategory(id);
@@ -339,7 +339,7 @@ export function ToolCatalogue({
               type="button"
               disabled={!ready}
               aria-label="All categories"
-              title="All categories"
+              data-tooltip="All categories"
               aria-pressed={category === 'all'}
               onClick={() => {
                 selectCategory('all');
@@ -357,7 +357,7 @@ export function ToolCatalogue({
                   data-category={id}
                   disabled={!ready}
                   aria-label={title}
-                  title={title}
+                  data-tooltip={title}
                   data-scroll-current={
                     category === 'all' && scrollCategory === id ? 'true' : undefined
                   }

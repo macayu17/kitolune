@@ -106,7 +106,7 @@ export function ThemeToggle() {
         <legend className="visually-hidden">Theme</legend>
         <span className="sliding-highlight" aria-hidden="true" />
         {(['system', 'light', 'dark'] as const).map((option) => (
-          <label key={option} title={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
+          <label key={option} data-tooltip={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
             <input
               className="visually-hidden"
               type="radio"

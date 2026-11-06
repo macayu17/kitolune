@@ -96,7 +96,7 @@ test.describe('business calculators', () => {
       await page.setViewportSize({ width: 1440, height: 1000 });
       await page.goto('/business/profit-margin/');
       await page
-        .locator(`.theme-switch label[title="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
+        .locator(`.theme-switch label[data-tooltip="${theme === 'light' ? 'Light' : 'Dark'} theme"]`)
         .click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       for (const width of [1440, 390]) {

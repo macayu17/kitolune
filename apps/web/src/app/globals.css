@@ -3148,3 +3148,24 @@ body:has(.workspace-sidebar[data-expanded='true']) {
     min-height: 44px;
   }
 }
+
+/* Hints sit above the shared search dialog and never capture keyboard focus. */
+.tool-hint {
+  position: fixed;
+  z-index: 120;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media print {
+  .tool-hint {
+    display: none !important;
+  }
+}
