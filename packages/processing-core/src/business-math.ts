@@ -43,6 +43,7 @@ const businessCalculators = new Set([
   'freelance-rate-calculator',
   'vat-calculator',
   'mortgage-calculator',
+  'tax-split',
 ]);
 export function runBusinessCalculator(
   id: string,
@@ -59,6 +60,40 @@ export function runBusinessCalculator(
     `${formatFixedDecimal(roundedDivision(part * 10000n, whole), 2)}%`;
   const ratio = (part: bigint, whole: bigint) =>
     formatFixedDecimal(roundedDivision(part * 10000n, whole), 4);
+  if (id === 'tax-split') {
+    const amount = number('amount', 'Amount');
+    const rate = number('rate', 'Tax rate', 4);
+    const share = number('share', 'Component A share', 4);
+    if (rate > 1000000n || share > 1000000n)
+      throw new Error('Tax rate and component share must be between 0% and 100%.');
+    if (!['included', 'added'].includes(values.mode ?? ''))
+      throw new Error('Choose tax included or added.');
+    const label = (key: string, fallback: string) => {
+      const raw = values[key] ?? fallback;
+      if (
+        typeof raw !== 'string' ||
+        raw.length > 40 ||
+        [...raw].some(
+          (c) =>
+            c === ':' || c.charCodeAt(0) < 32 || (c.charCodeAt(0) >= 127 && c.charCodeAt(0) <= 159),
+        )
+      )
+        throw new Error(
+          'Component names accept up to 40 plain-text characters without colons or controls.',
+        );
+      return raw.trim() || fallback;
+    };
+    const a = label('namea', 'Component A'),
+      b = label('nameb', 'Component B');
+    if (a.toLowerCase() === b.toLowerCase())
+      throw new Error('Give each tax component a distinct name.');
+    const net =
+      values.mode === 'included' ? roundedDivision(amount * 1000000n, 1000000n + rate) : amount;
+    const tax = values.mode === 'included' ? amount - net : roundedDivision(net * rate, 1000000n);
+    const first = roundedDivision(tax * share, 1000000n);
+    const percent = (n: bigint) => formatFixedDecimal(n, 4).replace(/\.?0+$/, '');
+    return `Net amount: ${money(net)}\nTax total: ${money(tax)}\n${a} (${percent(share)}%): ${money(first)}\n${b} (${percent(1000000n - share)}%): ${money(tax - first)}\nTotal amount: ${money(net + tax)}`;
+  }
   if (id === 'markup-calculator') {
     const cost = number('cost', 'Cost');
     const markup = number('markup', 'Markup');

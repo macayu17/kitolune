@@ -20,6 +20,28 @@ const select = (
 });
 const definitions: Array<[string, string, string, Parameters, string]> = [
   [
+    'tax-split',
+    'Tax split calculator',
+    'Separate net and tax amounts, then allocate the tax between two named components.',
+    [
+      number('amount', 'Amount'),
+      number('rate', 'Tax rate (%)', '0'),
+      select(
+        'mode',
+        'Tax basis',
+        [
+          ['included', 'Already included in amount'],
+          ['added', 'Add tax to amount'],
+        ],
+        'included',
+      ),
+      number('share', 'Component A share (%)', '50'),
+      { key: 'namea', label: 'Component A name', kind: 'text', defaultValue: 'Component A' },
+      { key: 'nameb', label: 'Component B name', kind: 'text', defaultValue: 'Component B' },
+    ],
+    'Amounts use two decimal places; rates/shares accept four, from 0% to 100%. For included tax, net rounds first and tax is the remainder. Component A rounds half away from zero; B receives the remaining tax so the components reconcile exactly. This is a user-defined allocation, not a statutory GST-component or tax-liability calculation.',
+  ],
+  [
     'utm-builder',
     'UTM link builder',
     'Build a campaign link without visiting or uploading the destination.',

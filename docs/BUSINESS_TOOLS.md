@@ -103,9 +103,9 @@ export: 2,458 files / 107,893,665 bytes. These are build sizes, not peak memory.
 | GST Filing Prep | Single/batch/annexure modes, attachment limits, labels, numbering, merge/split/compression, measured verification and ZIP export | Remaining; source portal-limit claims need authoritative validation or editable user-supplied limits |
 
 Three reference capabilities remain. Of five owner-backlog tools, delivery notes
-and timesheets are implemented; attendance sheet, business card and tax split
+and timesheets plus tax split are implemented; attendance sheet and business card
 remain. Across the reference union and owner backlog there are 40 named targets:
-34 implemented and six open. No reference autosave behavior overrides explicit
+35 implemented and five open. No reference autosave behavior overrides explicit
 local-save consent.
 
 ### Local code generators
@@ -174,3 +174,27 @@ shared merge/string pack: 619,715 bytes. The UTM illustration
 is 11,978 bytes; the shared string worker is 69,408 bytes. No dependency was added.
 Physical devices, Firefox, real Safari, peak memory and the remaining 17 business
 capabilities are still open. This is implemented/noindex, not a release claim.
+
+
+### Generic tax allocation - 2026-11-06
+
+`/business/tax-split/` reuses the network-disabled string worker and calculator
+form/result cards. It separates included or added tax and allocates the tax
+between two distinct user-named components. Amounts use two decimal places;
+rates/shares accept four. Included net rounds first; tax is the remainder.
+Component A rounds half away from zero and B receives the remaining tax, so
+there is no lost or created minor unit. Names are plain text, up to 40 characters
+without colons/control characters; they stay ephemeral. Copy/TXT download is
+explicit. This is generic allocation, not statutory GST determination or advice.
+No tax jurisdiction, rate table, exchange rate or network lookup is inferred.
+
+The 20 dedicated unit cases cover fractional and boundary shares, odd cents,
+zero and large amounts, malformed inputs and real string-tool dispatch. Full
+unit suite: 541 cases across 49 files. TypeScript, ESLint, static export and the
+historical registry check pass. The new illustration is 6,388 bytes; core shell
+is 41,306,320 bytes, shared tools pack 905,233 bytes; export 2,523 files /
+110,752,617 bytes. No dependency was added. Four browser cases pass in Chromium and Windows WebKit: output/download,
+validation, privacy, light/dark mobile Axe and cold offline reload. Screenshots
+were inspected in `.bench/tax-browser-settled/`. The test waits for native theme
+transitions to finish before resizing; resizing mid-transition crashed Windows
+WebKit. Physical devices and peak memory remain unverified.

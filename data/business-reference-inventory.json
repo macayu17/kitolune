@@ -614,6 +614,16 @@
         "e2e/business-documents.spec.ts"
       ],
       "limitations": "Implemented/noindex. Real Safari and physical devices remain unverified."
+    },
+    "tax-split": {
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "tests/business-tax-split.test.ts",
+        "e2e/business-tax-split.spec.ts",
+        "docs/BUSINESS_TOOLS.md"
+      ],
+      "limitations": "Implemented/noindex. Generic user-defined allocation; no statutory tax determination. Physical devices and real Safari unverified."
     }
   }
 }

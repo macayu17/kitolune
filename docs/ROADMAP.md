@@ -15,7 +15,8 @@ release gates or complete the remaining catalogue.
 designers have local output, privacy, accessibility and offline checks in
 Chromium/Windows WebKit. QR/contact/barcode and signature extraction add four
 implemented capabilities. Delivery notes and timesheets add two owner tools.
-Three reference capabilities and three additional owner
+Tax split adds a verified generic allocation calculator.
+Three reference capabilities and two additional owner
 backlog tools remain; full business scope is 40 named targets. See
 [BUSINESS_TOOLS](BUSINESS_TOOLS.md); this does not complete M5 or the AI request.
 

@@ -348,7 +348,7 @@ attendance-sheet,business,Attendance Sheet Generator,/business/attendance-sheet/
 pos-billing,business,POS Billing Local,/business/pos-billing/,P3,business,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 gst-filing-prep,business,GST Filing Prep,/business/gst-filing-prep/,P3,business,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 business-card,business,Business Card Generator,/business/business-card/,P2,design,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-tax-split,business,Tax Split Calculator,/business/tax-split/,P2,math,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+tax-split,business,Tax split calculator,/business/tax-split/,P2,math,implemented,false,yes-after-verified-install,local-worker,tool-specific,Included or added tax with exact two-component reconciliation; generic allocation not statutory tax advice
 password-strength,security,Password Strength Checker,/security/password-strength/,P2,crypto,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 secret-generator,security,Secret Key Generator,/security/secret-generator/,P2,crypto,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 hash-verify,security,Hash Verifier,/security/hash-verify/,P2,crypto,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release

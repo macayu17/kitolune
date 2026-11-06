@@ -218,6 +218,7 @@
   "standard-deviation": "tools/standard-deviation",
   "statistics-calculator": "tools/statistics-calculator",
   "svg-to-png": "tools/svg-to-png",
+  "tax-split": "tools/tax-split",
   "temperature-converter": "tools/temperature-converter",
   "text-cleaner": "tools/text-cleaner",
   "text-compare": "tools/text-compare",

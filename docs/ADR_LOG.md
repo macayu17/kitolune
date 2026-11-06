@@ -650,3 +650,11 @@ invoices can still aggregate monthly hours. Preserve source JSON fields and
 explicit save behavior. Preview description alignment applies to dated tables;
 currency labels are omitted for quantity-only documents. No new engine or
 dependency; see BUSINESS_DOCUMENTS for output and browser evidence.
+
+### Generic tax split - 2026-11-06
+
+Reuse fixed-point decimal helpers and the existing string worker. Allocate
+rounded tax into two distinct plain-text components, with B as the exact
+remainder after rounding A. Keep included and added tax explicit. Do not infer
+GST rates or statutory component liability from this generic calculator; GST
+invoice remains a separate capability. No new engine or dependency.

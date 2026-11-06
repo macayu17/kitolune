@@ -175,6 +175,7 @@
   min-width: 0;
 }
 .business-metrics dt {
+  overflow-wrap: anywhere;
   color: var(--text-muted);
   font-size: 12px;
   margin-bottom: 12px;
