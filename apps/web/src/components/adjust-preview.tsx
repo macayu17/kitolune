@@ -5,7 +5,7 @@ import type { PageFrame } from '@/lib/page-preview';
 import { renderPageFrame } from '@/lib/page-preview';
 import { usePdfFile } from './pdf-session';
 
-export function usePageFrame(file: File | null, pageIndex: number) {
+export function usePageFrame(file: File | null, pageIndex: number, edge = 720) {
   const [preview, setPreview] = useState<{
     file: File | null;
     page: number;
@@ -20,7 +20,7 @@ export function usePageFrame(file: File | null, pageIndex: number) {
     const controller = new AbortController();
     let url: string | null = null;
     setPreview({ file, page: pageIndex, frame: null, status: 'loading' });
-    void renderPageFrame(file, pageIndex, controller.signal).then((next) => {
+    void renderPageFrame(file, pageIndex, controller.signal, edge).then((next) => {
       if (controller.signal.aborted) {
         if (next) URL.revokeObjectURL(next.url);
         return;
@@ -32,7 +32,7 @@ export function usePageFrame(file: File | null, pageIndex: number) {
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, [file, pageIndex]);
+  }, [file, pageIndex, edge]);
   if (!file || pageIndex < 0) return { frame: null, status: 'idle' as const };
   return preview.file === file && preview.page === pageIndex
     ? preview
@@ -51,6 +51,7 @@ export function AdjustPreview({
   file,
   pageCount,
   active = true,
+  previewEdge = 720,
   turn = 0,
   mirror,
   crop,
@@ -66,6 +67,7 @@ export function AdjustPreview({
   file?: File | null;
   pageCount: number;
   active?: boolean;
+  previewEdge?: number;
   turn?: 0 | 90 | 180 | 270;
   mirror?: 'horizontal' | 'vertical';
   crop?: number;
@@ -81,7 +83,7 @@ export function AdjustPreview({
   const session = usePdfFile();
   const source = file === undefined ? session.file : file;
   const [page, setPage] = useShownPage(pageCount);
-  const { frame, status } = usePageFrame(source, pageCount ? page : -1);
+  const { frame, status } = usePageFrame(source, pageCount ? page : -1, previewEdge);
   const pageActive = active && (included ? included(page) : true);
   const shownTurn = pageActive ? turn : 0;
   const shownMirror = pageActive ? mirror : undefined;

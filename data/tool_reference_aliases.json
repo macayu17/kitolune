@@ -64,7 +64,6 @@
   "zip-browser": "archive-browser",
   "random-number": "random-number-generator",
   "jwt-inspect": "jwt-decoder",
-  "invoice-generator": "invoice-pdf",
   "video-trim": "video-trimmer",
   "instagram-post-image": "instagram-post",
   "instagram-story-image": "instagram-story",

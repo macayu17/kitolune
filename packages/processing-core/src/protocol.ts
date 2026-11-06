@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { BusinessDocument } from './business-documents';
 import { JOB_ERROR_CODES, type JobErrorCode } from './errors';
 
 // Strict CSP blocks Zod's dynamic-code capability probe as well as compilation.
@@ -175,7 +176,7 @@ export type FlattenOptions = { pages: 'all' };
 export type InsertOptions = { where: 'start' | 'end'; count: 1 | 2 | 3 };
 export type RepackOptions = { pages: 'all' };
 export type InfoOptions = { title: string; author: string; subject: string; keywords: string };
-export type InvoiceOptions = { title: string; body: string };
+export type InvoiceOptions = { title: string; body: string } | { document: BusinessDocument };
 export type SizeSplitOptions = { maxKiB: number };
 export type PdfSaveOptions =
   | ExtractOptions

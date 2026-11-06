@@ -13,6 +13,7 @@ import { recompressJpegs } from './compress-pdf';
 import { loadPdf, type MergeProgress } from './merge';
 import { MERGE_LIMITS } from './limits';
 import { PAGE_OUTPUT_LIMIT } from './page-plan';
+import { renderBusinessDocument, renderPlainInvoice } from './business-document';
 
 type Handlers = {
   signal?: AbortSignal;
@@ -133,25 +134,9 @@ export async function editMore(
   cancelled(handlers.signal);
   const settings = record(options);
   if (kind === 'invoice') {
-    const title = typeof settings.title === 'string' ? settings.title.trim().slice(0, 80) : '';
-    const body = typeof settings.body === 'string' ? settings.body : '';
-    if (!title) invalid('Enter an invoice title.');
-    const pdf = await PDFDocument.create();
-    const page = pdf.addPage([612, 792]);
-    const font = await pdf.embedFont(StandardFonts.Helvetica);
-    page.drawText(title, { x: 72, y: 730, size: 22, font, color: rgb(0.12, 0.16, 0.28) });
-    body
-      .split('\n')
-      .slice(0, 28)
-      .forEach((line, index) => {
-        page.drawText(line.replace(/[^\x20-\x7e]/g, ' ').slice(0, 90), {
-          x: 72,
-          y: 680 - index * 18,
-          size: 12,
-          font,
-        });
-      });
-    return finish(pdf, handlers);
+    return settings.document === undefined
+      ? renderPlainInvoice(settings, handlers)
+      : renderBusinessDocument(settings.document, handlers);
   }
   if (kind === 'mix') {
     if (inputs.length !== 2) invalid('Choose two PDFs.');

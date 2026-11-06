@@ -4109,19 +4109,27 @@
     {
       "reference": "business/invoice-generator",
       "title": "Invoice Generator",
-      "canonicalId": "invoice-pdf",
+      "canonicalId": "invoice-generator",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-documents.spec.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/packing-slip",
       "title": "Packing Slip",
       "canonicalId": "packing-slip",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-documents.spec.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ],
       "issues": []
     },
     {
@@ -4198,18 +4206,26 @@
       "reference": "business/invoice-hours",
       "title": "Timesheet to Invoice",
       "canonicalId": "invoice-hours",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-documents.spec.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ],
       "issues": []
     },
     {
       "reference": "business/credit-note",
       "title": "Credit Note",
       "canonicalId": "credit-note",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "e2e/business-documents.spec.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ],
       "issues": []
     },
     {

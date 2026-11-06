@@ -9,7 +9,6 @@ import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { extractPageText } from '@/lib/page-preview';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { PdfToImagesTool } from './pdf-to-images-tool';
-import { TextPagePreview } from './adjust-preview';
 
 function useRunner() {
   const [runner] = useState(() => createMergeRunner(createMergeWorker));
@@ -415,67 +414,6 @@ export function ImagePdfTool({
       ) : null}
       {url ? (
         <a className="download-button" href={url} download="kitolune-images.pdf">
-          Download PDF
-        </a>
-      ) : null}
-      <details className="merge-notes">
-        <summary>Limits</summary>
-        <ul>
-          {limitations.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </details>
-    </section>
-  );
-}
-
-export function InvoiceTool({ limitations }: { limitations: string[] }) {
-  const runner = useRunner();
-  const [title, setTitle] = useState('Invoice');
-  const [body, setBody] = useState('Design\t120\nHosting\t40');
-  const [url, setUrl] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  return (
-    <section className="tool-panel">
-      <label className="tool-option-field">
-        Title
-        <input value={title} maxLength={80} onChange={(event) => setTitle(event.target.value)} />
-      </label>
-      <label className="tool-option-field">
-        Lines
-        <textarea rows={8} value={body} onChange={(event) => setBody(event.target.value)} />
-      </label>
-      <TextPagePreview text={`${title}\n\n${body}`} />
-      <Button
-        onClick={() => {
-          void (async () => {
-            setError(null);
-            try {
-              const output = await runner.save(
-                'invoice',
-                [],
-                { title, body },
-                { signal: new AbortController().signal, onProgress() {} },
-              );
-              setUrl(output.url);
-            } catch (caught) {
-              setError(
-                caught instanceof JobError ? caught.safeMessage : 'The invoice could not be saved.',
-              );
-            }
-          })();
-        }}
-      >
-        Create invoice
-      </Button>
-      {error ? (
-        <p role="alert" className="text-danger">
-          {error}
-        </p>
-      ) : null}
-      {url ? (
-        <a className="download-button" href={url} download="kitolune-invoice.pdf">
           Download PDF
         </a>
       ) : null}

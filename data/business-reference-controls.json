@@ -92,8 +92,8 @@
       "slug": "barcode-generator",
       "sourceURL": "https://jellykit.site/tools/barcode-generator/",
       "title": "Barcode Generator",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -155,6 +155,106 @@
       ],
       "actions": [
         {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "SVG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PNG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
           "label": "Code 128",
           "pressed": null,
           "disabled": false
@@ -179,14 +279,15 @@
           "pressed": null,
           "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:22:47.535Z"
     },
     {
       "slug": "bill-generator",
       "sourceURL": "https://jellykit.site/tools/bill-generator/",
       "title": "Simple Bill Generator",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -251,9 +352,258 @@
           "label": "Item 3 price",
           "type": "text",
           "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Bill no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -273,8 +623,29 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:19:51.727Z"
     },
     {
       "slug": "break-even-calculator",
@@ -457,8 +828,8 @@
       "slug": "credit-note",
       "sourceURL": "https://jellykit.site/tools/credit-note/",
       "title": "Credit Note",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -523,9 +894,258 @@
           "label": "Item 3 price",
           "type": "text",
           "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Credit note no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -545,8 +1165,29 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:21:46.605Z"
     },
     {
       "slug": "ctr-calculator",
@@ -1361,8 +2002,8 @@
       "slug": "invoice-hours",
       "sourceURL": "https://jellykit.site/tools/invoice-hours/",
       "title": "Timesheet to Invoice",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -1408,9 +2049,264 @@
           "label": "Item 2 price",
           "type": "text",
           "value": "140"
+        },
+        {
+          "tag": "input",
+          "label": "Invoice no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Due date",
+          "type": "date",
+          "value": "2026-11-19"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "hasSampleText": true
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -1425,8 +2321,29 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:21:24.715Z"
     },
     {
       "slug": "markup-calculator",
@@ -1527,8 +2444,8 @@
       "slug": "packing-slip",
       "sourceURL": "https://jellykit.site/tools/packing-slip/",
       "title": "Packing Slip",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -1575,9 +2492,156 @@
           "label": "Item 3 Qty",
           "type": "text",
           "value": "12"
+        },
+        {
+          "tag": "input",
+          "label": "Order no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -1597,8 +2661,19 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:20:08.673Z"
     },
     {
       "slug": "profit-margin",
@@ -1643,8 +2718,8 @@
       "slug": "proforma-invoice",
       "sourceURL": "https://jellykit.site/tools/proforma-invoice/",
       "title": "Proforma Invoice",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -1709,9 +2784,264 @@
           "label": "Item 3 price",
           "type": "text",
           "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "Proforma no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Valid until",
+          "type": "date",
+          "value": "2026-11-19"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -1731,15 +3061,36 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:21:45.253Z"
     },
     {
       "slug": "purchase-order",
       "sourceURL": "https://jellykit.site/tools/purchase-order/",
       "title": "Purchase Order Generator",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -1804,9 +3155,264 @@
           "label": "Item 3 price",
           "type": "text",
           "value": "15"
+        },
+        {
+          "tag": "input",
+          "label": "PO no.",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Date",
+          "type": "date",
+          "value": "2026-11-05"
+        },
+        {
+          "tag": "input",
+          "label": "Deliver by",
+          "type": "date",
+          "value": "2026-11-19"
+        },
+        {
+          "tag": "select",
+          "label": "Currency",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "USD",
+              "value": "USD"
+            },
+            {
+              "label": "EUR",
+              "value": "EUR"
+            },
+            {
+              "label": "GBP",
+              "value": "GBP"
+            },
+            {
+              "label": "INR",
+              "value": "INR"
+            },
+            {
+              "label": "JPY",
+              "value": "JPY"
+            },
+            {
+              "label": "CAD",
+              "value": "CAD"
+            },
+            {
+              "label": "AUD",
+              "value": "AUD"
+            },
+            {
+              "label": "CHF",
+              "value": "CHF"
+            },
+            {
+              "label": "CNY",
+              "value": "CNY"
+            },
+            {
+              "label": "SGD",
+              "value": "SGD"
+            },
+            {
+              "label": "AED",
+              "value": "AED"
+            },
+            {
+              "label": "BRL",
+              "value": "BRL"
+            },
+            {
+              "label": "MXN",
+              "value": "MXN"
+            },
+            {
+              "label": "ZAR",
+              "value": "ZAR"
+            },
+            {
+              "label": "SEK",
+              "value": "SEK"
+            },
+            {
+              "label": "NZD",
+              "value": "NZD"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Address & contact",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax label",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Tax rate %",
+          "type": "text",
+          "value": "8.5"
+        },
+        {
+          "tag": "input",
+          "label": "Discount %",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "input",
+          "label": "Shipping",
+          "type": "text",
+          "value": "0"
+        },
+        {
+          "tag": "textarea",
+          "label": "Notes",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "textarea",
+          "label": "Terms / payment details",
+          "type": "text",
+          "value": ""
         }
       ],
       "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "New",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Print",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
         {
           "label": "Remove item 1",
           "pressed": null,
@@ -1826,18 +3432,263 @@
           "label": "Add item",
           "pressed": null,
           "disabled": false
+        },
+        {
+          "label": "Letter",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "A4",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "%",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Amount",
+          "pressed": null,
+          "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:21:25.044Z"
     },
     {
       "slug": "qr-generator",
       "sourceURL": "https://jellykit.site/tools/qr-generator/",
       "title": "QR Code Generator",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
-      "fields": [],
-      "actions": []
+      "fields": [
+        {
+          "tag": "select",
+          "label": "Type",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "Link",
+              "value": "url"
+            },
+            {
+              "label": "Text",
+              "value": "text"
+            },
+            {
+              "label": "Wi-Fi",
+              "value": "wifi"
+            },
+            {
+              "label": "Email",
+              "value": "email"
+            },
+            {
+              "label": "Phone",
+              "value": "phone"
+            },
+            {
+              "label": "SMS",
+              "value": "sms"
+            },
+            {
+              "label": "Contact",
+              "value": "vcard"
+            },
+            {
+              "label": "Location",
+              "value": "geo"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "URL",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Foreground",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Foreground hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Quiet zone",
+          "type": "range",
+          "value": "4",
+          "min": "0",
+          "max": "10",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "PNG size",
+          "type": "range",
+          "value": "16",
+          "min": "4",
+          "max": "40",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Round dots",
+          "type": "checkbox",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy content",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "SVG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PNG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "L",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "M",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Q",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "H",
+          "pressed": null,
+          "disabled": false
+        }
+      ],
+      "referenceCacheAt": "2026-11-05T09:19:50.098Z"
     },
     {
       "slug": "quote-generator",
@@ -2785,8 +4636,8 @@
       "slug": "signature-extractor",
       "sourceURL": "https://jellykit.site/tools/signature-extractor/",
       "title": "Signature Extractor",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
       "fields": [
         {
@@ -2799,6 +4650,96 @@
       ],
       "actions": [
         {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
           "label": "Dismiss tip",
           "pressed": null,
           "disabled": false
@@ -2808,7 +4749,8 @@
           "pressed": null,
           "disabled": false
         }
-      ]
+      ],
+      "referenceCacheAt": "2026-11-05T09:22:06.330Z"
     },
     {
       "slug": "simple-interest",
@@ -2968,11 +4910,271 @@
       "slug": "vcard-qr",
       "sourceURL": "https://jellykit.site/tools/vcard-qr/",
       "title": "Contact QR Code (vCard)",
-      "checkedAt": "2026-11-05",
-      "inspectionScope": "rendered-main-content",
+      "checkedAt": "2026-11-06",
+      "inspectionScope": "rendered-full-dom",
       "behaviorTests": "pending",
-      "fields": [],
-      "actions": []
+      "fields": [
+        {
+          "tag": "select",
+          "label": "Type",
+          "type": "text",
+          "value": "",
+          "options": [
+            {
+              "label": "Link",
+              "value": "url"
+            },
+            {
+              "label": "Text",
+              "value": "text"
+            },
+            {
+              "label": "Wi-Fi",
+              "value": "wifi"
+            },
+            {
+              "label": "Email",
+              "value": "email"
+            },
+            {
+              "label": "Phone",
+              "value": "phone"
+            },
+            {
+              "label": "SMS",
+              "value": "sms"
+            },
+            {
+              "label": "Contact",
+              "value": "vcard"
+            },
+            {
+              "label": "Location",
+              "value": "geo"
+            }
+          ]
+        },
+        {
+          "tag": "input",
+          "label": "First name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Last name",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Organization",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Job title",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Phone",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Email",
+          "type": "text",
+          "value": ""
+        },
+        {
+          "tag": "input",
+          "label": "Website",
+          "type": "text",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Foreground",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Foreground hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background",
+          "type": "color",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Background hex value",
+          "type": "text",
+          "maxlength": "9",
+          "hasSampleText": true
+        },
+        {
+          "tag": "input",
+          "label": "Quiet zone",
+          "type": "range",
+          "value": "4",
+          "min": "0",
+          "max": "10",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "PNG size",
+          "type": "range",
+          "value": "16",
+          "min": "4",
+          "max": "40",
+          "step": "1"
+        },
+        {
+          "tag": "input",
+          "label": "Round dots",
+          "type": "checkbox",
+          "value": ""
+        }
+      ],
+      "actions": [
+        {
+          "label": "Collapse sidebar",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search everything Ctrl K",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Images",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand PDF",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Data",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Developer",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Text",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Design",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Files",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Collapse Utilities",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Business",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Social",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Security",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Expand Media",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Add to favorites",
+          "pressed": "false",
+          "disabled": false
+        },
+        {
+          "label": "Related tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Copy content",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "SVG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "PNG",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Local",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Search tools",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "L",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "M",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "Q",
+          "pressed": null,
+          "disabled": false
+        },
+        {
+          "label": "H",
+          "pressed": null,
+          "disabled": false
+        }
+      ],
+      "referenceCacheAt": "2026-11-05T09:22:27.052Z"
     }
   ]
 }

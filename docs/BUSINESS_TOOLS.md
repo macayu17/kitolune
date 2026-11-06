@@ -72,23 +72,40 @@ Unit coverage: `tests/business-links-interest.test.ts`; browser evidence:
 error locator that also matched Next's route announcer; the assertion is now
 scoped to the actual tool panel. No application assertion was removed.
 
+## Document designer checkpoint
+
+Ten dedicated document designers now share a structured editor and local PDF
+worker: invoice, quote, receipt, bill, hourly invoice, purchase order, proforma,
+credit note, packing slip and expense report. They include fields and line items,
+three templates, two standard PDF fonts, A4/Letter, 16 currencies, explicit JSON
+projects, native print and multi-page PDF export. The legacy invoice URL opens
+the same designer; its old text truncation has been removed. See
+[BUSINESS_DOCUMENTS](BUSINESS_DOCUMENTS.md) for exact accounting rules, controls,
+privacy boundaries, tests and character/browser limits.
+
+The final Chromium/Windows WebKit run passes ten cases in
+`.bench/business-documents-release/`, including actual PDF/project contents,
+editing, light/dark Axe, mobile bounds, offline, 200-item cancellation/retry and
+sidebar bounds. Independent PDF.js extraction checks all document types and
+long output; the ten unique new WebPs total 151,584 bytes. No runtime dependency
+was added. Core shell: 39,840,681 bytes; shared merge/string pack: 631,457 bytes;
+export: 2,458 files / 107,893,665 bytes. These are build sizes, not peak memory.
+
 ## Remaining required work
 
 | Family | Required tools and behavior | State |
 | --- | --- | --- |
-| Business documents | Invoice, quote, receipt, bill, hourly invoice, purchase order, proforma invoice, credit note, packing slip, expense report | Remaining: shared structured editor/rendering; full fields, line items, currency, A4/Letter, discounts, shipping, notes/terms, multipage output and independent PDF checks |
 | Codes | QR generator, vCard QR, barcode generator | Remaining: inspect all modes, audited encoder and independent decode tests, output/style/format options |
 | Signature extraction | Signature extractor | Remaining: image processing, background/transparency controls and decoded-output tests |
 | GST Invoice | Supplier/buyer, GSTIN/PAN, invoice types, HSN/SAC, item tax split, bank/logo/signature, preview/PDF/templates | Remaining; format validation is not registration verification or a guarantee of legal compliance |
 | POS Billing | Product catalogue/stock, cart, customer, discounts, payment details, held bills/history and thermal receipts | Remaining; persistence must be explicit opt-in, and finalizing a local bill must not pretend to process a payment |
 | GST Filing Prep | Single/batch/annexure modes, attachment limits, labels, numbering, merge/split/compression, measured verification and ZIP export | Remaining; source portal-limit claims need authoritative validation or editable user-supplied limits |
 
-This is 17 remaining feature audits/implementations. They are not redefined away
-by the calculators and link builder. The simple
-one-page `invoice-pdf` tool does not count as the full document editor: its
-truncation/character support must be replaced or accurately gated before claiming
-professional invoice parity. No reference document autosave behavior overrides
-Kitolune's explicit local-save policy.
+Seven reference capabilities remain. The owner backlog also includes delivery
+note, timesheet, attendance sheet, business card and tax split: five additional
+business tools, not removed from the goal. This makes 40 named business targets
+across the reference union and owner backlog, with 28 implemented and 12 still
+open. No reference autosave behavior overrides explicit local-save consent.
 
 ## Verification and release boundaries
 

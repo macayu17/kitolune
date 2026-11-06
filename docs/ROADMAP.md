@@ -11,10 +11,10 @@ release gates or complete the remaining catalogue.
 
 ## Milestone structure
 
-2026-11-06 business checkpoint: 17 local calculators and a UTM builder have synthetic output,
-privacy, responsive/accessibility and offline checks in Chromium/Windows WebKit.
-The three-site business target remains 35 capabilities, with 17 further feature
-audits/implementations, including document builders and GST/POS. See
+2026-11-06 business checkpoint: 17 calculators, a UTM builder and ten document
+designers have local output, privacy, accessibility and offline checks in
+Chromium/Windows WebKit. Seven reference capabilities and five additional owner
+backlog tools remain; full business scope is 40 named targets. See
 [BUSINESS_TOOLS](BUSINESS_TOOLS.md); this does not complete M5 or the AI request.
 
 **M0 / Gate G0–G3 — Foundation + spikes**

@@ -1,5 +1,6 @@
 import { aiTools } from './ai-tools';
 import { businessTools } from './business-tools';
+import { businessDocumentTools } from './business-document-tools';
 import { exportTools } from './export-tools';
 import { localSectionTools } from './local-tools';
 import { moreTools } from './more-tools';
@@ -183,6 +184,7 @@ const existingTools = [
   workflowBuilder,
   ...aiTools,
   ...businessTools,
+  ...businessDocumentTools,
   pdfStudio,
   encryptPdf,
 ];

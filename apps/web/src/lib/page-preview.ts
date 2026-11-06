@@ -198,15 +198,18 @@ export function renderPageFrame(
   file: File,
   pageIndex: number,
   signal: AbortSignal,
+  edge = 720,
 ): Promise<PageFrame | null> {
-  return enqueue(() => renderFrame(file, pageIndex, signal)).catch(() => null);
+  return enqueue(() => renderFrame(file, pageIndex, signal, edge)).catch(() => null);
 }
 
 async function renderFrame(
   file: File,
   pageIndex: number,
   signal: AbortSignal,
+  edge: number,
 ): Promise<PageFrame | null> {
+  if (!Number.isInteger(edge) || edge < 144 || edge > 1440) return null;
   if (signal.aborted) return null;
   const pdf = await engine();
   if (!pdf || signal.aborted) return null;
@@ -223,7 +226,7 @@ async function renderFrame(
     const turned = page.rotation === 1 || page.rotation === 3;
     const width = turned ? page.size.height : page.size.width;
     const height = turned ? page.size.width : page.size.height;
-    const url = await paintPage(pdf, doc, page, 720, signal);
+    const url = await paintPage(pdf, doc, page, edge, signal);
     if (!url) return null;
     return { url, width, height };
   } catch {

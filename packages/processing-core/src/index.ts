@@ -81,6 +81,15 @@ export {
   roundedDivision,
 } from './business-math';
 export { amountInWords } from './amount-words';
+export {
+  businessDocumentKinds,
+  businessCurrencies,
+  emptyBusinessDocument,
+  parseBusinessDocument,
+  calculateBusinessDocument,
+  validateBusinessDocumentForExport,
+} from './business-documents';
+export type { BusinessDocument, BusinessDocumentKind } from './business-documents';
 export type { ObjectUrlApi, OutputHandle } from './output-url';
 export { createMergeRunner } from './runner';
 export type {

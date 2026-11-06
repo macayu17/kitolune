@@ -320,8 +320,14 @@
         "https://jellykit.site/tools/bill-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "credit-note",
@@ -331,8 +337,14 @@
         "https://jellykit.site/tools/credit-note/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "expense-report",
@@ -342,19 +354,31 @@
         "https://jellykit.site/tools/expense-report/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "invoice-generator",
-      "canonicalId": "invoice-pdf",
+      "canonicalId": "invoice-generator",
       "family": "document",
       "sources": [
         "https://jellykit.site/tools/invoice-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "invoice-hours",
@@ -364,8 +388,14 @@
         "https://jellykit.site/tools/invoice-hours/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "packing-slip",
@@ -375,8 +405,14 @@
         "https://jellykit.site/tools/packing-slip/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "proforma-invoice",
@@ -386,8 +422,14 @@
         "https://jellykit.site/tools/proforma-invoice/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "purchase-order",
@@ -397,8 +439,14 @@
         "https://jellykit.site/tools/purchase-order/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "quote-generator",
@@ -408,8 +456,14 @@
         "https://jellykit.site/tools/quote-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "receipt-generator",
@@ -419,8 +473,14 @@
         "https://jellykit.site/tools/receipt-generator/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local Chromium and Windows WebKit outputs, private-input boundaries, projects, responsive Axe, offline and cancel/retry verified. Windows WebKit uses live layout because page-image preview is unsupported; physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "packages/processing-core/src/business-documents.test.ts",
+        "packages/pdf-engine/src/business-document.test.ts",
+        "e2e/business-documents.spec.ts",
+        "docs/BUSINESS_DOCUMENTS.md"
+      ]
     },
     {
       "reference": "gst-filing-prep",
@@ -504,5 +564,12 @@
       "behaviorAudit": "pending",
       "notes": "Initial control extraction does not certify all modes or output behavior."
     }
+  ],
+  "ownerBacklog": [
+    "delivery-note",
+    "timesheet-generator",
+    "attendance-sheet",
+    "business-card",
+    "tax-split"
   ]
 }

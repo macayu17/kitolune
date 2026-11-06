@@ -1,9 +1,13 @@
 'use client';
 
 import type { ToolDefinition } from '@kitolune/tool-registry';
+import { businessDocumentKinds, type BusinessDocumentKind } from '@kitolune/processing-core';
 import dynamic from 'next/dynamic';
 const ScreenshotStudio = dynamic(() =>
   import('./screenshot-studio').then((m) => m.ScreenshotStudio),
+);
+const BusinessDocumentTool = dynamic(() =>
+  import('./business-document-tool').then((m) => m.BusinessDocumentTool),
 );
 import { FileBench } from './file-bench';
 import { ImageBench } from './image-bench';
@@ -28,7 +32,6 @@ import {
   FormatImagesTool,
   ImagePdfTool,
   InfoTool,
-  InvoiceTool,
   MarkdownTool,
   RepackTool,
 } from './reference-tools';
@@ -53,6 +56,14 @@ export function ToolBody({
   outputMime?: string;
   parameters?: ToolDefinition['parameters'];
 }) {
+  if (Object.hasOwn(businessDocumentKinds, id) || id === 'invoice-pdf')
+    return (
+      <BusinessDocumentTool
+        key={id}
+        kind={id === 'invoice-pdf' ? 'invoice-generator' : (id as BusinessDocumentKind)}
+        limitations={limitations}
+      />
+    );
   if (id === 'screenshot-studio') return <ScreenshotStudio />;
   if (converterFor(id)) return <UnitConverter key={id} id={id} limitations={limitations} />;
   if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
@@ -103,7 +114,6 @@ export function ToolBody({
     return <FormatImagesTool limitations={limitations} initialFormat="image/png" />;
   if (id === 'pdf-to-jpg')
     return <FormatImagesTool limitations={limitations} initialFormat="image/jpeg" />;
-  if (id === 'invoice-pdf') return <InvoiceTool limitations={limitations} />;
   return (
     <StringBench
       id={id}

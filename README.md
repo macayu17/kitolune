@@ -59,8 +59,9 @@ See [supported conversions and verification limits](docs/UNIT_CONVERTERS.md).
 
 Business tools include 17 local pricing, income, marketing and finance calculators
 and a seven-field UTM link builder, with result cards, report downloads and mortgage
-CSV schedules. Simple interest also supports months and days. The remaining
-document/GST/POS and code-generation scope is tracked in
+CSV schedules. Simple interest also supports months and days. Ten document designers add editable invoices, quotes, receipts and related
+documents with multi-page PDFs, templates and explicit JSON projects. The remaining
+GST/POS and code-generation scope is tracked in
 [business tool coverage](docs/BUSINESS_TOOLS.md).
 
 Processing stays in the browser. The site downloads its own code, fonts, and engine files. It does not receive the PDF, its text, or its filename. Downloads happen only when you choose Save. The original file is left unchanged.

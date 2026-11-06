@@ -598,3 +598,18 @@ Keep the existing simple-interest URL while categorizing it under Business;
 static route generation follows route prefixes so the old link remains exported.
 Use shared fixed-point helpers for interest and state the 365-day convention.
 Neither tool adds storage, a dependency, analytics or a new engine pack.
+
+### Shared business documents — 2026-11-06
+
+Reuse the existing PDF worker and invoice dispatch for ten structured document
+kinds; preserve the old invoice URL and remove the old export truncation. Share
+fixed-point accounting, validate imports again inside the worker, and reject
+unsupported fields/characters rather than discarding them. Projects remain
+explicit downloads, with no autosave. Keep UI theme separate from the white
+exported document. Print rules apply only when a document paper is present and
+use a named page so they cannot blank other tools. Native print and PDF export
+are separate output paths. Request a bounded 1,080-edge document preview while
+retaining the 720-edge default for existing page tools. Windows WebKit lacks the
+required page-image canvas support; retain live layout and correct PDF downloads.
+No second renderer, cloud service or runtime dependency was added. See
+BUSINESS_DOCUMENTS for evidence and limits.

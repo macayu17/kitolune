@@ -192,7 +192,10 @@ export const moreTools: ToolDefinition[] = [
     'invoice-pdf',
     '/pdf/invoice-pdf/',
     'Invoice',
-    'Make a one-page invoice from the lines you type.',
-    [...local, 'The font is Helvetica, so the lines should stay in English letters and numbers.'],
+    'Design an itemized invoice with parties, dates, totals and multi-page PDF export.',
+    [
+      ...local,
+      'Western European text only. Unsupported characters are rejected without removing them. Projects remain ephemeral unless explicitly downloaded.',
+    ],
   ),
 ];
