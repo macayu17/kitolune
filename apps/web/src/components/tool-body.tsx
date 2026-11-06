@@ -12,6 +12,7 @@ const BusinessDocumentTool = dynamic(() =>
 const BusinessCodeTool = dynamic(() =>
   import('./business-code-tool').then((m) => m.BusinessCodeTool),
 );
+const SignatureTool = dynamic(() => import('./signature-tool').then((m) => m.SignatureTool));
 import { FileBench } from './file-bench';
 import { ImageBench } from './image-bench';
 import {
@@ -59,6 +60,7 @@ export function ToolBody({
   outputMime?: string;
   parameters?: ToolDefinition['parameters'];
 }) {
+  if (id === 'signature-extractor') return <SignatureTool limitations={limitations} />;
   if (['qr-code-generator', 'vcard-qr', 'barcode-generator'].includes(id))
     return <BusinessCodeTool key={id} id={id} limitations={limitations} />;
   if (Object.hasOwn(businessDocumentKinds, id) || id === 'invoice-pdf')

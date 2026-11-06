@@ -206,6 +206,7 @@
   "screenshot-studio": "tools/screenshot-studio",
   "sentence-counter": "tools/sentence-counter",
   "sign-pdf": "tools/sign-pdf",
+  "signature-extractor": "tools/signature-extractor",
   "simple-interest": "tools/simple-interest",
   "slug-generator": "tools/slug-generator",
   "sort-lines": "tools/sort-lines",

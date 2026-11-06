@@ -625,3 +625,15 @@ or visitor tracking, input persistence or generated HTML injection is added.
 Reject invalid check digits, weak color contrast and insufficient PNG resolution.
 See BUSINESS_CODES for limits and the distinction between ideal-grid decoding
 and automatic finder detection. Physical scanner certification remains open.
+
+### Signature extraction without worker-canvas dependence — 2026-11-06
+
+Reuse the existing image job/worker contract. Bounded browser-native decoding
+feeds RGBA to the worker; matching, edge connectivity, matting, crop and PNG
+encoding stay there. This supports the tested Windows WebKit build without
+OffscreenCanvas. Reuse the already-resolved MIT PNG encoder with its verified
+default-export, lossless API; do not use its failing encodeLL path or introduce
+a second rendering engine. Keep optional WebP an explicit browser-native export
+with an accurate unsupported message. Originals stay unchanged and ephemeral.
+See SIGNATURE_EXTRACTION for tests, limits and the separately preserved general
+image-compressor limitation. No security-redaction or signature-validity claim.

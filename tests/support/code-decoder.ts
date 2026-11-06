@@ -8,22 +8,20 @@ import {
   RGBLuminanceSource,
 } from '@zxing/library';
 const require = createRequire(new URL('../../apps/web/package.json', import.meta.url));
+type SharpImage = {
+  flatten(options: { background: string }): SharpImage;
+  ensureAlpha(): SharpImage;
+  raw(): SharpImage;
+  toBuffer(options: {
+    resolveWithObject: true;
+  }): Promise<{ data: Buffer; info: { width: number; height: number } }>;
+};
 const sharp = require(
   require.resolve('sharp', { paths: [require.resolve('next/package.json')] }),
-) as (bytes: Buffer) => {
-  flatten(options: { background: string }): {
-    ensureAlpha(): {
-      raw(): {
-        toBuffer(options: {
-          resolveWithObject: true;
-        }): Promise<{ data: Buffer; info: { width: number; height: number } }>;
-      };
-    };
-  };
-};
-export async function rasterCode(bytes: Buffer) {
-  return sharp(bytes)
-    .flatten({ background: '#fff' })
+) as (bytes: Buffer) => SharpImage;
+export async function rasterCode(bytes: Buffer, flatten = true) {
+  const image = sharp(bytes);
+  return (flatten ? image.flatten({ background: '#fff' }) : image)
     .ensureAlpha()
     .raw()
     .toBuffer({ resolveWithObject: true });

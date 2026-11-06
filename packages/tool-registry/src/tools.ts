@@ -2,6 +2,7 @@ import { aiTools } from './ai-tools';
 import { businessTools } from './business-tools';
 import { businessDocumentTools } from './business-document-tools';
 import { businessCodeTools } from './business-code-tools';
+import { signatureExtractor } from './business-image-tools';
 import { exportTools } from './export-tools';
 import { localSectionTools } from './local-tools';
 import { moreTools } from './more-tools';
@@ -187,6 +188,7 @@ const existingTools = [
   ...businessTools,
   ...businessDocumentTools,
   ...businessCodeTools,
+  signatureExtractor,
   pdfStudio,
   encryptPdf,
 ];

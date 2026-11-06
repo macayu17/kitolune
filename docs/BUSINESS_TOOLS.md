@@ -95,18 +95,18 @@ export: 2,458 files / 107,893,665 bytes. These are build sizes, not peak memory.
 
 | Family | Required tools and behavior | State |
 | --- | --- | --- |
-| Codes | QR generator, vCard QR, barcode generator | Remaining: inspect all modes, audited encoder and independent decode tests, output/style/format options |
-| Signature extraction | Signature extractor | Remaining: image processing, background/transparency controls and decoded-output tests |
+| Codes | QR generator, vCard QR, barcode generator | Implemented/noindex; independent SVG/PNG decoding, styles, privacy/offline and two-browser checks. See BUSINESS_CODES. |
+| Signature extraction | Signature extractor | Implemented/noindex; background controls, exact PNG/alpha tests, privacy/offline and two-browser checks. See SIGNATURE_EXTRACTION. |
 | GST Invoice | Supplier/buyer, GSTIN/PAN, invoice types, HSN/SAC, item tax split, bank/logo/signature, preview/PDF/templates | Remaining; format validation is not registration verification or a guarantee of legal compliance |
 | POS Billing | Product catalogue/stock, cart, customer, discounts, payment details, held bills/history and thermal receipts | Remaining; persistence must be explicit opt-in, and finalizing a local bill must not pretend to process a payment |
 | GST Filing Prep | Single/batch/annexure modes, attachment limits, labels, numbering, merge/split/compression, measured verification and ZIP export | Remaining; source portal-limit claims need authoritative validation or editable user-supplied limits |
 
-Seven reference capabilities remain. The owner backlog also includes delivery
+Three reference capabilities remain. The owner backlog also includes delivery
 note, timesheet, attendance sheet, business card and tax split: five additional
 business tools, not removed from the goal. This makes 40 named business targets
 across the reference union and owner backlog. The document batch reached 28
-implemented; the code-generator batch adds three, reaching 31 with nine still
-open: signature extraction, GST invoice, POS, GST filing preparation and the five
+implemented; code generators and signature extraction bring this to 32 with eight
+open: GST invoice, POS, GST filing preparation and the five
 owner-backlog tools. No reference autosave behavior overrides explicit local-save consent.
 
 ### Local code generators

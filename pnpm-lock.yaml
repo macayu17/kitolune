@@ -119,6 +119,9 @@ importers:
       '@kitolune/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      '@pdf-lib/upng':
+        specifier: 1.0.1
+        version: 1.0.1
       '@radix-ui/react-dialog':
         specifier: 1.3.1
         version: 1.3.1(@types/react-dom@19.2.2(@types/react@19.2.2))(@types/react@19.2.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

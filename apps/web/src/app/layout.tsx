@@ -11,6 +11,7 @@ import './dashboard.css';
 import './workspace.css';
 import './tool-workspace.css';
 import './business-codes.css';
+import './signature.css';
 
 const paperMono = localFont({
   src: '../fonts/PaperMono-Variable.woff2',

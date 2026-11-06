@@ -1,4 +1,5 @@
 import './network-lockdown';
+import { renderSignature } from '../lib/signature-render';
 import { renderScreenshot } from '../lib/screenshot-render';
 import {
   renderImageBytes,
@@ -15,6 +16,14 @@ const scope = self as unknown as {
 scope.onmessage = (event) => {
   void (async () => {
     try {
+      if ((event.data as { kind?: unknown } | null)?.kind === 'signature') {
+        const result = renderSignature(event.data);
+        scope.postMessage(
+          result,
+          result.shots.map((shot) => shot.buffer),
+        );
+        return;
+      }
       if ((event.data as { kind?: unknown } | null)?.kind === 'screenshot') {
         const result = await renderScreenshot(event.data);
         scope.postMessage(result, [

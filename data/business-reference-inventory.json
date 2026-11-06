@@ -576,8 +576,13 @@
         "https://jellykit.site/tools/signature-extractor/"
       ],
       "controlsEvidence": "data/business-reference-controls.json",
-      "behaviorAudit": "pending",
-      "notes": "Initial control extraction does not certify all modes or output behavior."
+      "behaviorAudit": "partial-browser-pass",
+      "notes": "Local worker alpha/PNG output independently decoded; Chromium and Windows WebKit controls, privacy, offline, cancellation and 4MP tests. Physical devices and real Safari remain open.",
+      "implementationEvidence": [
+        "tests/signature-extraction.test.ts",
+        "e2e/signature-extraction.spec.ts",
+        "docs/SIGNATURE_EXTRACTION.md"
+      ]
     }
   ],
   "ownerBacklog": [

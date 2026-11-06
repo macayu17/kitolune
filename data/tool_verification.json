@@ -1312,10 +1312,18 @@
       "reference": "images/signature-extractor",
       "title": "Signature Extractor",
       "canonicalId": "signature-extractor",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
-      "issues": []
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-11-06: tests/signature-extraction.test.ts (16 cases); e2e/signature-extraction.spec.ts (Chromium and Windows WebKit)",
+        "docs/SIGNATURE_EXTRACTION.md"
+      ],
+      "issues": [
+        {
+          "status": "open",
+          "finding": "Real Safari, physical devices and full peak-memory profiling remain unverified. Plain-background visual extraction can lose fine strokes."
+        }
+      ]
     },
     {
       "reference": "images/green-screen-remover",
