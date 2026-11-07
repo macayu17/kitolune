@@ -177,7 +177,7 @@ const coreVersion = hash(JSON.stringify({ coreAssets, packs })).slice(0, 16);
 const manifest = { appVersion, coreVersion, coreAssets, packs };
 await writeFile(path.join(out, 'offline-manifest.json'), `${JSON.stringify(manifest, null, 2)}\n`);
 const headers = await readFile(path.join(root, 'apps/web/public/_headers'), 'utf8');
-const renderedHeaders = headers.replace('__SCRIPT_HASHES__', [...scriptHashes].join(' '));
+const renderedHeaders = headers.replaceAll('__SCRIPT_HASHES__', [...scriptHashes].join(' '));
 if (renderedHeaders.split(/\r?\n/).some((line) => line.length > 2000)) {
   throw new Error(
     'A response-header rule exceeds the 2000-character static-host limit. Externalize executable inline scripts before generating the manifest.',

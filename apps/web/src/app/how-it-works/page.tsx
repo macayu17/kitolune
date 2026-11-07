@@ -36,6 +36,13 @@ export default function HowItWorksPage() {
           documents leaving you.
         </li>
         <li>The host can log your IP address and the public file paths your browser requests.</li>
+        <li>
+          If you allow it on information pages such as this one, Microsoft Clarity records your
+          visit. It never runs on tool pages.{' '}
+          <a className="underline" href="/analytics/">
+            Optional analytics
+          </a>
+        </li>
       </ul>
       <h2 className="mt-8 text-2xl font-semibold">How to check this yourself</h2>
       <p className="mt-3 text-muted">

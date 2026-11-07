@@ -9,7 +9,7 @@ if (!/^[a-f0-9]{16}$/.test(manifest.coreVersion)) throw new Error('Build the sta
 const target = path.join(root, '.bench', `vercel-${manifest.coreVersion}`);
 const headers = [];
 for (const line of (await readFile(path.join(source, '_headers'), 'utf8')).split(/\r?\n/)) {
-  if (!line.trim()) continue;
+  if (!line.trim() || line.trim().startsWith('!')) continue;
   if (!/^\s/.test(line)) headers.push({ source: line.trim().replace(/\*/g, '(.*)'), headers: [] });
   else {
     const colon = line.indexOf(':');

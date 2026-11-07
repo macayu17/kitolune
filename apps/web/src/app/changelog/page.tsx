@@ -17,6 +17,7 @@ const entries = [
       'Every tool page now opens offline after setup, checked by an automated browser test.',
       'Tool pages now say how your data is handled and list each tool’s limits.',
       'Added the contact page and this changelog.',
+      'Added optional usage recording with Microsoft Clarity on information pages, only if you allow it. It never runs on tool pages.',
     ],
   },
 ];

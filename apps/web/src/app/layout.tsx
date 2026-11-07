@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import localFont from 'next/font/local';
 import { SiteHeader } from '@/components/site-header';
 import { PageHeader } from '@/components/page-header';
+import { AnalyticsConsent } from '@/components/analytics-consent';
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration';
 import { Tooltips } from '@/components/tooltips';
 import { site } from '@/lib/site';
@@ -78,10 +79,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             <a href="/changelog/">Changelog</a>
             <a href="/how-it-works/">How it works</a>
             <a href="/privacy/">Privacy</a>
+            <a href="/analytics/">Analytics</a>
             <a href="/offline/">Offline setup</a>
           </nav>
         </footer>
         <ServiceWorkerRegistration />
+        <AnalyticsConsent />
         <Tooltips />
       </body>
     </html>

@@ -51,7 +51,7 @@ const configuredOrigin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '');
 const vercel = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
 const exportedHeaders = [];
 for (const line of (await readFile(path.join(out, '_headers'), 'utf8')).split(/\r?\n/)) {
-  if (!line.trim()) continue;
+  if (!line.trim() || line.trim().startsWith('!')) continue;
   if (!/^\s/.test(line))
     exportedHeaders.push({ source: line.trim().replace(/\*/g, '(.*)'), headers: [] });
   else {

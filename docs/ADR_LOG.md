@@ -677,3 +677,20 @@ Definition of Done, and set the public contact to an email address with no name.
 Reviews record this as `owner-released`, separate from `passed`, so the registry
 never claims test evidence it lacks. Experimental tools stay out of search. The
 risk is many short pages at launch; expand thin pages from Search Console data.
+
+### Consent-gated Microsoft Clarity on information pages — 2026-11-07
+
+The owner chose Clarity after being told it conflicts with the rule against sending
+private content to analytics. It is limited to About, How it works, Changelog and
+guides, and loads only after a visitor selects Allow, because Clarity otherwise runs
+in a no-cookie mode. Ad storage stays denied.
+
+Tool pages, Workflows and Home are excluded. Home lists dropped and saved filenames,
+so it stays out even though the owner offered it. The CSP is widened only for the
+allowed routes, so it blocks Clarity everywhere else, and leaving an allowed page by
+client navigation forces a reload to stop the recorder. The service worker passes
+only Clarity's hosts. The owner should set Clarity's masking to Strict in its
+dashboard. The owner chose to leave the Privacy page unchanged, so disclosure and the
+off switch live at `/analytics/`. Its line that no analytics are enabled describes the
+default state and should be revisited. Widening this list requires a new decision here. Upgrade path: move to
+cookieless first-party analytics if Clarity adds little.

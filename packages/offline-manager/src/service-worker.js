@@ -113,4 +113,10 @@ async function handle(request) {
   }
 }
 
-self.addEventListener('fetch', (event) => event.respondWith(handle(event.request)));
+// Consented Clarity on information pages. Each page's CSP still blocks it everywhere else.
+const isClarity = ({ hostname }) =>
+  hostname === 'c.bing.com' || /(^|\.)clarity\.ms$/.test(hostname);
+
+self.addEventListener('fetch', (event) => {
+  if (!isClarity(new URL(event.request.url))) event.respondWith(handle(event.request));
+});

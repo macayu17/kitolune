@@ -66,6 +66,7 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/about/',
   '/contact/',
   '/changelog/',
+  '/analytics/',
   '/offline/',
   '/privacy/',
 ].map((pathname) => ({

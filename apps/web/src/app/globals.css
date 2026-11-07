@@ -520,6 +520,34 @@ label.tool-option-field {
   flex-shrink: 0;
 }
 
+.analytics-consent {
+  position: fixed;
+  z-index: 60;
+  right: 16px;
+  bottom: 16px;
+  display: grid;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--panel-shadow);
+  font-size: 13px;
+}
+.analytics-consent p {
+  margin: 0;
+}
+.analytics-consent a {
+  text-decoration: underline;
+}
+.analytics-consent div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 html,
 body {
   margin: 0;
