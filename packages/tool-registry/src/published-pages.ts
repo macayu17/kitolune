@@ -65,6 +65,7 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/guides/merge-pdf-without-uploading/',
   '/about/',
   '/contact/',
+  '/changelog/',
   '/offline/',
   '/privacy/',
 ].map((pathname) => ({

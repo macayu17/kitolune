@@ -30,13 +30,17 @@ export function OfflineStatus() {
         if (!disposed) setState('setup');
       }
     };
-    void refresh();
-    void navigator.serviceWorker?.ready.then(refresh);
+    // Wait for the page to settle: this reads a large manifest that first paint does not need.
+    const start = window.setTimeout(() => {
+      void refresh();
+      void navigator.serviceWorker?.ready.then(refresh);
+    }, 2500);
     navigator.serviceWorker?.addEventListener('controllerchange', refresh);
     window.addEventListener('online', refresh);
     window.addEventListener('offline', refresh);
     return () => {
       disposed = true;
+      window.clearTimeout(start);
       navigator.serviceWorker?.removeEventListener('controllerchange', refresh);
       window.removeEventListener('online', refresh);
       window.removeEventListener('offline', refresh);
