@@ -138,10 +138,13 @@ export function StringBench({
               : undefined,
           }
         : id === 'box-shadow-generator'
-          ? { boxShadow: '0 8px 24px rgb(0 0 0 / 18%)' }
+          ? { boxShadow: result.match(/^box-shadow: (.+);$/)?.[1] }
           : id === 'border-radius-generator'
             ? { borderRadius: `${Number(text) || 16}px` }
             : undefined;
+
+  // An empty colour box says nothing, so these two wait for a colour.
+  const swatch = previewStyle && (!('background' in previewStyle) || previewStyle.background);
 
   return (
     <section
@@ -176,6 +179,7 @@ export function StringBench({
               id={`${id}-${field.key}`}
               type={field.kind}
               step={field.kind === 'number' ? 'any' : undefined}
+              placeholder={/hex/i.test(field.label) ? '#7c6aef' : undefined}
               disabled={busy || !ready}
               value={values[field.key] ?? ''}
               onChange={(event) => setValue(field.key, event.target.value)}
@@ -200,21 +204,6 @@ export function StringBench({
           ))}
         </fieldset>
       ) : null}
-      {previewStyle ? <div className="bench-swatch" style={previewStyle} /> : null}
-      {business ? (
-        <BusinessResults result={result} />
-      ) : id === 'markdown-preview' || id === 'markdown-editor' ? (
-        <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
-      ) : (
-        <pre className="text-preview" tabIndex={0}>
-          {result ||
-            (id === 'utm-builder'
-              ? 'Enter a website and campaign details, then choose Build link.'
-              : calculation
-                ? 'Enter your values, then choose Calculate.'
-                : '')}
-        </pre>
-      )}
       <div className="tool-action-bar">
         <div className="tool-action-copy">
           {id === 'utm-builder' && result ? (
@@ -256,6 +245,21 @@ export function StringBench({
           ) : null}
         </div>
       </div>
+      {business ? (
+        <BusinessResults result={result} />
+      ) : id === 'markdown-preview' || id === 'markdown-editor' ? (
+        <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
+      ) : (
+        <pre className="text-preview" tabIndex={0}>
+          {result ||
+            (id === 'utm-builder'
+              ? 'Enter a website and campaign details, then choose Build link.'
+              : calculation
+                ? 'Enter your values, then choose Calculate.'
+                : '')}
+        </pre>
+      )}
+      {swatch ? <div className="bench-swatch" style={previewStyle} /> : null}
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>

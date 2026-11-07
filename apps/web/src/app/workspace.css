@@ -329,6 +329,15 @@
   }
 }
 
+/* The captures are light, so on a dark tool page they would be the brightest thing on screen. */
+[data-theme='dark'] .tool-work-page .tool-screenshot {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tool-work-page .tool-screenshot {
+    display: none;
+  }
+}
 .tool-screenshot {
   margin: 24px 0 0;
 }

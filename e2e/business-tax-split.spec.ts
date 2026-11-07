@@ -48,7 +48,7 @@ test('tax split reconciles, downloads, validates and keeps private names local',
     await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
     await expect(amount).toHaveCSS(
       'background-color',
-      theme === 'dark' ? 'rgb(27, 30, 37)' : 'rgb(255, 252, 246)',
+      theme === 'dark' ? 'rgb(17, 19, 25)' : 'rgb(245, 242, 235)',
     );
     await expect
       .poll(() => page.evaluate(() => document.documentElement.matches(':active-view-transition')))

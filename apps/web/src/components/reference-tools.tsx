@@ -445,7 +445,9 @@ export function ImagePdfTool({
                 { signal: new AbortController().signal, onProgress() {} },
               );
               setUrl(output.url);
-              setStatus(`Ready: ${output.pageCount} pages. Nothing downloads automatically.`);
+              setStatus(
+                `Ready: ${output.pageCount} ${output.pageCount === 1 ? 'page' : 'pages'}. Nothing downloads automatically.`,
+              );
             } catch (caught) {
               setError(caught instanceof Error ? caught.message : 'The PDF could not be created.');
             }

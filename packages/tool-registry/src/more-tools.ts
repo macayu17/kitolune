@@ -34,7 +34,7 @@ function tool(
 
 const local = [
   'One PDF, up to 32 MiB and 1,000 pages, unless a tool says otherwise.',
-  'Desktop limits are provisional. Physical mobile and Safari verification remains open.',
+  'Tested in desktop browsers. Very large files may be slow or fail on phones.',
 ];
 
 export const moreTools: ToolDefinition[] = [
@@ -168,18 +168,27 @@ export const moreTools: ToolDefinition[] = [
     'Turn the text layer into simple Markdown.',
     [...local, 'Headings and layout are not reconstructed. Scans stay empty.'],
   ),
-  tool('png-to-pdf', '/pdf/png-to-pdf/', 'PNG to PDF', 'Place PNG images on PDF pages.', [
-    ...local,
-    'PNG only. Transparency is kept on a transparent page background when the image has it.',
-  ]),
-  tool('jpg-to-pdf', '/pdf/jpg-to-pdf/', 'JPG to PDF', 'Place JPEG images on PDF pages.', [
-    ...local,
-    'JPEG only.',
-  ]),
-  tool('webp-to-pdf', '/pdf/webp-to-pdf/', 'WebP to PDF', 'Draw WebP images into a PDF.', [
-    ...local,
-    'The browser decodes the WebP, then the PDF stores a PNG.',
-  ]),
+  {
+    ...tool('png-to-pdf', '/pdf/png-to-pdf/', 'PNG to PDF', 'Place PNG images on PDF pages.', [
+      ...local,
+      'PNG only. Transparency is kept on a transparent page background when the image has it.',
+    ]),
+    inputMime: ['image/png'],
+  },
+  {
+    ...tool('jpg-to-pdf', '/pdf/jpg-to-pdf/', 'JPG to PDF', 'Place JPEG images on PDF pages.', [
+      ...local,
+      'JPEG only.',
+    ]),
+    inputMime: ['image/jpeg'],
+  },
+  {
+    ...tool('webp-to-pdf', '/pdf/webp-to-pdf/', 'WebP to PDF', 'Draw WebP images into a PDF.', [
+      ...local,
+      'The browser decodes the WebP, then the PDF stores a PNG.',
+    ]),
+    inputMime: ['image/webp'],
+  },
   tool('pdf-to-png', '/pdf/pdf-to-png/', 'PDF to PNG', 'Render pages as PNG images.', [
     ...local,
     'Up to 24 pages. One image downloads directly. Several download as a ZIP.',

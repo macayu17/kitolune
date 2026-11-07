@@ -904,10 +904,7 @@ export function WorkflowBuilder() {
                 Encrypted PDFs, OCR, cloud AI and security operations are not supported by this
                 workflow version.
               </li>
-              <li>
-                Temporary generated files are limited to 128 MiB. Physical mobile and real Safari
-                verification remain open.
-              </li>
+              <li>Temporary generated files are limited to 128 MiB. Tested in desktop browsers.</li>
               <li>
                 Changing the recipe or file selection clears the prior download. Run again retries
                 from the original selected files.

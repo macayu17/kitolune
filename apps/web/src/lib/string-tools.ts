@@ -28,6 +28,21 @@ function utf8(bytes: Uint8Array): string {
   }
 }
 
+function inRange(value: string, label: string, min: number, max: number): number {
+  const parsed = Number(value);
+  if (!value.trim() || !Number.isFinite(parsed) || parsed < min || parsed > max)
+    throw new Error(`${label} must be a number from ${min} to ${max}.`);
+  return parsed;
+}
+
+function hexColor(value: string): string {
+  if (!/^#[0-9a-f]{6}$/i.test(value)) throw new Error('Use a 6-digit hex color, such as #7c6aef.');
+  return value;
+}
+
+// Trims trailing zeros so generated CSS stays readable: 1.2500 becomes 1.25.
+const short = (value: number) => `${Number(value.toFixed(4))}`;
+
 export function runStringTool(
   id: string,
   text: string,
@@ -202,6 +217,7 @@ export function runStringTool(
         (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]!,
       );
     return lines
+      .filter((line) => line.trim())
       .map((line) => {
         const clean = safe(line);
         if (line.startsWith('### ')) return `<h3>${clean.slice(4)}</h3>`;
@@ -332,17 +348,40 @@ export function runStringTool(
   if (id === 'contrast-checker')
     return `Relative contrast is a screen preview. Colors ${text} and ${extra}.`;
   if (id === 'gradient-generator')
-    return `linear-gradient(90deg, ${text || '#324378'}, ${extra || '#1f6b4e'})`;
+    return `linear-gradient(90deg, ${hexColor(text || '#324378')}, ${hexColor(extra || '#1f6b4e')})`;
   if (id === 'palette-generator')
     return [0, 20, 40, 60].map((amount) => `${text || '#324378'} tint ${amount}`).join('\n');
-  if (id === 'box-shadow-generator') return 'box-shadow: 0 8px 24px rgb(0 0 0 / 18%);';
-  if (id === 'border-radius-generator') return `border-radius: ${text || '16'}px;`;
-  if (id === 'type-scale')
-    return [0, 1, 2, 3, 4].map((step) => `${(16 * 1.25 ** step).toFixed(1)}px`).join('\n');
-  if (id === 'clamp-generator') return `clamp(${text || '1rem'}, 2vw, ${extra || '2rem'})`;
-  if (id === 'spacing-calculator')
-    return [1, 2, 3, 4, 6, 8].map((step) => `${step * 8}px`).join('\n');
-  if (id === 'color-picker') return text || '#324378';
+  if (id === 'box-shadow-generator') {
+    const x = inRange(values.x ?? '', 'Horizontal offset', -200, 200);
+    const y = inRange(values.y ?? '', 'Vertical offset', -200, 200);
+    const blur = inRange(values.blur ?? '', 'Blur', 0, 400);
+    const spread = inRange(values.spread ?? '', 'Spread', -200, 200);
+    const opacity = inRange(values.opacity ?? '', 'Shadow opacity', 0, 100);
+    return `box-shadow: ${x}px ${y}px ${blur}px ${spread}px rgb(0 0 0 / ${opacity}%);`;
+  }
+  if (id === 'border-radius-generator')
+    return `border-radius: ${inRange(text, 'Radius', 0, 1000)}px;`;
+  if (id === 'type-scale') {
+    const base = inRange(text, 'Base size', 1, 200);
+    const ratio = inRange(extra, 'Ratio', 1, 3);
+    return [0, 1, 2, 3, 4].map((step) => `${(base * ratio ** step).toFixed(1)}px`).join('\n');
+  }
+  if (id === 'clamp-generator') {
+    const small = inRange(text, 'Smallest size', 1, 1000);
+    const large = inRange(extra, 'Largest size', 1, 1000);
+    const narrow = inRange(second, 'Smallest screen', 1, 10000);
+    const wide = inRange(values.wide ?? '', 'Largest screen', 1, 10000);
+    if (large <= small) throw new Error('Largest size must be bigger than smallest size.');
+    if (wide <= narrow) throw new Error('Largest screen must be wider than smallest screen.');
+    const slope = (large - small) / (wide - narrow);
+    const rem = (small - slope * narrow) / 16;
+    return `clamp(${short(small / 16)}rem, ${short(rem)}rem + ${short(slope * 100)}vw, ${short(large / 16)}rem)`;
+  }
+  if (id === 'spacing-calculator') {
+    const unit = inRange(text, 'Base unit', 1, 100);
+    return [1, 2, 3, 4, 6, 8].map((step) => `${short(step * unit)}px`).join('\n');
+  }
+  if (id === 'color-picker') return hexColor(text || '#324378');
   throw new Error('This tool is not available yet.');
 }
 

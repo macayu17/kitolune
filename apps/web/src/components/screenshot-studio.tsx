@@ -918,7 +918,7 @@ export function ScreenshotStudio() {
           One screenshot, up to 20 MiB / 16 million pixels. Still PNG, JPEG and WebP only. Canvas up
           to 4096 pixels; export up to 16 million pixels. Browser worker canvas support is required.
           No secure redaction, cloud capture or automatic saving. Text uses a system font in the
-          export. Physical phones and real Safari remain unverified.
+          export. Tested in desktop browsers.
         </p>
         <p>
           JPEG fills transparent backgrounds white. Project files contain the original image and

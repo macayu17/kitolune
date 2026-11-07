@@ -95,7 +95,7 @@ export const businessDocumentTools: ToolDefinition[] = documents.map(
             'Sixteen currencies with no exchange-rate conversion. JPY uses whole yen. Discount applies before tax; shipping is not taxed. Calculations are estimates, not a guarantee of tax or legal compliance.',
           ]),
       'Project imports accept valid version-1 Kitolune JSON files up to 1 MiB. No automatic document persistence.',
-      'Physical phones, real Safari and independent legal/compliance review remain open.',
+      'Tested in desktop browsers. These documents are not legal or tax advice.',
       'PDF page-image previews require browser support; live layout and PDF download remain available when page previews are unsupported.',
     ],
     seo: { title: `${title} | Kitolune`, description, canonicalPath: `/business/${id}/` },

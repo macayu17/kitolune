@@ -25,7 +25,7 @@ export const exportTools: ToolDefinition[] = [
       'A page edge cannot exceed 4096 pixels, and one export stays under 12 million pixels.',
       'PNG can keep a transparent background. JPEG is white. Annotations and form appearances are drawn into the image.',
       'One image downloads directly. Several images download as a ZIP named page-001.png and so on.',
-      'The PDF Studio pack loads from this site when needed. Desktop limits are provisional.',
+      'The PDF Studio pack loads from this site when needed.',
     ],
     seo: {
       title: 'PDF to images privately | Kitolune',
@@ -58,7 +58,7 @@ export const exportTools: ToolDefinition[] = [
       'Only the existing text layer is read. A page with no text is marked as a possible scan.',
       'Reading order follows the PDF text layer and can differ from the visual order.',
       'The result is a text file named kitolune-text.txt. Nothing downloads until you choose it.',
-      'The PDF Studio pack loads from this site when needed. Desktop limits are provisional.',
+      'The PDF Studio pack loads from this site when needed.',
     ],
     seo: {
       title: 'Extract text privately | Kitolune',

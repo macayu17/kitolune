@@ -620,17 +620,17 @@ export function WordCountTool({ limitations }: { limitations: string[] }) {
         accept="application/pdf,.pdf"
         onFiles={(files) => void open(files)}
       />
+      {rows.length ? (
+        <pre className="text-preview" tabIndex={0}>
+          {rows.join('\n')}
+        </pre>
+      ) : null}
       {file ? (
         <AdjustPreview
           file={file}
           pageCount={1}
           note="Counts come from the text layer, not from a scan."
         />
-      ) : null}
-      {rows.length ? (
-        <pre className="text-preview" tabIndex={0}>
-          {rows.join('\n')}
-        </pre>
       ) : null}
       {error ? (
         <p role="alert" className="text-danger">

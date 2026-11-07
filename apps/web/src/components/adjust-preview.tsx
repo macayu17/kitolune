@@ -385,7 +385,8 @@ export function ImageFitPreview({
 }
 
 export function TextPagePreview({ text }: { text: string }) {
-  const sample = text.trim() ? text.replace(/\r\n/g, '\n') : 'Your text appears here.';
+  if (!text.trim()) return null;
+  const sample = text.replace(/\r\n/g, '\n');
   return (
     <figure className="adjust-preview" aria-label="Adjustment preview">
       <div className="text-sheet">

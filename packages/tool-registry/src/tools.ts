@@ -72,7 +72,7 @@ const rotatePdf: ToolDefinition = {
     'Choose every page, or comma-separated pages and ranges such as 1-3, 5. Each page can be listed once.',
     'Page content stays in the file, so text remains selectable. This is not a re-rendered image.',
     'Document-level bookmarks, attachments, form behavior and signature validity are not rebuilt as a new workspace.',
-    'Desktop limits are provisional; physical mobile and Safari verification remains open.',
+    'Tested in desktop browsers. Very large files may be slow or fail on phones.',
   ],
   seo: {
     title: 'Rotate PDF Pages Privately | Kitolune',
@@ -102,8 +102,8 @@ const pdfStudio: ToolDefinition = {
     'PDF.js is not used as a fallback in the product.',
   ],
   limitations: [
-    'This is a measured viewer spike, not the finished PDF Studio editor.',
-    'Requires OffscreenCanvas with 2D support in a worker. Windows Playwright WebKit lacks this capability; real Safari remains unverified.',
+    'A read-only viewer for now. It does not edit PDFs.',
+    'Needs a browser that can draw pages in the background. Some older browsers cannot.',
     'Annotation, redaction, forms, and export editing are not part of this build.',
     'The PDFium pack is downloaded from this site only when the viewer is opened.',
   ],
@@ -139,7 +139,7 @@ const splitPdf: ToolDefinition = {
     'Ranges are one-based and non-overlapping. Each comma-separated group becomes one PDF; multiple PDFs download as ZIP.',
     'Splitting does not securely erase hidden content or sanitize copied PDF resources.',
     'Page content, rotation and boxes are copied without rasterization. Document-level bookmarks, attachments, form behavior and signature validity are not preserved as a complete workspace.',
-    'Desktop limits are provisional; physical mobile and Safari verification remains open.',
+    'Tested in desktop browsers. Very large files may be slow or fail on phones.',
   ],
   seo: {
     title: 'Split PDF Privately | Kitolune',

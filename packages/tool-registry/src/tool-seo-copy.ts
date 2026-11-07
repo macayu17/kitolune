@@ -23,7 +23,7 @@ const searchNames: Readonly<Record<string, string>> = {
   '/business/roas-calculator/': 'ROAS calculator',
   '/business/roi-calculator/': 'ROI calculator',
   '/business/vcard-qr/': 'vCard QR code generator',
-  '/data/csv-duplicate-rows/': 'Remove duplicate CSV rows',
+  '/data/csv-duplicate-rows/': 'Find duplicate CSV rows',
   '/data/csv-formatter/': 'CSV formatter',
   '/data/csv-validator/': 'CSV validator',
   '/data/standard-deviation/': 'Standard deviation calculator',

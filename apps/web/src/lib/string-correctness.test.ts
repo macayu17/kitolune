@@ -67,3 +67,52 @@ describe('existing conversion tools preserve data', () => {
     );
   });
 });
+
+describe('design tools use their inputs', () => {
+  it('builds a box shadow from the values', () => {
+    expect(
+      runStringTool('box-shadow-generator', '', '', '', {
+        x: '2',
+        y: '4',
+        blur: '10',
+        spread: '1',
+        opacity: '30',
+      }),
+    ).toBe('box-shadow: 2px 4px 10px 1px rgb(0 0 0 / 30%);');
+  });
+  it('refuses text where a radius belongs', () => {
+    expect(runStringTool('border-radius-generator', '24', '', '')).toBe('border-radius: 24px;');
+    expect(() => runStringTool('border-radius-generator', 'Harbor', '', '')).toThrow('Radius');
+  });
+  it('builds a type scale from base and ratio', () => {
+    expect(runStringTool('type-scale', '10', '2', '')).toBe(
+      '10.0px\n20.0px\n40.0px\n80.0px\n160.0px',
+    );
+  });
+  it('builds valid fluid CSS that reaches both sizes', () => {
+    expect(runStringTool('clamp-generator', '16', '32', '360', { wide: '1280' })).toBe(
+      'clamp(1rem, 0.6087rem + 1.7391vw, 2rem)',
+    );
+    expect(() => runStringTool('clamp-generator', '32', '16', '360', { wide: '1280' })).toThrow(
+      'Largest size',
+    );
+  });
+  it('scales spacing from the base unit', () => {
+    expect(runStringTool('spacing-calculator', '4', '', '')).toBe(
+      '4px\n8px\n12px\n16px\n24px\n32px',
+    );
+  });
+  it('refuses a bad hex color', () => {
+    expect(() => runStringTool('gradient-generator', 'red', '#000000', '')).toThrow('hex');
+  });
+  it('keeps whole-number powers exact', () => {
+    expect(runStringTool('exponent-calculator', '', '', '', { text: '12', extra: '12' })).toBe(
+      '8916100448256',
+    );
+  });
+  it('leaves no empty paragraphs in Markdown', () => {
+    expect(runStringTool('markdown-to-html', '# Hi\n\nText', '', '')).toBe(
+      '<h1>Hi</h1>\n<p>Text</p>',
+    );
+  });
+});

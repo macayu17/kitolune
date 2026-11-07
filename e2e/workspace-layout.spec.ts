@@ -85,7 +85,8 @@ test('tool workspaces keep names, actions, and downloads in view', async ({ page
   await expect(move).toBeVisible();
   const box = (await move.boundingBox())!;
   expect(box.width).toBeGreaterThanOrEqual(44);
-  expect(box.height).toBeGreaterThanOrEqual(44);
+  // Rects at fractional page offsets can come back a hair under the CSS size.
+  expect(box.height).toBeGreaterThanOrEqual(43.99);
   expect((await new AxeBuilder({ page }).include('.tool-work').analyze()).violations).toEqual([]);
 
   await page.setViewportSize({ width: 1440, height: 900 });

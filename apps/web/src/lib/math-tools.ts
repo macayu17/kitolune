@@ -239,7 +239,15 @@ export function runMathTool(id: string, values: Record<string, string>): string 
   }
   if (id === 'exponent-calculator') {
     const operation = values.operation ?? 'power';
-    if (operation === 'power') return display(first ** other);
+    if (operation === 'power') {
+      // Whole-number powers stay exact, because rounding 12^12 to 12 digits gives a wrong integer.
+      const exact =
+        Number.isSafeInteger(first) &&
+        Number.isSafeInteger(other) &&
+        other >= 0 &&
+        other * Math.log10(Math.max(Math.abs(first), 2)) <= 300;
+      return exact ? (BigInt(first) ** BigInt(other)).toString() : display(first ** other);
+    }
     if (
       operation !== 'root' ||
       other === 0 ||

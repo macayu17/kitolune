@@ -39,7 +39,7 @@ export const aiTools: ToolDefinition[] = [
         'English sentence embeddings, not a generative answer or factual-verification model. The model reads at most 256 tokens per passage.',
         'Up to 128 source passages / 64,000 characters and an 800-character query, or two 800-character passages. Similarity scores are not confidence probabilities.',
         'PDF search supports text-layer PDFs up to 25 pages / 8 MiB, requires the PDF packs and worker canvas support; scanned pages need OCR. TXT/Markdown require UTF-8.',
-        'Physical phones and real Safari remain unverified. Desktop WASM uses one thread. Offline reload requires service-worker support; Windows WebKit offline remains unverified.',
+        'Tested in desktop browsers. It uses one processor thread. Offline reload requires service-worker support; Windows WebKit offline remains unverified.',
       ],
       seo: { title: `${tool.title} | Kitolune`, description, canonicalPath: tool.route },
     }) satisfies ToolDefinition,

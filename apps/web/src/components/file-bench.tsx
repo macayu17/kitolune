@@ -198,15 +198,17 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
           void run(incoming);
         }}
       />
-      <pre className="text-preview" tabIndex={0} aria-live="polite" aria-busy={busy}>
-        {note}
-      </pre>
+      {files.length || busy ? (
+        <pre className="text-preview" tabIndex={0} aria-live="polite" aria-busy={busy}>
+          {note}
+        </pre>
+      ) : null}
       {error ? (
         <p role="alert" className="text-danger">
           {error}
         </p>
       ) : null}
-      <div className="tool-action-bar">
+      <div className="tool-action-bar" hidden={!busy && files.length === 0}>
         <div className="tool-action-copy">
           {downloads.length ? (
             <div className="tool-downloads">

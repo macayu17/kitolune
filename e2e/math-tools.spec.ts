@@ -195,8 +195,6 @@ test.describe('math utility outputs', () => {
         : page.getByLabel(example.fields.at(-1)![0], { exact: true });
       await last.focus();
       await page.keyboard.press('Tab');
-      await expect(page.locator('pre.text-preview')).toBeFocused();
-      await page.keyboard.press('Tab');
       // WebKit can skip links in its native tab order; the action must still be reachable.
       if (
         await page
@@ -205,6 +203,8 @@ test.describe('math utility outputs', () => {
       )
         await page.keyboard.press('Tab');
       await expect(page.getByRole('button', { name: 'Calculate', exact: true })).toBeFocused();
+      await page.keyboard.press('Tab');
+      await expect(page.locator('pre.text-preview')).toBeFocused();
     }
   });
 });

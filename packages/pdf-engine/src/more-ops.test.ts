@@ -56,7 +56,9 @@ describe('more pdf operations', () => {
     expect(inserted.pageCount).toBe(2);
     expect((await text(inserted.bytes)).split('\n')[1]).toContain('ONE');
 
-    const mixed = await editMore('mix', [input, await createTextPdf(['TWO'])], { order: 'alternate' });
+    const mixed = await editMore('mix', [input, await createTextPdf(['TWO'])], {
+      order: 'alternate',
+    });
     const mixedText = await text(mixed.bytes);
     expect(mixedText.indexOf('ONE')).toBeLessThan(mixedText.indexOf('TWO'));
   });
@@ -73,7 +75,8 @@ describe('more pdf operations', () => {
     for (let index = 0; index < 3; index += 1) {
       const page = bulky.addPage();
       const random = new Uint8Array(12_000);
-      for (let byte = 0; byte < random.length; byte += 1) random[byte] = (byte * 17 + index * 31) % 256;
+      for (let byte = 0; byte < random.length; byte += 1)
+        random[byte] = (byte * 17 + index * 31) % 256;
       page.node.set(PDFName.of('Metadata'), bulky.context.register(bulky.context.stream(random)));
     }
     const sized = await splitPdfBySize(await bulky.save(), 2);
@@ -94,7 +97,9 @@ describe('more pdf operations', () => {
     const document = await PDFDocument.load(info.bytes);
     expect(document.getTitle()).toBe('Hello');
     expect(document.getAuthor()).toBe('Ada');
-    expect((await editMore('invoice', [], { title: 'Invoice', body: 'Design 120' })).pageCount).toBe(1);
+    expect(
+      (await editMore('invoice', [], { title: 'Invoice', body: 'Design 120' })).pageCount,
+    ).toBe(1);
   });
 
   it('flattens a text field into the page', async () => {
@@ -123,7 +128,9 @@ describe('more pdf operations', () => {
       }
     }
     const document = await PDFDocument.create();
-    const image = await document.embedJpg(new Uint8Array(encode({ data: pixels, width, height }, 95).data));
+    const image = await document.embedJpg(
+      new Uint8Array(encode({ data: pixels, width, height }, 95).data),
+    );
     const page = document.addPage([612, 792]);
     page.drawImage(image, { x: 72, y: 180, width: 468, height: 360 });
     page.drawText('KEEP_PHOTO_TEXT', {
@@ -140,7 +147,9 @@ describe('more pdf operations', () => {
     expect(savedPage.getWidth()).toBeCloseTo(612, 0);
     expect(savedPage.getHeight()).toBeCloseTo(792, 0);
     const images = [];
-    for (const [, object] of (await PDFDocument.load(compressed.bytes)).context.enumerateIndirectObjects()) {
+    for (const [, object] of (
+      await PDFDocument.load(compressed.bytes)
+    ).context.enumerateIndirectObjects()) {
       if (!(object instanceof PDFRawStream)) continue;
       const subtype = object.dict.lookup(PDFName.of('Subtype'));
       if (!(subtype instanceof PDFName) || !subtype.asString().endsWith('Image')) continue;
@@ -162,6 +171,22 @@ describe('more pdf operations', () => {
     expect(await text(repacked.bytes)).toContain('ONE');
   });
 
+  it('recompresses a 12-megapixel phone photo', { timeout: 60_000 }, async () => {
+    const width = 4000;
+    const height = 3000;
+    const pixels = new Uint8Array(width * height * 4).map((_, index) =>
+      index % 4 === 3 ? 255 : (index * 7) % 251,
+    );
+    const document = await PDFDocument.create();
+    const image = await document.embedJpg(
+      new Uint8Array(encode({ data: pixels, width, height }, 90).data),
+    );
+    document.addPage([612, 792]).drawImage(image, { x: 0, y: 0, width: 612, height: 792 });
+    const input = await document.save({ useObjectStreams: false });
+    const compressed = await editMore('repack', [input], { pages: 'all' });
+    expect(compressed.bytes.byteLength).toBeLessThan(input.byteLength * 0.5);
+  });
+
   it('does not recompress a JPEG marked with an unsupported color space', async () => {
     const width = 1800;
     const height = 900;
@@ -176,7 +201,9 @@ describe('more pdf operations', () => {
       }
     }
     const document = await PDFDocument.create();
-    const image = await document.embedJpg(new Uint8Array(encode({ data: pixels, width, height }, 95).data));
+    const image = await document.embedJpg(
+      new Uint8Array(encode({ data: pixels, width, height }, 95).data),
+    );
     const page = document.addPage([612, 792]);
     page.drawImage(image, { x: 36, y: 200, width: 500, height: 250 });
     page.drawText('KEEP_CMYK_SKIP', {

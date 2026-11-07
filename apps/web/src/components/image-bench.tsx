@@ -123,6 +123,7 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
 
   const preview = shots.find((shot) => shot.type.startsWith('image/'));
 
+  const idle = !busy && files.length === 0 && id !== 'base64-to-image';
   return (
     <section aria-busy={busy} className="tool-panel">
       {id === 'base64-to-image' ? (
@@ -182,8 +183,8 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
         </label>
       ) : null}
       {preview ? <img className="bench-preview" src={preview.url} alt="Result preview" /> : null}
-      {note ? <pre className="text-preview">{note}</pre> : null}
-      <div className="tool-action-bar">
+      {note && note !== 'Choose an image.' ? <pre className="text-preview">{note}</pre> : null}
+      <div className="tool-action-bar" hidden={idle && !error}>
         <div className="tool-action-copy">
           {error ? (
             <p role="alert" className="text-danger">

@@ -140,7 +140,30 @@ export const stringParameters: Record<string, Parameters> = {
   ],
   'gradient-generator': fields('text', 'First color (hex)', 'Second color (hex)'),
   'contrast-checker': fields('text', 'Foreground color (hex)', 'Background color (hex)'),
-  'clamp-generator': fields('text', 'Minimum size', 'Maximum size'),
+  'color-picker': fields('text', 'Color (hex)'),
+  'box-shadow-generator': [
+    { key: 'x', label: 'Horizontal offset (px)', kind: 'number', defaultValue: '0' },
+    { key: 'y', label: 'Vertical offset (px)', kind: 'number', defaultValue: '8' },
+    { key: 'blur', label: 'Blur (px)', kind: 'number', defaultValue: '24' },
+    { key: 'spread', label: 'Spread (px)', kind: 'number', defaultValue: '0' },
+    { key: 'opacity', label: 'Shadow opacity (%)', kind: 'number', defaultValue: '18' },
+  ],
+  'border-radius-generator': [
+    { key: 'text', label: 'Radius (px)', kind: 'number', defaultValue: '16' },
+  ],
+  'type-scale': [
+    { key: 'text', label: 'Base size (px)', kind: 'number', defaultValue: '16' },
+    { key: 'extra', label: 'Ratio', kind: 'number', defaultValue: '1.25' },
+  ],
+  'clamp-generator': [
+    { key: 'text', label: 'Smallest size (px)', kind: 'number', defaultValue: '16' },
+    { key: 'extra', label: 'Largest size (px)', kind: 'number', defaultValue: '32' },
+    { key: 'second', label: 'Smallest screen (px)', kind: 'number', defaultValue: '360' },
+    { key: 'wide', label: 'Largest screen (px)', kind: 'number', defaultValue: '1280' },
+  ],
+  'spacing-calculator': [
+    { key: 'text', label: 'Base unit (px)', kind: 'number', defaultValue: '8' },
+  ],
   'uuid-generator': [],
   'ulid-generator': [],
   'nanoid-generator': [],

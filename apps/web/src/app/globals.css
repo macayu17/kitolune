@@ -13,6 +13,7 @@ body {
   --text: #222733;
   --text-muted: #3e4c5e;
   --border: #b8b8bd;
+  --field-border: #8a8a90;
   --accent: #687db5;
   --accent-strong: #324378;
   --on-accent: #ffffff;
@@ -37,6 +38,7 @@ body {
     --text: #e7eaf1;
     --text-muted: #b7c0d0;
     --border: #343946;
+    --field-border: #626b80;
     --accent: #9aabdb;
     --accent-strong: #d7deea;
     --on-accent: #172033;
@@ -54,6 +56,7 @@ body {
 
 [data-theme='dark'],
 [data-theme='dark'] body {
+  --field-border: #626b80;
   --page: #111319;
   --surface: #1b1e25;
   --surface-2: #252932;
@@ -249,12 +252,15 @@ label.tool-option-field {
 .tool-option-field input,
 .tool-option-field select,
 .tool-option-field textarea {
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   border-radius: 6px;
   padding: 10px;
   color: var(--text);
-  background: var(--surface);
+  background: var(--page);
   min-height: 44px;
+}
+.tool-action-bar[hidden] {
+  display: none;
 }
 .text-preview {
   max-height: min(480px, 60vh);
@@ -445,9 +451,11 @@ label.tool-option-field {
 .image-sheet,
 .text-sheet {
   display: grid;
-  place-items: center;
+  place-items: start;
+  width: min(100%, 360px);
   aspect-ratio: 612 / 792;
   padding: 8%;
+  border-radius: 4px;
 }
 .text-sheet p {
   margin: 0;
@@ -3008,10 +3016,11 @@ body:has(.workspace-sidebar[data-expanded='true']) {
   background: white;
 }
 .bench-swatch {
-  width: min(100%, 280px);
-  height: 96px;
+  width: 100%;
+  height: 120px;
   margin-top: 12px;
   border: 1px solid var(--border);
+  border-radius: 10px;
   background: var(--surface);
 }
 @media (max-width: 1100px) {

@@ -11,7 +11,8 @@ import { JobError } from '@kitolune/processing-core';
 
 const LONGEST_EDGE = 1600;
 const QUALITY = 60;
-const MAX_PIXELS = 8_000_000;
+// Covers ordinary phone photos. Decoding needs roughly 10 bytes per pixel while one image is open.
+const MAX_PIXELS = 25_000_000;
 const MAX_EDGE = 8_000;
 const MIN_STREAM_BYTES = 20_000;
 const MAX_IMAGES = 60;
@@ -119,8 +120,8 @@ function recompress(bytes: Uint8Array, width: number, height: number): Uint8Arra
   const decoded = decode(bytes, {
     useTArray: true,
     formatAsRGBA: true,
-    maxResolutionInMP: 8,
-    maxMemoryUsageInMB: 96,
+    maxResolutionInMP: 25,
+    maxMemoryUsageInMB: 384,
   });
   if (decoded.width !== width || decoded.height !== height) return null;
   const target = fitted(width, height);

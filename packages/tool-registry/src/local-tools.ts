@@ -53,7 +53,7 @@ function local(
     safetyNotes: ['The work stays in this browser. Files and text are not uploaded.'],
     limitations: [
       limitation,
-      'Desktop limits are provisional. Physical mobile and Safari verification remains open.',
+      'Tested in desktop browsers. Very large files may be slow or fail on phones.',
     ],
     seo: {
       title: `${title} privately | Kitolune`,
@@ -977,7 +977,9 @@ export const utilityTools: ToolDefinition[] = [
     description,
     converterFor(id)
       ? 'Results use floating-point arithmetic and are rounded to 12 significant digits. Temperature conversions are absolute temperatures, not temperature differences.'
-      : 'The math runs on this device. It is an estimate, not financial or medical advice.',
+      : ['bmi-calculator', 'simple-interest', 'loan-calculator'].includes(id)
+        ? 'The math runs on this device. It is an estimate, not financial or medical advice.'
+        : 'The math runs on this device.',
     textIn,
     textOut,
   );
@@ -1134,11 +1136,11 @@ export const designTools: ToolDefinition[] = [
   ['contrast-checker', 'Contrast', 'Check the contrast of two hex colors.'],
   ['gradient-generator', 'Gradient', 'Preview a two-color gradient.'],
   ['palette-generator', 'Palette', 'Build tints from one hex color.'],
-  ['box-shadow-generator', 'Box shadow', 'Preview a soft shadow.'],
-  ['border-radius-generator', 'Radius', 'Preview a rounded box.'],
-  ['type-scale', 'Type scale', 'Show a size stepped up by 1.25.'],
-  ['clamp-generator', 'Clamp', 'Build a CSS clamp from two sizes.'],
-  ['spacing-calculator', 'Spacing', 'Show an 8-point spacing scale.'],
+  ['box-shadow-generator', 'Box shadow', 'Build a CSS box shadow and preview it.'],
+  ['border-radius-generator', 'Radius', 'Set a corner radius and preview it.'],
+  ['type-scale', 'Type scale', 'Build a type scale from a base size and ratio.'],
+  ['clamp-generator', 'Clamp', 'Build a fluid CSS size between two screen widths.'],
+  ['spacing-calculator', 'Spacing', 'Build a spacing scale from one base unit.'],
 ].map((row) => {
   const [id, title, description] = triple(row);
   return local(

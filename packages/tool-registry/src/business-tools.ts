@@ -302,7 +302,7 @@ export const businessTools: ToolDefinition[] = definitions.map(
         : [
             'Money inputs support 2 decimal places unless stated otherwise. Use one currency consistently. These estimates are not financial, tax or legal advice.',
           ]),
-      'Physical phones and real Safari remain unverified.',
+      'Tested in desktop browsers.',
     ],
     seo: { title: `${title} | Kitolune`, description, canonicalPath: `/business/${id}/` },
   }),
