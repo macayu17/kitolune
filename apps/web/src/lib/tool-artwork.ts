@@ -24,6 +24,8 @@ const artwork: Record<string, string> = {
   'rotate-pdf': 'rotate',
 };
 
+export const artworkThumb = (src: string) => src.replace('/illustrations/', '/illustrations/240/');
+
 export function toolArtwork(id: string, category = 'pdf'): string {
   let asset = overrides[id] ?? artwork[id];
   if (!asset && category === 'pdf') {

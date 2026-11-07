@@ -34,7 +34,7 @@ import {
 import type { WorkflowToolId, WorkflowV1, WorkflowStepState } from '@kitolune/processing-core';
 import { connectionError, graphPositions } from '@/lib/workflow-graph';
 import { workflowTools, workflowToolTitle } from '@/lib/workflow-templates';
-import { toolArtwork } from '@/lib/tool-artwork';
+import { artworkThumb, toolArtwork } from '@/lib/tool-artwork';
 import { WorkflowContextMenu, type WorkflowMenuItem } from './workflow-context-menu';
 
 const WORKFLOW_DRAG_TYPE = 'application/x-kitolune-step';
@@ -83,7 +83,7 @@ const WorkflowNode = memo(function WorkflowNode({ data, selected }: NodeProps<Ca
       >
         <span className="workflow-node-icon" aria-hidden="true">
           {data.toolId ? (
-            <img src={toolArtwork(data.toolId)} alt="" width={48} height={42} />
+            <img src={artworkThumb(toolArtwork(data.toolId))} alt="" width={48} height={42} />
           ) : data.kind === 'input' ? (
             <FolderOpen size={22} />
           ) : (
@@ -372,7 +372,7 @@ function Canvas(props: Props) {
         { heading: 'Add a step here' },
         ...workflowTools.map((id) => ({
           label: workflowToolTitle(id),
-          icon: <img src={toolArtwork(id)} alt="" width={18} height={16} />,
+          icon: <img src={artworkThumb(toolArtwork(id))} alt="" width={18} height={16} />,
           disabled,
           onSelect: () => addAt(id, target),
         })),

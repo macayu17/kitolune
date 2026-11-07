@@ -1,10 +1,21 @@
-import { toolArtwork } from '../lib/tool-artwork';
+import { artworkThumb, toolArtwork } from '../lib/tool-artwork';
 
-export function ToolIllustration({ id, category = 'pdf' }: { id: string; category?: string }) {
+export function ToolIllustration({
+  id,
+  category = 'pdf',
+  sizes = '(max-width: 760px) 160px, 224px',
+}: {
+  id: string;
+  category?: string;
+  sizes?: string;
+}) {
+  const src = toolArtwork(id, category);
   return (
     <img
       className="tool-illustration"
-      src={toolArtwork(id, category)}
+      src={src}
+      srcSet={`${artworkThumb(src)} 240w, ${src} 480w`}
+      sizes={sizes}
       alt=""
       width={768}
       height={512}

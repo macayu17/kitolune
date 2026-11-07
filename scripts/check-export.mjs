@@ -79,6 +79,14 @@ async function walk(dir) {
 const files = await walk(out);
 const rel = (full) => path.relative(out, full).split(path.sep).join('/');
 
+const artwork = new Set(files.map(rel).filter((file) => file.startsWith('illustrations/')));
+for (const file of artwork)
+  if (
+    !file.startsWith('illustrations/240/') &&
+    !artwork.has(file.replace('illustrations/', 'illustrations/240/'))
+  )
+    failures.push(`${file} has no 240px variant; run scripts/make-illustration-thumbs.py`);
+
 let totalBytes = 0;
 let largest = { file: '', bytes: 0 };
 for (const file of files) {

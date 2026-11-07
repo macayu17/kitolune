@@ -32,7 +32,7 @@ export function ToolPageFrame({
           <p>{intro}</p>
         ) : (
           <div className="tool-workspace-title">
-            <ToolIllustration id={tool.id} category={tool.category} />
+            <ToolIllustration id={tool.id} category={tool.category} sizes="48px" />
             <div>
               <h1>{toolSeoName(tool)}</h1>
               <p>{intro}</p>

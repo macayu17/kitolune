@@ -930,9 +930,6 @@ body {
 .theme-switch > .sliding-highlight {
   border: 0;
 }
-.mobile-theme {
-  display: none;
-}
 .home-page {
   padding-top: 48px;
   padding-bottom: 24px;
@@ -2210,22 +2207,6 @@ body {
   .search-control > kbd {
     display: none;
   }
-  .theme-switch {
-    display: none;
-  }
-  .mobile-theme {
-    display: block;
-  }
-  .mobile-theme select {
-    max-width: 91px;
-    min-height: 44px;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    padding-inline: 9px;
-  }
   .home-page {
     padding-top: 33px;
   }
@@ -2619,11 +2600,6 @@ body {
   }
   .mobile-brand {
     gap: 0;
-  }
-  .mobile-theme select {
-    font-size: 12px;
-    padding-inline: 6px;
-    max-width: 85px;
   }
   .home-page {
     padding-top: 30px;

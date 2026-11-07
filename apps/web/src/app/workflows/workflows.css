@@ -1532,9 +1532,6 @@ body:has(.workflow-page) .site-footer {
     margin-left: auto;
   }
   .workflow-workspace-toolbar .theme-switch,
-  .workflow-workspace-toolbar .mobile-theme {
-    display: none;
-  }
   .workflow-palette .workflow-palette-input {
     display: none;
   }

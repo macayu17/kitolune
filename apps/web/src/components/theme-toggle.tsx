@@ -104,50 +104,31 @@ export function ThemeToggle() {
   };
 
   return (
-    <>
-      <fieldset className="theme-switch" disabled={!ready} {...highlight}>
-        <legend className="visually-hidden">Theme</legend>
-        <span className="sliding-highlight" aria-hidden="true" />
-        {(['system', 'light', 'dark'] as const).map((option) => (
-          <label key={option} data-tooltip={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
-            <input
-              className="visually-hidden"
-              type="radio"
-              name="theme"
-              value={option}
-              checked={theme === option}
-              onChange={(event) =>
-                choose(option, event.currentTarget.closest('label') ?? event.currentTarget)
-              }
-            />
-            <span className="visually-hidden">{option}</span>
-            {option === 'system' ? (
-              <Monitor size={16} aria-hidden="true" />
-            ) : option === 'light' ? (
-              <Sun size={16} aria-hidden="true" />
-            ) : (
-              <Moon size={16} aria-hidden="true" />
-            )}
-          </label>
-        ))}
-      </fieldset>
-      <label className="mobile-theme">
-        <span className="visually-hidden">Theme</span>
-        <select
-          disabled={!ready}
-          value={theme}
-          onChange={(event) =>
-            choose(
-              normalizePreferences({ version: 1, theme: event.target.value }).theme,
-              event.currentTarget,
-            )
-          }
-        >
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
-    </>
+    <fieldset className="theme-switch" disabled={!ready} {...highlight}>
+      <legend className="visually-hidden">Theme</legend>
+      <span className="sliding-highlight" aria-hidden="true" />
+      {(['system', 'light', 'dark'] as const).map((option) => (
+        <label key={option} data-tooltip={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
+          <input
+            className="visually-hidden"
+            type="radio"
+            name="theme"
+            value={option}
+            checked={theme === option}
+            onChange={(event) =>
+              choose(option, event.currentTarget.closest('label') ?? event.currentTarget)
+            }
+          />
+          <span className="visually-hidden">{option}</span>
+          {option === 'system' ? (
+            <Monitor size={16} aria-hidden="true" />
+          ) : option === 'light' ? (
+            <Sun size={16} aria-hidden="true" />
+          ) : (
+            <Moon size={16} aria-hidden="true" />
+          )}
+        </label>
+      ))}
+    </fieldset>
   );
 }

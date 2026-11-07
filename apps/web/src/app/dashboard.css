@@ -898,9 +898,6 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   .dashboard-local-note {
     display: none;
   }
-  .dashboard-utilities .mobile-theme {
-    display: block;
-  }
   .dashboard-main {
     padding-top: 28px;
   }
@@ -1073,9 +1070,6 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   .dashboard-utilities .dashboard-information-links a {
     padding-inline: 8px;
   }
-  .dashboard-utilities .mobile-theme {
-    display: block;
-  }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root[data-theme-wave]::view-transition-old(root) {
@@ -1158,10 +1152,6 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
   }
   .dashboard-utilities .dashboard-information-links span {
     display: none;
-  }
-  .dashboard-utilities .mobile-theme select {
-    min-height: 44px;
-    width: 88px;
   }
 }
 @media (pointer: coarse) and (min-width: 761px) {
@@ -1286,5 +1276,62 @@ body:has(.dashboard-sidebar[data-collapsed='true']) .site-footer {
 @media (prefers-reduced-motion: reduce) {
   .category-filters .category-icon {
     transition: none;
+  }
+}
+
+/* Phones show the search icon, sun and moon. System stays the default, without a third icon. */
+@media (max-width: 760px) {
+  .dashboard-utilities .theme-switch {
+    display: flex;
+    width: auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+  .dashboard-utilities .theme-switch label {
+    width: 40px;
+    min-height: 40px;
+  }
+  .dashboard-utilities .theme-switch label:has(input[value='system']) {
+    display: none;
+  }
+  .dashboard-utilities .theme-switch svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .header-actions .theme-switch {
+    gap: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+  }
+  .header-actions .theme-switch label {
+    width: 40px;
+    min-height: 40px;
+  }
+  .header-actions .theme-switch label:has(input[value='system']) {
+    display: none;
+  }
+  .header-actions .theme-switch svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+@media (max-width: 340px) {
+  .header-actions .theme-switch label {
+    width: 34px;
+  }
+  .dashboard-utilities {
+    gap: 0;
+  }
+  .dashboard-utilities .search-control,
+  .dashboard-utilities .search-trigger {
+    width: 34px;
+    min-width: 34px;
+  }
+  .dashboard-utilities .theme-switch label {
+    width: 34px;
   }
 }

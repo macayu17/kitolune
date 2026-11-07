@@ -56,14 +56,10 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     for (const theme of ['light', 'dark']) {
-      if (width === 1440) {
-        await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
-        await page
-          .locator(`[data-tooltip="${theme[0]!.toUpperCase()}${theme.slice(1)} theme"]`)
-          .click();
-      } else {
-        await page.getByRole('combobox', { name: 'Theme', exact: true }).selectOption(theme);
-      }
+      await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
+      await page
+        .locator(`[data-tooltip="${theme[0]!.toUpperCase()}${theme.slice(1)} theme"]`)
+        .click();
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(
         await page.evaluate(() =>

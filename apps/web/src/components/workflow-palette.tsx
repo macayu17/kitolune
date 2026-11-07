@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import type { WorkflowToolId } from '@kitolune/processing-core';
 import { workflowTools, workflowToolTitle } from '@/lib/workflow-templates';
-import { toolArtwork } from '@/lib/tool-artwork';
+import { artworkThumb, toolArtwork } from '@/lib/tool-artwork';
 import { HoverRows } from './hover-rows';
 
 const descriptions: Record<WorkflowToolId, string> = {
@@ -65,7 +65,13 @@ export function WorkflowPalette({
                 data-tooltip={`Add ${workflowToolTitle(id)}`}
                 onClick={() => onAdd(id)}
               >
-                <img src={toolArtwork(id)} alt="" width={30} height={26} draggable={false} />
+                <img
+                  src={artworkThumb(toolArtwork(id))}
+                  alt=""
+                  width={30}
+                  height={26}
+                  draggable={false}
+                />
                 <span>
                   <strong>{workflowToolTitle(id)}</strong>
                   <small>{descriptions[id]}</small>
