@@ -277,6 +277,7 @@
     overflow: visible;
   }
   .files-panel.has-files > .merge-file-list {
+    flex: 0 0 auto;
     max-height: none;
     overflow: visible;
   }

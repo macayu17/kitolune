@@ -43,6 +43,13 @@ test.describe('merge PDF', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
+    const list = page.locator('.merge-file-list');
+    await expect(list).toHaveCSS('overflow-y', 'visible');
+    expect(await list.evaluate((node) => node.scrollHeight <= node.clientHeight)).toBe(true);
+    const listBox = (await list.boundingBox())!;
+    expect(
+      (await page.locator('.files-panel .local-note').boundingBox())!.y,
+    ).toBeGreaterThanOrEqual(listBox.y + listBox.height);
     await expect(panel).toHaveCSS('overflow-y', 'visible');
     await actions.scrollIntoViewIfNeeded();
     await page.screenshot({ path: '.bench/merge-workspace-mobile.png' });
