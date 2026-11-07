@@ -90,6 +90,14 @@ export default function HomePage() {
 
   return (
     <main className="site-container home-page">
+      {/* The moon is the desktop LCP, and a CSS background is otherwise found late. */}
+      <link
+        rel="preload"
+        as="image"
+        href="/moon/moon.webp"
+        media="(min-width: 761px)"
+        fetchPriority="high"
+      />
       <ToolCatalogue
         intro={
           <section className="home-hero" aria-labelledby="home-title">
