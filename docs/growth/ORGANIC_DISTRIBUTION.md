@@ -32,8 +32,8 @@ Assets to build, in order:
 | Approve the first release set (see `docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md`) | owner action |
 | Decide what public name and contact go on an About page | owner action |
 | Add About and Contact pages from those facts | Codex can implement |
-| Add a public changelog from real releases | Codex can implement |
-| Capture real screenshots for the released tools | Codex can implement |
+| Add a public changelog from real releases | Done: `/changelog/` |
+| Capture real screenshots for the released tools | Started: Merge, Split, JSON formatter |
 
 ## Days 1 to 30: be found and be correct
 

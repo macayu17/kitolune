@@ -1,4 +1,5 @@
 import { informationMetadata } from '@/lib/seo-metadata';
+import { screenshotSize } from '@/lib/tool-screenshots';
 
 export const metadata = informationMetadata(
   '/guides/merge-pdf-without-uploading/',
@@ -32,6 +33,15 @@ export default function MergeWithoutUploadingGuide() {
         The files are assembled by a worker inside your browser tab, and the originals are not
         changed.
       </p>
+      <figure className="tool-screenshot">
+        <img
+          src="/screenshots/merge-pdf.webp"
+          alt="Merge PDF with three sample files in the list and a preview of the first page."
+          {...screenshotSize}
+          loading="lazy"
+        />
+        <figcaption>Three sample PDFs in order, previewed before merging.</figcaption>
+      </figure>
       <h2 className="mt-8 text-2xl font-semibold">Check it yourself</h2>
       <p className="mt-3 text-muted">
         Two checks take a minute, and neither needs you to trust a privacy page.

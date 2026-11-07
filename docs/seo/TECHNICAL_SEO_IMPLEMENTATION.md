@@ -109,8 +109,12 @@ changes. `pnpm check:budgets` passed on the last completed build.
   `X-Robots-Tag: noindex`, which the current code removes.
 - CI builds with no origin unless the repository variable is set, so the
   origin-dependent paths are not exercised there until then.
-- Not built: real screenshots, Contact, Changelog, a feedback route. Contact and a
-  named maintainer on `/about/` need the owner's public name and contact address.
+- Not built: a feedback route. Real screenshots cover Merge PDF, Split PDF and the
+  JSON formatter; regenerate them with `CAPTURE=1` and `e2e/capture-screenshots.spec.ts`.
+- Home's simulated Lighthouse LCP (3.0-5.2s) overstates the wait. On localhost the
+  scripts finish before first paint, so the simulation counts them as blocking. With
+  real throttling (`--throttling-method=devtools`) LCP is 1.8-2.2s and the LCP element
+  is the lede paragraph. Real-user data from Search Console should replace both.
 - The tool registry ships to the browser on tool pages, about 58 KB gzipped. Moving it
   out of client components would lower every tool page's first load.
 - Search results for rotate, watermark, page numbers and extract text were reviewed on

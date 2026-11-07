@@ -5,6 +5,7 @@ import {
   type ToolDefinition,
 } from '@kitolune/tool-registry';
 import { site } from './site';
+import { toolScreenshots } from './tool-screenshots';
 
 function socialImage() {
   return {
@@ -88,6 +89,7 @@ export function toolMetadata(tool: ToolDefinition | undefined): Metadata {
 export function toolStructuredData(tool: ToolDefinition) {
   const page = toolSeoPage(tool);
   if (!page.seoEligible || !site.publicOrigin) return null;
+  const screenshot = toolScreenshots[tool.id];
   return {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
@@ -99,6 +101,7 @@ export function toolStructuredData(tool: ToolDefinition) {
     browserRequirements: 'Requires JavaScript and WebAssembly.',
     isAccessibleForFree: true,
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    ...(screenshot ? { screenshot: new URL(screenshot.src, site.publicOrigin).href } : {}),
   };
 }
 

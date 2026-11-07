@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { toolGuide, toolSeoName, tools, type ToolDefinition } from '@kitolune/tool-registry';
 import { categoryNames, hubs } from '@/lib/categories';
 import { toolStructuredData } from '@/lib/seo-metadata';
+import { screenshotSize, toolScreenshots } from '@/lib/tool-screenshots';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
 
 export function ToolPageFrame({
@@ -23,6 +24,7 @@ export function ToolPageFrame({
     (item) => item.category === tool.category && toolGroup(item) === group && isAvailable(item),
   );
   const guide = toolGuide(tool.id);
+  const screenshot = toolScreenshots[tool.id];
   return (
     <main className={`site-container tool-work-page ${className}`}>
       <div className={tool.id === 'screenshot-studio' ? 'visually-hidden' : 'tool-context-row'}>
@@ -64,6 +66,12 @@ export function ToolPageFrame({
         ) : null}
       </div>
       {children}
+      {screenshot ? (
+        <figure className="tool-screenshot">
+          <img src={screenshot.src} alt={screenshot.alt} {...screenshotSize} loading="lazy" />
+          <figcaption>{screenshot.caption}</figcaption>
+        </figure>
+      ) : null}
       {guide ? (
         <ToolGuideSection tool={tool} guide={guide} />
       ) : (

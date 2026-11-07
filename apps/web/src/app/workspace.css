@@ -132,6 +132,7 @@
 }
 .merge-action-bar .merge-controls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 24px;
@@ -141,7 +142,7 @@
   background: var(--surface);
 }
 .merge-job-summary {
-  min-width: 0;
+  min-width: min(100%, 280px);
   flex: 1;
 }
 .merge-job-summary .merge-lead {
@@ -158,6 +159,8 @@
 }
 .merge-action-buttons {
   display: flex;
+  flex: none;
+  width: min(100%, 580px);
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
@@ -303,6 +306,7 @@
     gap: 12px;
   }
   .merge-action-buttons {
+    width: 100%;
     justify-content: stretch;
   }
   .merge-action-buttons .merge-submit,
@@ -322,4 +326,20 @@
   .rotate-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.tool-screenshot {
+  margin: 24px 0 0;
+}
+.tool-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.tool-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--text-muted);
+  font-size: 13px;
 }
