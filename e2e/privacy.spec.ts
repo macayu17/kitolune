@@ -141,6 +141,8 @@ test('egress harness detects positive controls and service worker rejects outbou
   const trap = await readTrap(page);
   for (const kind of ['fetch', 'beacon', 'xhr', 'xhr-body', 'form', 'websocket'])
     expect(trap.some((item) => item.kind === kind && item.detail.includes(sentinel))).toBe(true);
+  // Playwright exposes service workers only in Chromium.
+  if (browserName === 'firefox') return;
   const sw = context.serviceWorkers()[0];
   if (!sw) throw new Error('Expected the installed service worker.');
   const result = await sw.evaluate(async () => {

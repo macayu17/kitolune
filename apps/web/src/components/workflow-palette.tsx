@@ -65,7 +65,7 @@ export function WorkflowPalette({
                 data-tooltip={`Add ${workflowToolTitle(id)}`}
                 onClick={() => onAdd(id)}
               >
-                <img src={toolArtwork(id)} alt="" width={30} height={26} />
+                <img src={toolArtwork(id)} alt="" width={30} height={26} draggable={false} />
                 <span>
                   <strong>{workflowToolTitle(id)}</strong>
                   <small>{descriptions[id]}</small>

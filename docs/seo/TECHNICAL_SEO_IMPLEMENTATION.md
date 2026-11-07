@@ -111,6 +111,14 @@ changes. `pnpm check:budgets` passed on the last completed build.
   origin-dependent paths are not exercised there until then.
 - Not built: a feedback route. Real screenshots cover Merge PDF, Split PDF and the
   JSON formatter; regenerate them with `CAPTURE=1` and `e2e/capture-screenshots.spec.ts`.
+- Browser results on 2026-11-07. Chromium: full suite passed in one run. Firefox: core,
+  tool, Studio and layout specs passed, except tests using Playwright `setOffline`, which
+  also blocks Firefox service-worker navigation; `SERVER_LOSS=1` runs
+  `e2e/offline-server-loss.spec.ts`, which kills the server, and that passes in Firefox.
+  Not run: Firefox `ai-tools` and `offline-update`. Windows WebKit: core, tool and Studio
+  specs passed except six image and PDF-text tests, because that build has no
+  `OffscreenCanvas`; those tools show a clear refusal there. Real Safari needs its own
+  check, including Workflow drag, which Windows WebKit cannot test.
 - Home's simulated Lighthouse LCP (3.0-5.2s) overstates the wait. On localhost the
   scripts finish before first paint, so the simulation counts them as blocking. With
   real throttling (`--throttling-method=devtools`) LCP is 1.8-2.2s and the LCP element

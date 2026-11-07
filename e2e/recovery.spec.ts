@@ -45,7 +45,10 @@ test('cache eviction is detected and the merge pack can be repaired', async ({
   const repair = page.getByRole('button', { name: 'Repair shell and PDF page tools' });
   await expect(repair).toBeEnabled();
   await repair.click();
-  await expect(page.getByText('Shell and PDF page tools verified on this device.')).toBeVisible();
+  // Repair re-downloads every core asset, which takes Firefox over 20 seconds.
+  await expect(page.getByText('Shell and PDF page tools verified on this device.')).toBeVisible({
+    timeout: 60_000,
+  });
 });
 
 test('corrupt Studio pack is refused offline and quota failure removes partial installation', async ({

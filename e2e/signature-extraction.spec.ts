@@ -28,7 +28,9 @@ const artwork = (width = 320, height = 180) =>
 test('signature accepts pasted images without reading clipboard text', async ({
   page,
   context,
+  browserName,
 }) => {
+  test.skip(browserName === 'firefox', 'Firefox drops files from synthetic paste events.');
   const network = await watchNetwork(context);
   await installEgressTrap(context);
   await page.goto('/business/signature-extractor/');

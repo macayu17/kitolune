@@ -81,13 +81,15 @@ test('workflow opens as a full-height palette, canvas and inspector workspace', 
 
 test('steps drag in from the palette and the right-click menu edits the graph', async ({
   page,
+  browserName,
 }) => {
   await page.setViewportSize({ width: 1600, height: 1000 });
   await page.goto('/workflows/');
   await expect(page.locator('.react-flow')).toBeVisible();
-  await page
-    .locator('.workflow-palette li', { hasText: 'Rotate PDF' })
-    .dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: 500, y: 420 } });
+  const step = page.locator('.workflow-palette li', { hasText: 'Rotate PDF' });
+  // Windows WebKit replaces custom drag data after dragstart, so real Safari drag is untested.
+  if (browserName === 'webkit') await step.getByRole('button').click();
+  else await step.dragTo(page.locator('.react-flow__pane'), { targetPosition: { x: 500, y: 420 } });
   await expect(node(page, 'Rotate PDF')).toBeVisible();
 
   await node(page, 'Rotate PDF').locator('.workflow-node-body').click({ button: 'right' });

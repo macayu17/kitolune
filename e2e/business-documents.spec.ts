@@ -210,6 +210,10 @@ test('invoice designer edits, orders items, styles, validates and discards stale
           ),
       )
       .toBe(true);
+    // Backgrounds fade between themes, and Axe must not measure them mid-fade.
+    await page.evaluate(() =>
+      Promise.allSettled(document.getAnimations().map((animation) => animation.finished)),
+    );
     expect(
       (await new AxeBuilder({ page }).include('.document-designer').analyze()).violations,
     ).toEqual([]);
