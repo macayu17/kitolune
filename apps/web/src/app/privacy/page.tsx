@@ -29,8 +29,11 @@ export default function PrivacyPage() {
       </ul>
       <h2 className="mt-8 text-2xl font-semibold">What is stored</h2>
       <p className="mt-3 text-muted">
-        The host can log your IP address and the public asset paths requested by your browser. No
-        analytics are enabled.
+        The host can log your IP address and the public asset paths requested by your browser.
+        Analytics stay off unless you allow them.{' '}
+        <a className="underline" href="/analytics/">
+          Optional analytics
+        </a>
       </p>
       <p className="mt-3 text-muted">
         Theme, pinned tool IDs, and the sidebar preference can be saved in this browser. Documents

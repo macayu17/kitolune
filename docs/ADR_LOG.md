@@ -690,7 +690,7 @@ so it stays out even though the owner offered it. The CSP is widened only for th
 allowed routes, so it blocks Clarity everywhere else, and leaving an allowed page by
 client navigation forces a reload to stop the recorder. The service worker passes
 only Clarity's hosts. The owner should set Clarity's masking to Strict in its
-dashboard. The owner chose to leave the Privacy page unchanged, so disclosure and the
-off switch live at `/analytics/`. Its line that no analytics are enabled describes the
-default state and should be revisited. Widening this list requires a new decision here. Upgrade path: move to
+dashboard. Disclosure and the
+off switch live at `/analytics/`, and the Privacy page links there.
+Widening this list requires a new decision here. Upgrade path: move to
 cookieless first-party analytics if Clarity adds little.
