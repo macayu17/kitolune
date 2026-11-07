@@ -1,0 +1,35 @@
+# Kitolune
+
+> Free PDF, image, text and file tools that run in your browser. Files are processed on your device, there is no account, and the tools work offline after a one-time setup.
+
+Kitolune has no application server that receives your documents. Each tool page states its limits. Optional analytics run only on a few information pages, and only if a visitor allows them.
+
+## Tools
+
+- [All tools](https://kitolune.com/tools/): Every available tool, grouped by category
+- [PDF tools](https://kitolune.com/pdf/): Merge, split, rotate, extract and convert PDFs
+- [Image tools](https://kitolune.com/images/): Compress, resize, convert and crop images
+- [Text tools](https://kitolune.com/text/): Count, clean and convert text
+- [File tools](https://kitolune.com/files/): Work with files and archives on your device
+- [Developer tools](https://kitolune.com/developer/): Format and convert developer data
+- [Data tools](https://kitolune.com/data/): Clean and convert data files
+- [Design tools](https://kitolune.com/design/): Colour and design helpers
+- [Utilities](https://kitolune.com/utilities/): Calculators and converters
+- [Business tools](https://kitolune.com/business/): Invoices, codes and business calculators
+
+## How it works
+
+- [How local processing works](https://kitolune.com/how-it-works/): What runs on your device and what still uses the network
+- [Offline setup](https://kitolune.com/offline/): How the tools keep working without internet
+- [Privacy](https://kitolune.com/privacy/): What is stored and what the host can log
+- [Optional analytics](https://kitolune.com/analytics/): Where recording can run and how to turn it off
+
+## Guides
+
+- [How to merge PDFs without uploading them](https://kitolune.com/guides/merge-pdf-without-uploading/): Merge on your device and check that nothing left your browser
+
+## Optional
+
+- [About](https://kitolune.com/about/): What Kitolune promises
+- [Changelog](https://kitolune.com/changelog/): What changed, by date
+- [Contact](https://kitolune.com/contact/): Report a bug or suggest a tool

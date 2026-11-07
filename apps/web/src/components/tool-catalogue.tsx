@@ -460,7 +460,11 @@ export function ToolCatalogue({
                               <li data-hover-row key={id}>
                                 <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                                 <a href={tool.route}>
-                                  <ToolIllustration id={tool.id} category={tool.category} />
+                                  <ToolIllustration
+                                    id={tool.id}
+                                    category={tool.category}
+                                    sizes="48px"
+                                  />
                                   <span>
                                     <strong>{tool.title}</strong>
                                     <span>

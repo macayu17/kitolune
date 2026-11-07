@@ -38,7 +38,10 @@ function ToolTile({ tool }: { tool: ToolDefinition }) {
       <span className="tool-symbol" aria-hidden="true">
         <Icon size={18} strokeWidth={1.75} />
       </span>
-      <ToolIllustration id={tool.id} />
+      <ToolIllustration
+        id={tool.id}
+        sizes={`(max-width: 1000px) 36px, ${tool.id === 'merge-pdf' ? 150 : 72}px`}
+      />
       <span className="illustrated-copy">
         <span className="tool-link-title">{tool.title}</span>
         <span className="tool-link-description">

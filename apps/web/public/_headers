@@ -36,3 +36,12 @@
 
 /pdfium/*
   Cache-Control: no-cache
+
+/illustrations/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/moon/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/screenshots/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

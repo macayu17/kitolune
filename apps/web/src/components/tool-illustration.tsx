@@ -3,7 +3,7 @@ import { artworkThumb, toolArtwork } from '../lib/tool-artwork';
 export function ToolIllustration({
   id,
   category = 'pdf',
-  sizes = '(max-width: 760px) 160px, 224px',
+  sizes = '(max-width: 760px) 120px, 224px',
 }: {
   id: string;
   category?: string;
