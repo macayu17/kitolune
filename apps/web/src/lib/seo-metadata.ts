@@ -12,7 +12,7 @@ function socialImage() {
     url: new URL('/social.png', site.publicOrigin!).href,
     width: 1200,
     height: 630,
-    alt: 'Kitolune: private by design, ready offline',
+    alt: 'Kitolune: 260+ private tools that run on your device, shown beside its dashboard',
   };
 }
 
