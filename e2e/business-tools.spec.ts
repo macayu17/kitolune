@@ -147,6 +147,9 @@ test('sidebar order and every status badge fit the navigation rows', async ({ pa
     'Recent & saved',
   ]);
   const rows = page.locator('.category-filters > button:has(.nav-count)');
+  await expect(rows.first()).toHaveAttribute('data-category', 'pdf');
+  await expect(rows.nth(1)).toHaveAttribute('data-category', 'images');
+  await expect(rows.nth(2)).toHaveAttribute('data-category', 'utilities');
   for (let index = 0; index < (await rows.count()); index++) {
     const row = rows.nth(index);
     await row.scrollIntoViewIfNeeded();

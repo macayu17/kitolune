@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { useClientReady } from '@kitolune/ui';
 import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
+import { byCategoryOrder } from '@/lib/categories';
 import { groupNames, isAvailable, toolGroup } from '@/lib/tool-groups';
 import { HomeDrop } from './home-drop';
 import { CommandPalette } from './command-palette';
@@ -88,20 +89,22 @@ const homeCollections = [
 ];
 
 const categories = [
-  ['workflows', 'Workflows & AI', Workflow],
-  ['pdf', 'PDF tools', categoryIcons.pdf!],
-  ['images', 'Image tools', Image],
-  ['text', 'Text tools', categoryIcons.text!],
-  ['files', 'File tools', categoryIcons.files!],
-  ['developer', 'Developer tools', CodeXml],
-  ['data', 'Data tools', Table2],
-  ['design', 'Design tools', Palette],
-  ['utilities', 'Utilities', Calculator],
-  ['business', 'Business tools', BriefcaseBusiness],
-  ['security', 'Security tools', ShieldCheck],
-  ['media', 'Audio & video', categoryIcons.media!],
-  ['social', 'Social tools', categoryIcons.social!],
-] as const;
+  ...([
+    ['workflows', 'Workflows & AI', Workflow],
+    ['pdf', 'PDF tools', categoryIcons.pdf!],
+    ['images', 'Image tools', Image],
+    ['text', 'Text tools', categoryIcons.text!],
+    ['files', 'File tools', categoryIcons.files!],
+    ['developer', 'Developer tools', CodeXml],
+    ['data', 'Data tools', Table2],
+    ['design', 'Design tools', Palette],
+    ['utilities', 'Utilities', Calculator],
+    ['business', 'Business tools', BriefcaseBusiness],
+    ['security', 'Security tools', ShieldCheck],
+    ['media', 'Audio & video', categoryIcons.media!],
+    ['social', 'Social tools', categoryIcons.social!],
+  ] as const),
+].sort(([a], [b]) => byCategoryOrder(a, b));
 
 export function ToolCatalogue({
   tools,

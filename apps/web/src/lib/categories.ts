@@ -11,6 +11,26 @@ export const categoryNames: Record<string, string> = {
   workflows: 'Workflows and on-device AI',
 };
 
+// Most-used first, as the owner's estimate: the site keeps no usage data to rank from.
+export const categoryOrder = [
+  'pdf',
+  'images',
+  'utilities',
+  'text',
+  'files',
+  'business',
+  'developer',
+  'data',
+  'design',
+  'workflows',
+  'security',
+  'media',
+  'social',
+];
+
+export const byCategoryOrder = (a: string, b: string) =>
+  categoryOrder.indexOf(a) - categoryOrder.indexOf(b);
+
 export const hubs = {
   pdf: {
     title: 'Private PDF tools that run on your device | Kitolune',

@@ -1,5 +1,6 @@
 'use client';
 
+import { byCategoryOrder } from '@/lib/categories';
 import { BrandLogo } from '@/components/brand-logo';
 import * as Dialog from '@radix-ui/react-dialog';
 import { useState } from 'react';
@@ -43,7 +44,7 @@ export function WorkspaceNavigation({
   const toolLinks = (
     <div id={menuId} className="nav-tool-list" hidden={!toolsOpen}>
       {toolsOpen &&
-        [...new Set(tools.map((tool) => tool.category))].map((category) => (
+        [...new Set(tools.map((tool) => tool.category))].sort(byCategoryOrder).map((category) => (
           <div key={category}>
             <p className="nav-section-label">{categoryNames[category] ?? category}</p>
             {tools
