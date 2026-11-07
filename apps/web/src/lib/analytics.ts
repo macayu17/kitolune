@@ -1,6 +1,8 @@
 // Microsoft Clarity records page content, so it may only run where no file or private text can
 // appear, and only after consent. Home is excluded: it lists dropped and saved filenames.
 // Widening this list also needs the matching CSP rules in _headers and vercel.json.
+// Vercel Web Analytics and Speed Insights share this consent and these pages, so "off unless you
+// allow it" stays true. They are same-origin scripts, so the CSP needs no change for them.
 const recordablePages = /^\/(about\/|how-it-works\/|changelog\/|guides\/.*)$/;
 const consentKey = 'kitolune-analytics-consent';
 const projectId = 'z9swdguhq8';
@@ -35,14 +37,20 @@ export function saveAnalyticsChoice(choice: AnalyticsChoice): void {
 
 type Clarity = ((...args: unknown[]) => void) & { q?: unknown[] };
 
-export function startClarity(): void {
+function addScript(src: string): void {
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.append(script);
+}
+
+export function startAnalytics(): void {
   const target = window as unknown as { clarity?: Clarity };
   if (target.clarity) return;
   const clarity: Clarity = (...args) => (clarity.q ??= []).push(args);
   target.clarity = clarity;
-  const script = document.createElement('script');
-  script.async = true;
-  script.src = `https://www.clarity.ms/tag/${projectId}?ref=bwt`;
-  document.head.append(script);
+  addScript(`https://www.clarity.ms/tag/${projectId}?ref=bwt`);
   clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  addScript('/_vercel/insights/script.js');
+  addScript('/_vercel/speed-insights/script.js');
 }

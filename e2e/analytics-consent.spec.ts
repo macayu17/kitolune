@@ -5,9 +5,9 @@ const consentKey = 'kitolune-analytics-consent';
 async function watchClarity(page: Page) {
   const requests: string[] = [];
   page.on('request', (request) => {
-    if (/clarity\.ms|c\.bing\.com/.test(request.url())) requests.push(request.url());
+    if (/clarity\.ms|c\.bing\.com|\/_vercel\//.test(request.url())) requests.push(request.url());
   });
-  await page.route(/clarity\.ms/, (route) =>
+  await page.route(/clarity\.ms|\/_vercel\//, (route) =>
     route.fulfill({ contentType: 'text/javascript', body: '' }),
   );
   return requests;
@@ -25,6 +25,10 @@ test('Clarity loads only after Allow on an information page', async ({ page }) =
   await expect(banner(page)).toHaveCount(0);
   await expect.poll(() => requests.length).toBeGreaterThan(0);
   expect(requests[0]).toContain('https://www.clarity.ms/tag/z9swdguhq8');
+  await expect.poll(() => requests.some((url) => url.includes('/_vercel/insights/'))).toBe(true);
+  await expect
+    .poll(() => requests.some((url) => url.includes('/_vercel/speed-insights/')))
+    .toBe(true);
 });
 
 test('No thanks keeps Clarity off and the choice is remembered', async ({ page }) => {

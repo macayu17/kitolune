@@ -7,7 +7,7 @@ import {
   isRecordablePage,
   readAnalyticsChoice,
   saveAnalyticsChoice,
-  startClarity,
+  startAnalytics,
 } from '@/lib/analytics';
 
 export function AnalyticsConsent() {
@@ -25,7 +25,7 @@ export function AnalyticsConsent() {
     const choice = readAnalyticsChoice();
     if (choice === 'granted') {
       started.current = true;
-      startClarity();
+      startAnalytics();
     }
     setAsking(choice === null);
   }, [pathname]);
@@ -35,8 +35,9 @@ export function AnalyticsConsent() {
     <section className="analytics-consent" aria-label="Usage recording choice">
       <p>
         May we record how you use this page? Microsoft Clarity would receive your clicks, scrolling
-        and this page&apos;s text. It never runs on tool pages or Home, so your files are not
-        included. <a href="/analytics/">About analytics</a>
+        and this page&apos;s text, and Vercel would receive your visit and how fast the page loaded.
+        Neither runs on tool pages or Home, so your files are not included.{' '}
+        <a href="/analytics/">About analytics</a>
       </p>
       <div>
         <Button
@@ -54,7 +55,7 @@ export function AnalyticsConsent() {
             saveAnalyticsChoice('granted');
             started.current = true;
             setAsking(false);
-            startClarity();
+            startAnalytics();
           }}
         >
           Allow

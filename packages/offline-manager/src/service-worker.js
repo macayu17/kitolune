@@ -113,10 +113,12 @@ async function handle(request) {
   }
 }
 
-// Consented Clarity on information pages. Each page's CSP still blocks it everywhere else.
-const isClarity = ({ hostname }) =>
-  hostname === 'c.bing.com' || /(^|\.)clarity\.ms$/.test(hostname);
+// Consented analytics on information pages. Each page's CSP still blocks Clarity everywhere else.
+const isAnalytics = ({ hostname, pathname }) =>
+  hostname === 'c.bing.com' ||
+  /(^|\.)clarity\.ms$/.test(hostname) ||
+  pathname.startsWith('/_vercel/');
 
 self.addEventListener('fetch', (event) => {
-  if (!isClarity(new URL(event.request.url))) event.respondWith(handle(event.request));
+  if (!isAnalytics(new URL(event.request.url))) event.respondWith(handle(event.request));
 });
