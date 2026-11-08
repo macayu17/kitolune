@@ -364,3 +364,29 @@ a.dashboard-local-note {
   padding: 14px 16px;
   gap: 6px;
 }
+/* Contrast checker: the two colours applied to real text at both WCAG sizes. */
+.contrast-sample {
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  height: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+}
+.contrast-sample,
+.contrast-sample * {
+  color: inherit;
+}
+.contrast-sample strong {
+  font-size: 24px;
+}
+.bench-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  height: 96px;
+  margin-top: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}

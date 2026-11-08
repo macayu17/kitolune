@@ -30,7 +30,16 @@ const request: ImageRequest = {
   kind: 'render',
   id: 'image-compress',
   files: [{ name: 'a.png', type: 'image/png', buffer: Uint8Array.from([1]).buffer }],
-  options: { edge: 1200, brightness: 0, turn: 90, text: 'Draft', color: '#ffffff', straighten: 0 },
+  options: {
+    edge: 1200,
+    brightness: 0,
+    turn: 90,
+    text: 'Draft',
+    color: '#ffffff',
+    straighten: 0,
+    trim: 10,
+    level: 245,
+  },
 };
 
 describe('image jobs', () => {

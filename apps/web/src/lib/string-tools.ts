@@ -40,6 +40,15 @@ function hexColor(value: string): string {
   return value;
 }
 
+// Relative luminance as WCAG 2 defines it, for a #rrggbb color.
+function luminance(hex: string): number {
+  const weights = [0.2126, 0.7152, 0.0722];
+  return [1, 3, 5]
+    .map((start) => parseInt(hex.slice(start, start + 2), 16) / 255)
+    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, value, index) => sum + value * weights[index]!, 0);
+}
+
 // Trims trailing zeros so generated CSS stays readable: 1.2500 becomes 1.25.
 const short = (value: number) => `${Number(value.toFixed(4))}`;
 
@@ -345,12 +354,34 @@ export function runStringTool(
         row.map((cell) => (/[|\r\n]/.test(cell) ? JSON.stringify(cell) : cell)).join(' | '),
       )
       .join('\n');
-  if (id === 'contrast-checker')
-    return `Relative contrast is a screen preview. Colors ${text} and ${extra}.`;
+  if (id === 'contrast-checker') {
+    const [first, second] = [luminance(hexColor(text)), luminance(hexColor(extra))];
+    const exact = (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+    // WCAG compares the unrounded ratio, so the shown value is cut, never rounded up to a pass.
+    const ratio = Math.floor(exact * 100) / 100;
+    const pass = (minimum: number) => (exact >= minimum ? 'pass' : 'fail');
+    return [
+      `Contrast ratio: ${ratio.toFixed(2)}:1`,
+      `Normal text: AA ${pass(4.5)}, AAA ${pass(7)}`,
+      `Large text: AA ${pass(3)}, AAA ${pass(4.5)}`,
+      `Icons and interface parts: ${pass(3)}`,
+    ].join('\n');
+  }
   if (id === 'gradient-generator')
     return `linear-gradient(90deg, ${hexColor(text || '#324378')}, ${hexColor(extra || '#1f6b4e')})`;
-  if (id === 'palette-generator')
-    return [0, 20, 40, 60].map((amount) => `${text || '#324378'} tint ${amount}`).join('\n');
+  if (id === 'palette-generator') {
+    const base = hexColor(text);
+    return [0, 20, 40, 60, 80]
+      .map((amount) => {
+        const tint = [1, 3, 5]
+          .map((start) => parseInt(base.slice(start, start + 2), 16))
+          .map((channel) => Math.round(channel + ((255 - channel) * amount) / 100))
+          .map((channel) => channel.toString(16).padStart(2, '0'))
+          .join('');
+        return `#${tint}  ${amount ? `${amount}% lighter` : 'base color'}`;
+      })
+      .join('\n');
+  }
   if (id === 'box-shadow-generator') {
     const x = inRange(values.x ?? '', 'Horizontal offset', -200, 200);
     const y = inRange(values.y ?? '', 'Vertical offset', -200, 200);

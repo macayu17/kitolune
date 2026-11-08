@@ -99,7 +99,7 @@ describe('tool registry', () => {
     expect(new Set(tools.map((tool) => tool.route)).size).toBe(tools.length);
     const unavailable = tools.filter((tool) => ['planned', 'blocked'].includes(tool.status));
     expect(unavailable.map((tool) => tool.id)).toEqual(
-      expect.arrayContaining(['ocr-pdf', 'word-to-pdf', 'encrypt-pdf', 'contrast-checker']),
+      expect.arrayContaining(['ocr-pdf', 'word-to-pdf', 'encrypt-pdf', 'html-minifier']),
     );
     const routes = new Set(toolsWithRoutes().map((tool) => tool.route));
     expect(new Set(toolsWithRoutes().map((tool) => tool.seo.title)).size).toBe(

@@ -142,7 +142,19 @@ export function StringBench({
           ? { boxShadow: result.match(/^box-shadow: (.+);$/)?.[1] }
           : id === 'border-radius-generator'
             ? { borderRadius: result.match(/^border-radius: (.+);$/)?.[1] }
-            : undefined;
+            : id === 'contrast-checker'
+              ? {
+                  background: result ? values.extra : undefined,
+                  color: result ? values.text : undefined,
+                }
+              : undefined;
+  const tints =
+    id === 'palette-generator'
+      ? result
+          .split('\n')
+          .map((line) => line.slice(0, 7))
+          .filter((color) => /^#[0-9a-f]{6}$/i.test(color))
+      : [];
 
   // An empty preview box says nothing, so each one waits for a value to show.
   const swatch = previewStyle && Object.values(previewStyle).some(Boolean);
@@ -260,7 +272,23 @@ export function StringBench({
                 : '')}
         </pre>
       )}
-      {swatch ? <div className="bench-swatch" style={previewStyle} /> : null}
+      {swatch ? (
+        <div className="bench-swatch" style={previewStyle}>
+          {id === 'contrast-checker' ? (
+            <p className="contrast-sample">
+              <span>Normal text at 16 pixels</span>
+              <strong>Large text</strong>
+            </p>
+          ) : null}
+        </div>
+      ) : null}
+      {tints.length ? (
+        <div className="bench-palette" aria-label="Palette preview" role="img">
+          {tints.map((color) => (
+            <span key={color} style={{ background: color }} title={color} />
+          ))}
+        </div>
+      ) : null}
       <details className="merge-notes">
         <summary>Limits</summary>
         <ul>

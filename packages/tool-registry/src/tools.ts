@@ -196,8 +196,6 @@ const existingTools = [
 // These draft operations do not yet deliver the behavior advertised by their names.
 const unfinished = new Set([
   'ulid-generator',
-  'contrast-checker',
-  'palette-generator',
   'html-minifier',
   'css-minifier',
   'remove-exif',

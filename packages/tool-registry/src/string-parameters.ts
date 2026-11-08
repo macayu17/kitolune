@@ -142,7 +142,13 @@ export const stringParameters: Record<string, Parameters> = {
     { key: 'text', label: 'First color (hex)', kind: 'text', defaultValue: '#324378' },
     { key: 'extra', label: 'Second color (hex)', kind: 'text', defaultValue: '#1f6b4e' },
   ],
-  'contrast-checker': fields('text', 'Foreground color (hex)', 'Background color (hex)'),
+  'contrast-checker': [
+    { key: 'text', label: 'Text color (hex)', kind: 'text', defaultValue: '#1f2937' },
+    { key: 'extra', label: 'Background color (hex)', kind: 'text', defaultValue: '#ffffff' },
+  ],
+  'palette-generator': [
+    { key: 'text', label: 'Base color (hex)', kind: 'text', defaultValue: '#324378' },
+  ],
   'color-picker': [{ key: 'text', label: 'Color (hex)', kind: 'text', defaultValue: '#324378' }],
   'box-shadow-generator': [
     { key: 'x', label: 'Horizontal offset (px)', kind: 'number', defaultValue: '0' },

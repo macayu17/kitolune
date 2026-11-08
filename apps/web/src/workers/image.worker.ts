@@ -78,7 +78,9 @@ function readOptions(value: unknown): ImageOptions {
   const brightness = Number(options.brightness);
   const turn = Number(options.turn);
   const straighten = Number(options.straighten);
-  if (![edge, brightness, turn, straighten].every(Number.isFinite)) {
+  const trim = Number(options.trim ?? 10);
+  const level = Number(options.level ?? 245);
+  if (![edge, brightness, turn, straighten, trim, level].every(Number.isFinite)) {
     throw new Error('The image settings are not valid.');
   }
   return {
@@ -88,5 +90,7 @@ function readOptions(value: unknown): ImageOptions {
     text: String(options.text ?? '').slice(0, 200),
     color: String(options.color ?? '').slice(0, 32),
     straighten: Math.min(15, Math.max(-15, straighten)),
+    trim: Math.min(40, Math.max(1, trim)),
+    level: Math.min(254, Math.max(180, level)),
   };
 }

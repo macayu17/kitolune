@@ -115,4 +115,27 @@ describe('design tools use their inputs', () => {
       '<h1>Hi</h1>\n<p>Text</p>',
     );
   });
+  it('measures WCAG contrast without rounding a failure up to a pass', () => {
+    expect(runStringTool('contrast-checker', '#000000', '#ffffff', '').split('\n')).toEqual([
+      'Contrast ratio: 21.00:1',
+      'Normal text: AA pass, AAA pass',
+      'Large text: AA pass, AAA pass',
+      'Icons and interface parts: pass',
+    ]);
+    // #777777 on white is 4.48:1, just under the 4.5 needed for normal text.
+    const gray = runStringTool('contrast-checker', '#777777', '#ffffff', '');
+    expect(gray).toContain('Contrast ratio: 4.47:1');
+    expect(gray).toContain('Normal text: AA fail');
+    expect(gray).toContain('Large text: AA pass');
+    expect(() => runStringTool('contrast-checker', 'navy', '#ffffff', '')).toThrow('hex');
+  });
+  it('builds real lighter tints', () => {
+    expect(runStringTool('palette-generator', '#000000', '', '').split('\n')).toEqual([
+      '#000000  base color',
+      '#333333  20% lighter',
+      '#666666  40% lighter',
+      '#999999  60% lighter',
+      '#cccccc  80% lighter',
+    ]);
+  });
 });

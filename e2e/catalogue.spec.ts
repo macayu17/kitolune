@@ -96,7 +96,7 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
   await page.getByRole('searchbox', { name: 'Search the catalogue' }).focus();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('combobox', { name: 'Availability' })).toBeFocused();
-  for (const route of ['/pdf/word-to-pdf/', '/design/contrast-checker/', '/pdf/encrypt-pdf/']) {
+  for (const route of ['/pdf/word-to-pdf/', '/developer/html-minifier/', '/pdf/encrypt-pdf/']) {
     expect((await page.goto(route))?.status()).toBe(404);
   }
 });

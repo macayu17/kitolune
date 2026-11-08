@@ -17,6 +17,10 @@ export type ImageOptions = {
   text: string;
   color: string;
   straighten: number;
+  /** Percent of the shorter side trimmed from every edge by Image crop. */
+  trim: number;
+  /** Pixels with every channel above this count as background. */
+  level: number;
 };
 export type ImageShot = { name: string; type: string; buffer: ArrayBuffer };
 export type ImageResult = {
@@ -181,7 +185,7 @@ export async function renderImageBytes(
       if (id === 'image-resize' || id === 'batch-image-resize' || id === 'image-optimizer') {
         canvas = fit(bitmap, id === 'image-optimizer' ? 2000 : options.edge);
       } else if (id === 'image-crop') {
-        const trim = Math.round(Math.min(bitmap.width, bitmap.height) * 0.1);
+        const trim = Math.round((Math.min(bitmap.width, bitmap.height) * options.trim) / 100);
         canvas = canvasOf(bitmap.width - trim * 2, bitmap.height - trim * 2);
         contextOf(canvas).drawImage(
           bitmap,
@@ -264,9 +268,9 @@ export async function renderImageBytes(
         const fill = hex(options.color);
         for (let pixel = 0; pixel < image.data.length; pixel += 4) {
           if (
-            image.data[pixel]! > 245 &&
-            image.data[pixel + 1]! > 245 &&
-            image.data[pixel + 2]! > 245
+            image.data[pixel]! > options.level &&
+            image.data[pixel + 1]! > options.level &&
+            image.data[pixel + 2]! > options.level
           ) {
             if (id === 'image-background-remove') image.data[pixel + 3] = 0;
             else {

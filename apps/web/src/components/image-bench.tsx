@@ -31,6 +31,8 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
   const [edge, setEdge] = useState('1200');
   const [text, setText] = useState('Draft');
   const [color, setColor] = useState('#1f6b4e');
+  const [trim, setTrim] = useState('10');
+  const [level, setLevel] = useState('245');
   const [busy, setBusy] = useState(false);
   const [textReady, setTextReady] = useState(false);
   const urls = useRef<string[]>([]);
@@ -65,6 +67,8 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
       text,
       color,
       straighten: 2,
+      trim: Number(trim) || 10,
+      level: Number(level) || 245,
     };
   }
 
@@ -158,6 +162,34 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
             disabled={busy}
             value={edge}
             onChange={(event) => setEdge(event.target.value)}
+          />
+        </label>
+      ) : null}
+      {id === 'image-crop' ? (
+        <label className="tool-option-field" htmlFor={`${id}-trim`}>
+          Trim from each edge (%)
+          <input
+            id={`${id}-trim`}
+            type="number"
+            min={1}
+            max={40}
+            disabled={busy}
+            value={trim}
+            onChange={(event) => setTrim(event.target.value)}
+          />
+        </label>
+      ) : null}
+      {id === 'image-background-remove' || id === 'image-background-replace' ? (
+        <label className="tool-option-field" htmlFor={`${id}-level`}>
+          Lightness cut-off (180 to 254)
+          <input
+            id={`${id}-level`}
+            type="number"
+            min={180}
+            max={254}
+            disabled={busy}
+            value={level}
+            onChange={(event) => setLevel(event.target.value)}
           />
         </label>
       ) : null}
