@@ -21,17 +21,49 @@ export async function createArchiveWorker(signal: AbortSignal): Promise<WorkerLi
   return createLocalWorker(signal, 'archive');
 }
 
-async function createLocalWorker(
-  signal: AbortSignal,
-  name: 'merge' | 'string' | 'image' | 'archive' | 'codes',
-): Promise<WorkerLike> {
+type LocalWorkerName = 'merge' | 'string' | 'image' | 'archive' | 'codes';
+
+// ponytail: verified worker code is kept for the page's lifetime, so only the first run pays for
+// fetching and checking it. A failed load is forgotten so the next run retries.
+const verifiedWorkers = new Map<LocalWorkerName, Promise<ArrayBuffer>>();
+
+function workerCode(name: LocalWorkerName): Promise<ArrayBuffer> {
+  let code = verifiedWorkers.get(name);
+  if (!code) {
+    code = (async () => {
+      const manifest = await readOfflineManifest();
+      const pack = manifest.packs.find((item) => item.id === 'merge-pdf');
+      const asset = pack?.assets.find((item) => item.url.startsWith(`/workers/${name}.`));
+      if (!pack || !asset) throw new Error('Missing pack.');
+      return readPackAsset(pack, asset);
+    })();
+    verifiedWorkers.set(name, code);
+    code.catch(() => verifiedWorkers.delete(name));
+  }
+  return code;
+}
+
+/** Fetches and verifies a tool's worker while the page is idle, so the first run starts at once. */
+export function preloadLocalWorker(name: LocalWorkerName): () => void {
+  const start = () => void workerCode(name).catch(() => undefined);
+  if (typeof requestIdleCallback === 'function') {
+    const handle = requestIdleCallback(start, { timeout: 3000 });
+    return () => cancelIdleCallback(handle);
+  }
+  const handle = setTimeout(start, 500);
+  return () => clearTimeout(handle);
+}
+
+async function createLocalWorker(signal: AbortSignal, name: LocalWorkerName): Promise<WorkerLike> {
   try {
-    const manifest = await readOfflineManifest(signal);
-    const pack = manifest.packs.find((item) => item.id === 'merge-pdf');
-    const asset = pack?.assets.find((item) => item.url.startsWith(`/workers/${name}.`));
-    if (!pack || !asset) throw new Error('Missing pack.');
-    const bytes = await readPackAsset(pack, asset, signal);
-    if (signal.aborted) throw new Error('Cancelled.');
+    const bytes = await new Promise<ArrayBuffer>((resolve, reject) => {
+      const stop = () => reject(new Error('Cancelled.'));
+      if (signal.aborted) return stop();
+      signal.addEventListener('abort', stop, { once: true });
+      workerCode(name)
+        .then(resolve, reject)
+        .finally(() => signal.removeEventListener('abort', stop));
+    });
     const url = URL.createObjectURL(new Blob([bytes], { type: 'text/javascript' }));
     let worker: Worker;
     try {

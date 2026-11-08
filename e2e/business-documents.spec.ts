@@ -128,6 +128,7 @@ test('all registered document designers export real PDFs, preserve projects and 
   }
   expect(network.external).toEqual([]);
   expect(JSON.stringify(network.requests)).not.toContain('73192846');
+  expect(network.requests.filter((request) => request.method !== 'GET')).toEqual([]);
   if (browserName === 'chromium') {
     await page.goto('/utilities/length-converter/');
     const printed = await textFromPdf(new Uint8Array(await page.pdf({ format: 'A4' })));

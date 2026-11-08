@@ -1,8 +1,14 @@
 'use client';
 
 import type { ToolDefinition } from '@kitolune/tool-registry';
-import { businessDocumentKinds, type BusinessDocumentKind } from '@kitolune/processing-core';
+import {
+  businessDocumentKinds,
+  type BusinessDocumentKind,
+} from '@kitolune/processing-core/business-documents';
+import { converterFor } from '@kitolune/tool-registry/unit-converters';
 import dynamic from 'next/dynamic';
+
+// Each page loads only the interface it renders. Static imports here put every tool's code on every page.
 const ScreenshotStudio = dynamic(() =>
   import('./screenshot-studio').then((m) => m.ScreenshotStudio),
 );
@@ -13,32 +19,27 @@ const BusinessCodeTool = dynamic(() =>
   import('./business-code-tool').then((m) => m.BusinessCodeTool),
 );
 const SignatureTool = dynamic(() => import('./signature-tool').then((m) => m.SignatureTool));
-import { FileBench } from './file-bench';
-import { ImageBench } from './image-bench';
-import {
-  BlankTool,
-  BookletTool,
-  CompareTool,
-  FlattenTool,
-  GrayTool,
-  InsertTool,
-  MarginTool,
-  MixTool,
-  ReportTool,
-  SignTool,
-  SizeSplitTool,
-  WordCountTool,
-} from './batch-tools';
-import { StringBench } from './string-bench';
-import { converterFor } from '@kitolune/tool-registry';
-import { UnitConverter } from './unit-converter';
-import {
-  FormatImagesTool,
-  ImagePdfTool,
-  InfoTool,
-  MarkdownTool,
-  RepackTool,
-} from './reference-tools';
+const FileBench = dynamic(() => import('./file-bench').then((m) => m.FileBench));
+const ImageBench = dynamic(() => import('./image-bench').then((m) => m.ImageBench));
+const StringBench = dynamic(() => import('./string-bench').then((m) => m.StringBench));
+const UnitConverter = dynamic(() => import('./unit-converter').then((m) => m.UnitConverter));
+const BlankTool = dynamic(() => import('./batch-tools').then((m) => m.BlankTool));
+const BookletTool = dynamic(() => import('./batch-tools').then((m) => m.BookletTool));
+const CompareTool = dynamic(() => import('./batch-tools').then((m) => m.CompareTool));
+const FlattenTool = dynamic(() => import('./batch-tools').then((m) => m.FlattenTool));
+const GrayTool = dynamic(() => import('./batch-tools').then((m) => m.GrayTool));
+const InsertTool = dynamic(() => import('./batch-tools').then((m) => m.InsertTool));
+const MarginTool = dynamic(() => import('./batch-tools').then((m) => m.MarginTool));
+const MixTool = dynamic(() => import('./batch-tools').then((m) => m.MixTool));
+const ReportTool = dynamic(() => import('./batch-tools').then((m) => m.ReportTool));
+const SignTool = dynamic(() => import('./batch-tools').then((m) => m.SignTool));
+const SizeSplitTool = dynamic(() => import('./batch-tools').then((m) => m.SizeSplitTool));
+const WordCountTool = dynamic(() => import('./batch-tools').then((m) => m.WordCountTool));
+const FormatImagesTool = dynamic(() => import('./reference-tools').then((m) => m.FormatImagesTool));
+const ImagePdfTool = dynamic(() => import('./reference-tools').then((m) => m.ImagePdfTool));
+const InfoTool = dynamic(() => import('./reference-tools').then((m) => m.InfoTool));
+const MarkdownTool = dynamic(() => import('./reference-tools').then((m) => m.MarkdownTool));
+const RepackTool = dynamic(() => import('./reference-tools').then((m) => m.RepackTool));
 
 const reports = {
   'pdf-metadata': ['meta', 'Download report'],

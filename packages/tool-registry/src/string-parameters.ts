@@ -138,9 +138,12 @@ export const stringParameters: Record<string, Parameters> = {
     { key: 'text', label: 'First JSON', kind: 'textarea' },
     { key: 'second', label: 'Second JSON', kind: 'textarea' },
   ],
-  'gradient-generator': fields('text', 'First color (hex)', 'Second color (hex)'),
+  'gradient-generator': [
+    { key: 'text', label: 'First color (hex)', kind: 'text', defaultValue: '#324378' },
+    { key: 'extra', label: 'Second color (hex)', kind: 'text', defaultValue: '#1f6b4e' },
+  ],
   'contrast-checker': fields('text', 'Foreground color (hex)', 'Background color (hex)'),
-  'color-picker': fields('text', 'Color (hex)'),
+  'color-picker': [{ key: 'text', label: 'Color (hex)', kind: 'text', defaultValue: '#324378' }],
   'box-shadow-generator': [
     { key: 'x', label: 'Horizontal offset (px)', kind: 'number', defaultValue: '0' },
     { key: 'y', label: 'Vertical offset (px)', kind: 'number', defaultValue: '8' },

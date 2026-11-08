@@ -343,7 +343,7 @@ export const imageTools: ToolDefinition[] = [
     'screenshot-studio',
     'Screenshot Studio',
     'Frame, crop and annotate a screenshot with editable layers and local image exports.',
-    'One still PNG/JPEG/WebP up to 20 MiB / 16 million pixels. Worker canvas required. Projects contain the original; no automatic saving or secure redaction.',
+    'One still PNG, JPEG or WebP up to 20 MiB and 16 million pixels. Saved projects include the original image. Nothing is saved automatically, and covering an area is not secure redaction.',
     ['image/png', 'image/jpeg', 'image/webp'],
     ['image/png', 'image/jpeg', 'image/webp'],
   ),
@@ -926,7 +926,11 @@ export const devTools: ToolDefinition[] = [
     id,
     title,
     description,
-    'The transform runs in this browser. It is not a full language formatter.',
+    /formatter|minifier/.test(id)
+      ? 'The transform runs in this browser. It is not a full language formatter.'
+      : id === 'password-generator'
+        ? "Each password is 16 characters from the browser's secure random source. Look-alike characters such as 0, O, 1 and l are left out."
+        : 'The transform runs in this browser.',
     textIn,
     textOut,
   );
@@ -1126,7 +1130,7 @@ export const dataTools: ToolDefinition[] = [
     'csv-duplicate-rows',
     'csv-sort-filter',
   ].includes(id)
-    ? 'Up to 1,048,576 UTF-16 code units, 10,000 rows including the header, and 256 columns. CSV values remain text; JSON null becomes an empty cell.'
+    ? 'Up to about one million characters, 10,000 rows including the header, and 256 columns. CSV values remain text; JSON null becomes an empty cell.'
     : 'Nested tables are a best effort.';
   return local('data', id, title, description, limitation, textIn, textOut);
 });

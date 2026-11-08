@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   images: { unoptimized: true },
   reactStrictMode: true,
+  turbopack: {
+    resolveAlias: { crypto: { browser: './src/lib/empty-module.ts' } },
+  },
   poweredByHeader: false,
   transpilePackages: [
     '@kitolune/ui',

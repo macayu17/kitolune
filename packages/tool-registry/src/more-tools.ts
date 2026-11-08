@@ -145,7 +145,7 @@ export const moreTools: ToolDefinition[] = [
     'Recompress supported JPEG photos and keep the text and page size.',
     [
       ...local,
-      'Plain DeviceRGB and DeviceGray JPEG images are recompressed. A long edge above 1600 pixels is reduced to 1600. Text, vectors, and page boxes stay.',
+      'Plain color and grayscale JPEG photos are recompressed. A long edge above 1600 pixels is reduced to 1600. Text, vectors, and page boxes stay.',
       'Masked, CMYK, PNG, and other non-JPEG images are left unchanged. Up to 60 large JPEGs are considered.',
       'If the result is not smaller, no download is offered and the original file is unchanged.',
     ],

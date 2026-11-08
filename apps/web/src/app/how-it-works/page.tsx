@@ -79,6 +79,18 @@ export default function HowItWorksPage() {
           How to merge PDFs without uploading them
         </a>{' '}
         ·{' '}
+        <a className="underline" href="/guides/compress-pdf-without-uploading/">
+          How to compress a PDF without uploading it
+        </a>{' '}
+        ·{' '}
+        <a className="underline" href="/guides/compress-images-without-uploading/">
+          How to compress images without uploading them
+        </a>{' '}
+        ·{' '}
+        <a className="underline" href="/guides/upload-vs-in-browser-file-tools/">
+          Upload-based vs in-browser tools
+        </a>{' '}
+        ·{' '}
         <a className="underline" href="/privacy/">
           Read the privacy page
         </a>{' '}

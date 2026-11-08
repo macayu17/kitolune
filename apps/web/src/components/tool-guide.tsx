@@ -1,6 +1,7 @@
 import {
   relatedGuideTools,
   toolPrivacyNote,
+  toolSeoName,
   type ToolDefinition,
   type ToolGuide,
 } from '@kitolune/tool-registry';
@@ -8,9 +9,9 @@ import {
 export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide: ToolGuide }) {
   const related = relatedGuideTools(guide);
   return (
-    <section className="tool-guide" aria-label={`About ${tool.title}`}>
+    <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
       <div>
-        <h2>How to use {tool.title}</h2>
+        <h2>How to use {toolSeoName(tool)}</h2>
         <ol>
           {guide.steps.map((step) => (
             <li key={step}>{step}</li>
@@ -18,7 +19,7 @@ export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide:
         </ol>
       </div>
       <div>
-        <h2>What happens to your file</h2>
+        <h2>What happens to your data</h2>
         <p>{toolPrivacyNote(tool)}</p>
         <p>
           <a href="/how-it-works/">How local processing works</a>
@@ -38,6 +39,16 @@ export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide:
               <p>{item.answer}</p>
             </div>
           ))}
+        </div>
+      ) : null}
+      {tool.limitations.length ? (
+        <div>
+          <h2>Good to know</h2>
+          <ul>
+            {tool.limitations.slice(0, 5).map((limit) => (
+              <li key={limit}>{limit}</li>
+            ))}
+          </ul>
         </div>
       ) : null}
       {related.length ? (

@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@kitolune/ui';
 import { dataUri, duplicateGroups, FILE_READ_LIMIT } from '@/lib/file-tools';
 import { runArchiveJob } from '@/lib/archive-job';
-import { createArchiveWorker } from '@/lib/merge-worker';
+import { createArchiveWorker, preloadLocalWorker } from '@/lib/merge-worker';
 
 async function sha256(file: File): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
@@ -26,6 +26,7 @@ function signature(bytes: Uint8Array): string {
 type SavedFile = { url: string; name: string; label: string };
 
 export function FileBench({ id, limitations }: { id: string; limitations: string[] }) {
+  useEffect(() => preloadLocalWorker('archive'), []);
   const [files, setFiles] = useState<File[]>([]);
   const [note, setNote] = useState('Choose a file.');
   const [error, setError] = useState<string | null>(null);

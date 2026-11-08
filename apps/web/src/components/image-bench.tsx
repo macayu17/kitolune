@@ -14,13 +14,14 @@ import {
   assertImageFile,
 } from '../lib/image-guard';
 import type { ImageFile, ImageOptions, ImageShot } from '../lib/image-render';
-import { createImageWorker } from '../lib/merge-worker';
+import { createImageWorker, preloadLocalWorker } from '../lib/merge-worker';
 
 type Preview = { name: string; url: string; type: string };
 
 const limits = `Up to ${IMAGE_COUNT_LIMIT} images, 20 MiB each, 8192 pixels on an edge, and 16 million pixels.`;
 
 export function ImageBench({ id, limitations }: { id: string; limitations: string[] }) {
+  useEffect(() => preloadLocalWorker('image'), []);
   const [files, setFiles] = useState<File[]>([]);
   const [shots, setShots] = useState<Preview[]>([]);
   const [zip, setZip] = useState<Preview | null>(null);

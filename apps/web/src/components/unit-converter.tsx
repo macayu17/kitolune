@@ -3,11 +3,12 @@
 import { useEffect, useState } from 'react';
 import { ArrowRightLeft, Check, Copy } from 'lucide-react';
 import { Button, useClientReady } from '@kitolune/ui';
-import { converterFor, unitConverters } from '@kitolune/tool-registry';
+import { converterFor, unitConverters } from '@kitolune/tool-registry/unit-converters';
 import { runStringJob } from '@kitolune/processing-core';
-import { createStringWorker } from '@/lib/merge-worker';
+import { createStringWorker, preloadLocalWorker } from '@/lib/merge-worker';
 
 export function UnitConverter({ id, limitations }: { id: string; limitations: string[] }) {
+  useEffect(() => preloadLocalWorker('string'), []);
   const ready = useClientReady();
   const [quantity, setQuantity] = useState('length-converter');
   const converter = converterFor(id, quantity)!;

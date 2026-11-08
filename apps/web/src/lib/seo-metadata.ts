@@ -4,6 +4,7 @@ import {
   toolSeoPage,
   type ToolDefinition,
 } from '@kitolune/tool-registry';
+import { categoryNames, hubs } from './categories';
 import { site } from './site';
 import { toolScreenshots } from './tool-screenshots';
 
@@ -90,19 +91,44 @@ export function toolStructuredData(tool: ToolDefinition) {
   const page = toolSeoPage(tool);
   if (!page.seoEligible || !site.publicOrigin) return null;
   const screenshot = toolScreenshots[tool.id];
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: page.h1,
-    description: page.description,
-    url: new URL(page.canonicalPath, site.publicOrigin).href,
-    applicationCategory: 'UtilitiesApplication',
-    operatingSystem: 'Web browser',
-    browserRequirements: 'Requires JavaScript and WebAssembly.',
-    isAccessibleForFree: true,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    ...(screenshot ? { screenshot: new URL(screenshot.src, site.publicOrigin).href } : {}),
-  };
+  const url = new URL(page.canonicalPath, site.publicOrigin).href;
+  const trail = [
+    { name: site.name, url: `${site.publicOrigin}/` },
+    ...(tool.category in hubs
+      ? [
+          {
+            name: categoryNames[tool.category]!,
+            url: new URL(`/${tool.category}/`, site.publicOrigin).href,
+          },
+        ]
+      : []),
+    { name: page.h1, url },
+  ];
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebApplication',
+      name: page.h1,
+      description: page.description,
+      url,
+      applicationCategory: 'UtilitiesApplication',
+      operatingSystem: 'Web browser',
+      browserRequirements: 'Requires JavaScript and WebAssembly.',
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      ...(screenshot ? { screenshot: new URL(screenshot.src, site.publicOrigin).href } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: trail.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        item: item.url,
+      })),
+    },
+  ];
 }
 
 export function homeStructuredData() {

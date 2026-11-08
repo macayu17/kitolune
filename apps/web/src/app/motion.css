@@ -189,6 +189,27 @@
 .tool-option-field > :is(textarea, input:not([type='checkbox'], [type='radio']), select) {
   width: 100%;
 }
+/* Stacked fields need air between them, or each label reads as part of the box above. */
+.tool-panel:not(.calculation-bench, .field-grid) > .tool-option-field + .tool-option-field {
+  margin-top: 18px;
+}
+/* Several short settings sit side by side instead of each taking a full row. */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 190px), 1fr));
+  gap: 18px 20px;
+}
+/* Bottom-aligned, so boxes in one row line up even when a long label wraps. */
+.field-grid > .tool-option-field,
+.tool-panel.calculation-bench > .tool-option-field {
+  margin: 0;
+  min-width: 0;
+  align-content: end;
+}
+.field-grid > :not(.tool-option-field),
+.field-grid > .tool-option-field:has(textarea) {
+  grid-column: 1 / -1;
+}
 .tool-panel pre.text-preview {
   min-height: 96px;
 }
@@ -329,4 +350,17 @@ a.dashboard-local-note {
   border-color: var(--border);
   border-radius: 14px;
   box-shadow: none;
+}
+/* Phones: short number and text settings pair up, so a five-setting tool is not a long scroll. */
+@media (max-width: 600px) {
+  .tool-panel.field-grid,
+  .tool-panel.calculation-bench {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 130px), 1fr));
+  }
+}
+/* Once a file is loaded the drop zone only needs to offer a swap, so the result moves up. */
+.tool-work-page:has(.local-save-control) .file-drop {
+  min-height: 0;
+  padding: 14px 16px;
+  gap: 6px;
 }

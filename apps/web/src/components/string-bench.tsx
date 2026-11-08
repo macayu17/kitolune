@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createOutputUrl, runStringJob, type OutputHandle } from '@kitolune/processing-core';
 import { Button, useClientReady } from '@kitolune/ui';
 import type { ToolDefinition } from '@kitolune/tool-registry';
-import { createStringWorker } from '../lib/merge-worker';
+import { createStringWorker, preloadLocalWorker } from '../lib/merge-worker';
 import { takeWorkspaceFiles, rememberFiles } from '../lib/workspace-files';
 import { usePathname } from 'next/navigation';
 import { BusinessResults } from './business-results';
@@ -25,6 +25,7 @@ export function StringBench({
   business?: boolean;
 }) {
   const ready = useClientReady();
+  useEffect(() => preloadLocalWorker('string'), []);
   const pathname = usePathname();
   const fields: NonNullable<ToolDefinition['parameters']> = parameters ?? [
     { key: 'text', label: 'Input', kind: 'textarea' },
@@ -140,15 +141,15 @@ export function StringBench({
         : id === 'box-shadow-generator'
           ? { boxShadow: result.match(/^box-shadow: (.+);$/)?.[1] }
           : id === 'border-radius-generator'
-            ? { borderRadius: `${Number(text) || 16}px` }
+            ? { borderRadius: result.match(/^border-radius: (.+);$/)?.[1] }
             : undefined;
 
-  // An empty colour box says nothing, so these two wait for a colour.
-  const swatch = previewStyle && (!('background' in previewStyle) || previewStyle.background);
+  // An empty preview box says nothing, so each one waits for a value to show.
+  const swatch = previewStyle && Object.values(previewStyle).some(Boolean);
 
   return (
     <section
-      className={`tool-panel${calculation || id === 'utm-builder' ? ' calculation-bench' : ''}${business ? ' business-bench' : ''}${id === 'utm-builder' ? ' utm-bench' : ''}`}
+      className={`tool-panel${calculation || id === 'utm-builder' ? ' calculation-bench' : fields.filter((field) => field.kind !== 'textarea').length > 1 ? ' field-grid' : ''}${business ? ' business-bench' : ''}${id === 'utm-builder' ? ' utm-bench' : ''}`}
     >
       {fields.map((field) => (
         <div className="tool-option-field" key={field.key}>

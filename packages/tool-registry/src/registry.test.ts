@@ -112,3 +112,23 @@ describe('tool registry', () => {
     }
   });
 });
+
+describe('tool guides', () => {
+  it('link only to real tools and name a privacy test that exists', async () => {
+    const { existsSync } = await import('node:fs');
+    const { toolGuides, relatedGuideTools } = await import('./tool-guides');
+    for (const [id, guide] of Object.entries(toolGuides)) {
+      expect(
+        tools.some((tool) => tool.id === id && tool.route),
+        id,
+      ).toBe(true);
+      expect(
+        relatedGuideTools(guide).map((tool) => tool.id),
+        id,
+      ).toEqual(guide.relatedToolIds);
+      expect(existsSync(new URL(`../../../${guide.networkEvidence}`, import.meta.url)), id).toBe(
+        true,
+      );
+    }
+  });
+});

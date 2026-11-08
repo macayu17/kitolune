@@ -20,11 +20,11 @@ export const signatureExtractor: ToolDefinition = {
     'The source image stays unchanged. A visual signature is not a digital signature or identity verification.',
   ],
   limitations: [
-    'One still PNG, JPEG or WebP up to 8 MiB, 4 million pixels and 4,096 pixels on either edge. SVG and animation are refused. Header validation bounds native decoding before pixels are read.',
-    'Designed for plain backgrounds and even lighting. Automatic detection samples the edges; manually pick a background color when needed. Softness feathers color differences, not a spatial blur. Fine strokes can be lost; inspect the preview.',
+    'One still PNG, JPEG or WebP up to 8 MiB, 4 million pixels and 4,096 pixels on either edge. SVG and animated images are refused.',
+    'Designed for plain backgrounds and even lighting. Automatic detection samples the edges; manually pick a background color when needed. Softness smooths the edge colors. Very fine strokes can be lost, so check the preview.',
     'Edge-only removal preserves enclosed matching areas. Green-screen mode defaults to green. Cropping/padding stays inside the original image dimensions.',
     'PNG preserves the refined RGBA pixels; optional browser WebP export may be lossy or unavailable. Use PNG when exact pixels matter.',
-    'Browser-native decoding and bounded pixel reads support the local worker; images are not uploaded. Real Safari, physical devices and full peak-memory measurements remain unverified.',
+    'Tested in desktop browsers. Very large images may be slow or fail on phones.',
   ],
   seo: {
     title: 'Signature extractor | Kitolune',

@@ -7,6 +7,7 @@ import { categoryNames, hubs } from '@/lib/categories';
 import { toolStructuredData } from '@/lib/seo-metadata';
 import { screenshotSize, toolScreenshots } from '@/lib/tool-screenshots';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
+import { defaultToolSteps } from '@/lib/tool-steps';
 
 export function ToolPageFrame({
   tool,
@@ -76,6 +77,14 @@ export function ToolPageFrame({
         <ToolGuideSection tool={tool} guide={guide} />
       ) : (
         <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
+          <div>
+            <h2>How to use {toolSeoName(tool)}</h2>
+            <ol>
+              {defaultToolSteps(tool).map((step) => (
+                <li key={step}>{step}</li>
+              ))}
+            </ol>
+          </div>
           <div>
             <h2>What happens to your data</h2>
             <p>

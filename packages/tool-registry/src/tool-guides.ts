@@ -177,6 +177,394 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
     relatedToolIds: ['pdf-to-images', 'extract-pdf-pages', 'split-pdf'],
     networkEvidence: 'e2e/export-tools.spec.ts',
   },
+  'compress-pdf': {
+    article: {
+      href: '/guides/compress-pdf-without-uploading/',
+      title: 'How to compress a PDF without uploading it',
+    },
+    steps: [
+      'Select Choose a PDF.',
+      'Optionally select Show document preview to check it is the right file.',
+      'Select Compress PDF.',
+      'If the result is smaller, download it. If it is not, your original stays as it was and no download is offered.',
+    ],
+    questions: [
+      {
+        question: 'Why did my PDF not get smaller?',
+        answer:
+          'Only plain JPEG photos inside the PDF are recompressed. A PDF made mostly of text, vector drawings, PNG images or CMYK images has little this tool can shrink, so it keeps the original rather than hand you a bigger file.',
+      },
+      {
+        question: 'Will the text and layout change?',
+        answer:
+          'No. Text stays selectable and page sizes stay the same. Photos with a long edge above 1600 pixels are scaled down to 1600 pixels and saved again as JPEG.',
+      },
+    ],
+    relatedToolIds: ['image-compress', 'split-pdf', 'delete-pdf-pages'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'delete-pdf-pages': {
+    steps: [
+      'Select Choose a PDF, or drop one on the page.',
+      'Under Pages to remove, type the pages to leave out, such as 2, 5-7.',
+      'Check the list of pages that will be kept.',
+      'Select Remove pages, then download the new PDF.',
+    ],
+    questions: [
+      {
+        question: 'Can I delete every page?',
+        answer: 'No. At least one page has to stay, and the tool tells you before it runs.',
+      },
+      {
+        question: 'Is the removed content gone for good?',
+        answer:
+          'The pages you name are left out of the new file. This is not a secure way to scrub hidden data from the pages you keep.',
+      },
+    ],
+    relatedToolIds: ['extract-pdf-pages', 'reorder-pdf', 'split-pdf'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'crop-pdf': {
+    steps: [
+      'Select Choose a PDF, or drop one on the page.',
+      'Choose a margin: Quarter inch, Half inch or One inch.',
+      'Choose All pages, or Selected pages and type them.',
+      'Select Crop pages, then download the cropped PDF.',
+    ],
+    questions: [
+      {
+        question: 'Does cropping delete what is outside the margin?',
+        answer:
+          'No. It changes the visible area of each page. The text and images outside it stay in the file, so do not use it to hide private details.',
+      },
+    ],
+    relatedToolIds: ['resize-pdf', 'rotate-pdf', 'split-pdf'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'jpg-to-pdf': {
+    steps: [
+      'Select Choose JPEG images and pick one or more photos.',
+      'Each image becomes its own page.',
+      'Select Create PDF, then download it.',
+    ],
+    questions: [
+      {
+        question: 'Can I add PNG or WebP images?',
+        answer:
+          'Not here, this tool takes JPEG only. Images to PDF accepts PNG as well, with settings for margin and page size.',
+      },
+    ],
+    relatedToolIds: ['images-to-pdf', 'merge-pdf', 'compress-pdf'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'pdf-to-jpg': {
+    steps: [
+      'Select Choose a PDF, or drop one on the page.',
+      'Choose 72, 150 or 300 DPI. Higher DPI gives sharper, larger images.',
+      'Export all pages, or choose Selected pages and type them.',
+      'Select Create images. One page downloads as a JPEG, several pages as a ZIP.',
+    ],
+    questions: [
+      {
+        question: 'How many pages can I convert at once?',
+        answer: 'Up to 24 pages per run. For a longer PDF, convert it in several page ranges.',
+      },
+      {
+        question: 'Why is the background white instead of transparent?',
+        answer: 'JPEG has no transparency. Choose PNG and Transparent background instead.',
+      },
+    ],
+    relatedToolIds: ['pdf-to-images', 'jpg-to-pdf', 'extract-pdf-text'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'image-compress': {
+    article: {
+      href: '/guides/compress-images-without-uploading/',
+      title: 'How to compress images without uploading them',
+    },
+    steps: [
+      'Select Choose an image.',
+      'The smaller JPEG is made right away. Check it in the preview.',
+      'Select Download.',
+    ],
+    questions: [
+      {
+        question: 'How much quality is lost?',
+        answer:
+          'The image is saved as a JPEG at 80 percent quality, which is usually hard to tell apart from the original at normal viewing size. The pixel size stays the same.',
+      },
+      {
+        question: 'What happens to a transparent PNG?',
+        answer:
+          'JPEG has no transparency, so transparent areas become white. Resize image saves PNG, so it can make the image smaller and keep transparency.',
+      },
+    ],
+    relatedToolIds: ['image-resize', 'batch-image-compress', 'png-to-jpg'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'image-resize': {
+    article: {
+      href: '/guides/compress-images-without-uploading/',
+      title: 'How to compress images without uploading them',
+    },
+    steps: [
+      'Select Choose an image.',
+      'Type the size you want in Long edge in pixels. The default is 1200.',
+      'Select Update preview, then Download.',
+    ],
+    questions: [
+      {
+        question: 'Can it make a small image bigger?',
+        answer:
+          'No. An image that is already smaller than the size you set is kept at its own size, because enlarging only adds blur.',
+      },
+      {
+        question: 'Will the image be stretched?',
+        answer:
+          'No. The width and height change together, so the shape stays the same. The result is saved as PNG.',
+      },
+    ],
+    relatedToolIds: ['image-compress', 'batch-image-resize', 'image-convert'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'image-convert': {
+    steps: [
+      'Select Choose an image. JPEG, WebP and other formats your browser can open all work.',
+      'Check the preview.',
+      'Select Download to save it as PNG.',
+    ],
+    questions: [
+      {
+        question: 'Can I convert to JPEG or WebP here?',
+        answer: 'This tool saves PNG. Use PNG to JPG for JPEG, or WebP convert for WebP.',
+      },
+    ],
+    relatedToolIds: ['png-to-jpg', 'jpg-to-png', 'webp-convert'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'png-to-jpg': {
+    steps: ['Select Choose an image and pick a PNG.', 'Check the preview.', 'Select Download.'],
+    questions: [
+      {
+        question: 'What happens to transparent areas?',
+        answer: 'JPEG cannot store transparency, so transparent areas become white.',
+      },
+    ],
+    relatedToolIds: ['jpg-to-png', 'image-compress', 'image-convert'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'jpg-to-png': {
+    steps: ['Select Choose an image and pick a JPEG.', 'Check the preview.', 'Select Download.'],
+    questions: [
+      {
+        question: 'Does converting to PNG improve quality?',
+        answer:
+          'No. The pixels are copied exactly as they are, so detail already lost to JPEG compression does not come back. Camera details such as location are not copied.',
+      },
+    ],
+    relatedToolIds: ['png-to-jpg', 'image-resize', 'image-convert'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'word-counter': {
+    steps: [
+      'Paste or type your text in Input.',
+      'Select Run tool to see the word count.',
+      'Select Download result if you want to keep it.',
+    ],
+    questions: [
+      {
+        question: 'How are words counted?',
+        answer:
+          'Anything between spaces, tabs or line breaks counts as one word, so "well-known" and "2026" each count once.',
+      },
+    ],
+    relatedToolIds: ['character-counter', 'line-counter', 'case-converter'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'case-converter': {
+    steps: [
+      'Paste or type your text in Input.',
+      'Under Case, choose lower, upper or title.',
+      'Select Run tool, then Download result.',
+    ],
+    questions: [
+      {
+        question: 'How does title case work?',
+        answer:
+          'Each word starts with a capital letter, including short words such as "and" or "of". Check names and titles that follow a style guide.',
+      },
+    ],
+    relatedToolIds: ['word-counter', 'character-counter', 'line-counter'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'json-formatter': {
+    steps: [
+      'Paste your JSON in Input.',
+      'Select Run tool. The result is indented with two spaces.',
+      'Select Download result, or copy it from the result box.',
+    ],
+    questions: [
+      {
+        question: 'What if my JSON has a mistake?',
+        answer:
+          'You get an error message instead of a result, and your input is left as it was. JSON validator checks a file without changing it.',
+      },
+    ],
+    relatedToolIds: ['json-validator', 'json-minifier', 'json-to-csv'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'password-generator': {
+    steps: [
+      'Select Run tool to make a new 16-character password.',
+      'Select Run tool again for a different one.',
+      'Copy the password into your password manager.',
+    ],
+    questions: [
+      {
+        question: 'Is the password random enough?',
+        answer:
+          "It uses the browser's secure random source, the same one used for encryption keys. Each password is 16 characters drawn from 62 letters, digits and symbols, about 95 bits of randomness.",
+      },
+      {
+        question: 'Is the password saved anywhere?',
+        answer: 'No. It is made on this device and is not sent anywhere.',
+      },
+    ],
+    relatedToolIds: ['uuid-generator', 'random-string', 'hash-generator'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'csv-to-json': {
+    steps: [
+      'Paste your CSV in Input. The first row is used for the property names.',
+      'Select Run tool.',
+      'Check the JSON, then select Download result.',
+    ],
+    questions: [
+      {
+        question: 'Are numbers turned into JSON numbers?',
+        answer:
+          'No. Every value stays as text, so "007" keeps its zeros. Convert types in your own code if you need numbers.',
+      },
+      {
+        question: 'How big can the CSV be?',
+        answer: 'Up to 10,000 rows, including the header, and 256 columns.',
+      },
+    ],
+    relatedToolIds: ['json-to-csv', 'csv-validator', 'json-formatter'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'zip-creator': {
+    steps: [
+      'Select Choose files and pick up to 20 files.',
+      'The ZIP is made right away. Files with the same name are numbered so none is replaced.',
+      'Select Download ZIP.',
+    ],
+    questions: [
+      {
+        question: 'Is the ZIP password-protected?',
+        answer: 'No. The ZIP is not encrypted, so anyone who gets the file can open it.',
+      },
+    ],
+    relatedToolIds: ['zip-extractor', 'compress-pdf', 'image-compress'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'zip-extractor': {
+    steps: [
+      'Select Choose a file and pick a ZIP.',
+      'Every file inside is listed with its folder path.',
+      'Select Download next to each file you want.',
+    ],
+    questions: [
+      {
+        question: 'Why was my ZIP refused?',
+        answer:
+          'ZIPs over 32 MiB, with more than 200 files or 64 MiB once unpacked, are refused. So are entries that try to reach a parent folder and uncommon compression methods.',
+      },
+    ],
+    relatedToolIds: ['zip-creator', 'csv-to-json', 'json-formatter'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'percentage-calculator': {
+    steps: [
+      'Type the percent in Percentage, such as 15.',
+      'Type the number in Value, such as 80.',
+      'Select Calculate. The answer, here 12, appears below.',
+    ],
+    questions: [
+      {
+        question: 'How do I work out a percent change instead?',
+        answer: 'Use Percentage change, which compares an old and a new value.',
+      },
+    ],
+    relatedToolIds: ['percentage-change', 'discount-calculator', 'unit-converter'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'unit-converter': {
+    steps: [
+      'Choose a Measurement, such as Length or Temperature.',
+      'Type the Value and pick the From and To units.',
+      'Read the result, or select Copy result.',
+    ],
+    questions: [
+      {
+        question: 'How accurate are the results?',
+        answer:
+          'Results are rounded to 12 significant digits, which is more than enough for everyday use.',
+      },
+      {
+        question: 'Can I convert a temperature difference?',
+        answer:
+          'No. Temperatures are converted as readings, so 10 °C becomes 50 °F. A change of 10 °C is a change of 18 °F.',
+      },
+    ],
+    relatedToolIds: ['length-converter', 'temperature-converter', 'percentage-calculator'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'qr-code-generator': {
+    steps: [
+      'Choose a Content type: Link, Text, Wi-Fi, Email, Phone, SMS, Contact or Location.',
+      'Fill in the fields, such as the Website URL.',
+      'Optionally pick the error correction level and the PNG width.',
+      'Select Generate QR code, then Download SVG or Download PNG.',
+    ],
+    questions: [
+      {
+        question: 'Do these QR codes expire?',
+        answer:
+          'No. The content is stored in the code itself, with no redirect or tracking link, so it keeps working as long as the content does.',
+      },
+      {
+        question: 'Which file should I use for printing?',
+        answer:
+          'SVG stays sharp at any size. Test the printed code with the phone or scanner you expect people to use.',
+      },
+    ],
+    relatedToolIds: ['vcard-qr', 'invoice-generator', 'url-encode'],
+    networkEvidence: 'e2e/business-codes.spec.ts',
+  },
+  'invoice-generator': {
+    steps: [
+      'Fill in the invoice number, dates, currency, and the From and Bill to details.',
+      'Add line items with a description, quantity and unit price.',
+      'Set tax, discount and shipping if you need them.',
+      'Check the Live layout, then select Generate PDF.',
+      'Optionally select Save project to keep a JSON copy you can open later.',
+    ],
+    questions: [
+      {
+        question: 'Is my invoice saved online?',
+        answer:
+          'No. Nothing is saved for you. Use Save project to keep a JSON file on your device and Open project to continue later.',
+      },
+      {
+        question: 'Does it calculate tax correctly for my country?',
+        answer:
+          'It applies the rate you enter, with the discount taken before tax and shipping untaxed. The totals are estimates, so check them against your local rules.',
+      },
+    ],
+    relatedToolIds: ['proforma-invoice', 'credit-note', 'qr-code-generator'],
+    networkEvidence: 'e2e/business-documents.spec.ts',
+  },
 };
 
 export function toolGuide(id: string): ToolGuide | undefined {
@@ -191,9 +579,19 @@ export function relatedGuideTools(guide: ToolGuide): ToolDefinition[] {
 
 /** Derived from registry facts so the copy cannot drift from the engine a tool really loads. */
 export function toolPrivacyNote(tool: ToolDefinition): string {
-  const engine =
-    tool.requiredPack === 'pdf-studio'
-      ? 'The PDF Studio pack, built on PDFium, downloads from this site when needed. It reads your file in this browser.'
-      : 'Your file is processed by pdf-lib in a worker inside this browser tab.';
-  return `${engine} This page's code and assets come from this site. The file, its name and its contents are not sent to Kitolune or anyone else, and a browser test for this tool fails if a run makes a cross-origin or non-GET request.`;
+  const fileTool = ['pdf', 'images', 'files'].includes(tool.category);
+  // PDF to JPG and PNG reuse the PDF to images renderer, whatever pack the registry row names.
+  const rendersPages =
+    tool.requiredPack === 'pdf-studio' || ['pdf-to-jpg', 'pdf-to-png'].includes(tool.id);
+  const engine = rendersPages
+    ? 'The PDF Studio pack, built on PDFium, downloads from this site when needed. It reads your file in this browser.'
+    : tool.category === 'images'
+      ? "Your image is decoded and redrawn by this browser's own image engine, inside this tab."
+      : tool.category === 'pdf'
+        ? 'Your file is processed by pdf-lib in a worker inside this browser tab.'
+        : fileTool
+          ? 'Your file is processed by code running inside this browser tab.'
+          : 'What you enter is processed by code running inside this browser tab.';
+  const data = fileTool ? 'The file, its name and its contents are' : 'What you enter is';
+  return `${engine} This page's code and assets come from this site. ${data} not sent to Kitolune or anyone else, and a browser test for this tool fails if a run makes a cross-origin or non-GET request.`;
 }

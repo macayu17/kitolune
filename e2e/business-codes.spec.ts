@@ -109,6 +109,7 @@ test('business codes export independently readable SVG/PNG without leaking conte
   await page.screenshot({ path: testInfo.outputPath('barcode-mobile.png'), fullPage: true });
   expect(network.external).toEqual([]);
   expect(JSON.stringify(network.requests)).not.toContain('73192846');
+  expect(network.requests.filter((request) => request.method !== 'GET')).toEqual([]);
   expect(JSON.stringify(await readTrap(page))).not.toContain('73192846');
   expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('73192846');
   await waitForOfflineCore(page);
