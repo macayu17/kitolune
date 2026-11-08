@@ -1,3 +1,4 @@
+import { toolCheckNote } from '@/lib/tool-checks';
 import {
   relatedGuideTools,
   toolPrivacyNote,
@@ -17,6 +18,7 @@ export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide:
             <li key={step}>{step}</li>
           ))}
         </ol>
+        {toolCheckNote(tool.id) ? <p className="tool-check">{toolCheckNote(tool.id)}</p> : null}
       </div>
       <div>
         <h2>What happens to your data</h2>

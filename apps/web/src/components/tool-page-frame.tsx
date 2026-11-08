@@ -7,6 +7,7 @@ import { categoryNames, hubs } from '@/lib/categories';
 import { toolStructuredData } from '@/lib/seo-metadata';
 import { screenshotSize, toolScreenshots } from '@/lib/tool-screenshots';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
+import { toolCheckNote } from '@/lib/tool-checks';
 import { defaultToolSteps } from '@/lib/tool-steps';
 
 export function ToolPageFrame({
@@ -84,6 +85,7 @@ export function ToolPageFrame({
                 <li key={step}>{step}</li>
               ))}
             </ol>
+            {toolCheckNote(tool.id) ? <p className="tool-check">{toolCheckNote(tool.id)}</p> : null}
           </div>
           <div>
             <h2>What happens to your data</h2>

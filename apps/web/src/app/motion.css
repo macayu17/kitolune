@@ -390,3 +390,8 @@ a.dashboard-local-note {
   border: 1px solid var(--border);
   border-radius: 10px;
 }
+.tool-check {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
