@@ -93,8 +93,11 @@ export const moreTools: ToolDefinition[] = [
     'sign-pdf',
     '/pdf/sign-pdf/',
     'Visual signature',
-    'Draw a short signature line at the bottom of every page.',
-    [...local, 'This is drawn text. It is not a cryptographic signature.'],
+    'Add a typed signature with a line under it, on the last page or every page.',
+    [
+      ...local,
+      'This is drawn text in a standard font, placed near the bottom of the page. It is not a cryptographic or legally verified signature.',
+    ],
   ),
   tool('flatten-pdf', '/pdf/flatten-pdf/', 'Flatten form', 'Draw form values into the page.', [
     ...local,

@@ -51,6 +51,24 @@ describe('more pdf operations', () => {
 
     const signed = await editMore('sign', [input], { text: 'A. Signer' });
     expect(await text(signed.bytes)).toContain('A. Signer');
+    const twoPages = await createTextPdf(['ONE', 'TWO']);
+    const lastOnly = (
+      await text((await editMore('sign', [twoPages], { text: 'A. Signer' })).bytes)
+    ).split(String.fromCharCode(10));
+    expect(lastOnly[0]).not.toContain('A. Signer');
+    expect(lastOnly[1]).toContain('A. Signer');
+    const everyPage = await editMore('sign', [twoPages], {
+      text: 'A. Signer',
+      where: 'all',
+      align: 'left',
+      size: 24,
+      style: 'plain',
+    });
+    expect(
+      (await text(everyPage.bytes))
+        .split(String.fromCharCode(10))
+        .every((page) => page.includes('A. Signer')),
+    ).toBe(true);
 
     const inserted = await editMore('insert', [input], { where: 'start', count: 1 });
     expect(inserted.pageCount).toBe(2);

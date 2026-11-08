@@ -192,17 +192,31 @@ export async function editMore(
     const text = typeof settings.text === 'string' ? settings.text.trim() : '';
     if (text.length < 1 || text.length > 40 || [...text].some((char) => char.charCodeAt(0) < 32))
       invalid('Use 1 to 40 characters on one line.');
-    const font = await source.embedFont(StandardFonts.Helvetica);
-    const size = 14;
+    const align =
+      settings.align === 'left' || settings.align === 'center' ? settings.align : 'right';
+    const size = [14, 18, 24].includes(Number(settings.size)) ? Number(settings.size) : 18;
+    const font = await source.embedFont(
+      settings.style === 'plain' ? StandardFonts.Helvetica : StandardFonts.TimesRomanItalic,
+    );
     const width = font.widthOfTextAtSize(text, size);
-    for (const page of source.getPages()) {
+    const color = rgb(0.12, 0.16, 0.38);
+    const pages = source.getPages();
+    // A signature usually goes once, on the last page; every page is an explicit choice.
+    for (const page of settings.where === 'all' ? pages : pages.slice(-1)) {
       const box = page.getSize();
-      page.drawText(text, {
-        x: Math.max(24, (box.width - width) / 2),
-        y: 28,
-        size,
-        font,
-        color: rgb(0.12, 0.16, 0.38),
+      const wanted =
+        align === 'left'
+          ? 48
+          : align === 'center'
+            ? (box.width - width) / 2
+            : box.width - 48 - width;
+      const x = Math.max(24, Math.min(wanted, box.width - 24 - width));
+      page.drawText(text, { x, y: 48, size, font, color });
+      page.drawLine({
+        start: { x, y: 42 },
+        end: { x: x + width, y: 42 },
+        thickness: 0.6,
+        color,
       });
     }
     return finish(source, handlers);

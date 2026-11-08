@@ -171,7 +171,13 @@ export type TextPdfOptions = { text: string };
 export type MarginOptions = { margin: 18 | 36 | 72 };
 export type BookletOptions = { pages: 'all' };
 export type MixOptions = { order: 'alternate' };
-export type SignOptions = { text: string };
+export type SignOptions = {
+  text: string;
+  where?: 'last' | 'all';
+  align?: 'left' | 'center' | 'right';
+  size?: 14 | 18 | 24;
+  style?: 'script' | 'plain';
+};
 export type FlattenOptions = { pages: 'all' };
 export type InsertOptions = { where: 'start' | 'end'; count: 1 | 2 | 3 };
 export type RepackOptions = { pages: 'all' };

@@ -226,6 +226,7 @@ export type PreviewMark = {
   color?: string;
   fontFamily?: string;
   fontWeight?: number;
+  fontStyle?: 'normal' | 'italic';
 };
 
 function imageStyle(
@@ -257,6 +258,7 @@ function markStyle(mark: PreviewMark, frame: PageFrame): CSSProperties {
     color: mark.color ?? '#1f1f24',
     fontFamily: mark.fontFamily ?? 'Helvetica, Arial, sans-serif',
     fontWeight: mark.fontWeight ?? 400,
+    fontStyle: mark.fontStyle ?? 'normal',
     whiteSpace: 'nowrap',
     transform: `rotate(${-(mark.angle ?? 0)}deg)`,
   };

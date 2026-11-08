@@ -310,9 +310,25 @@ export function MixTool({ limitations }: { limitations: string[] }) {
 export function SignTool({ limitations }: { limitations: string[] }) {
   const [pageCount, setPageCount] = useState(0);
   const [text, setText] = useState('Signed');
+  const [where, setWhere] = useState<'last' | 'all'>('last');
+  const [align, setAlign] = useState<'left' | 'center' | 'right'>('right');
+  const [size, setSize] = useState<14 | 18 | 24>(18);
+  const [style, setStyle] = useState<'script' | 'plain'>('script');
   const trimmed = text.trim();
   const problem =
     pageCount && (trimmed.length < 1 || trimmed.length > 40) ? 'Use 1 to 40 characters.' : null;
+  const choice = <T extends string | number>(
+    name: string,
+    value: T,
+    current: T,
+    set: (value: T) => void,
+    label: string,
+  ) => (
+    <label key={`${name}-${value}`}>
+      <input type="radio" name={name} checked={current === value} onChange={() => set(value)} />{' '}
+      {label}
+    </label>
+  );
   return (
     <PdfSession
       limitations={limitations}
@@ -323,7 +339,9 @@ export function SignTool({ limitations }: { limitations: string[] }) {
       confirmBody="Your original PDF is unchanged. This is not a digital signature."
       ready={Boolean(pageCount) && !problem}
       onFile={setPageCount}
-      run={(file, runner, handlers) => runner.save('sign', [file], { text: trimmed }, handlers)}
+      run={(file, runner, handlers) =>
+        runner.save('sign', [file], { text: trimmed, where, align, size, style }, handlers)
+      }
     >
       <label className="tool-option-field">
         Signature text
@@ -334,13 +352,50 @@ export function SignTool({ limitations }: { limitations: string[] }) {
           {problem}
         </p>
       ) : null}
+      <fieldset className="tool-options">
+        <legend className="visually-hidden">Signature placement and style</legend>
+        {choice('sign-where', 'last', where, setWhere, 'Last page')}
+        {choice('sign-where', 'all', where, setWhere, 'Every page')}
+        <OptionBreak />
+        {choice('sign-align', 'left', align, setAlign, 'Left')}
+        {choice('sign-align', 'center', align, setAlign, 'Center')}
+        {choice('sign-align', 'right', align, setAlign, 'Right')}
+        <OptionBreak />
+        {choice('sign-size', 14, size, setSize, 'Small')}
+        {choice('sign-size', 18, size, setSize, 'Medium')}
+        {choice('sign-size', 24, size, setSize, 'Large')}
+        <OptionBreak />
+        {choice('sign-style', 'script', style, setStyle, 'Italic')}
+        {choice('sign-style', 'plain', style, setStyle, 'Plain')}
+      </fieldset>
       {pageCount ? (
         <AdjustPreview
           pageCount={pageCount}
-          note="The words sit at the bottom. This does not cryptographically sign the file."
-          marksFor={() => [
-            { text: trimmed || 'Signed', anchor: 'bottom', size: 14, inset: 28, color: '#1f294d' },
-          ]}
+          note="The signature is drawn on the page with a line under it. This does not cryptographically sign the file."
+          marksFor={(page) =>
+            where === 'last' && page !== pageCount - 1
+              ? []
+              : [
+                  {
+                    text: trimmed || 'Signed',
+                    anchor:
+                      align === 'left'
+                        ? 'bottom-left'
+                        : align === 'center'
+                          ? 'bottom'
+                          : 'bottom-right',
+                    size,
+                    inset: 48,
+                    color: '#1f294d',
+                    ...(style === 'script'
+                      ? {
+                          fontFamily: '"Times New Roman", Times, serif',
+                          fontStyle: 'italic' as const,
+                        }
+                      : {}),
+                  },
+                ]
+          }
         />
       ) : null}
     </PdfSession>
