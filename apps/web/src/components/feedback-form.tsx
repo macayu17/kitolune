@@ -23,7 +23,7 @@ export function FeedbackForm() {
     setState('sending');
     setNote('');
     try {
-      const response = await fetch('/api/feedback', {
+      const response = await fetch('/api/feedback/', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ kind, message, email, website, page: location.pathname }),

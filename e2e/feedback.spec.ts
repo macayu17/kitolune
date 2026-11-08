@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // The local test server has no functions, so the endpoint is stubbed. The real one is unit tested.
 test('feedback form sends only what the visitor typed and confirms it', async ({ page }) => {
   const sent: Array<{ url: string; body: unknown }> = [];
-  await page.route('**/api/feedback', async (route) => {
+  await page.route('**/api/feedback/', async (route) => {
     sent.push({ url: route.request().url(), body: route.request().postDataJSON() });
     await route.fulfill({ json: { message: 'Thanks, your feedback was sent.' } });
   });
@@ -20,7 +20,7 @@ test('feedback form sends only what the visitor typed and confirms it', async ({
     'Thanks, your feedback was sent.',
   );
   expect(sent).toHaveLength(1);
-  expect(new URL(sent[0]!.url).pathname).toBe('/api/feedback');
+  expect(new URL(sent[0]!.url).pathname).toBe('/api/feedback/');
   expect(sent[0]!.body).toEqual({
     kind: 'problem',
     message: 'Merge stops at file three.',
@@ -35,7 +35,7 @@ test('feedback form sends only what the visitor typed and confirms it', async ({
 });
 
 test('a failed send keeps the message and explains why', async ({ page }) => {
-  await page.route('**/api/feedback', (route) =>
+  await page.route('**/api/feedback/', (route) =>
     route.fulfill({
       status: 502,
       json: { message: 'Sending failed. Try again in a little while.' },
