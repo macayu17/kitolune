@@ -509,3 +509,39 @@ a.dashboard-local-note {
 .feedback-compact .tool-options {
   margin: 0;
 }
+/* Pop-up form: the three choices are one row of pills, even on a phone. */
+.feedback-compact .tool-options {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.feedback-compact .tool-options label {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.feedback-compact .tool-options input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.feedback-compact .tool-options label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+.feedback-compact .tool-options label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

@@ -69,7 +69,7 @@ test('the header feedback button opens a quick form on any page', async ({ page 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
-    await dialog.getByLabel('Suggest a tool').check();
+    await dialog.getByLabel('Tool idea').check();
     await dialog.getByLabel('Your feedback').fill('Please add a PDF to Word tool.');
     await dialog.getByRole('button', { name: 'Send feedback' }).click();
     await expect(dialog.locator('[role=status]')).toHaveText('Thanks, your feedback was sent.');

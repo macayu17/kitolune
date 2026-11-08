@@ -4,9 +4,9 @@ import { Button } from '@kitolune/ui';
 import { useState } from 'react';
 
 const kinds = [
-  ['problem', 'Report a bug'],
-  ['idea', 'Suggest a tool'],
-  ['other', 'General feedback'],
+  ['problem', 'Report a bug', 'Bug'],
+  ['idea', 'Suggest a tool', 'Tool idea'],
+  ['other', 'General feedback', 'Other'],
 ] as const;
 
 export function FeedbackForm({ compact = false }: { compact?: boolean }) {
@@ -52,7 +52,7 @@ export function FeedbackForm({ compact = false }: { compact?: boolean }) {
     >
       <fieldset className="tool-options">
         <legend className={compact ? 'visually-hidden' : undefined}>What is it about?</legend>
-        {kinds.map(([value, label]) => (
+        {kinds.map(([value, label, short]) => (
           <label key={value}>
             <input
               type="radio"
@@ -60,7 +60,7 @@ export function FeedbackForm({ compact = false }: { compact?: boolean }) {
               checked={kind === value}
               onChange={() => setKind(value)}
             />{' '}
-            {label}
+            {compact ? short : label}
           </label>
         ))}
       </fieldset>
