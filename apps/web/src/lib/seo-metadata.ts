@@ -148,7 +148,11 @@ export function homeStructuredData() {
       name: site.name,
       url,
       logo: new URL('/icons/icon-512.png', site.publicOrigin).href,
-      email: 'ayushhoff@gmail.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        url: new URL('/contact/', site.publicOrigin).href,
+      },
     },
   ];
 }

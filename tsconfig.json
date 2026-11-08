@@ -5,6 +5,7 @@
     "types": ["node"]
   },
   "include": [
+    "api/**/*.ts",
     "e2e/**/*.ts",
     "tests/**/*.ts",
     "playwright.config.ts",

@@ -119,6 +119,14 @@ const isAnalytics = ({ hostname, pathname }) =>
   /(^|\.)clarity\.ms$/.test(hostname) ||
   pathname.startsWith('/_vercel/');
 
+// The feedback form is the one request that may leave the page with data the visitor typed.
+const isFeedback = (request, { origin, pathname }) =>
+  request.method === 'POST' &&
+  origin === self.location.origin &&
+  (pathname === '/api/feedback' || pathname === '/api/feedback/');
+
 self.addEventListener('fetch', (event) => {
-  if (!isAnalytics(new URL(event.request.url))) event.respondWith(handle(event.request));
+  const url = new URL(event.request.url);
+  if (!isAnalytics(url) && !isFeedback(event.request, url))
+    event.respondWith(handle(event.request));
 });

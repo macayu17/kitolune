@@ -694,3 +694,19 @@ dashboard. Disclosure and the
 off switch live at `/analytics/`, and the Privacy page links there.
 Widening this list requires a new decision here. Upgrade path: move to
 cookieless first-party analytics if Clarity adds little.
+
+### Feedback form through a Vercel Function and Resend — 2026-11-08
+
+The owner wanted feedback by email without publishing their address. A form on
+`/contact/` posts the visitor's message, chosen type, page path and optional reply
+email to `/api/feedback`, a Vercel Function on the same origin. The function emails
+the owner through Resend. The owner's address and the Resend key exist only as Vercel
+environment variables (`RESEND_API_KEY`, `FEEDBACK_TO`, optional `FEEDBACK_FROM`).
+
+This is the one place typed text leaves the browser, so it only happens when the
+visitor presses Send feedback, the form says where the message goes, and the Privacy
+page lists it. No tool page, file or document text is involved. The CSP stays
+`connect-src 'self'`; the service worker passes only same-origin POSTs to that path.
+The owner's email was removed from the Contact page and the Organization data.
+Spam control is a hidden field plus Resend's 100-a-day free limit; add rate limiting
+if abuse appears.

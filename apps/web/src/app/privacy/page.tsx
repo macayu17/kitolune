@@ -26,6 +26,11 @@ export default function PrivacyPage() {
           merge.
         </li>
         <li>A service worker stores those assets so a later visit can reload offline.</li>
+        <li>
+          If you use the feedback form, your message, the page you sent it from and your email, if
+          you add one, go to this site and are emailed to the owner through Resend. Nothing is sent
+          unless you press Send feedback.
+        </li>
       </ul>
       <h2 className="mt-8 text-2xl font-semibold">What is stored</h2>
       <p className="mt-3 text-muted">

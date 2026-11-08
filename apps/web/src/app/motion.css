@@ -395,3 +395,39 @@ a.dashboard-local-note {
   font-size: 13px;
   color: var(--text-muted);
 }
+/* Feedback form on the Contact page. */
+.feedback-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.feedback-form legend {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.feedback-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.feedback-actions p {
+  margin: 0;
+}
+/* Off-screen rather than display:none, so form-filling bots still see it. */
+.feedback-trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
