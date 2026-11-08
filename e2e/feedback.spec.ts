@@ -12,9 +12,9 @@ test('feedback form sends only what the visitor typed and confirms it', async ({
   await expect(page.getByText('ayushhoff', { exact: false })).toHaveCount(0);
   const button = page.getByRole('button', { name: 'Send feedback' });
   await expect(button).toBeDisabled();
-  await page.getByLabel('Something is broken').check();
+  await page.getByLabel('Report a bug').check();
   await page.getByLabel('Your feedback').fill('Merge stops at file three.');
-  await page.getByLabel('Your email, if you want a reply (optional)').fill('visitor@example.com');
+  await page.getByLabel('Email for a reply (optional)').fill('visitor@example.com');
   await button.click();
   await expect(page.locator('.feedback-form [role=status]')).toHaveText(
     'Thanks, your feedback was sent.',
@@ -48,4 +48,37 @@ test('a failed send keeps the message and explains why', async ({ page }) => {
     'Sending failed. Try again in a little while.',
   );
   await expect(page.getByLabel('Your feedback')).toHaveValue('Please add a PDF to Word tool.');
+});
+
+test('the header feedback button opens a quick form on any page', async ({ page }) => {
+  const sent: unknown[] = [];
+  await page.route('**/api/feedback/', async (route) => {
+    sent.push(route.request().postDataJSON());
+    await route.fulfill({ json: { message: 'Thanks, your feedback was sent.' } });
+  });
+  for (const viewport of [
+    { width: 1280, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto('/pdf/merge/');
+    await page.getByRole('button', { name: 'Feedback', exact: true }).first().click();
+    const dialog = page.getByRole('dialog', { name: 'Send feedback' });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByLabel('Your feedback')).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
+    await dialog.getByLabel('Suggest a tool').check();
+    await dialog.getByLabel('Your feedback').fill('Please add a PDF to Word tool.');
+    await dialog.getByRole('button', { name: 'Send feedback' }).click();
+    await expect(dialog.locator('[role=status]')).toHaveText('Thanks, your feedback was sent.');
+    expect(
+      (await new AxeBuilder({ page }).include('.feedback-dialog').analyze()).violations,
+    ).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
+  expect(sent).toHaveLength(2);
+  expect(sent[0]).toMatchObject({ kind: 'idea', page: '/pdf/merge/' });
 });

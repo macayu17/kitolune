@@ -1,6 +1,7 @@
 import { BrandLogo } from '@/components/brand-logo';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
+import { FeedbackButton } from '@/components/feedback-button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { WorkspaceNavigation } from '@/components/workspace-navigation';
 
@@ -28,6 +29,7 @@ export function SiteHeader() {
           </div>
           <CommandPalette tools={navigationTools} />
           <div className="header-actions">
+            <FeedbackButton />
             <ThemeToggle />
           </div>
         </div>

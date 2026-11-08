@@ -431,3 +431,81 @@ a.dashboard-local-note {
   height: 1px;
   overflow: hidden;
 }
+/* Header feedback button and its pop-up form. */
+.feedback-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-right: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.feedback-trigger:hover {
+  background: var(--accent-soft);
+}
+.feedback-trigger:focus-visible,
+.feedback-close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .feedback-trigger {
+    width: 36px;
+    margin-right: 4px;
+    padding: 0;
+    justify-content: center;
+  }
+  .feedback-trigger span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+.feedback-dialog {
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(34rem, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px;
+}
+.feedback-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.feedback-close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.feedback-close:hover {
+  background: var(--accent-soft);
+}
+.feedback-form.feedback-compact {
+  gap: 14px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.feedback-compact .tool-options {
+  margin: 0;
+}

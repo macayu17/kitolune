@@ -31,6 +31,7 @@ import { byCategoryOrder } from '@/lib/categories';
 import { groupNames, isAvailable, toolGroup } from '@/lib/tool-groups';
 import { HomeDrop } from './home-drop';
 import { CommandPalette } from './command-palette';
+import { FeedbackButton } from './feedback-button';
 import { ThemeToggle } from './theme-toggle';
 import { ToolIllustration } from './tool-illustration';
 
@@ -392,6 +393,7 @@ export function ToolCatalogue({
       <div className="dashboard-main">
         <div className="dashboard-utilities" aria-label="Workspace settings">
           <CommandPalette tools={tools.filter(isAvailable)} />
+          <FeedbackButton />
           <ThemeToggle />
         </div>
         {category === 'home' ? (

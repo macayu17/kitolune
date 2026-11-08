@@ -4,14 +4,13 @@ import { Button } from '@kitolune/ui';
 import { useState } from 'react';
 
 const kinds = [
-  ['idea', 'Idea or tool request'],
-  ['problem', 'Something is broken'],
-  ['praise', 'Something I like'],
-  ['other', 'Other'],
+  ['problem', 'Report a bug'],
+  ['idea', 'Suggest a tool'],
+  ['other', 'General feedback'],
 ] as const;
 
-export function FeedbackForm() {
-  const [kind, setKind] = useState<(typeof kinds)[number][0]>('idea');
+export function FeedbackForm({ compact = false }: { compact?: boolean }) {
+  const [kind, setKind] = useState<(typeof kinds)[number][0]>('problem');
   const [message, setMessage] = useState('');
   const [email, setEmail] = useState('');
   const [website, setWebsite] = useState('');
@@ -46,14 +45,18 @@ export function FeedbackForm() {
   }
 
   return (
-    <form className="feedback-form" onSubmit={(event) => void send(event)} noValidate>
+    <form
+      className={`feedback-form${compact ? ' feedback-compact' : ''}`}
+      onSubmit={(event) => void send(event)}
+      noValidate
+    >
       <fieldset className="tool-options">
-        <legend>What is it about?</legend>
+        <legend className={compact ? 'visually-hidden' : undefined}>What is it about?</legend>
         {kinds.map(([value, label]) => (
           <label key={value}>
             <input
               type="radio"
-              name="feedback-kind"
+              name={compact ? 'feedback-kind-popup' : 'feedback-kind'}
               checked={kind === value}
               onChange={() => setKind(value)}
             />{' '}
@@ -64,16 +67,22 @@ export function FeedbackForm() {
       <label className="tool-option-field">
         Your feedback
         <textarea
-          rows={6}
+          rows={compact ? 4 : 6}
           maxLength={4000}
           required
           value={message}
           onChange={(event) => setMessage(event.target.value)}
-          placeholder="What happened, or what would you like Kitolune to do?"
+          placeholder={
+            kind === 'problem'
+              ? 'Which tool, what you did, and what went wrong?'
+              : kind === 'idea'
+                ? 'Which tool would you like, and what should it do?'
+                : 'What would you like to tell us?'
+          }
         />
       </label>
       <label className="tool-option-field">
-        Your email, if you want a reply (optional)
+        Email for a reply (optional)
         <input
           type="email"
           maxLength={200}
@@ -92,9 +101,8 @@ export function FeedbackForm() {
         />
       </label>
       <p className="feedback-note">
-        Your message, the page you sent it from and your email, if you add one, go to this site and
-        are emailed to the owner through Resend, an email service. Please do not paste private
-        document text.
+        Your message, this page&apos;s address and your email, if added, are emailed to the owner
+        through Resend. Please do not paste private document text.
       </p>
       <div className="feedback-actions">
         <Button type="submit" disabled={state === 'sending' || message.trim().length < 5}>
