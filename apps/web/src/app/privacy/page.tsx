@@ -54,14 +54,13 @@ export default function PrivacyPage() {
         Unsaved recent files disappear when the tab reloads or closes.
       </p>
       <h2 className="mt-8 text-2xl font-semibold">What this page does not claim</h2>
-      <p className="mt-3">
-        <a href="/licenses/NOTICE.txt">Third-party engine and font notices</a>
-      </p>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">
         <li>A browser extension or the device itself can still see open files.</li>
         <li>Encryption, redaction, and metadata removal are not shipped.</li>
-        <li></li>
       </ul>
+      <p className="mt-6">
+        <a href="/licenses/NOTICE.txt">Third-party engine and font notices</a>
+      </p>
     </main>
   );
 }
