@@ -4,7 +4,7 @@ import { informationMetadata } from '@/lib/seo-metadata';
 export const metadata = informationMetadata(
   '/analytics/',
   'Optional analytics | Kitolune',
-  'Kitolune can use Microsoft Clarity and Vercel analytics on a few information pages, only if you allow it. They never run on tool pages, and you can turn them off at any time.',
+  'Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.',
 );
 
 export default function AnalyticsPage() {

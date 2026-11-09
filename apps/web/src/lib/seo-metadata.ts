@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import {
   publishedInformationPages,
+  toolGuide,
   toolSeoPage,
   type ToolDefinition,
 } from '@kitolune/tool-registry';
@@ -92,6 +93,7 @@ export function toolStructuredData(tool: ToolDefinition) {
   if (!page.seoEligible || !site.publicOrigin) return null;
   const screenshot = toolScreenshots[tool.id];
   const url = new URL(page.canonicalPath, site.publicOrigin).href;
+  const questions = toolGuide(tool.id)?.questions ?? [];
   const trail = [
     { name: site.name, url: `${site.publicOrigin}/` },
     ...(tool.category in hubs
@@ -128,6 +130,20 @@ export function toolStructuredData(tool: ToolDefinition) {
         item: item.url,
       })),
     },
+    // Mirrors the visible "Common questions" section word for word.
+    ...(questions.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: questions.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: { '@type': 'Answer', text: item.answer },
+            })),
+          },
+        ]
+      : []),
   ];
 }
 
