@@ -350,7 +350,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 4575,
+      "staticMainCharacters": 4584,
       "structuredData": [
         [
           {
@@ -1014,7 +1014,7 @@
       "h1": [
         "Optional analytics"
       ],
-      "description": "Kitolune can use Microsoft Clarity and Vercel analytics on a few information pages, only if you allow it. They never run on tool pages, and you can turn them off at any time.",
+      "description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
       "metadataCounts": {
         "": 1,
         "viewport": 1,
@@ -1038,7 +1038,7 @@
       },
       "socialMetadata": {
         "og:title": "Optional analytics | Kitolune",
-        "og:description": "Kitolune can use Microsoft Clarity and Vercel analytics on a few information pages, only if you allow it. They never run on tool pages, and you can turn them off at any time.",
+        "og:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
         "og:url": "https://kitolune.com/analytics/",
         "og:site_name": "Kitolune",
         "og:image": "https://kitolune.com/social.png",
@@ -1048,7 +1048,7 @@
         "og:type": "website",
         "twitter:card": "summary_large_image",
         "twitter:title": "Optional analytics | Kitolune",
-        "twitter:description": "Kitolune can use Microsoft Clarity and Vercel analytics on a few information pages, only if you allow it. They never run on tool pages, and you can turn them off at any time.",
+        "twitter:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
         "twitter:image": "https://kitolune.com/social.png"
       },
       "canonical": [
@@ -3235,6 +3235,28 @@
                 "item": "https://kitolune.com/business/invoice-generator/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is my invoice saved online?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Nothing is saved for you. Use Save project to keep a JSON file on your device and Open project to continue later."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it calculate tax correctly for my country?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It applies the rate you enter, with the discount taken before tax and shipping untaxed. The totals are estimates, so check them against your local rules."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -4271,6 +4293,28 @@
                 "position": 3,
                 "name": "QR code generator",
                 "item": "https://kitolune.com/business/qr-code-generator/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Do these QR codes expire?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The content is stored in the code itself, with no redirect or tracking link, so it keeps working as long as the content does."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which file should I use for printing?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SVG stays sharp at any size. Test the printed code with the phone or scanner you expect people to use."
+                }
               }
             ]
           }
@@ -6486,7 +6530,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 893,
+      "staticMainCharacters": 808,
       "structuredData": [],
       "remediation": []
     },
@@ -7394,6 +7438,28 @@
                 "position": 3,
                 "name": "CSV to JSON",
                 "item": "https://kitolune.com/data/csv-to-json/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Are numbers turned into JSON numbers?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every value stays as text, so \"007\" keeps its zeros. Convert types in your own code if you need numbers."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How big can the CSV be?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Up to 10,000 rows, including the header, and 256 columns."
+                }
               }
             ]
           }
@@ -13611,6 +13677,20 @@
                 "item": "https://kitolune.com/developer/json-formatter/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What if my JSON has a mistake?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "You get an error message instead of a result, and your input is left as it was. JSON validator checks a file without changing it."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -15126,6 +15206,28 @@
                 "position": 3,
                 "name": "Password generator",
                 "item": "https://kitolune.com/developer/password-generator/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the password random enough?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It uses the browser's secure random source, the same one used for encryption keys. Each password is 16 characters drawn from 62 letters, digits and symbols, about 95 bits of randomness."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the password saved anywhere?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It is made on this device and is not sent anywhere."
+                }
               }
             ]
           }
@@ -19285,6 +19387,20 @@
                 "item": "https://kitolune.com/files/zip-creator/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is the ZIP password-protected?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The ZIP is not encrypted, so anyone who gets the file can open it."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -19403,6 +19519,20 @@
                 "position": 3,
                 "name": "ZIP extractor",
                 "item": "https://kitolune.com/files/zip-extractor/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why was my ZIP refused?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ZIPs over 32 MiB, with more than 200 files or 64 MiB once unpacked, are refused. So are entries that try to reach a parent folder and uncommon compression methods."
+                }
               }
             ]
           }
@@ -23011,6 +23141,28 @@
                 "item": "https://kitolune.com/images/image-compress/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How much quality is lost?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The image is saved as a JPEG at 80 percent quality, which is usually hard to tell apart from the original at normal viewing size. The pixel size stays the same."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What happens to a transparent PNG?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "JPEG has no transparency, so transparent areas become white. Resize image saves PNG, so it can make the image smaller and keep transparency."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -23271,6 +23423,20 @@
                 "position": 3,
                 "name": "Convert image",
                 "item": "https://kitolune.com/images/image-convert/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I convert to JPEG or WebP here?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This tool saves PNG. Use PNG to JPG for JPEG, or WebP convert for WebP."
+                }
               }
             ]
           }
@@ -24492,6 +24658,28 @@
                 "position": 3,
                 "name": "Resize image",
                 "item": "https://kitolune.com/images/image-resize/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can it make a small image bigger?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. An image that is already smaller than the size you set is kept at its own size, because enlarging only adds blur."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the image be stretched?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The width and height change together, so the shape stays the same. The result is saved as PNG."
+                }
               }
             ]
           }
@@ -26240,6 +26428,20 @@
                 "item": "https://kitolune.com/images/jpg-to-png/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does converting to PNG improve quality?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The pixels are copied exactly as they are, so detail already lost to JPEG compression does not come back. Camera details such as location are not copied."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -27461,6 +27663,20 @@
                 "position": 3,
                 "name": "PNG to JPG",
                 "item": "https://kitolune.com/images/png-to-jpg/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What happens to transparent areas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "JPEG cannot store transparency, so transparent areas become white."
+                }
               }
             ]
           }
@@ -31121,6 +31337,28 @@
                 "item": "https://kitolune.com/pdf/compress-pdf/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why did my PDF not get smaller?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Only plain JPEG photos inside the PDF are recompressed. A PDF made mostly of text, vector drawings, PNG images or CMYK images has little this tool can shrink, so it keeps the original rather than hand you a bigger file."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will the text and layout change?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Text stays selectable and page sizes stay the same. Photos with a long edge above 1600 pixels are scaled down to 1600 pixels and saved again as JPEG."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -31257,6 +31495,20 @@
                 "position": 3,
                 "name": "Crop PDF",
                 "item": "https://kitolune.com/pdf/crop-pdf/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does cropping delete what is outside the margin?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. It changes the visible area of each page. The text and images outside it stay in the file, so do not use it to hide private details."
+                }
               }
             ]
           }
@@ -31459,6 +31711,28 @@
                 "position": 3,
                 "name": "Delete PDF pages",
                 "item": "https://kitolune.com/pdf/delete-pages/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I delete every page?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. At least one page has to stay, and the tool tells you before it runs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is the removed content gone for good?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The pages you name are left out of the new file. This is not a secure way to scrub hidden data from the pages you keep."
+                }
               }
             ]
           }
@@ -32063,6 +32337,20 @@
                 "item": "https://kitolune.com/pdf/extract-text/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why is a scanned page empty?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "This tool reads the existing text layer and does not perform OCR. A page with no text layer is marked as a possible scan."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -32202,6 +32490,20 @@
                 "position": 3,
                 "name": "Extract PDF pages",
                 "item": "https://kitolune.com/pdf/extract/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How is this different from Split PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Extract makes one new PDF from the pages you name, in your order. Split makes separate PDFs from a whole document."
+                }
               }
             ]
           }
@@ -33039,6 +33341,20 @@
                 "item": "https://kitolune.com/pdf/jpg-to-pdf/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I add PNG or WebP images?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not here, this tool takes JPEG only. Images to PDF accepts PNG as well, with settings for margin and page size."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -33214,6 +33530,28 @@
                 "position": 3,
                 "name": "Merge PDF",
                 "item": "https://kitolune.com/pdf/merge/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I pick individual pages from each file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Not here. Whole files are joined in the listed order. To drop pages afterwards, use Delete pages on the merged result."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I merge a password-protected PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Encrypted PDFs are refused, and this tool does not remove a password."
+                }
               }
             ]
           }
@@ -35203,6 +35541,20 @@
                 "item": "https://kitolune.com/pdf/pdf-to-images/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Why is the export limited to 24 pages?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Rendering pages to images is memory-heavy. For a longer document, export it in several selected ranges."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -35331,6 +35683,28 @@
                 "position": 3,
                 "name": "PDF to JPG",
                 "item": "https://kitolune.com/pdf/pdf-to-jpg/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How many pages can I convert at once?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Up to 24 pages per run. For a longer PDF, convert it in several page ranges."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why is the background white instead of transparent?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "JPEG has no transparency. Choose PNG and Transparent background instead."
+                }
               }
             ]
           }
@@ -36399,6 +36773,20 @@
                 "item": "https://kitolune.com/pdf/reorder/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can I remove pages while reordering?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Every page stays in the file exactly once. Use Delete pages or Extract pages to change which pages are kept."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -36933,6 +37321,20 @@
                 "position": 3,
                 "name": "Rotate PDF",
                 "item": "https://kitolune.com/pdf/rotate/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What happens to a page that is already rotated?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The turn adds to the rotation already stored in the file. Text stays selectable because the page is not re-rendered."
+                }
               }
             ]
           }
@@ -37566,6 +37968,20 @@
                 "item": "https://kitolune.com/pdf/split/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does splitting remove hidden content from the file?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Pages are copied as they are, so splitting is not a way to securely erase or sanitize a document."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -37911,6 +38327,20 @@
                 "position": 3,
                 "name": "Watermark PDF",
                 "item": "https://kitolune.com/pdf/watermark/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Can someone remove the watermark?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Possibly. The mark is drawn onto the existing pages, but this does not flatten, sign or lock the file."
+                }
               }
             ]
           }
@@ -39301,6 +39731,20 @@
                 "position": 3,
                 "name": "Case converter",
                 "item": "https://kitolune.com/text/case-converter/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does title case work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Each word starts with a capital letter, including short words such as \"and\" or \"of\". Check names and titles that follow a style guide."
+                }
               }
             ]
           }
@@ -42743,6 +43187,20 @@
                 "item": "https://kitolune.com/text/word-counter/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How are words counted?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Anything between spaces, tabs or line breaks counts as one word, so \"well-known\" and \"2026\" each count once."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -46171,6 +46629,20 @@
                 "item": "https://kitolune.com/utilities/percentage-calculator/"
               }
             ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I work out a percent change instead?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Percentage change, which compares an old and a new value."
+                }
+              }
+            ]
           }
         ]
       ],
@@ -48236,6 +48708,28 @@
                 "position": 3,
                 "name": "Unit converter",
                 "item": "https://kitolune.com/utilities/unit-converter/"
+              }
+            ]
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How accurate are the results?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Results are rounded to 12 significant digits, which is more than enough for everyday use."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I convert a temperature difference?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. Temperatures are converted as readings, so 10 °C becomes 50 °F. A change of 10 °C is a change of 18 °F."
+                }
               }
             ]
           }
