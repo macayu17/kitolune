@@ -37,8 +37,9 @@ export default function HowItWorksPage() {
         </li>
         <li>The host can log your IP address and the public file paths your browser requests.</li>
         <li>
-          On information pages such as this one, Microsoft Clarity records your visit unless you
-          turn it off. It never runs on tool pages.{' '}
+          Page visits are counted without cookies, and on information pages such as this one
+          Microsoft Clarity records your visit, unless you turn analytics off. Your files and tool
+          text are never sent.{' '}
           <a className="underline" href="/analytics/">
             About analytics
           </a>
@@ -55,8 +56,8 @@ export default function HowItWorksPage() {
       </p>
       <p className="mt-3 text-muted">
         Open your browser&apos;s developer tools, go to the Network tab, and run a tool. You will
-        see downloads of the site&apos;s own files. You should not see a request carrying your
-        document.
+        see downloads of the site&apos;s own files and, unless analytics are off, one small visit
+        count sent to this site. You should not see a request carrying your document.
       </p>
       <h2 className="mt-8 text-2xl font-semibold">What local processing cannot protect against</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-muted">

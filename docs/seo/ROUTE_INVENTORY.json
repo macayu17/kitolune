@@ -350,7 +350,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 4584,
+      "staticMainCharacters": 4597,
       "structuredData": [
         [
           {
@@ -1014,7 +1014,7 @@
       "h1": [
         "Analytics"
       ],
-      "description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
+      "description": "Kitolune counts page visits without cookies, and records clicks on a few information pages. Your files and tool text are never sent, and you can turn it off.",
       "metadataCounts": {
         "": 1,
         "viewport": 1,
@@ -1038,7 +1038,7 @@
       },
       "socialMetadata": {
         "og:title": "Analytics | Kitolune",
-        "og:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
+        "og:description": "Kitolune counts page visits without cookies, and records clicks on a few information pages. Your files and tool text are never sent, and you can turn it off.",
         "og:url": "https://kitolune.com/analytics/",
         "og:site_name": "Kitolune",
         "og:image": "https://kitolune.com/social.png",
@@ -1048,7 +1048,7 @@
         "og:type": "website",
         "twitter:card": "summary_large_image",
         "twitter:title": "Analytics | Kitolune",
-        "twitter:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
+        "twitter:description": "Kitolune counts page visits without cookies, and records clicks on a few information pages. Your files and tool text are never sent, and you can turn it off.",
         "twitter:image": "https://kitolune.com/social.png"
       },
       "canonical": [
@@ -1351,7 +1351,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 967,
+      "staticMainCharacters": 1117,
       "structuredData": [],
       "remediation": []
     },
@@ -6176,7 +6176,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 921,
+      "staticMainCharacters": 983,
       "structuredData": [],
       "remediation": []
     },
@@ -20192,7 +20192,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 2103,
+      "staticMainCharacters": 2238,
       "structuredData": [],
       "remediation": []
     },
@@ -38853,7 +38853,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 1938,
+      "staticMainCharacters": 2005,
       "structuredData": [],
       "remediation": [],
       "deployedOrigin": "https://kitolune.ayushh.in",

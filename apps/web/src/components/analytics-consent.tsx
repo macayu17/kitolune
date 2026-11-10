@@ -9,6 +9,7 @@ import {
   isRecordablePage,
   saveAnalyticsChoice,
   startAnalytics,
+  startCounting,
   takeAnalyticsNotice,
 } from '@/lib/analytics';
 
@@ -21,15 +22,18 @@ export function AnalyticsConsent() {
   const started = useRef(false);
 
   useEffect(() => {
-    if (!isRecordablePage(pathname)) {
-      // A reload is the only way to stop a running recorder before a tool page is used.
-      if (started.current) window.location.reload();
-      setNotice('hidden');
+    const recordable = isRecordablePage(pathname);
+    // A reload is the only way to stop a running recorder before a tool page is used.
+    if (!recordable && started.current) {
+      window.location.reload();
       return;
     }
     if (!analyticsEnabled()) return;
-    started.current = true;
-    startAnalytics();
+    startCounting();
+    if (recordable) {
+      started.current = true;
+      startAnalytics();
+    }
     if (takeAnalyticsNotice()) setNotice('shown');
   }, [pathname]);
 
@@ -56,8 +60,8 @@ export function AnalyticsConsent() {
       }}
     >
       <p>
-        We count visits and clicks on this page to improve Kitolune. It never runs on tool pages, so
-        your files and documents are not tracked. <a href="/analytics/">Details</a>
+        We count page visits to improve Kitolune. Your files and what you type into tools are never
+        sent. <a href="/analytics/">Details</a>
       </p>
       <div>
         <Button

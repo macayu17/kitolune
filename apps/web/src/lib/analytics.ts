@@ -2,7 +2,8 @@
 // appear. Home is excluded: it lists dropped and saved filenames. It is on by default there, with a
 // one-time notice and an off switch (owner decision, ADR 2026-11-10).
 // Widening this list also needs the matching CSP rules in _headers and vercel.json.
-// Vercel Web Analytics and Speed Insights share this choice and these pages. They are same-origin scripts, so the CSP needs no change for them.
+// Speed Insights shares these pages. Vercel Web Analytics is cookieless and only counts the page
+// address, so it runs on every page, tool pages included (ADR 2026-11-10). One off switch covers all. They are same-origin scripts, so the CSP needs no change for them.
 const recordablePages = /^\/(about\/|how-it-works\/|changelog\/|guides\/.*)$/;
 const consentKey = 'kitolune-analytics-consent';
 const noticeKey = 'kitolune-analytics-notice-seen';
@@ -61,7 +62,25 @@ function addScript(src: string): void {
   document.head.append(script);
 }
 
+type VercelQueue = ((...args: unknown[]) => void) & { q?: unknown[] };
+let counting = false;
+
+/** Cookieless visit counts on any page. Only the path is sent; query and hash are dropped. */
+export function startCounting(): void {
+  if (counting) return;
+  counting = true;
+  const target = window as unknown as { va?: VercelQueue; vaq?: unknown[] };
+  target.va ??= (...args) => (target.vaq ??= []).push(args);
+  target.va('beforeSend', (event: { url: string }) => ({
+    ...event,
+    url: event.url.split(/[?#]/)[0],
+  }));
+  addScript('/_vercel/insights/script.js');
+}
+
+/** Clarity and Speed Insights, only on the information pages in recordablePages. */
 export function startAnalytics(): void {
+  startCounting();
   const target = window as unknown as { clarity?: Clarity };
   if (target.clarity) return;
   const clarity: Clarity = (...args) => (clarity.q ??= []).push(args);
@@ -71,6 +90,5 @@ export function startAnalytics(): void {
   // Clarity stays cookieless for EEA, UK and Swiss visitors, as its consent mode requires.
   if (readAnalyticsChoice() === 'granted')
     clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
-  addScript('/_vercel/insights/script.js');
   addScript('/_vercel/speed-insights/script.js');
 }

@@ -13,6 +13,20 @@ export default defineConfig({
   use: {
     baseURL: 'http://127.0.0.1:4183',
     trace: 'retain-on-failure',
+    // Analytics are off and the notice is marked seen, so unrelated tests see no counter requests
+    // and nothing covers their controls. analytics-consent.spec.ts starts fresh to test both.
+    storageState: {
+      cookies: [],
+      origins: [
+        {
+          origin: 'http://127.0.0.1:4183',
+          localStorage: [
+            { name: 'kitolune-analytics-notice-seen', value: '1' },
+            { name: 'kitolune-analytics-consent', value: 'denied' },
+          ],
+        },
+      ],
+    },
   },
   webServer: {
     command: 'pnpm exec wrangler dev --ip 127.0.0.1 --port 4183 --log-level error',

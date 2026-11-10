@@ -34,9 +34,9 @@ export default function PrivacyPage() {
       </ul>
       <h2 className="mt-8 text-2xl font-semibold">What is stored</h2>
       <p className="mt-3 text-muted">
-        The host can log your IP address and the public asset paths requested by your browser.
-        Analytics run only on a few information pages, never on tool pages, and you can turn them
-        off.{' '}
+        The host can log your IP address and the public asset paths requested by your browser. Page
+        visits are counted without cookies, and a few information pages also record clicks. Your
+        files and tool text are never sent, and you can turn analytics off.{' '}
         <a className="underline" href="/analytics/">
           About analytics
         </a>

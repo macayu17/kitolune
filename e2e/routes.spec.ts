@@ -39,10 +39,6 @@ test.describe('routes', () => {
       context,
     }) => {
       const network = await watchNetwork(context);
-      // Analytics are on by default on information pages; analytics-consent.spec.ts covers them.
-      await context.addInitScript(() =>
-        localStorage.setItem('kitolune-analytics-consent', 'denied'),
-      );
       const response = await page.goto(route.path);
       expect(response?.status()).toBe(200);
       const html = await response!.text();

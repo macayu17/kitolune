@@ -724,3 +724,13 @@ still never load them. No consent signal is sent to Clarity unless the visitor p
 the old banner, so Clarity's consent mode keeps EEA, UK and Swiss visitors cookieless. Masking
 should stay Strict in the Clarity dashboard. Upgrade path: a consent banner for EU visitors if
 the exposure matters, or drop Clarity for cookieless counts only.
+
+### Cookieless visit counts on every page — 2026-11-10
+
+The owner asked for traffic numbers from tool pages and Home. Vercel Web Analytics now runs on
+every page under the same off switch. It is same-origin and cookieless, and a `beforeSend` hook
+drops the query and hash, so it sends only the path, referrer, device type and rough location,
+never page content, filenames or typed text. Clarity and Speed Insights stay limited to the
+information pages above, and the CSP is unchanged. The one-time notice now shows on whichever page
+a visitor opens first. Upgrade path: drop the counter from tool pages if the owner wants the
+strict "nothing leaves the tool page" promise back.

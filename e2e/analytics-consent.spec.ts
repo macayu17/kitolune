@@ -14,6 +14,8 @@ async function watchClarity(page: Page) {
   return requests;
 }
 
+test.use({ storageState: { cookies: [], origins: [] } });
+
 const notice = (page: Page) => page.getByRole('region', { name: 'Analytics notice', exact: true });
 
 test('Analytics start by default on an information page with a one-time notice', async ({
@@ -23,7 +25,9 @@ test('Analytics start by default on an information page with a one-time notice',
   await page.goto('/about/');
   await expect(notice(page)).toBeVisible();
   await expect.poll(() => requests.length).toBeGreaterThan(0);
-  expect(requests[0]).toContain('https://www.clarity.ms/tag/z9swdguhq8');
+  expect(requests.some((url) => url.startsWith('https://www.clarity.ms/tag/z9swdguhq8'))).toBe(
+    true,
+  );
   await expect.poll(() => requests.some((url) => url.includes('/_vercel/insights/'))).toBe(true);
   await expect
     .poll(() => requests.some((url) => url.includes('/_vercel/speed-insights/')))
@@ -67,14 +71,34 @@ test('Turn off stops analytics and the choice is remembered', async ({ page }) =
   expect(requests).toEqual([]);
 });
 
-test('Analytics never reach tool pages or Home, and their CSP blocks Clarity', async ({ page }) => {
+test('Tool pages and Home only count visits, and Clarity never reaches them', async ({ page }) => {
   const requests = await watchClarity(page);
   for (const path of ['/', '/pdf/merge/', '/workflows/', '/privacy/', '/offline/', '/analytics/']) {
     const response = await page.goto(path);
     expect(response?.headers()['content-security-policy']).not.toContain('clarity');
     await expect(page.locator('h1').first()).toBeAttached();
-    await expect(notice(page)).toHaveCount(0);
   }
+  expect(requests.filter((url) => !url.includes('/_vercel/insights/script.js'))).toEqual([]);
+  expect(requests.some((url) => url.includes('/_vercel/insights/script.js'))).toBe(true);
+  // The counter is told to drop the query and hash before anything is sent.
+  const queued = () =>
+    page.evaluate(() => {
+      const vaq = (window as unknown as { vaq?: unknown[][] }).vaq ?? [];
+      const hook = vaq.find((item) => item[0] === 'beforeSend')?.[1] as
+        ((event: { url: string }) => { url: string }) | undefined;
+      return hook?.({ url: 'https://kitolune.com/pdf/merge/?name=secret.pdf#page=2' }).url;
+    });
+  await expect.poll(queued).toBe('https://kitolune.com/pdf/merge/');
+});
+
+test('Turn off also stops visit counts on tool pages', async ({ page }) => {
+  const requests = await watchClarity(page);
+  await page.goto('/pdf/merge/');
+  await page.getByRole('button', { name: 'Turn off', exact: true }).click();
+  await page.waitForLoadState('load');
+  requests.length = 0;
+  await page.goto('/pdf/split/');
+  await expect(page.locator('h1').first()).toBeVisible();
   expect(requests).toEqual([]);
 });
 
