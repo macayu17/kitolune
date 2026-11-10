@@ -2,6 +2,7 @@ import { BrandLogo } from '@/components/brand-logo';
 import { toolsWithRoutes } from '@kitolune/tool-registry';
 import { CommandPalette } from '@/components/command-palette';
 import { FeedbackButton } from '@/components/feedback-button';
+import { SearchPill } from '@/components/search-pill';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { WorkspaceNavigation } from '@/components/workspace-navigation';
 
@@ -34,6 +35,9 @@ export function SiteHeader() {
           </div>
         </div>
       </header>
+      <div className="search-pill-row site-container">
+        <SearchPill />
+      </div>
     </>
   );
 }

@@ -43,7 +43,12 @@ test('tools use a single compact title bar and preserve working navigation', asy
   });
   await page.getByRole('link', { name: 'Kitolune home', exact: true }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.locator('.dashboard-utilities .search-control')).toBeVisible();
+  // Phones show search as a pill under the logo row; it opens the same dialog.
+  await expect(page.locator('.dashboard-utilities .search-control')).toBeHidden();
+  await page.getByRole('button', { name: 'Search tools', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Find a tool' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.search-pill')).toBeFocused();
   await page.screenshot({
     path: test.info().outputPath('home-search-mobile.png'),
     animations: 'disabled',
@@ -115,4 +120,39 @@ test('every exported tool has bounded desktop and mobile chrome', async ({ page 
     .info()
     .attach('tool-chrome-measurements', { path: reportPath, contentType: 'application/json' });
   expect(problems).toEqual([]);
+});
+
+test('the phone top bar keeps the logo clear, with one theme button and a search pill', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  for (const route of ['/', '/pdf/merge/']) {
+    await page.goto(route);
+    const logo = (await page
+      .getByRole('link', { name: 'Kitolune home', exact: true })
+      .first()
+      .boundingBox())!;
+    const theme = page.locator('.theme-quick:visible');
+    await expect(theme).toHaveCount(1);
+    await expect(page.locator('.theme-switch:visible')).toHaveCount(0);
+    for (const control of [theme, page.locator('.feedback-trigger:visible')]) {
+      const box = (await control.boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(logo.x + logo.width);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+    }
+    const label = (await theme.getAttribute('aria-label'))!;
+    const next = label.includes('dark') ? 'dark' : 'light';
+    await theme.click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', next);
+    await expect(theme).toHaveAttribute(
+      'aria-label',
+      `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`,
+    );
+    await page.locator('.search-pill').click();
+    await expect(page.getByRole('dialog', { name: 'Find a tool' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      360,
+    );
+  }
 });

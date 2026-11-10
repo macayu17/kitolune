@@ -17,6 +17,17 @@ export function CommandPalette({
   const [query, setQuery] = useState('');
   const [shortcut, setShortcut] = useState('');
   const input = useRef<HTMLInputElement>(null);
+  const opener = useRef<HTMLElement | null>(null);
+
+  // The phone search pill opens this same dialog, so there is one search and one Ctrl K.
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      opener.current = (event as CustomEvent<HTMLElement | undefined>).detail ?? null;
+      setOpen(true);
+    };
+    window.addEventListener('kitolune:open-search', onOpen);
+    return () => window.removeEventListener('kitolune:open-search', onOpen);
+  }, []);
 
   useEffect(() => {
     setShortcut(/Mac|iPhone|iPad|iPod/i.test(navigator.platform) ? '⌘ K' : 'Ctrl K');
@@ -59,6 +70,13 @@ export function CommandPalette({
         <Dialog.Overlay className="dialog-overlay" />
         <Dialog.Content
           className="dialog-content search-dialog"
+          onCloseAutoFocus={(event) => {
+            // The header trigger is hidden on phones, so return focus to the pill that opened it.
+            if (!opener.current) return;
+            event.preventDefault();
+            opener.current.focus();
+            opener.current = null;
+          }}
           onOpenAutoFocus={(event) => {
             event.preventDefault();
             input.current?.focus();

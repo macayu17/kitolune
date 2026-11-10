@@ -34,7 +34,16 @@ export function ThemeToggle() {
     'label:has(input:checked)',
     theme,
   );
+  const [systemDark, setSystemDark] = useState(false);
   const userSelectedTheme = useRef(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-color-scheme: dark)');
+    const update = () => setSystemDark(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
   const transition = useRef<ViewTransition | null>(null);
 
   useEffect(() => {
@@ -103,32 +112,52 @@ export function ThemeToggle() {
     void writePreferences({ version: 1, theme: next }).catch(() => undefined);
   };
 
+  // Phones get one button that flips between light and dark, starting from what is on screen.
+  const effective =
+    theme === 'system' ? (systemDark ? 'dark' : 'light') : (theme as 'light' | 'dark');
+  const opposite = effective === 'dark' ? 'light' : 'dark';
+
   return (
-    <fieldset className="theme-switch" disabled={!ready} {...highlight}>
-      <legend className="visually-hidden">Theme</legend>
-      <span className="sliding-highlight" aria-hidden="true" />
-      {(['system', 'light', 'dark'] as const).map((option) => (
-        <label key={option} data-tooltip={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
-          <input
-            className="visually-hidden"
-            type="radio"
-            name="theme"
-            value={option}
-            checked={theme === option}
-            onChange={(event) =>
-              choose(option, event.currentTarget.closest('label') ?? event.currentTarget)
-            }
-          />
-          <span className="visually-hidden">{option}</span>
-          {option === 'system' ? (
-            <Monitor size={16} aria-hidden="true" />
-          ) : option === 'light' ? (
-            <Sun size={16} aria-hidden="true" />
-          ) : (
-            <Moon size={16} aria-hidden="true" />
-          )}
-        </label>
-      ))}
-    </fieldset>
+    <>
+      <button
+        type="button"
+        className="theme-quick"
+        disabled={!ready}
+        aria-label={`Switch to ${opposite} theme`}
+        onClick={(event) => choose(opposite, event.currentTarget)}
+      >
+        {effective === 'dark' ? (
+          <Sun size={18} aria-hidden="true" />
+        ) : (
+          <Moon size={18} aria-hidden="true" />
+        )}
+      </button>
+      <fieldset className="theme-switch" disabled={!ready} {...highlight}>
+        <legend className="visually-hidden">Theme</legend>
+        <span className="sliding-highlight" aria-hidden="true" />
+        {(['system', 'light', 'dark'] as const).map((option) => (
+          <label key={option} data-tooltip={`${option[0]?.toUpperCase()}${option.slice(1)} theme`}>
+            <input
+              className="visually-hidden"
+              type="radio"
+              name="theme"
+              value={option}
+              checked={theme === option}
+              onChange={(event) =>
+                choose(option, event.currentTarget.closest('label') ?? event.currentTarget)
+              }
+            />
+            <span className="visually-hidden">{option}</span>
+            {option === 'system' ? (
+              <Monitor size={16} aria-hidden="true" />
+            ) : option === 'light' ? (
+              <Sun size={16} aria-hidden="true" />
+            ) : (
+              <Moon size={16} aria-hidden="true" />
+            )}
+          </label>
+        ))}
+      </fieldset>
+    </>
   );
 }

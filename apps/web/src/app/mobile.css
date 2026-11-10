@@ -130,7 +130,8 @@
   .dashboard-views .dashboard-workflow-link,
   .dashboard-sidebar .category-filters button {
     min-height: 40px;
-    padding-inline: 10px;
+    gap: 6px;
+    padding-inline: 8px;
     font-size: 13px;
   }
   .dashboard-main {
@@ -331,5 +332,117 @@
   }
   .site-footer nav {
     gap: 0 16px;
+  }
+}
+
+/* Phone top bar: menu, logo, Feedback and one theme button. Search moves to a pill under it, which
+   scrolls away so only one short row stays pinned. Desktop keeps the search box and the 3-way theme. */
+.theme-quick,
+.search-pill,
+.search-pill-row {
+  display: none;
+}
+@media (max-width: 767px) {
+  .header-actions .theme-switch,
+  .dashboard-utilities .theme-switch,
+  .site-header .search-control,
+  .dashboard-utilities .search-control {
+    display: none !important;
+  }
+  .header-actions,
+  .dashboard-utilities {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+  }
+  .theme-quick,
+  .header-actions .feedback-trigger,
+  .dashboard-utilities .feedback-trigger {
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .theme-quick:hover,
+  .header-actions .feedback-trigger:hover,
+  .dashboard-utilities .feedback-trigger:hover {
+    background: var(--page);
+  }
+  .theme-quick:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .search-pill-row {
+    display: block;
+    padding-top: 10px;
+  }
+  .search-pill {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .search-pill:hover {
+    border-color: var(--accent);
+  }
+  .search-pill:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .dashboard-sidebar .search-pill {
+    margin: 4px 0 8px;
+  }
+  /* Home: the buttons sit on the logo row instead of floating over it. */
+  .dashboard-utilities {
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+/* Phone fixes from the 360px sweep of every page. */
+@media (max-width: 767px) {
+  /* Short action labels stay on one line; rows wrap the whole button instead. */
+  .kit-button,
+  .collection-heading > button {
+    white-space: nowrap;
+  }
+  .site-header .wordmark,
+  .dashboard-wordmark {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  footer nav[aria-label='Information'] a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media (max-width: 767px) {
+  .workflow-view-switch .kit-button {
+    min-height: 44px;
   }
 }

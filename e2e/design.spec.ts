@@ -88,7 +88,8 @@ test('mobile navigation restores focus and the theme control remains usable', as
   await page.keyboard.press('Escape');
   await expect(navigation).toHaveCount(0);
   await expect(opener).toBeFocused();
-  await page.locator('[data-tooltip="Dark theme"]').first().click();
+  // Phones have one theme button that flips light and dark.
+  await page.getByRole('button', { name: 'Switch to dark theme', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await opener.click();
   await navigation.getByRole('button', { name: 'Tools', exact: true }).click();

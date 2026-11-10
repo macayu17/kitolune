@@ -32,6 +32,7 @@ import { groupNames, isAvailable, toolGroup } from '@/lib/tool-groups';
 import { HomeDrop } from './home-drop';
 import { CommandPalette } from './command-palette';
 import { FeedbackButton } from './feedback-button';
+import { SearchPill } from './search-pill';
 import { ThemeToggle } from './theme-toggle';
 import { ToolIllustration } from './tool-illustration';
 
@@ -292,6 +293,7 @@ export function ToolCatalogue({
             )}
           </button>
         </div>
+        <SearchPill />
         <div className="dashboard-navigation-scroll" {...highlight}>
           <span className="sliding-highlight" aria-hidden="true" />
           <p className="nav-section-label">Your workspace</p>

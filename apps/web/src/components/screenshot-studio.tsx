@@ -418,8 +418,14 @@ export function ScreenshotStudio() {
           <ToolIllustration id="screenshot-studio" category="images" />
           <h1>Screenshot Studio</h1>
         </div>
-        <button onClick={() => importer.current?.click()} disabled={!mounted || busy}>
-          <ImagePlus size={16} /> {image ? 'Replace image' : 'Add image'}
+        <button
+          onClick={() => importer.current?.click()}
+          disabled={!mounted || busy}
+          aria-label={image ? 'Replace image' : 'Add image'}
+          data-tooltip={image ? 'Replace image' : 'Add image'}
+        >
+          <ImagePlus size={16} />{' '}
+          <span className="shot-action-label">{image ? 'Replace image' : 'Add image'}</span>
         </button>
         <button onClick={undo} disabled={!history.past.length || busy} aria-label="Undo">
           <Undo2 size={16} />
