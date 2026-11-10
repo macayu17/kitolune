@@ -710,3 +710,17 @@ page lists it. No tool page, file or document text is involved. The CSP stays
 The owner's email was removed from the Contact page and the Organization data.
 Spam control is a hidden field plus Resend's 100-a-day free limit; add rate limiting
 if abuse appears.
+
+### Analytics on by default on information pages — 2026-11-10
+
+Supersedes the consent gate in "Consent-gated Microsoft Clarity on information pages". The owner
+chose opt-out after seeing no sessions under opt-in, and was told this is a legal exposure for EU
+and UK visitors. Clarity, Vercel Web Analytics and Speed Insights now start on the same pages
+(About, How it works, Changelog, guides) without a click. A one-time notice fades after eight
+seconds, pauses while hovered or focused, and offers Turn off; `/analytics/` has the switch.
+
+The page list, CSP and service-worker rules are unchanged, so tool pages, Workflows and Home
+still never load them. No consent signal is sent to Clarity unless the visitor pressed Allow in
+the old banner, so Clarity's consent mode keeps EEA, UK and Swiss visitors cookieless. Masking
+should stay Strict in the Clarity dashboard. Upgrade path: a consent banner for EU visitors if
+the exposure matters, or drop Clarity for cookieless counts only.

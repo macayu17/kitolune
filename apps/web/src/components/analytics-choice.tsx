@@ -2,24 +2,23 @@
 
 import { useEffect, useState } from 'react';
 import { Button } from '@kitolune/ui';
-import { readAnalyticsChoice, saveAnalyticsChoice, type AnalyticsChoice } from '@/lib/analytics';
+import { analyticsEnabled, saveAnalyticsChoice } from '@/lib/analytics';
 
 export function AnalyticsChoiceControl() {
-  const [choice, setChoice] = useState<AnalyticsChoice | null>(null);
-  useEffect(() => setChoice(readAnalyticsChoice()), []);
-  if (choice !== 'granted')
-    return <p className="mt-3 text-muted">Usage recording is off in this browser.</p>;
+  const [enabled, setEnabled] = useState<boolean | null>(null);
+  useEffect(() => setEnabled(analyticsEnabled()), []);
+  if (enabled === null) return null;
   return (
     <p className="mt-3 text-muted">
-      You allowed usage recording.{' '}
+      {enabled ? 'Analytics are on in this browser.' : 'Analytics are off in this browser.'}{' '}
       <Button
         variant="quiet"
         onClick={() => {
-          saveAnalyticsChoice('denied');
-          setChoice('denied');
+          saveAnalyticsChoice(enabled ? 'denied' : 'granted');
+          setEnabled(!enabled);
         }}
       >
-        Turn off usage recording
+        {enabled ? 'Turn off analytics' : 'Turn analytics back on'}
       </Button>
     </p>
   );

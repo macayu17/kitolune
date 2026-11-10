@@ -2,64 +2,82 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
+import { X } from 'lucide-react';
 import { Button } from '@kitolune/ui';
 import {
+  analyticsEnabled,
   isRecordablePage,
-  readAnalyticsChoice,
   saveAnalyticsChoice,
   startAnalytics,
+  takeAnalyticsNotice,
 } from '@/lib/analytics';
+
+const showFor = 8000;
 
 export function AnalyticsConsent() {
   const pathname = usePathname();
-  const [asking, setAsking] = useState(false);
+  const [notice, setNotice] = useState<'hidden' | 'shown' | 'fading'>('hidden');
+  const [held, setHeld] = useState(false);
   const started = useRef(false);
 
   useEffect(() => {
     if (!isRecordablePage(pathname)) {
       // A reload is the only way to stop a running recorder before a tool page is used.
       if (started.current) window.location.reload();
-      setAsking(false);
+      setNotice('hidden');
       return;
     }
-    const choice = readAnalyticsChoice();
-    if (choice === 'granted') {
-      started.current = true;
-      startAnalytics();
-    }
-    setAsking(choice === null);
+    if (!analyticsEnabled()) return;
+    started.current = true;
+    startAnalytics();
+    if (takeAnalyticsNotice()) setNotice('shown');
   }, [pathname]);
 
-  if (!asking) return null;
+  // Fades on its own, but never while the pointer or keyboard focus is on it.
+  useEffect(() => {
+    if (notice !== 'shown' || held) return;
+    const timer = window.setTimeout(() => setNotice('fading'), showFor);
+    return () => window.clearTimeout(timer);
+  }, [notice, held]);
+
+  if (notice === 'hidden') return null;
   return (
-    <section className="analytics-consent" aria-label="Usage recording choice">
+    <section
+      className="analytics-consent"
+      data-fading={notice === 'fading' && !held ? '' : undefined}
+      aria-label="Analytics notice"
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
+      onTransitionEnd={(event) => {
+        if (event.target === event.currentTarget && notice === 'fading' && !held)
+          setNotice('hidden');
+      }}
+    >
       <p>
-        May we record how you use this page? Microsoft Clarity would receive your clicks, scrolling
-        and this page&apos;s text, and Vercel would receive your visit and how fast the page loaded.
-        Neither runs on tool pages or Home, so your files are not included.{' '}
-        <a href="/analytics/">About analytics</a>
+        We count visits and clicks on this page to improve Kitolune. It never runs on tool pages, so
+        your files and documents are not tracked. <a href="/analytics/">Details</a>
       </p>
       <div>
         <Button
           variant="quiet"
           onClick={() => {
             saveAnalyticsChoice('denied');
-            setAsking(false);
+            // Reloading is the only way to stop scripts that already started.
+            window.location.reload();
           }}
         >
-          No thanks
+          Turn off
         </Button>
-        <Button
-          variant="quiet"
-          onClick={() => {
-            saveAnalyticsChoice('granted');
-            started.current = true;
-            setAsking(false);
-            startAnalytics();
-          }}
+        <button
+          type="button"
+          className="analytics-consent-close"
+          aria-label="Close"
+          onClick={() => setNotice('hidden')}
         >
-          Allow
-        </Button>
+          <X aria-hidden="true" size={16} />
+        </button>
       </div>
     </section>
   );

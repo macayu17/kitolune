@@ -35,9 +35,10 @@ export default function PrivacyPage() {
       <h2 className="mt-8 text-2xl font-semibold">What is stored</h2>
       <p className="mt-3 text-muted">
         The host can log your IP address and the public asset paths requested by your browser.
-        Analytics stay off unless you allow them.{' '}
+        Analytics run only on a few information pages, never on tool pages, and you can turn them
+        off.{' '}
         <a className="underline" href="/analytics/">
-          Optional analytics
+          About analytics
         </a>
       </p>
       <p className="mt-3 text-muted">

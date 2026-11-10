@@ -37,10 +37,10 @@ export default function HowItWorksPage() {
         </li>
         <li>The host can log your IP address and the public file paths your browser requests.</li>
         <li>
-          If you allow it on information pages such as this one, Microsoft Clarity records your
-          visit. It never runs on tool pages.{' '}
+          On information pages such as this one, Microsoft Clarity records your visit unless you
+          turn it off. It never runs on tool pages.{' '}
           <a className="underline" href="/analytics/">
-            Optional analytics
+            About analytics
           </a>
         </li>
       </ul>

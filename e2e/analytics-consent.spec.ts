@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
 const consentKey = 'kitolune-analytics-consent';
@@ -13,45 +14,66 @@ async function watchClarity(page: Page) {
   return requests;
 }
 
-const banner = (page: Page) =>
-  page.getByRole('region', { name: 'Usage recording choice', exact: true });
+const notice = (page: Page) => page.getByRole('region', { name: 'Analytics notice', exact: true });
 
-test('Clarity loads only after Allow on an information page', async ({ page }) => {
+test('Analytics start by default on an information page with a one-time notice', async ({
+  page,
+}) => {
   const requests = await watchClarity(page);
   await page.goto('/about/');
-  await expect(banner(page)).toBeVisible();
-  expect(requests).toEqual([]);
-  await page.getByRole('button', { name: 'Allow', exact: true }).click();
-  await expect(banner(page)).toHaveCount(0);
+  await expect(notice(page)).toBeVisible();
   await expect.poll(() => requests.length).toBeGreaterThan(0);
   expect(requests[0]).toContain('https://www.clarity.ms/tag/z9swdguhq8');
   await expect.poll(() => requests.some((url) => url.includes('/_vercel/insights/'))).toBe(true);
   await expect
     .poll(() => requests.some((url) => url.includes('/_vercel/speed-insights/')))
     .toBe(true);
-});
-
-test('No thanks keeps Clarity off and the choice is remembered', async ({ page }) => {
-  const requests = await watchClarity(page);
-  await page.goto('/how-it-works/');
-  await page.getByRole('button', { name: 'No thanks', exact: true }).click();
+  expect(
+    (await new AxeBuilder({ page }).include('.analytics-consent').analyze()).violations,
+  ).toEqual([]);
+  // No consent signal is sent for people who never pressed Allow.
+  expect(
+    await page.evaluate(() =>
+      JSON.stringify((window as unknown as { clarity: { q?: unknown[] } }).clarity.q ?? []),
+    ),
+  ).not.toContain('consentv2');
   await page.reload();
   await expect(page.locator('h1')).toBeVisible();
-  await expect(banner(page)).toHaveCount(0);
+  await expect(notice(page)).toHaveCount(0);
+});
+
+test('The notice stays while hovered and fades after that', async ({ page }) => {
+  await page.clock.install();
+  await watchClarity(page);
+  await page.goto('/changelog/');
+  await expect(notice(page)).toBeVisible();
+  await notice(page).hover();
+  await page.clock.runFor(20000);
+  await expect(notice(page)).toBeVisible();
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(9000);
+  await expect(notice(page)).toHaveCount(0);
+});
+
+test('Turn off stops analytics and the choice is remembered', async ({ page }) => {
+  const requests = await watchClarity(page);
+  await page.goto('/how-it-works/');
+  await page.getByRole('button', { name: 'Turn off', exact: true }).click();
+  await page.waitForLoadState('load');
+  requests.length = 0;
+  await page.reload();
+  await expect(page.locator('h1')).toBeVisible();
+  await expect(notice(page)).toHaveCount(0);
   expect(requests).toEqual([]);
 });
 
-test('Allow never reaches tool pages or Home, and their CSP blocks Clarity', async ({ page }) => {
+test('Analytics never reach tool pages or Home, and their CSP blocks Clarity', async ({ page }) => {
   const requests = await watchClarity(page);
-  await page.goto('/about/');
-  await page.getByRole('button', { name: 'Allow', exact: true }).click();
-  await expect.poll(() => requests.length).toBeGreaterThan(0);
-  requests.length = 0;
   for (const path of ['/', '/pdf/merge/', '/workflows/', '/privacy/', '/offline/', '/analytics/']) {
     const response = await page.goto(path);
     expect(response?.headers()['content-security-policy']).not.toContain('clarity');
     await expect(page.locator('h1').first()).toBeAttached();
-    await expect(banner(page)).toHaveCount(0);
+    await expect(notice(page)).toHaveCount(0);
   }
   expect(requests).toEqual([]);
 });
@@ -64,11 +86,11 @@ test('Allowed pages widen the CSP only for Clarity', async ({ page }) => {
   expect(csp).not.toMatch(/script-src[^;]*'unsafe-inline'/);
 });
 
-test('The analytics page turns recording off', async ({ page }) => {
+test('The analytics page turns analytics off and back on', async ({ page }) => {
   await page.goto('/analytics/');
-  await page.evaluate((key) => localStorage.setItem(key, 'granted'), consentKey);
-  await page.reload();
-  await page.getByRole('button', { name: 'Turn off usage recording', exact: true }).click();
-  await expect(page.getByText('Usage recording is off in this browser.')).toBeVisible();
+  await page.getByRole('button', { name: 'Turn off analytics', exact: true }).click();
+  await expect(page.getByText('Analytics are off in this browser.')).toBeVisible();
   expect(await page.evaluate((key) => localStorage.getItem(key), consentKey)).toBe('denied');
+  await page.getByRole('button', { name: 'Turn analytics back on', exact: true }).click();
+  await expect(page.getByText('Analytics are on in this browser.')).toBeVisible();
 });

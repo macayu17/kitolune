@@ -8,6 +8,15 @@ export const metadata = informationMetadata(
 
 const entries = [
   {
+    date: '2026-11-10',
+    title: 'Feedback and analytics',
+    changes: [
+      'Send feedback, report a bug or suggest a tool from the Feedback button on every page.',
+      'Tool pages that answer common questions now share them with search engines too.',
+      'Analytics on information pages are now on by default, with a short notice and an off switch. Tool pages still never run them.',
+    ],
+  },
+  {
     date: '2026-11-07',
     title: 'Public launch on kitolune.com',
     changes: [

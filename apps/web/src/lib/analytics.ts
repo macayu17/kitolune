@@ -1,10 +1,11 @@
 // Microsoft Clarity records page content, so it may only run where no file or private text can
-// appear, and only after consent. Home is excluded: it lists dropped and saved filenames.
+// appear. Home is excluded: it lists dropped and saved filenames. It is on by default there, with a
+// one-time notice and an off switch (owner decision, ADR 2026-11-10).
 // Widening this list also needs the matching CSP rules in _headers and vercel.json.
-// Vercel Web Analytics and Speed Insights share this consent and these pages, so "off unless you
-// allow it" stays true. They are same-origin scripts, so the CSP needs no change for them.
+// Vercel Web Analytics and Speed Insights share this choice and these pages. They are same-origin scripts, so the CSP needs no change for them.
 const recordablePages = /^\/(about\/|how-it-works\/|changelog\/|guides\/.*)$/;
 const consentKey = 'kitolune-analytics-consent';
+const noticeKey = 'kitolune-analytics-notice-seen';
 const projectId = 'z9swdguhq8';
 
 export type AnalyticsChoice = 'granted' | 'denied';
@@ -20,6 +21,22 @@ export function readAnalyticsChoice(): AnalyticsChoice | null {
   } catch {
     return null;
   }
+}
+
+/** On unless this browser turned it off. */
+export function analyticsEnabled(): boolean {
+  return readAnalyticsChoice() !== 'denied';
+}
+
+/** True only the first time; the notice is shown once per browser. */
+export function takeAnalyticsNotice(): boolean {
+  try {
+    if (localStorage.getItem(noticeKey)) return false;
+    localStorage.setItem(noticeKey, '1');
+  } catch {
+    /* Without storage the notice shows on every visit, which is the safer side. */
+  }
+  return true;
 }
 
 export function saveAnalyticsChoice(choice: AnalyticsChoice): void {
@@ -50,7 +67,10 @@ export function startAnalytics(): void {
   const clarity: Clarity = (...args) => (clarity.q ??= []).push(args);
   target.clarity = clarity;
   addScript(`https://www.clarity.ms/tag/${projectId}?ref=bwt`);
-  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  // Only people who pressed Allow in the old banner gave consent. Everyone else sends no signal, so
+  // Clarity stays cookieless for EEA, UK and Swiss visitors, as its consent mode requires.
+  if (readAnalyticsChoice() === 'granted')
+    clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
   addScript('/_vercel/insights/script.js');
   addScript('/_vercel/speed-insights/script.js');
 }

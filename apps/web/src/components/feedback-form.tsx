@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@kitolune/ui';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const kinds = [
   ['problem', 'Report a bug', 'Bug'],
@@ -16,6 +16,12 @@ export function FeedbackForm({ compact = false }: { compact?: boolean }) {
   const [website, setWebsite] = useState('');
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [note, setNote] = useState('');
+  const box = useRef<HTMLTextAreaElement>(null);
+
+  // Text typed before the page finished loading is in the box but not yet in state.
+  useEffect(() => {
+    if (box.current?.value) setMessage(box.current.value);
+  }, []);
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
@@ -67,6 +73,7 @@ export function FeedbackForm({ compact = false }: { compact?: boolean }) {
       <label className="tool-option-field">
         Your feedback
         <textarea
+          ref={box}
           rows={compact ? 4 : 6}
           maxLength={4000}
           required

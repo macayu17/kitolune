@@ -1009,12 +1009,12 @@
       "classification": "utility-private",
       "behaviorVerification": [],
       "title": [
-        "Optional analytics | Kitolune"
+        "Analytics | Kitolune"
       ],
       "h1": [
-        "Optional analytics"
+        "Analytics"
       ],
-      "description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
+      "description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
       "metadataCounts": {
         "": 1,
         "viewport": 1,
@@ -1037,8 +1037,8 @@
         "next-size-adjust": 1
       },
       "socialMetadata": {
-        "og:title": "Optional analytics | Kitolune",
-        "og:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
+        "og:title": "Analytics | Kitolune",
+        "og:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
         "og:url": "https://kitolune.com/analytics/",
         "og:site_name": "Kitolune",
         "og:image": "https://kitolune.com/social.png",
@@ -1047,8 +1047,8 @@
         "og:image:alt": "Kitolune: 260+ private tools that run on your device, shown beside its dashboard",
         "og:type": "website",
         "twitter:card": "summary_large_image",
-        "twitter:title": "Optional analytics | Kitolune",
-        "twitter:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages only if you allow it. Never on tool pages, and you can turn them off.",
+        "twitter:title": "Analytics | Kitolune",
+        "twitter:description": "Kitolune uses Microsoft Clarity and Vercel analytics on a few information pages. They never run on tool pages, and you can turn them off here.",
         "twitter:image": "https://kitolune.com/social.png"
       },
       "canonical": [
@@ -1351,7 +1351,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 864,
+      "staticMainCharacters": 967,
       "structuredData": [],
       "remediation": []
     },
@@ -6176,7 +6176,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 595,
+      "staticMainCharacters": 921,
       "structuredData": [],
       "remediation": []
     },
@@ -20192,7 +20192,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 2099,
+      "staticMainCharacters": 2103,
       "structuredData": [],
       "remediation": []
     },
@@ -38853,7 +38853,7 @@
         "/workflows/"
       ],
       "contentPurpose": "Site information, navigation or error route",
-      "staticMainCharacters": 1888,
+      "staticMainCharacters": 1938,
       "structuredData": [],
       "remediation": [],
       "deployedOrigin": "https://kitolune.ayushh.in",
