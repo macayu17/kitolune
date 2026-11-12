@@ -22,9 +22,16 @@ const ownerRelease = {
 
 // 'owner-released' records the owner's decision to publish every working tool. It is not a
 // claim that each one passed the full tool checklist. Experimental tools stay out of search.
+// Pages that run the same code as another page. Google reported json-viewer as crawled but not
+// indexed on 2026-11-11; it stays usable but out of search so it doesn't compete with json-formatter.
+const searchDuplicates = new Set(['json-viewer']);
+
 export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fromEntries(
   tools
-    .filter((tool) => tool.status === 'implemented' && hasToolRoute(tool))
+    .filter(
+      (tool) =>
+        tool.status === 'implemented' && hasToolRoute(tool) && !searchDuplicates.has(tool.id),
+    )
     .map((tool) => [
       tool.id,
       {

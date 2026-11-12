@@ -137,6 +137,21 @@ const cases: Array<[string, (page: Page) => Promise<void>]> = [
   ['/text/word-counter/', (page) => runText(page, `${MARKER} two three`)],
   ['/text/case-converter/', (page) => runText(page, MARKER)],
   ['/developer/json-formatter/', (page) => runText(page, `{"secret":"${MARKER}"}`)],
+  ['/developer/json-validator/', (page) => runText(page, `{"secret":"${MARKER}"}`)],
+  ['/developer/html-encode/', (page) => runText(page, `<b>${MARKER}</b>`)],
+  [
+    '/developer/hex-to-binary/',
+    (page) => runText(page, Buffer.from(MARKER).toString('hex').replace(/../g, '$& ')),
+  ],
+  [
+    '/files/hex-viewer/',
+    async (page) => {
+      await page
+        .locator('input[type=file]')
+        .setInputFiles(file('note.bin', 'application/octet-stream', Buffer.from(MARKER)));
+      await expect(page.locator('pre.text-preview')).toContainText('50 52 49 56');
+    },
+  ],
   ['/data/csv-to-json/', (page) => runText(page, `name\n${MARKER}`)],
   [
     '/developer/password-generator/',

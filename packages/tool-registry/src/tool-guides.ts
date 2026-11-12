@@ -413,6 +413,85 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
     relatedToolIds: ['json-validator', 'json-minifier', 'json-to-csv'],
     networkEvidence: 'e2e/tool-guides.spec.ts',
   },
+  'json-validator': {
+    steps: [
+      'Paste your JSON in Input.',
+      'Select Run tool.',
+      "Read the result. Valid JSON shows Valid JSON. Anything else shows your browser's error message, which usually points to where parsing stopped.",
+    ],
+    questions: [
+      {
+        question: 'Does it change my JSON?',
+        answer:
+          'No. It only checks the text. Format JSON indents it and Minify JSON removes the whitespace.',
+      },
+      {
+        question: 'Are comments or trailing commas allowed?',
+        answer:
+          'No. The check follows standard JSON, so comments, trailing commas and single-quoted strings are reported as errors.',
+      },
+    ],
+    relatedToolIds: ['json-formatter', 'json-minifier', 'json-diff'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'html-encode': {
+    steps: [
+      'Type or paste your text in Input.',
+      'Select Run tool. The characters & < > " and \' become &amp; &lt; &gt; &quot; and &#39;.',
+      'Select Download result, or copy it from the result box.',
+    ],
+    questions: [
+      {
+        question: 'Are accented letters and emoji encoded too?',
+        answer:
+          'No. Only those five characters change. Everything else is kept as it is, which displays correctly on a UTF-8 page.',
+      },
+      {
+        question: 'Can I use the result inside JavaScript, CSS or a URL?',
+        answer:
+          'No. This escaping is for text between HTML tags and inside quoted attribute values. Use URL encode for links.',
+      },
+    ],
+    relatedToolIds: ['html-decode', 'url-encode', 'markdown-to-html'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'hex-to-binary': {
+    steps: [
+      'Paste hex bytes in Input, such as 48 65 6c 6c 6f. Spaces and line breaks are ignored.',
+      'Select Run tool. Each byte becomes eight binary digits, separated by spaces.',
+      'Select Download result, or copy it from the result box.',
+    ],
+    questions: [
+      {
+        question: 'Can I paste values like 0x48 or 48,65?',
+        answer:
+          'No. Use only hex digits and spaces, with two digits per byte. A 0x prefix, commas or an odd number of digits shows an error.',
+      },
+    ],
+    relatedToolIds: ['binary-to-hex', 'hex-to-text', 'text-to-hex'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
+  'hex-viewer': {
+    steps: [
+      'Select Choose a file, or drop one on the page.',
+      'Read the first 256 bytes, shown as hex with two digits per byte.',
+      'Choose another file to look at it instead.',
+    ],
+    questions: [
+      {
+        question: 'Why do I only see the start of the file?',
+        answer:
+          'Only the first 256 bytes are read. That covers the header where most formats identify themselves, and large files open instantly.',
+      },
+      {
+        question: 'How do I find out what type of file it is?',
+        answer:
+          'Use File type detector, which checks the opening bytes against common format signatures.',
+      },
+    ],
+    relatedToolIds: ['file-type-detector', 'file-checksum', 'file-metadata'],
+    networkEvidence: 'e2e/tool-guides.spec.ts',
+  },
   'password-generator': {
     steps: [
       'Select Run tool to make a new 16-character password.',

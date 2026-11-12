@@ -734,3 +734,13 @@ never page content, filenames or typed text. Clarity and Speed Insights stay lim
 information pages above, and the CSP is unchanged. The one-time notice now shows on whichever page
 a visitor opens first. Upgrade path: drop the counter from tool pages if the owner wants the
 strict "nothing leaves the tool page" promise back.
+
+### Duplicate tool pages stay out of search — 2026-11-12
+
+Search Console reported five tool pages as crawled but not indexed. One of them, JSON viewer,
+runs the same transform as Format JSON, so no amount of copy makes it a different page. It is
+removed from `toolSeoReviews`, which makes it noindex, drops it from the sitemap and removes its
+structured data; the tool itself still works. The other four (JSON validator, HTML encode, Hex to
+binary, Hex viewer) are distinct, so they got written guides and network-intercept cases instead.
+Other pairs that share one code path (hash-generator/checksum-calculator,
+unicode-converter/unicode-inspector) stay indexed until Google flags them or the owner decides.
