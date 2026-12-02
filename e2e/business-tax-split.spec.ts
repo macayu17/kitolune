@@ -28,7 +28,8 @@ test('tax split reconciles, downloads, validates and keeps private names local',
     `Net amount: 100.00\nTax total: 18.00\n${marker} (50%): 9.00\nComponent B (50%): 9.00\nTotal amount: 118.00`,
   );
   await amount.fill('0.05');
-  await expect(metrics).toHaveCount(0);
+  // Results follow the inputs: the 118 result must not stay on screen.
+  await expect(metrics).not.toContainText('100.00');
   await page.getByLabel('Tax basis', { exact: true }).selectOption('added');
   await page.getByLabel('Tax rate (%)', { exact: true }).fill('10');
   await calculate.click();

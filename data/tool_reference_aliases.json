@@ -72,5 +72,9 @@
   "x-header-image": "x-header",
   "linkedin-post-image": "linkedin-post",
   "linkedin-banner-image": "linkedin-banner",
-  "youtube-thumbnail-image": "youtube-thumbnail"
+  "youtube-thumbnail-image": "youtube-thumbnail",
+  "wifi-qr": "qr-code-generator",
+  "ean-barcode": "barcode-generator",
+  "upc-barcode": "barcode-generator",
+  "zip-tool": "archive-browser"
 }

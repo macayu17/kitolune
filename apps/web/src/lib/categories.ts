@@ -8,6 +8,7 @@ export const categoryNames: Record<string, string> = {
   design: 'Design tools',
   utilities: 'Utilities',
   business: 'Business tools',
+  media: 'Audio and video tools',
   workflows: 'Workflows and on-device AI',
 };
 
@@ -71,6 +72,11 @@ export const hubs = {
     title: 'Private everyday utilities and converters | Kitolune',
     intro:
       'Unit converters, percentage, age, date, loan and tip calculators, and other small everyday helpers that run on your device. Free, with no account.',
+  },
+  media: {
+    title: 'Private audio and video tools in your browser | Kitolune',
+    intro:
+      'Trim, fade, normalize, join and convert audio, generate test tones, and pull frames and thumbnails from video. Everything is decoded on your device; nothing is uploaded.',
   },
   business: {
     title: 'Private business calculators and documents | Kitolune',

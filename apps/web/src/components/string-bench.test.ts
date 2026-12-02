@@ -1,3 +1,4 @@
+import { asyncStringTools } from '../lib/crypto-string-tools';
 import { describe, expect, it } from 'vitest';
 import { tools } from '@kitolune/tool-registry';
 import { runStringTool } from '../lib/string-tools';
@@ -11,7 +12,9 @@ describe('utility dispatch', () => {
     for (const tool of tools.filter(
       (tool) =>
         ['text', 'developer', 'data', 'design', 'utilities'].includes(tool.category) &&
-        tool.status === 'implemented',
+        tool.status === 'implemented' &&
+        tool.engineId === 'strings' &&
+        !asyncStringTools.has(tool.id),
     )) {
       try {
         runStringTool(tool.id, '10', '2', '1');

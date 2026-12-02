@@ -6,9 +6,74 @@
   "amount-in-words": "output",
   "archive-browser": "page",
   "area-converter": "page",
+  "ascii-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "ascii-table": "output",
   "aspect-ratio": "output",
+  "audio-converter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-fade": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-inspector": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-joiner": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-speed": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-trimmer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-volume": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "audio-waveform": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "avif-to-jpg": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "avif-to-png": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "axios-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "barcode-generator": "output",
+  "base32-encoder": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "base64-decode": "output",
   "base64-encode": "output",
   "base64-to-image": "output",
@@ -17,31 +82,121 @@
   "batch-image-resize": "output",
   "batch-rename": "page",
   "bill-generator": "output",
+  "binary-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "binary-to-hex": "output",
+  "binaural-beats": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "blur-image": "output",
   "bmi-calculator": "output",
+  "bmp-to-png": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "bold-text-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "booklet-pdf": "output",
   "border-radius-generator": "output",
   "box-shadow-generator": "output",
   "break-even-calculator": "output",
+  "bubble-text": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "bytes-converter": "page",
+  "cagr-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "calorie-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "camel-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "caption-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "case-converter": "output",
   "character-counter": "output",
   "checksum-calculator": "output",
+  "cidr-splitter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "clamp-generator": "output",
+  "code-point-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "color-converter": "output",
   "color-picker": "output",
   "commission-calculator": "output",
   "compare-pdfs": "manual",
+  "compound-interest": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "compress-pdf": "output",
+  "constant-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "contrast-checker": "output",
+  "conventional-commit": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "conversion-rate": "output",
+  "countdown-timer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "cpc-calculator": "output",
   "cpm-calculator": "output",
   "credit-note": "output",
   "cron-helper": "output",
   "crop-pdf": "output",
+  "css-blob-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "css-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-analyzer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "csv-cleaner": {
     "kind": "output",
     "checkedOn": "2 December 2026",
     "browser": "desktop Chromium"
@@ -58,60 +213,254 @@
   },
   "csv-duplicate-rows": "output",
   "csv-formatter": "output",
-  "csv-merge": { "kind": "output", "checkedOn": "2 December 2026", "browser": "desktop Chromium" },
+  "csv-merge": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "csv-merge-columns": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-missing": {
     "kind": "output",
     "checkedOn": "2 December 2026",
     "browser": "desktop Chromium"
   },
   "csv-sort-filter": "output",
+  "csv-split-column": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-to-json": "output",
+  "csv-to-pdf": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "csv-to-sql": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-to-tsv": "output",
   "csv-validator": "output",
   "ctr-calculator": "output",
+  "curl-converter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "curl-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "cursive-text-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "date-difference": "output",
   "delete-pdf-pages": "output",
   "delivery-note": "output",
   "dice-roller": "output",
   "diff-checker": "output",
   "discount-calculator": "output",
+  "dot-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "dpi-calculator": "output",
+  "dtmf-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "duotone-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "duplicate-file-finder": "page",
   "duplicate-pdf-pages": "output",
+  "duplicate-word-finder": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "duration-calculator": "output",
+  "edge-detection": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "edit-pdf-info": "output",
+  "electricity-cost-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "emboss-image": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "expense-report": "output",
   "exponent-calculator": "output",
+  "extract-audio": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "extract-emails": "output",
   "extract-hashtags": "output",
+  "extract-mentions": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "extract-numbers": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "extract-pdf-pages": "output",
   "extract-pdf-text": "output",
   "extract-phone-numbers": "output",
   "extract-urls": "output",
   "factorial-calculator": "output",
+  "fancy-text-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "fancy-to-plain-text": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "fetch-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "file-checksum": "page",
   "file-compare": "page",
   "file-inspector": "page",
+  "file-integrity-checker": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "file-metadata": "page",
   "file-size-analyzer": "page",
   "file-to-data-uri": "page",
   "file-type-detector": "page",
+  "fill-pdf-form": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "film-grain": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "find-replace": "output",
   "flatten-pdf": "output",
   "flip-pdf": "output",
   "folder-overview": "page",
   "fraction-calculator": "output",
   "freelance-rate-calculator": "output",
+  "frequency-sweep": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "fuel-cost-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "gamma-correction": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "gcd-lcm": "output",
   "gif-split": "output",
+  "git-branch-name": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "git-commands": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "github-url-parser": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "gitignore-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "golden-ratio": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "gradient-generator": "output",
+  "grid-calculator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "hash-generator": "output",
+  "hashtag-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "hex-to-binary": "output",
   "hex-to-text": "output",
   "hex-viewer": "page",
   "html-decode": "output",
   "html-encode": "output",
+  "html-to-markdown": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "html-to-pdf": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "http-headers-reference": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "http-status": "output",
+  "httpie-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "hue-shift": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "image-adjust": "output",
   "image-background-remove": "output",
   "image-background-replace": "output",
@@ -138,51 +487,281 @@
   "image-split": "output",
   "image-straighten": "output",
   "image-to-base64": "output",
+  "image-to-text": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "image-upscale": "output",
   "image-watermark": "output",
   "images-to-pdf": "output",
+  "inflation-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "insert-blank-pdf": "output",
   "instagram-post": "output",
   "instagram-story": "output",
+  "invert-image": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "invoice-generator": "output",
   "invoice-hours": "output",
   "invoice-pdf": "output",
+  "ip-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "ip-range-to-cidr": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "ipv6-calculator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "iso-8601-formatter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "italic-text-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "jpg-to-pdf": "output",
   "jpg-to-png": "output",
+  "jpg-to-webp": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "json-diff": "output",
+  "json-escape": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "json-flatten": "output",
   "json-formatter": "output",
   "json-minifier": "output",
+  "json-path": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "json-schema": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "json-sort-keys": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "json-to-csv": "output",
+  "json-to-sql": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "json-to-table": "output",
+  "json-to-typescript": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "json-to-yaml": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "json-unescape": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "json-unflatten": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "json-validator": "output",
   "json-viewer": "output",
   "jwt-decoder": "output",
+  "jwt-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "kebab-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "keyword-extractor": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "length-converter": "page",
+  "line-break-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "line-counter": "output",
+  "line-numbers": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "linkedin-banner": "output",
   "linkedin-post": "output",
   "loan-calculator": "output",
   "local-document-search": "page",
+  "local-pdf-summary": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "local-text-similarity": "page",
   "logarithm-calculator": "output",
   "lorem-ipsum": "output",
+  "lowercase": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "markdown-editor": "output",
+  "markdown-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "markdown-link-extractor": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "markdown-preview": "output",
   "markdown-to-html": "output",
+  "markdown-to-pdf": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "markdown-toc": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "markup-calculator": "output",
   "merge-pdf": "output",
+  "metronome": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "mime-lookup": "output",
+  "mock-csv": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "mock-data-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "mock-json": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "modulo-calculator": "output",
+  "morse-code": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "mortgage-calculator": "output",
   "n-up-pdf": "output",
   "nanoid-generator": "output",
+  "neo-brutalism-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "noise-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "normalize-audio": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "number-base-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "number-to-words": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "ocr-pdf": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "octal-converter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "open-graph": "output",
   "packing-slip": "output",
   "page-numbers-pdf": "output",
   "palette-from-image": "output",
   "palette-generator": "output",
+  "paragraph-counter": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "pascal-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "passphrase-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "password-generator": "output",
+  "password-strength": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "path-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "pdf-bates-numbering": "output",
   "pdf-font-inspector": "output",
   "pdf-grayscale-preview": "manual",
@@ -192,96 +771,491 @@
   "pdf-outline": "output",
   "pdf-page-size": "output",
   "pdf-studio": "page",
+  "pdf-to-html": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "pdf-to-images": "output",
   "pdf-to-jpg": "output",
   "pdf-to-markdown": "output",
   "pdf-to-png": "output",
+  "pdf-to-word": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "pdf-word-count": "manual",
   "percentage-calculator": "output",
   "percentage-change": "output",
+  "percentile-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "photo-editor": "output",
+  "pin-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "pixelate-image": "output",
   "png-to-jpg": "output",
   "png-to-pdf": "output",
+  "png-to-webp": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "pomodoro-timer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "posterize-image": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "prime-checker": "output",
   "profit-margin": "output",
   "proforma-invoice": "output",
   "proportion-calculator": "output",
   "purchase-order": "output",
+  "px-to-rem": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "qr-code-generator": "output",
   "quadratic-solver": "output",
   "query-string-builder": "output",
+  "query-string-parser": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "quote-generator": "output",
+  "random-base64": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "random-hex": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "random-name": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "random-number-generator": "output",
+  "random-picker": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "random-string": "output",
   "ratio-calculator": "output",
   "reading-time": "output",
   "receipt-generator": "output",
+  "regex-escape": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "regex-match-extractor": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "regex-splitter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "regex-tester": "output",
+  "relative-time": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "remove-blank-pdf-pages": "output",
   "remove-duplicate-lines": "output",
+  "remove-empty-lines": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "remove-extra-spaces": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "remove-silence": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "reorder-pdf": "output",
   "repair-pdf": "output",
+  "repeated-phrase-finder": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "resize-pdf": "output",
   "resolution-calculator": "output",
   "revenue-calculator": "output",
+  "reverse-audio": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "reverse-lines": "output",
   "reverse-pdf-pages": "output",
   "roas-calculator": "output",
   "roi-calculator": "output",
+  "roman-numerals": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "rot13": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "rotate-pdf": "output",
+  "rule-of-72": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "salary-calculator": "output",
+  "savings-goal": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "screenshot-border": "output",
   "screenshot-studio": "page",
+  "semver-calculator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "semver-parser": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "sentence-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "sentence-counter": "output",
+  "sepia-filter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "shuffle-lines": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "sign-pdf": "output",
   "signature-extractor": "output",
   "simple-interest": "output",
   "slug-generator": "output",
+  "small-caps-text": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "smart-quotes": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "snake-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "social-character-counter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "solarize-image": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "sort-lines": "output",
   "spacing-calculator": "output",
   "speed-converter": "page",
+  "split-bill": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "split-pdf": "output",
   "split-pdf-by-size": "output",
   "split-pdf-in-half": "output",
+  "sql-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "sql-in-clause": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "sql-insert-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "sql-minifier": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "standard-deviation": "output",
   "statistics-calculator": "output",
+  "stereo-to-mono": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "stopwatch": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "strikethrough-text": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "strip-html-tags": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "subnet-calculator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "svg-inspector": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "svg-optimizer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "svg-to-png": "output",
   "tax-split": "output",
   "temperature-converter": "page",
+  "text-analyzer": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "text-cleaner": "output",
   "text-compare": "output",
+  "text-redactor": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "text-shadow-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "text-summarizer": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "text-to-hex": "output",
   "text-to-pdf": "output",
+  "text-to-speech": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "thread-splitter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "threshold-image": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "time-calculator": "output",
+  "timer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "timesheet-generator": "output",
   "timestamp-converter": "output",
   "tip-calculator": "output",
+  "title-case": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "tone-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "totp-generator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "trim-whitespace": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "tsv-to-csv": "output",
   "type-scale": "output",
+  "ulid-generator": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "unicode-converter": "output",
   "unicode-inspector": "output",
   "unit-converter": "page",
   "unit-price": "output",
+  "uppercase": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "url-cleaner": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "url-decode": "output",
   "url-encode": "output",
   "url-parser": "output",
+  "user-agent": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "utm-builder": "output",
+  "utm-cleaner": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "uuid-generator": "output",
   "vat-calculator": "output",
   "vcard-qr": "output",
+  "video-frames": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "video-inspector": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "video-thumbnails": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "viewport-calculator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "vignette-effect": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "volume-converter": "page",
   "watermark-pdf": "output",
   "webp-convert": "output",
+  "webp-to-jpg": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "webp-to-pdf": "output",
+  "webp-to-png": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "weight-converter": "page",
   "weighted-average": "output",
   "whitespace-cleaner": "output",
+  "whitespace-visualizer": {
+    "kind": "page",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "word-counter": "output",
   "workflow-builder": "manual",
   "working-days": "output",
+  "world-clock": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "x-header": "output",
   "x-post": "output",
+  "xml-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "xml-validator": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "yaml-formatter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "yaml-json": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "yaml-to-json": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "youtube-thumbnail": "output",
   "zip-creator": "output",
   "zip-extractor": "output"

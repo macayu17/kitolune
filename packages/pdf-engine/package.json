@@ -10,7 +10,8 @@
     "./limits": "./src/limits.ts",
     "./split-plan": "./src/split-plan.ts",
     "./rotate-plan": "./src/rotate-plan.ts",
-    "./page-plan": "./src/page-plan.ts"
+    "./page-plan": "./src/page-plan.ts",
+    "./forms": "./src/forms.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit -p tsconfig.json"

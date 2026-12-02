@@ -71,7 +71,6 @@ const backlog: [string, string, string, string][] = [
   ['images', 'heic-to-jpg', 'HEIC to JPG', 'Convert phone photos into JPEG images.'],
   ['images', 'tiff-to-png', 'TIFF to PNG', 'Convert TIFF pages into PNG images.'],
   ['images', 'gif-maker', 'GIF maker', 'Combine frames into an animated GIF.'],
-  ['images', 'image-ocr', 'Image to text', 'Recognize text in an image.'],
   ['images', 'image-vectorizer', 'Image to SVG', 'Trace a bitmap into vector shapes.'],
   ['text', 'spell-checker', 'Spell checker', 'Review spelling locally.'],
   ['text', 'text-to-speech', 'Text to speech', 'Listen to text using an offline voice.'],
@@ -80,7 +79,6 @@ const backlog: [string, string, string, string][] = [
   ['developer', 'sql-formatter', 'SQL formatter', 'Format queries for easier reading.'],
   ['data', 'csv-column-picker', 'CSV column picker', 'Keep and reorder selected columns.'],
   ['data', 'csv-merge', 'Merge CSV files', 'Combine tables with matching columns.'],
-  ['files', 'file-renamer', 'Batch rename files', 'Preview and download a renamed batch.'],
   [
     'files',
     'duplicate-file-finder',

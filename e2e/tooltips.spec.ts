@@ -47,8 +47,11 @@ test('hints support keyboard, Escape, pointer travel, viewport bounds and cleanu
   await page.keyboard.press('Escape');
   await expect(hint).toHaveCount(0);
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Search tools', exact: true }).focus();
-  await expect(hint).toHaveText('Search tools');
+  await page.goto('/');
+  // Phones show search as a labelled bar, so check the first visible icon-only control instead.
+  const phoneIcon = page.locator('aside button[data-tooltip]:visible').first();
+  await phoneIcon.focus();
+  await expect(hint).toHaveText((await phoneIcon.getAttribute('data-tooltip'))!);
   const box = (await hint.boundingBox())!;
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(390);

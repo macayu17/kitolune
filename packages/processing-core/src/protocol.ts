@@ -167,7 +167,7 @@ export type HeaderOptions = {
   pages: 'all' | string;
 };
 export type BatesOptions = { prefix: string; start: number; pages: 'all' | string };
-export type TextPdfOptions = { text: string };
+export type TextPdfOptions = { text: string; mono?: boolean };
 export type MarginOptions = { margin: 18 | 36 | 72 };
 export type BookletOptions = { pages: 'all' };
 export type MixOptions = { order: 'alternate' };

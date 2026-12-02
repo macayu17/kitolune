@@ -4,7 +4,13 @@ import { FileDropzone } from '@/components/local-file-drop';
 
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@kitolune/ui';
-import { dataUri, duplicateGroups, FILE_READ_LIMIT } from '@/lib/file-tools';
+import {
+  dataUri,
+  digestHex,
+  duplicateGroups,
+  FILE_READ_LIMIT,
+  parseExpectedDigest,
+} from '@/lib/file-tools';
 import { runArchiveJob } from '@/lib/archive-job';
 import { createArchiveWorker, preloadLocalWorker } from '@/lib/merge-worker';
 
@@ -32,6 +38,7 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
   const [error, setError] = useState<string | null>(null);
   const [downloads, setDownloads] = useState<SavedFile[]>([]);
   const [busy, setBusy] = useState(false);
+  const [expected, setExpected] = useState('');
   const abortRef = useRef<AbortController | null>(null);
   const runId = useRef(0);
   const alive = useRef(true);
@@ -60,7 +67,7 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
     });
   }
 
-  async function run(next = files) {
+  async function run(next = files, wanted = expected) {
     const generation = ++runId.current;
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -108,6 +115,16 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
       if (id === 'hex-viewer') {
         const bytes = new Uint8Array(await file.slice(0, 256).arrayBuffer());
         setNote([...bytes].map((byte) => byte.toString(16).padStart(2, '0')).join(' '));
+        return;
+      }
+      if (id === 'file-integrity-checker') {
+        const { hex, algorithm } = parseExpectedDigest(wanted);
+        const actual = await digestHex(algorithm, await file.arrayBuffer());
+        setNote(
+          actual === hex
+            ? `Match. The ${algorithm} checksum of ${file.name} is the one you expected:\n${actual}`
+            : `No match. This file is not the one the checksum describes. Do not open it if it came from the internet.\nExpected ${hex}\nActual   ${actual}`,
+        );
         return;
       }
       if (id === 'file-checksum') {
@@ -188,6 +205,22 @@ export function FileBench({ id, limitations }: { id: string; limitations: string
 
   return (
     <section className="tool-panel">
+      {id === 'file-integrity-checker' ? (
+        <label className="tool-option-field" htmlFor="expected-checksum">
+          Expected checksum (SHA-1, SHA-256, SHA-384 or SHA-512)
+          <input
+            id="expected-checksum"
+            spellCheck={false}
+            autoComplete="off"
+            value={expected}
+            disabled={busy}
+            onChange={(event) => {
+              setExpected(event.target.value);
+              if (files[0]) void run(files, event.target.value);
+            }}
+          />
+        </label>
+      ) : null}
       <FileDropzone
         label={multiple ? 'Choose files' : 'Choose a file'}
         description="Files stay on this device."

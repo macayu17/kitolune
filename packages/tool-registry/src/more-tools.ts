@@ -37,7 +37,7 @@ const local = [
   'Tested in desktop browsers. Very large files may be slow or fail on phones.',
 ];
 
-export const moreTools: ToolDefinition[] = [
+const rows: ToolDefinition[] = [
   tool(
     'pdf-metadata',
     '/pdf/pdf-metadata/',
@@ -171,6 +171,98 @@ export const moreTools: ToolDefinition[] = [
     'Turn the text layer into simple Markdown.',
     [...local, 'Headings and layout are not reconstructed. Scans stay empty.'],
   ),
+  tool(
+    'fill-pdf-form',
+    '/pdf/fill-pdf-form/',
+    'Fill PDF forms',
+    'Type into the text boxes, tick boxes and drop-downs of a fillable PDF form, then save it.',
+    [
+      ...local,
+      'Works with fillable (AcroForm) fields. Printed forms with no fields need Sign PDF instead.',
+      'XFA forms and signature fields are not filled. Encrypted PDFs are refused.',
+      'Flattening makes the answers permanent page content.',
+    ],
+  ),
+  {
+    ...tool(
+      'pdf-to-word',
+      '/pdf/pdf-to-word/',
+      'PDF to Word',
+      'Turn the text of a PDF into an editable Word (.docx) document, page by page.',
+      [
+        ...local,
+        'Text and paragraphs are kept. Images, tables, columns and fonts are not rebuilt.',
+        'The first 40 pages are converted. Scanned pages have no text and need OCR first.',
+      ],
+    ),
+    outputMime: ['application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+  },
+  {
+    ...tool(
+      'pdf-to-html',
+      '/pdf/pdf-to-html/',
+      'PDF to HTML',
+      'Turn the text of a PDF into a clean, readable HTML page with a section per page.',
+      [
+        ...local,
+        'Paragraphs are kept. Images, tables and the original layout are not rebuilt.',
+        'The first 40 pages are converted. Scanned pages have no text and need OCR first.',
+      ],
+    ),
+    outputMime: ['text/html'],
+  },
+  {
+    ...tool(
+      'local-pdf-summary',
+      '/pdf/summarize-pdf/',
+      'Summarize PDF',
+      'Pick the key sentences and terms from a PDF on your device, with no AI service or upload.',
+      [
+        ...local,
+        'This is an extractive summary: it quotes the most representative sentences. It does not write new text.',
+        'The first 40 pages are read. Scanned pages have no text and need OCR first.',
+      ],
+    ),
+    outputMime: ['text/plain'],
+  },
+  ...(
+    [
+      [
+        'markdown-to-pdf',
+        'Markdown to PDF',
+        'Markdown',
+        'text/markdown',
+        'Headings, lists, links and quotes are laid out as plain text. Images and tables are not drawn.',
+      ],
+      [
+        'html-to-pdf',
+        'HTML to PDF',
+        'HTML',
+        'text/html',
+        'Tags are removed and the text is laid out. Styles, images and scripts are not rendered.',
+      ],
+      [
+        'csv-to-pdf',
+        'CSV to PDF',
+        'CSV',
+        'text/csv',
+        'Columns are aligned in a fixed-width font. Cells over 28 characters are shortened.',
+      ],
+    ] as const
+  ).map(([id, title, name, mime, note]) => ({
+    ...tool(
+      id,
+      `/pdf/${id}/`,
+      title,
+      `Paste or open a ${name} file and turn it into letter-size PDF pages on this device.`,
+      [
+        `Up to 20,000 characters of text after the ${name} is converted, and 100 pages.`,
+        note,
+        'Characters outside the standard PDF font set are shown as ?.',
+      ],
+    ),
+    inputMime: [mime],
+  })),
   {
     ...tool('png-to-pdf', '/pdf/png-to-pdf/', 'PNG to PDF', 'Place PNG images on PDF pages.', [
       ...local,
@@ -211,3 +303,17 @@ export const moreTools: ToolDefinition[] = [
     ],
   ),
 ];
+
+// These read the PDF text layer with PDFium, which ships in the PDF Studio pack.
+const textLayerReaders = new Set([
+  'pdf-to-markdown',
+  'pdf-to-word',
+  'pdf-to-html',
+  'local-pdf-summary',
+]);
+
+export const moreTools: ToolDefinition[] = rows.map((item) =>
+  textLayerReaders.has(item.id)
+    ? { ...item, engineId: 'pdfium', requiredPack: 'pdf-studio' }
+    : item,
+);

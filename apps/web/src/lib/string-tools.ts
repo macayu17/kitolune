@@ -4,6 +4,8 @@ import { runMathTool } from './math-tools';
 import { readJsonTable, runDataTool } from './data-tools';
 import { decodeHTML } from 'entities';
 import { decodeBase64, encodeBase64 } from './binary-codec';
+import { runBatchTwoTool } from './batch-two-tools';
+import { runMoreStringTool } from './more-string-tools';
 
 function linesOf(text: string): string[] {
   return text.replace(/\r\n/g, '\n').split('\n');
@@ -130,6 +132,10 @@ export function runStringTool(
       throw new Error('The generated URL exceeds the 8,192-character limit.');
     return result;
   }
+  const more = runMoreStringTool(id, text, values);
+  if (more !== undefined) return more;
+  const batchTwo = runBatchTwoTool(id, text, values);
+  if (batchTwo !== undefined) return batchTwo;
   if (id === 'amount-in-words') return amountInWords(values);
   const businessResult = runBusinessCalculator(id, values);
   if (businessResult !== undefined) return businessResult;
@@ -146,6 +152,8 @@ export function runStringTool(
     'line-counter': 'Lines',
     'sentence-counter': 'Sentences',
     'reading-time': 'Reading time',
+    'text-analyzer': 'Words',
+    'paragraph-counter': 'Paragraphs',
   };
   if (id in counters) return textStats(text, counters[id]!);
   if (id === 'case-converter')
@@ -275,8 +283,6 @@ export function runStringTool(
     ).join('');
   }
   if (id === 'uuid-generator') return crypto.randomUUID();
-  if (id === 'ulid-generator')
-    return `${Date.now().toString(36)}${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`.toUpperCase();
   if (id === 'hash-generator' || id === 'checksum-calculator') return 'Computing SHA-256…';
   if (id === 'timestamp-converter') {
     const input = text.trim();

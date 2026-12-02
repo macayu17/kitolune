@@ -23,7 +23,7 @@ function triple(row: readonly string[]): [string, string, string] {
   return [row[0] ?? '', row[1] ?? '', row[2] ?? ''];
 }
 
-function local(
+export function local(
   category: string,
   id: string,
   title: string,
@@ -856,6 +856,15 @@ export const fileTools: ToolDefinition[] = [
   ),
   local(
     'files',
+    'file-integrity-checker',
+    'File integrity checker',
+    'Check a download against its published SHA-256, SHA-1 or SHA-512 checksum.',
+    'The file is hashed on this device. A match shows the file is unchanged, not that its publisher is trustworthy.',
+    ['application/octet-stream'],
+    ['text/plain'],
+  ),
+  local(
+    'files',
     'file-checksum',
     'File checksum',
     'Compute a SHA-256 checksum.',
@@ -915,7 +924,6 @@ export const devTools: ToolDefinition[] = [
   ['http-status', 'HTTP status', 'Look up a common HTTP status code.'],
   ['mime-lookup', 'MIME type', 'Look up a MIME type from a file extension.'],
   ['cron-helper', 'Cron helper', 'Describe a five-field cron expression.'],
-  ['ulid-generator', 'ULID', 'Create a time-prefixed ULID.'],
   ['nanoid-generator', 'Nano ID', 'Create a short random id.'],
   ['checksum-calculator', 'Checksum text', 'SHA-256 a piece of text.'],
   ['ascii-table', 'ASCII table', 'Show printable ASCII characters.'],

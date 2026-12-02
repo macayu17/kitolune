@@ -14,6 +14,7 @@ import {
   assertImageFile,
 } from '../lib/image-guard';
 import type { ImageFile, ImageOptions, ImageShot } from '../lib/image-render';
+import { pixelEffects } from '../lib/pixel-effects';
 import { createImageWorker, preloadLocalWorker } from '../lib/merge-worker';
 
 type Preview = { name: string; url: string; type: string };
@@ -33,6 +34,8 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
   const [color, setColor] = useState('#1f6b4e');
   const [trim, setTrim] = useState('10');
   const [level, setLevel] = useState('245');
+  const effect = pixelEffects[id];
+  const [amount, setAmount] = useState(String(effect?.value ?? ''));
   const [busy, setBusy] = useState(false);
   const [textReady, setTextReady] = useState(false);
   const urls = useRef<string[]>([]);
@@ -69,6 +72,7 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
       straighten: 2,
       trim: Number(trim) || 10,
       level: Number(level) || 245,
+      amount: amount === '' ? undefined : Number(amount),
     };
   }
 
@@ -204,7 +208,22 @@ export function ImageBench({ id, limitations }: { id: string; limitations: strin
           />
         </label>
       ) : null}
-      {id === 'image-background-replace' ? (
+      {effect ? (
+        <label className="tool-option-field" htmlFor={`${id}-amount`}>
+          {effect.label}
+          <input
+            id={`${id}-amount`}
+            type="number"
+            min={effect.min}
+            max={effect.max}
+            step={effect.max <= 3 ? 0.1 : 1}
+            disabled={busy}
+            value={amount}
+            onChange={(event) => setAmount(event.target.value)}
+          />
+        </label>
+      ) : null}
+      {id === 'image-background-replace' || id === 'duotone-generator' ? (
         <label className="tool-option-field" htmlFor={`${id}-color`}>
           Replacement color
           <input

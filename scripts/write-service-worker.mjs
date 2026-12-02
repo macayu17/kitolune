@@ -131,12 +131,21 @@ packs.push(
     ['semantic-search', 'text-similarity'],
   ),
 );
+const isOcrAsset = ({ url }) => url.startsWith('/ocr/');
+packs.push(
+  pack(
+    'ocr',
+    all.filter(isOcrAsset).map((asset) => asset.url),
+    ['ocr'],
+  ),
+);
 const coreAssets = all
   .filter(
     (item) =>
       !item.url.startsWith('/workers/') &&
       !item.url.startsWith('/pdfium/') &&
-      !isAiEngineAsset(item),
+      !isAiEngineAsset(item) &&
+      !isOcrAsset(item),
   )
   .sort((a, b) => a.url.localeCompare(b.url));
 const discovered = all.map((item) => item.url).filter((url) => url.endsWith('/') && url !== '/');

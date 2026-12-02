@@ -1,3 +1,4 @@
+import { applyPixelEffect, pixelEffects } from './pixel-effects';
 import { zipSync } from 'fflate';
 import { dataUri } from './file-tools';
 import type { ScreenshotAnalysis } from './screenshot-analysis';
@@ -21,6 +22,8 @@ export type ImageOptions = {
   trim: number;
   /** Pixels with every channel above this count as background. */
   level: number;
+  /** Strength for the per-pixel effects, in the range pixelEffects gives. */
+  amount?: number;
 };
 export type ImageShot = { name: string; type: string; buffer: ArrayBuffer };
 export type ImageResult = {
@@ -238,6 +241,11 @@ export async function renderImageBytes(
       } else if (id === 'image-filters') {
         context.filter = 'contrast(1.3)';
         context.drawImage(bitmap, 0, 0);
+      } else if (Object.hasOwn(pixelEffects, id)) {
+        context.drawImage(bitmap, 0, 0);
+        const image = context.getImageData(0, 0, canvas.width, canvas.height);
+        applyPixelEffect(id, image, options.amount, options.color);
+        context.putImageData(image, 0, 0);
       } else if (id === 'image-adjust') {
         context.filter = `brightness(${1 + options.brightness})`;
         context.drawImage(bitmap, 0, 0);
@@ -311,8 +319,8 @@ export async function renderImageBytes(
       } else if (id === 'image-upscale') {
         canvas = canvasFrom(bitmap, bitmap.width * 2, bitmap.height * 2);
       }
-      const jpeg = id.includes('compress') || id === 'png-to-jpg' || id === 'image-optimizer';
-      const webp = id === 'webp-convert';
+      const jpeg = id.includes('compress') || id.endsWith('-to-jpg') || id === 'image-optimizer';
+      const webp = id === 'webp-convert' || id.endsWith('-to-webp');
       if (jpeg) canvas = flattenWhite(canvas);
       const type = jpeg ? 'image/jpeg' : webp ? 'image/webp' : 'image/png';
       const extension = jpeg ? 'jpg' : webp ? 'webp' : 'png';

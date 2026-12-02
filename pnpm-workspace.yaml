@@ -5,6 +5,8 @@ allowBuilds:
   esbuild: true
   workerd: true
   sharp: true
+  # Its only script prints a funding banner.
+  tesseract.js: false
 overrides:
   'compression@<1.8.2': 1.8.2
   'cross-spawn@>=7.0.0 <7.1.0': 7.1.0

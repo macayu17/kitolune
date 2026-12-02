@@ -1,10 +1,11 @@
+import { asyncStringTools, runAsyncStringTool } from './crypto-string-tools';
 import { describe, expect, it } from 'vitest';
 import { tools } from '@kitolune/tool-registry';
 import { runStringTool, textStats } from './string-tools';
 import { toolExamples } from './tool-examples';
 
 describe('tool examples', () => {
-  it.each(Object.entries(toolExamples))('%s example produces a result', (id, example) => {
+  it.each(Object.entries(toolExamples))('%s example produces a result', async (id, example) => {
     const tool = tools.find((item) => item.id === id);
     expect(tool, `${id} is not in the registry`).toBeDefined();
     const values = {
@@ -17,7 +18,10 @@ describe('tool examples', () => {
       ...example,
     };
     const { text = '', extra = '', second = '' } = values;
-    expect(runStringTool(id, text, extra, second, values).trim()).not.toBe('');
+    const result = asyncStringTools.has(id)
+      ? await runAsyncStringTool(id, text, values)
+      : runStringTool(id, text, extra, second, values);
+    expect(result.trim()).not.toBe('');
   });
 
   it('counters lead with their own figure and keep the full set', () => {

@@ -27,14 +27,19 @@ const imageGroups: Array<[string, RegExp]> = [
   ['Resize & arrange', /resize|crop|rotate|flip|straighten|upscale|split|combine|contact|batch/],
   [
     'Adjust & effects',
-    /blur|pixel|filter|adjust|gray|sharpen|background|watermark|round|border|shadow|photo-editor|redact/,
+    /blur|pixel|filter|adjust|gray|sharpen|background|watermark|round|border|shadow|photo-editor|redact|sepia|invert|threshold|posterize|solarize|gamma|hue|vignette|grain|emboss|edge-detection|duotone/,
   ],
 ];
 
 const textGroups: Array<[string, RegExp]> = [
-  ['Measure', /count|reading-time/],
-  ['Edit text', /case|sort|reverse|duplicate|replace|clean|whitespace|slug|unicode/],
-  ['Extract & preview', /extract|markdown/],
+  ['Social posts', /social|thread|hashtag|line-break|caption/],
+  ['Measure', /count|reading-time|analyzer|phrase/],
+  ['Fancy text', /bold|italic|cursive|strikethrough|small-caps|bubble|fancy/],
+  ['Extract & preview', /extract|markdown|duplicate-word/],
+  [
+    'Edit text',
+    /case|sort|reverse|duplicate|replace|clean|whitespace|slug|unicode|shuffle|trim|spaces|strip|quotes|line-numbers|empty|redact/,
+  ],
 ];
 
 const otherGroups: Record<string, Array<[string, RegExp]>> = {
@@ -46,31 +51,48 @@ const otherGroups: Record<string, Array<[string, RegExp]>> = {
     ['Archives', /zip|archive/],
     [
       'Inspect & compare',
-      /inspect|type|size|checksum|hex|metadata|compare|duplicate|folder|rename|data-uri/,
+      /inspect|type|size|checksum|integrity|hex|metadata|compare|duplicate|folder|rename|data-uri/,
     ],
   ],
   developer: [
+    ['API requests', /curl|fetch-|axios|httpie/],
+    ['Format & validate', /formatter|minifier|validator/],
     ['JSON & data', /json|csv|yaml|xml|base64|url|html|css|jwt|hash|uuid|regex|diff/],
-    ['Time & network', /timestamp|cron|http|mime|query/],
+    [
+      'Time & network',
+      /timestamp|cron|http|mime|query|user-agent|subnet|ip-converter|github|git-|semver|commit|cidr|ipv6/,
+    ],
+    [
+      'Case & encoding',
+      /case$|lowercase|uppercase|rot13|morse|base32|binary|ascii|octal|code-point|number-base|golden|px-to/,
+    ],
+    ['Generators & security', /password|passphrase|random|pin-|ulid|nanoid|sql|totp/],
+    ['CSS units', /viewport|grid-calculator/],
   ],
   data: [
+    ['Test data', /mock/],
     ['Tables', /csv|tsv|json/],
-    ['Statistics', /statistic|deviation/],
+    ['Statistics', /statistic|deviation|percentile/],
   ],
   utilities: [
-    ['Money & ratios', /percentage|ratio|tip|discount|interest|loan|price|unit-price/],
+    ['Clocks & timers', /stopwatch|timer|clock|metronome/],
+    [
+      'Money & ratios',
+      /percentage|ratio|tip|discount|interest|loan|price|unit-price|cagr|inflation|savings|rule-of|split-bill|cost/,
+    ],
     [
       'Units & dates',
-      /length|weight|temperature|bytes|speed|area|volume|date|age|time|duration|working-day|dpi|resolution/,
+      /length|weight|temperature|bytes|speed|area|volume|date|age|time|duration|working-day|dpi|resolution|iso-8601|calorie/,
     ],
     [
       'Numbers',
-      /prime|gcd|factorial|exponent|logarithm|modulo|quadratic|fraction|average|proportion|random|dice/,
+      /prime|gcd|factorial|exponent|logarithm|modulo|quadratic|fraction|average|proportion|random|dice|roman|number-to-words/,
     ],
   ],
   design: [
     ['Color', /color|contrast|gradient|palette/],
-    ['Layout', /shadow|radius|type-scale|clamp|spacing/],
+    ['Layout', /shadow|radius|type-scale|clamp|spacing|blob|brutalism/],
+    ['SVG', /svg/],
   ],
   business: [
     ['Documents', /invoice|receipt|billing|gst|packing|quote|credit-note|purchase-order|expense/],
@@ -79,7 +101,12 @@ const otherGroups: Record<string, Array<[string, RegExp]>> = {
     ['Finance & tax', /roi|vat|mortgage|interest|amount-in-words/],
   ],
   security: [['Local checks', /checksum|password|integrity|hash/]],
-  media: [['Playback & capture', /audio|video|voice|webcam|screen|tone|metronome/]],
+  media: [
+    ['Edit audio', /trim|volume|fade|speed|reverse|normalize|silence|mono|joiner/],
+    ['Convert & inspect', /converter|extract-audio|inspector|waveform/],
+    ['Generate sound', /tone|sweep|binaural|dtmf|noise/],
+    ['Video', /video/],
+  ],
   social: [['Post frames', /instagram|linkedin|youtube|social|hashtag|caption|thread/]],
 };
 

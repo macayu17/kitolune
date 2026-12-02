@@ -74,3 +74,34 @@ export function duplicateGroups(rows: Array<{ name: string; hash: string }>): st
   }
   return [...groups.values()].filter((names) => names.length > 1);
 }
+
+const digestLengths: Record<number, 'SHA-1' | 'SHA-256' | 'SHA-384' | 'SHA-512'> = {
+  40: 'SHA-1',
+  64: 'SHA-256',
+  96: 'SHA-384',
+  128: 'SHA-512',
+};
+
+/** Read a pasted checksum (any case, spaces, or "hash  filename" lines) and pick its algorithm by length. */
+export function parseExpectedDigest(text: string): {
+  hex: string;
+  algorithm: (typeof digestLengths)[number];
+} {
+  const hex = (
+    text
+      .trim()
+      .split(/\s+/)
+      .find((part) => /^[\da-f]+$/i.test(part)) ?? ''
+  ).toLowerCase();
+  const algorithm = digestLengths[hex.length];
+  if (!algorithm)
+    throw new Error(
+      'Paste a SHA-1, SHA-256, SHA-384 or SHA-512 checksum: 40, 64, 96 or 128 hex characters.',
+    );
+  return { hex, algorithm };
+}
+
+export async function digestHex(algorithm: string, bytes: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest(algorithm, bytes);
+  return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+}

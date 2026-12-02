@@ -1,5 +1,6 @@
 import './network-lockdown';
 import { parseStringRequest } from '@kitolune/processing-core';
+import { asyncStringTools, runAsyncStringTool } from '../lib/crypto-string-tools';
 import { runStringTool } from '../lib/string-tools';
 
 const scope = self as unknown as {
@@ -21,7 +22,9 @@ scope.onmessage = (event) => {
             ]
               .map((byte) => byte.toString(16).padStart(2, '0'))
               .join('')
-          : runStringTool(id, text, extra, second, values);
+          : asyncStringTools.has(id)
+            ? await runAsyncStringTool(id, text!, values)
+            : runStringTool(id, text, extra, second, values);
       if (result.length > 4_194_304)
         throw new Error('The output exceeds the 4 Mi-character limit.');
       scope.postMessage({ result });

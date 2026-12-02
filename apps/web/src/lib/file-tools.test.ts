@@ -57,3 +57,19 @@ describe('local file guards', () => {
     ).toEqual([['a.txt', 'c.txt']]);
   });
 });
+
+describe('integrity checksums', () => {
+  it('reads pasted checksums and picks the algorithm by length', async () => {
+    const { parseExpectedDigest, digestHex } = await import('./file-tools');
+    const sha256 = 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';
+    expect(parseExpectedDigest(`  ${sha256.toUpperCase()}  ubuntu.iso\n`)).toEqual({
+      hex: sha256,
+      algorithm: 'SHA-256',
+    });
+    expect(parseExpectedDigest('a9993e364706816aba3e25717850c26c9cd0d89d').algorithm).toBe('SHA-1');
+    expect(() => parseExpectedDigest('abc123')).toThrow(/40, 64, 96 or 128/);
+    expect(await digestHex('SHA-256', new TextEncoder().encode('abc').buffer as ArrayBuffer)).toBe(
+      sha256,
+    );
+  });
+});

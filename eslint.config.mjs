@@ -17,6 +17,7 @@ export default tseslint.config(
       '**/public/workers/**',
       '**/public/pdfium/**',
       '**/public/ai/**',
+      '**/public/ocr/**',
       '**/public/icons/**',
       'benchmarks/fixtures/generated/**',
       'benchmarks/results/**',

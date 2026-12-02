@@ -26,5 +26,6 @@ benchmarks/results/**/screenshots/
 
 
 apps/web/public/ai/
+apps/web/public/ocr/
 
 .claude/

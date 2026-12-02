@@ -247,7 +247,8 @@ async function imposePages(
       const width = item.width * scale;
       const height = item.height * scale;
       const x = margin + column * (cellWidth + margin) + (cellWidth - width) / 2;
-      const y = sheetHeight - margin - (row + 1) * cellHeight - row * margin + (cellHeight - height) / 2;
+      const y =
+        sheetHeight - margin - (row + 1) * cellHeight - row * margin + (cellHeight - height) / 2;
       sheet.drawPage(item, { x, y, width, height });
     });
   }
@@ -318,14 +319,22 @@ async function textToPdf(
     invalidPages('Remove hidden control characters.');
   cancelled(handlers.signal);
   const pdf = await PDFDocument.create();
-  const font = await pdf.embedFont(StandardFonts.Helvetica);
-  const size = 12;
-  const leading = 16;
+  const font = await pdf.embedFont(
+    options.mono === true ? StandardFonts.Courier : StandardFonts.Helvetica,
+  );
+  // Standard fonts encode WinAnsi only; anything else would make drawText throw.
+  const known = new Set(font.getCharacterSet());
+  const encodable = (line: string) =>
+    [...line.replace(/\t/g, '    ')]
+      .map((char) => (known.has(char.codePointAt(0)!) ? char : '?'))
+      .join('');
+  const size = options.mono === true ? 10 : 12;
+  const leading = options.mono === true ? 13 : 16;
   const margin = 72;
   const maxWidth = 612 - margin * 2;
   const wrapped: string[] = [];
   for (const paragraph of sourceText.split('\n')) {
-    let rest = paragraph;
+    let rest = encodable(paragraph);
     if (!rest) {
       wrapped.push('');
       continue;
@@ -355,8 +364,7 @@ async function textToPdf(
       y = 792 - margin;
     }
     const line = wrapped[index]!;
-    if (line)
-      page.drawText(line, { x: margin, y, size, font, color: rgb(0.1, 0.12, 0.16) });
+    if (line) page.drawText(line, { x: margin, y, size, font, color: rgb(0.1, 0.12, 0.16) });
     y -= leading;
   }
   cancelled(handlers.signal);
@@ -483,7 +491,11 @@ export async function savePdf(
       const width = font.widthOfTextAtSize(text, size);
       for (let placeIndex = 0; placeIndex < targets.length; placeIndex += 1) {
         cancelled(handlers.signal);
-        handlers.onProgress?.({ phase: 'processing', completed: placeIndex, total: targets.length });
+        handlers.onProgress?.({
+          phase: 'processing',
+          completed: placeIndex,
+          total: targets.length,
+        });
         const page = source.getPage(targets[placeIndex]!);
         const box = page.getSize();
         const x = Math.max(24, (box.width - width) / 2);

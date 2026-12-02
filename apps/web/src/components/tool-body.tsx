@@ -21,6 +21,11 @@ const BusinessCodeTool = dynamic(() =>
 const SignatureTool = dynamic(() => import('./signature-tool').then((m) => m.SignatureTool));
 const FileBench = dynamic(() => import('./file-bench').then((m) => m.FileBench));
 const ImageBench = dynamic(() => import('./image-bench').then((m) => m.ImageBench));
+const FillFormTool = dynamic(() => import('./fill-form-tool').then((m) => m.FillFormTool));
+const OcrTool = dynamic(() => import('./ocr-tool').then((m) => m.OcrTool));
+const MediaBench = dynamic(() => import('./media-bench').then((m) => m.MediaBench));
+const SpeechTool = dynamic(() => import('./speech-tool').then((m) => m.SpeechTool));
+const ClockTool = dynamic(() => import('./clock-tool').then((m) => m.ClockTool));
 const StringBench = dynamic(() => import('./string-bench').then((m) => m.StringBench));
 const UnitConverter = dynamic(() => import('./unit-converter').then((m) => m.UnitConverter));
 const BlankTool = dynamic(() => import('./batch-tools').then((m) => m.BlankTool));
@@ -38,7 +43,10 @@ const WordCountTool = dynamic(() => import('./batch-tools').then((m) => m.WordCo
 const FormatImagesTool = dynamic(() => import('./reference-tools').then((m) => m.FormatImagesTool));
 const ImagePdfTool = dynamic(() => import('./reference-tools').then((m) => m.ImagePdfTool));
 const InfoTool = dynamic(() => import('./reference-tools').then((m) => m.InfoTool));
-const MarkdownTool = dynamic(() => import('./reference-tools').then((m) => m.MarkdownTool));
+const PdfTextExportTool = dynamic(() =>
+  import('./reference-tools').then((m) => m.PdfTextExportTool),
+);
+const TextPdfTool = dynamic(() => import('./text-pdf-tool').then((m) => m.TextPdfTool));
 const RepackTool = dynamic(() => import('./reference-tools').then((m) => m.RepackTool));
 
 const reports = {
@@ -74,12 +82,16 @@ export function ToolBody({
     );
   if (id === 'screenshot-studio') return <ScreenshotStudio />;
   if (converterFor(id)) return <UnitConverter key={id} id={id} limitations={limitations} />;
+  if (id === 'image-to-text' || id === 'ocr-pdf')
+    return <OcrTool key={id} kind={id === 'ocr-pdf' ? 'pdf' : 'image'} limitations={limitations} />;
+  if (category === 'media') return <MediaBench key={id} id={id} limitations={limitations} />;
   if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
   if (category === 'files') return <FileBench id={id} limitations={limitations} />;
   if (id in reports) {
     const [kind, action] = reports[id as keyof typeof reports];
     return <ReportTool kind={kind} action={action} limitations={limitations} />;
   }
+  if (id === 'fill-pdf-form') return <FillFormTool limitations={limitations} />;
   if (id === 'pdf-word-count') return <WordCountTool limitations={limitations} />;
   if (id === 'pdf-margins') return <MarginTool limitations={limitations} />;
   if (id === 'booklet-pdf') return <BookletTool limitations={limitations} />;
@@ -96,7 +108,50 @@ export function ToolBody({
   if (id === 'repair-pdf')
     return <RepackTool kind="repair" action="Repair PDF" limitations={limitations} />;
   if (id === 'edit-pdf-info') return <InfoTool limitations={limitations} />;
-  if (id === 'pdf-to-markdown') return <MarkdownTool limitations={limitations} />;
+  if (id === 'text-to-speech') return <SpeechTool limitations={limitations} />;
+  const clockMode = {
+    stopwatch: 'stopwatch',
+    timer: 'countdown',
+    'countdown-timer': 'date-countdown',
+    'pomodoro-timer': 'pomodoro',
+    'world-clock': 'world-clock',
+    metronome: 'metronome',
+  } as const;
+  if (id in clockMode)
+    return (
+      <ClockTool
+        key={id}
+        mode={clockMode[id as keyof typeof clockMode]}
+        limitations={limitations}
+      />
+    );
+  const exportFormat = {
+    'pdf-to-markdown': 'markdown',
+    'pdf-to-html': 'html',
+    'pdf-to-word': 'docx',
+    'local-pdf-summary': 'summary',
+  } as const;
+  if (id in exportFormat)
+    return (
+      <PdfTextExportTool
+        key={id}
+        format={exportFormat[id as keyof typeof exportFormat]}
+        limitations={limitations}
+      />
+    );
+  const documentSource = {
+    'markdown-to-pdf': 'markdown',
+    'html-to-pdf': 'html',
+    'csv-to-pdf': 'csv',
+  } as const;
+  if (id in documentSource)
+    return (
+      <TextPdfTool
+        key={id}
+        source={documentSource[id as keyof typeof documentSource]}
+        limitations={limitations}
+      />
+    );
   if (id === 'png-to-pdf')
     return (
       <ImagePdfTool accept="image/png,.png" label="Choose PNG images" limitations={limitations} />

@@ -255,6 +255,7 @@ export function SignatureTool({ limitations }: { limitations: string[] }) {
     <section className="tool-panel signature-studio" aria-label="Signature editor">
       <div className="signature-toolbar">
         <FileDropzone
+          allowSample={false}
           accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
           multiple={false}
           disabled={!ready || loading}

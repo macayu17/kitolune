@@ -56,10 +56,26 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
     await page.setViewportSize({ width, height: 1000 });
     await page.goto('/');
     for (const theme of ['light', 'dark']) {
-      await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
-      await page
-        .locator(`[data-tooltip="${theme[0]!.toUpperCase()}${theme.slice(1)} theme"]`)
-        .click();
+      // Desktop shows theme radios; the phone layout shows one button naming the theme it switches to.
+      const radio = page.locator(
+        `[data-tooltip="${theme[0]!.toUpperCase()}${theme.slice(1)} theme"]`,
+      );
+      if (await radio.isVisible()) {
+        await expect(page.getByRole('radio', { name: theme, exact: true })).toBeEnabled();
+        await radio.click();
+      } else {
+        const toggle = page.getByRole('button', { name: `Switch to ${theme} theme`, exact: true });
+        const other = page.getByRole('button', {
+          name: `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`,
+          exact: true,
+        });
+        // In system mode the button offers only the opposite theme, so pass through it first.
+        if (!(await toggle.count()) && (await other.count())) {
+          await other.click();
+          await expect(toggle).toBeVisible();
+        }
+        await toggle.click();
+      }
       await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
       expect(
         await page.evaluate(() =>

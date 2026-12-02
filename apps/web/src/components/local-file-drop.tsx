@@ -8,8 +8,14 @@ import { rememberFiles, takeWorkspaceFiles } from '@/lib/workspace-files';
 
 export function FileDropzone({
   allowSave = true,
+  allowSample = true,
+  sampleFile,
   ...props
-}: ComponentProps<typeof Dropzone> & { allowSave?: boolean }) {
+}: ComponentProps<typeof Dropzone> & {
+  allowSave?: boolean;
+  allowSample?: boolean;
+  sampleFile?: string;
+}) {
   const pathname = usePathname();
   const latest = useRef(props);
   latest.current = props;
@@ -35,9 +41,42 @@ export function FileDropzone({
       active = false;
     };
   }, [pathname]);
+  const sample = allowSample ? (sampleFile ?? sampleFor(props.accept)) : null;
+  const [sampleError, setSampleError] = useState('');
+  const trySample = async () => {
+    setSampleError('');
+    try {
+      const response = await fetch(`/samples/${sample}`);
+      if (!response.ok) throw new Error();
+      const blob = await response.blob();
+      const files = (props.multiple ? [sample, `second-${sample}`] : [sample]).map(
+        (name) => new File([blob], name!, { type: blob.type }),
+      );
+      // Samples skip the recent-files list; they are not the user's work.
+      latest.current.onFiles(files);
+    } catch {
+      setSampleError('The sample file could not be loaded. Choose your own file instead.');
+    }
+  };
   return (
     <>
       <Dropzone {...props} onFiles={accept} />
+      {sample ? (
+        <p className="sample-file-row">
+          No file handy?{' '}
+          <button type="button" disabled={props.disabled} onClick={() => void trySample()}>
+            Try a sample{' '}
+            {/\.pdf$/.test(sample)
+              ? 'PDF'
+              : sample.endsWith('.mp3')
+                ? 'audio file'
+                : sample.endsWith('.webm')
+                  ? 'video'
+                  : 'image'}
+          </button>
+          {sampleError ? <span role="alert">{sampleError}</span> : null}
+        </p>
+      ) : null}
       {allowSave && session ? (
         <SaveLocalFiles files={session.files} disabled={props.disabled} />
       ) : null}
@@ -83,4 +122,14 @@ export function SaveLocalFiles({ files, disabled = false }: { files: File[]; dis
       <span aria-live="polite">{current ? outcome.message : ''}</span>
     </div>
   );
+}
+
+// One small sample per input type, served from this site, so a tool can be tried before choosing a file.
+function sampleFor(accept: string): string | null {
+  if (/pdf/.test(accept)) return 'sample.pdf';
+  if (/video/.test(accept)) return 'sample.webm';
+  if (/audio/.test(accept)) return 'sample.mp3';
+  if (!/image/.test(accept)) return null;
+  if (!/jpe?g|image\/\*/.test(accept)) return /webp/.test(accept) ? 'sample.webp' : 'sample.png';
+  return 'sample.jpg';
 }

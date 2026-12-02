@@ -744,3 +744,46 @@ structured data; the tool itself still works. The other four (JSON validator, HT
 binary, Hex viewer) are distinct, so they got written guides and network-intercept cases instead.
 Other pairs that share one code path (hash-generator/checksum-calculator,
 unicode-converter/unicode-inspector) stay indexed until Google flags them or the owner decides.
+
+### Document, OCR and media tools without new services — 2026-12-02
+
+Closes the largest gaps against the reference catalogue while keeping every byte on the device.
+
+- **OCR.** Tesseract.js 7.0.0 and tesseract.js-core 7.0.0 (Apache-2.0) with the English
+  `tessdata_best` integer model from `@tesseract.js-data/eng` 1.0.0 (MIT packaging, Apache-2.0
+  data). Transitive packages are MIT or Apache-2.0. Versions are pinned exactly. Only the three
+  LSTM core builds and the model are copied to `/ocr/` by `scripts/prepare-ocr-assets.mjs`; the
+  library's CDN defaults are overridden and `connect-src 'self'` blocks them regardless. The
+  14.8 MB `ocr` pack is outside the core offline shell and can be cached like `local-ai`. The
+  funding-banner postinstall script is disabled in `pnpm-workspace.yaml`. Output is text, not a
+  searchable PDF. Upgrade path: more languages as separate model packs.
+- **Office and web conversion.** PDF to Word writes a minimal Office Open XML package with fflate
+  (already a dependency); PDF to HTML, PDF to Markdown and Summarize PDF read the text layer with
+  PDFium. Markdown, HTML and CSV to PDF reuse the Text to PDF writer, which now replaces characters
+  its standard font cannot encode instead of failing, and has a monospace mode for tables. Layout,
+  images and tables are not rebuilt; each page says so. Word to PDF still needs a layout engine and
+  stays planned.
+- **Summaries.** Extractive only: sentences are scored by content-word frequency. No model, no
+  generated text, so nothing can be invented.
+- **Forms.** Fill PDF forms uses pdf-lib's AcroForm API on the main thread; XFA is not supported
+  and encrypted files are refused.
+- **Media.** A new `media` category decodes audio with the browser's Web Audio decoder and edits
+  PCM with tested pure functions, writing 16-bit WAV. Video tools read frames through a `<video>`
+  element. The CSP gains `media-src 'self' blob:` so local previews can play. Re-encoding video
+  (trim, compress, convert) needs an encoder library and remains planned.
+
+### Second tool batch: converters, clocks, image effects and HMAC tools — 2026-12-02
+
+- **YAML.** `yaml` 2.9.1 (ISC, no runtime dependencies), pinned exactly, parses and writes YAML in
+  the string worker. Alias expansion is capped at 100 to stop "billion laughs" input; merge keys
+  (`<<`) are enabled. Comments are not round-tripped, and the tool pages say so.
+- **Formatters without new packages.** SQL, CSS and XML formatting, curl conversion, JSON Schema
+  inference and network calculators are small, unit-tested functions. The XML checker tests
+  well-formedness only; it is not a schema validator.
+- **TOTP and JWT.** WebCrypto HMAC in the network-locked string worker, verified against the RFC 6238
+  test vectors and the published HS256 example. Secrets are not stored. Asymmetric JWT algorithms
+  are out of scope.
+- **Clocks and metronome.** Browser timers and the Web Audio clock (look-ahead scheduling); no time
+  service is contacted. World clock offsets come from the browser's own time zone data.
+- **Image effects and format pages.** Per-pixel effects are pure functions run in the image worker;
+  format pages (JPG/PNG/WebP/AVIF/BMP) reuse the browser's decoder and encoders.

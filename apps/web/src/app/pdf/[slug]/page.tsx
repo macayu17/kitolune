@@ -31,6 +31,14 @@ const extra = new Set([
   'pdf-to-png',
   'pdf-to-jpg',
   'invoice-pdf',
+  'pdf-to-html',
+  'pdf-to-word',
+  'local-pdf-summary',
+  'markdown-to-pdf',
+  'html-to-pdf',
+  'csv-to-pdf',
+  'fill-pdf-form',
+  'ocr-pdf',
 ]);
 
 export function generateStaticParams() {

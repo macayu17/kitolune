@@ -171,7 +171,7 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
       {
         question: 'Why is a scanned page empty?',
         answer:
-          'This tool reads the existing text layer and does not perform OCR. A page with no text layer is marked as a possible scan.',
+          'This tool reads the existing text layer and does not perform OCR. A page with no text layer is marked as a possible scan; use OCR PDF to recognize its text.',
       },
     ],
     relatedToolIds: ['pdf-to-images', 'extract-pdf-pages', 'split-pdf'],
@@ -734,6 +734,240 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
     relatedToolIds: ['proforma-invoice', 'credit-note', 'qr-code-generator'],
     networkEvidence: 'e2e/business-documents.spec.ts',
   },
+  'pdf-to-word': {
+    steps: [
+      'Select Choose a PDF, or select Try a sample PDF.',
+      'Check the preview of the text that was read.',
+      'Select Download Word document to save a .docx file.',
+    ],
+    questions: [
+      {
+        question: 'Will the Word file look exactly like the PDF?',
+        answer:
+          'No. The text and paragraphs come across, with a page break for each PDF page, so you can edit them. Images, tables, columns and fonts are not rebuilt.',
+      },
+      {
+        question: 'Why is my Word document empty?',
+        answer:
+          'The PDF is probably a scan, which has pictures of text rather than text. Run OCR PDF first to recognize the words.',
+      },
+      {
+        question: 'Is my PDF uploaded to convert it?',
+        answer:
+          'No. The text is read and the .docx file is written inside this browser tab, so the file stays on your device.',
+      },
+    ],
+    relatedToolIds: ['ocr-pdf', 'pdf-to-html', 'extract-pdf-text'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'local-pdf-summary': {
+    steps: [
+      'Select Choose a PDF, or select Try a sample PDF.',
+      'Read the key sentences and the key terms.',
+      'Choose how many sentences you want, then select Download summary.',
+    ],
+    questions: [
+      {
+        question: 'Does this use AI or ChatGPT?',
+        answer:
+          'No. It is an extractive summary: it scores each sentence by how often its important words appear in the document and quotes the best ones in their original order. Nothing is sent to an AI service.',
+      },
+      {
+        question: 'Can it summarize a scanned PDF?',
+        answer: 'Only after OCR. A scan has no text layer, so run OCR PDF first.',
+      },
+    ],
+    relatedToolIds: ['text-summarizer', 'ocr-pdf', 'pdf-to-word'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'markdown-to-pdf': {
+    steps: [
+      'Paste Markdown, open a .md file, or select Try an example.',
+      'Check the letter page preview.',
+      'Select Create PDF, then Download text PDF.',
+    ],
+    questions: [
+      {
+        question: 'Are headings, lists and links kept?',
+        answer:
+          'They are laid out as plain text: headings in capitals, list items with bullets, and links followed by their address. Images and tables are not drawn.',
+      },
+    ],
+    relatedToolIds: ['html-to-pdf', 'csv-to-pdf', 'text-to-pdf'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'fill-pdf-form': {
+    steps: [
+      'Select Choose a PDF form, or select Try a sample PDF.',
+      'Type into the text fields, tick boxes and pick options from the lists.',
+      'Tick Flatten if the answers should no longer be editable.',
+      'Select Save filled PDF, then Download filled PDF.',
+    ],
+    questions: [
+      {
+        question: 'Why does it say my PDF has no fields?',
+        answer:
+          'Only fillable (AcroForm) fields can be filled. A printed form that was scanned or saved without fields has nothing to fill; use Visual signature to place text on it instead.',
+      },
+      {
+        question: 'What does Flatten do?',
+        answer:
+          'It turns the answers into ordinary page content and removes the form fields, so the form can be shared without being changed.',
+      },
+    ],
+    relatedToolIds: ['sign-pdf', 'flatten-pdf', 'edit-pdf-info'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'ocr-pdf': {
+    steps: [
+      'Select Choose a scanned PDF, or select Try a sample PDF.',
+      'Select Recognize text. The first run loads the OCR engine, about 7 MB, from this site.',
+      'Check the recognized text page by page.',
+      'Select Copy text or Download text.',
+    ],
+    questions: [
+      {
+        question: 'Which languages can it read?',
+        answer: 'English for now. Other languages may come out garbled.',
+      },
+      {
+        question: 'Is my scan uploaded to an OCR service?',
+        answer:
+          'No. The OCR engine runs in a worker inside this browser tab, and its files come from this site. The page cannot connect to other sites.',
+      },
+      {
+        question: 'How accurate is it?',
+        answer:
+          'Clean, straight printed pages usually read well. Low contrast, skewed pages and handwriting do not. Check names, numbers and amounts before you rely on them.',
+      },
+    ],
+    relatedToolIds: ['image-to-text', 'pdf-to-word', 'extract-pdf-text'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'image-to-text': {
+    steps: [
+      'Select Choose an image, or select Try a sample image.',
+      'Select Recognize text. The first run loads the OCR engine, about 7 MB, from this site.',
+      'Check the text, then select Copy text or Download text.',
+    ],
+    questions: [
+      {
+        question: 'Can it read text in a screenshot or photo?',
+        answer:
+          'Yes, if the text is printed and reasonably sharp. Crop to the text and straighten the photo for the best result. Handwriting is not supported.',
+      },
+      {
+        question: 'Is the image uploaded?',
+        answer: 'No. Recognition runs in a worker inside this browser tab.',
+      },
+    ],
+    relatedToolIds: ['ocr-pdf', 'image-crop', 'image-compress'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'audio-trimmer': {
+    steps: [
+      'Select Choose an audio file, or select Try a sample audio file.',
+      'Enter the Start and End times in seconds.',
+      'Select Trim audio, play the result, then select Download WAV.',
+    ],
+    questions: [
+      {
+        question: 'Which formats can I trim?',
+        answer:
+          'Any format this browser can play, usually MP3, WAV, OGG and M4A. The trimmed clip is saved as a WAV file.',
+      },
+      {
+        question: 'Is my recording uploaded?',
+        answer: 'No. The audio is decoded and cut inside this browser tab.',
+      },
+    ],
+    relatedToolIds: ['audio-fade', 'audio-joiner', 'remove-silence'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  'dtmf-generator': {
+    steps: [
+      'Type the keys to dial, using 0 to 9, *, # and A to D.',
+      'Select Generate tones.',
+      'Play the result, then select Download WAV.',
+    ],
+    relatedToolIds: ['tone-generator', 'frequency-sweep', 'binaural-beats'],
+    networkEvidence: 'e2e/document-media-tools.spec.ts',
+  },
+  stopwatch: {
+    steps: [
+      'Select Start.',
+      'Select Lap to record a split without stopping.',
+      'Select Stop, then Resume or Reset.',
+    ],
+    questions: [
+      {
+        question: 'Does the stopwatch keep running in a background tab?',
+        answer:
+          'Yes. It measures from the moment you select Start, so the reading is right when you come back, even if the display updated less often while the tab was hidden.',
+      },
+    ],
+    relatedToolIds: ['timer', 'pomodoro-timer', 'world-clock'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
+  timer: {
+    steps: [
+      'Enter the minutes. Decimals work: 0.5 is 30 seconds.',
+      'Select Start. The tab title shows the time left.',
+      'A tone plays when time is up. Select Pause or Reset at any time.',
+    ],
+    questions: [
+      {
+        question: 'Will the alarm sound if I switch tabs?',
+        answer:
+          'Usually, but browsers slow timers in background tabs, so the tone can arrive a little late. Keep the tab open and your device unmuted.',
+      },
+    ],
+    relatedToolIds: ['pomodoro-timer', 'stopwatch', 'countdown-timer'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
+  'pomodoro-timer': {
+    steps: [
+      'Set the focus and break lengths. 25 and 5 minutes are the classic Pomodoro choice.',
+      'Select Start.',
+      'A tone marks each change between focus and break; the round number counts your sessions.',
+    ],
+    relatedToolIds: ['timer', 'stopwatch', 'metronome'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
+  'world-clock': {
+    steps: [
+      'See your own time zone first, then the default cities.',
+      'Type a time zone such as Europe/Paris and select Add.',
+      'Select Remove next to any zone you do not need.',
+    ],
+    questions: [
+      {
+        question: 'Does it handle daylight saving time?',
+        answer:
+          'Yes. Offsets come from the time zone database built into your browser, which includes daylight saving rules.',
+      },
+    ],
+    relatedToolIds: ['timestamp-converter', 'countdown-timer', 'stopwatch'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
+  'countdown-timer': {
+    steps: [
+      'Pick the date and time.',
+      'Add an event name if you like.',
+      'Watch the days, hours, minutes and seconds count down, or count up once the date has passed.',
+    ],
+    relatedToolIds: ['date-difference', 'timer', 'world-clock'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
+  metronome: {
+    steps: [
+      'Set the tempo in beats per minute, or drag the slider.',
+      'Choose the beats per bar. The first beat is accented.',
+      'Select Start, and Stop when you are done.',
+    ],
+    relatedToolIds: ['tone-generator', 'pomodoro-timer', 'stopwatch'],
+    networkEvidence: 'e2e/clock-tools.spec.ts',
+  },
 };
 
 export function toolGuide(id: string): ToolGuide | undefined {
@@ -748,19 +982,26 @@ export function relatedGuideTools(guide: ToolGuide): ToolDefinition[] {
 
 /** Derived from registry facts so the copy cannot drift from the engine a tool really loads. */
 export function toolPrivacyNote(tool: ToolDefinition): string {
-  const fileTool = ['pdf', 'images', 'files'].includes(tool.category);
+  const fileTool = ['pdf', 'images', 'files', 'media'].includes(tool.category);
   // PDF to JPG and PNG reuse the PDF to images renderer, whatever pack the registry row names.
   const rendersPages =
     tool.requiredPack === 'pdf-studio' || ['pdf-to-jpg', 'pdf-to-png'].includes(tool.id);
-  const engine = rendersPages
-    ? 'The PDF Studio pack, built on PDFium, downloads from this site when needed. It reads your file in this browser.'
-    : tool.category === 'images'
-      ? "Your image is decoded and redrawn by this browser's own image engine, inside this tab."
-      : tool.category === 'pdf'
-        ? 'Your file is processed by pdf-lib in a worker inside this browser tab.'
-        : fileTool
-          ? 'Your file is processed by code running inside this browser tab.'
-          : 'What you enter is processed by code running inside this browser tab.';
+  const engine =
+    tool.engineId === 'tesseract'
+      ? `The OCR engine, Tesseract.js with its English model, downloads from this site the first time and runs in a worker inside this browser tab.${tool.category === 'pdf' ? ' PDFium draws each page for it.' : ''}`
+      : tool.id === 'fill-pdf-form'
+        ? 'Your form is read and filled by pdf-lib inside this browser tab.'
+        : tool.category === 'media'
+          ? "Your media is decoded by this browser's own audio and video engine, and edited by code inside this tab."
+          : rendersPages
+            ? 'The PDF Studio pack, built on PDFium, downloads from this site when needed. It reads your file in this browser.'
+            : tool.category === 'images'
+              ? "Your image is decoded and redrawn by this browser's own image engine, inside this tab."
+              : tool.category === 'pdf'
+                ? 'Your file is processed by pdf-lib in a worker inside this browser tab.'
+                : fileTool
+                  ? 'Your file is processed by code running inside this browser tab.'
+                  : 'What you enter is processed by code running inside this browser tab.';
   const data = fileTool ? 'The file, its name and its contents are' : 'What you enter is';
   return `${engine} This page's code and assets come from this site. ${data} not sent to Kitolune or anyone else, and a browser test for this tool fails if a run makes a cross-origin or non-GET request.`;
 }

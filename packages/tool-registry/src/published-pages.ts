@@ -78,6 +78,7 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/design/',
   '/utilities/',
   '/business/',
+  '/media/',
   '/how-it-works/',
   '/guides/merge-pdf-without-uploading/',
   '/guides/compress-pdf-without-uploading/',

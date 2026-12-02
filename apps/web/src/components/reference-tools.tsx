@@ -7,6 +7,14 @@ import { Button } from '@kitolune/ui';
 import { createMergeRunner, JobError, type OutputHandle } from '@kitolune/processing-core';
 import { isJpegBytes, isPngBytes } from '@kitolune/pdf-engine/signature';
 import { extractPageText } from '@/lib/page-preview';
+import {
+  keywords,
+  pagesToDocx,
+  pagesToHtml,
+  paragraphs,
+  summarize,
+  type PageText,
+} from '@/lib/document-formats';
 import { createMergeWorker } from '@/lib/merge-worker';
 import { PdfToImagesTool } from './pdf-to-images-tool';
 import { PdfThumbnail } from './pdf-thumbnail';
@@ -307,49 +315,147 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
   );
 }
 
-export function MarkdownTool({ limitations }: { limitations: string[] }) {
+type ExportFormat = 'markdown' | 'html' | 'docx' | 'summary';
+const exportFormats: Record<
+  ExportFormat,
+  { description: string; download: string; name: string; mime: string }
+> = {
+  markdown: {
+    description: 'The text layer is turned into Markdown.',
+    download: 'Download Markdown',
+    name: 'kitolune-notes.md',
+    mime: 'text/markdown',
+  },
+  html: {
+    description: 'The text layer becomes a clean, readable HTML page.',
+    download: 'Download HTML',
+    name: 'kitolune-document.html',
+    mime: 'text/html',
+  },
+  docx: {
+    description: 'The text layer becomes an editable Word document.',
+    download: 'Download Word document',
+    name: 'kitolune-document.docx',
+    mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  },
+  summary: {
+    description: 'The key sentences are picked from the text layer on this device.',
+    download: 'Download summary',
+    name: 'kitolune-summary.txt',
+    mime: 'text/plain',
+  },
+};
+
+export function PdfTextExportTool({
+  format,
+  limitations,
+}: {
+  format: ExportFormat;
+  limitations: string[];
+}) {
   const runner = useRunner();
-  const [text, setText] = useState('');
+  const info = exportFormats[format];
+  const [pages, setPages] = useState<PageText[] | null>(null);
+  const [title, setTitle] = useState('Document');
+  const [length, setLength] = useState(5);
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [url, setUrl] = useState<string | null>(null);
+  const allText = pages?.map((page) => page.text).join('\n\n') ?? '';
+  const readable = Boolean(allText.trim());
+  const preview = !pages
+    ? ''
+    : format === 'summary'
+      ? readable
+        ? [
+            ...summarize(allText, length).map((sentence) => `• ${sentence}`),
+            '',
+            `Key terms: ${keywords(allText).join(', ') || 'none found'}`,
+          ].join('\n')
+        : ''
+      : format === 'markdown'
+        ? pages
+            .map(({ page, text }) => `## Page ${page}\n\n${text.trim() || '_No text layer._'}`)
+            .join('\n\n')
+        : pages
+            .map(
+              ({ page, text }) =>
+                `Page ${page}\n${paragraphs(text).join('\n\n') || '(no text layer)'}`,
+            )
+            .join('\n\n');
+
+  useEffect(() => {
+    if (!pages || !readable) {
+      setUrl(null);
+      return;
+    }
+    const body =
+      format === 'docx'
+        ? pagesToDocx(pages, title)
+        : format === 'html'
+          ? pagesToHtml(pages, title)
+          : preview;
+    const next = URL.createObjectURL(new Blob([body as BlobPart], { type: info.mime }));
+    setUrl(next);
+    return () => URL.revokeObjectURL(next);
+  }, [pages, readable, format, title, preview, info.mime]);
+
   return (
     <section className="tool-panel">
       <FileDropzone
         label="Choose a PDF"
-        description="The text layer is turned into Markdown."
+        description={info.description}
         accept="application/pdf,.pdf"
         onFiles={(files) => {
           const selected = files[0];
           if (!selected) return;
           void (async () => {
             setError(null);
-            const signal = new AbortController().signal;
-            const [inspected] = await runner.inspect([selected], signal);
-            if (!inspected?.ok) {
-              setError(inspected?.safeMessage ?? 'This PDF could not be read.');
-              return;
+            setPages(null);
+            setBusy(true);
+            try {
+              const signal = new AbortController().signal;
+              const [inspected] = await runner.inspect([selected], signal);
+              if (!inspected?.ok) {
+                setError(inspected?.safeMessage ?? 'This PDF could not be read.');
+                return;
+              }
+              const indexes = Array.from(
+                { length: Math.min(40, inspected.pageCount) },
+                (_, index) => index,
+              );
+              const lines = await extractPageText(selected, indexes, signal);
+              if (!lines) {
+                setError('This browser could not read the text layer.');
+                return;
+              }
+              const read = lines.map((text, index) => ({ page: index + 1, text }));
+              if (!read.some((page) => page.text.trim()))
+                setError('This PDF has no text layer. It may be a scan, which needs OCR first.');
+              setTitle(selected.name.replace(/\.pdf$/i, '') || 'Document');
+              setPages(read);
+            } finally {
+              setBusy(false);
             }
-            const pages = Array.from(
-              { length: Math.min(40, inspected.pageCount) },
-              (_, index) => index,
-            );
-            const lines = await extractPageText(selected, pages, signal);
-            if (!lines) {
-              setError('This browser could not read the text layer.');
-              return;
-            }
-            setText(
-              lines
-                .map(
-                  (line, index) => `## Page ${index + 1}\n\n${line.trim() || '_No text layer._'}`,
-                )
-                .join('\n\n'),
-            );
           })();
         }}
       />
-      {text ? (
+      {busy ? <p role="status">Reading the PDF on this device…</p> : null}
+      {format === 'summary' && pages && readable ? (
+        <label className="tool-option-field">
+          Sentences in the summary
+          <select value={length} onChange={(event) => setLength(Number(event.target.value))}>
+            {[3, 5, 8, 12].map((count) => (
+              <option key={count} value={count}>
+                {count}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      {preview ? (
         <pre className="text-preview" tabIndex={0}>
-          {text}
+          {preview}
         </pre>
       ) : null}
       {error ? (
@@ -357,13 +463,9 @@ export function MarkdownTool({ limitations }: { limitations: string[] }) {
           {error}
         </p>
       ) : null}
-      {text ? (
-        <a
-          className="download-button"
-          href={URL.createObjectURL(new Blob([text], { type: 'text/markdown' }))}
-          download="kitolune-notes.md"
-        >
-          Download Markdown
+      {url ? (
+        <a className="download-button" href={url} download={info.name}>
+          {info.download}
         </a>
       ) : null}
       <details className="merge-notes">

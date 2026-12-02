@@ -402,7 +402,7 @@
       "reference": "pdf/markdown-to-pdf",
       "title": "Markdown to PDF",
       "canonicalId": "markdown-to-pdf",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -411,7 +411,7 @@
       "reference": "pdf/html-to-pdf",
       "title": "HTML to PDF",
       "canonicalId": "html-to-pdf",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -429,7 +429,7 @@
       "reference": "pdf/pdf-to-html",
       "title": "PDF to HTML",
       "canonicalId": "pdf-to-html",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -846,7 +846,7 @@
       "reference": "images/sepia-filter",
       "title": "Sepia Filter",
       "canonicalId": "sepia-filter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -855,7 +855,7 @@
       "reference": "images/invert-image",
       "title": "Invert Colors",
       "canonicalId": "invert-image",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -864,7 +864,7 @@
       "reference": "images/duotone-generator",
       "title": "Duotone Effect",
       "canonicalId": "duotone-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -873,7 +873,7 @@
       "reference": "images/posterize-image",
       "title": "Posterize Image",
       "canonicalId": "posterize-image",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -882,7 +882,7 @@
       "reference": "images/threshold-image",
       "title": "Black &amp; White Threshold",
       "canonicalId": "threshold-image",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -891,7 +891,7 @@
       "reference": "images/emboss-image",
       "title": "Emboss Effect",
       "canonicalId": "emboss-image",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -900,7 +900,7 @@
       "reference": "images/edge-detection",
       "title": "Edge Detection",
       "canonicalId": "edge-detection",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -945,7 +945,7 @@
       "reference": "images/vignette-effect",
       "title": "Vignette",
       "canonicalId": "vignette-effect",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -954,7 +954,7 @@
       "reference": "images/film-grain",
       "title": "Film Grain",
       "canonicalId": "film-grain",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -981,7 +981,7 @@
       "reference": "images/gamma-correction",
       "title": "Gamma Correction",
       "canonicalId": "gamma-correction",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -990,7 +990,7 @@
       "reference": "images/hue-shift",
       "title": "Hue Shift",
       "canonicalId": "hue-shift",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -999,7 +999,7 @@
       "reference": "images/solarize-image",
       "title": "Solarize",
       "canonicalId": "solarize-image",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1170,7 +1170,7 @@
       "reference": "images/jpg-to-webp",
       "title": "JPG to WebP",
       "canonicalId": "jpg-to-webp",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1179,7 +1179,7 @@
       "reference": "images/png-to-webp",
       "title": "PNG to WebP",
       "canonicalId": "png-to-webp",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1188,7 +1188,7 @@
       "reference": "images/webp-to-jpg",
       "title": "WebP to JPG",
       "canonicalId": "webp-to-jpg",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1197,7 +1197,7 @@
       "reference": "images/webp-to-png",
       "title": "WebP to PNG",
       "canonicalId": "webp-to-png",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1206,7 +1206,7 @@
       "reference": "images/avif-to-jpg",
       "title": "AVIF to JPG",
       "canonicalId": "avif-to-jpg",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1215,7 +1215,7 @@
       "reference": "images/avif-to-png",
       "title": "AVIF to PNG",
       "canonicalId": "avif-to-png",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1224,7 +1224,7 @@
       "reference": "images/bmp-to-png",
       "title": "BMP to PNG",
       "canonicalId": "bmp-to-png",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1518,7 +1518,7 @@
       "reference": "data/csv-cleaner",
       "title": "CSV Cleaner",
       "canonicalId": "csv-cleaner",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1564,7 +1564,7 @@
       "reference": "data/csv-split-column",
       "title": "Column Splitter",
       "canonicalId": "csv-split-column",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1573,7 +1573,7 @@
       "reference": "data/csv-merge-columns",
       "title": "Column Merger",
       "canonicalId": "csv-merge-columns",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1660,7 +1660,7 @@
       "reference": "data/json-schema",
       "title": "JSON Schema Generator",
       "canonicalId": "json-schema",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1782,7 +1782,7 @@
       "reference": "data/percentile-calculator",
       "title": "Percentile Calculator",
       "canonicalId": "percentile-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1791,7 +1791,7 @@
       "reference": "data/yaml-json",
       "title": "YAML ⇄ JSON",
       "canonicalId": "yaml-json",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1809,7 +1809,7 @@
       "reference": "data/json-sort-keys",
       "title": "JSON Sort Keys",
       "canonicalId": "json-sort-keys",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1827,7 +1827,7 @@
       "reference": "data/json-unflatten",
       "title": "JSON Unflatten",
       "canonicalId": "json-unflatten",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1836,7 +1836,7 @@
       "reference": "data/json-escape",
       "title": "JSON Escape",
       "canonicalId": "json-escape",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1845,7 +1845,7 @@
       "reference": "data/json-unescape",
       "title": "JSON Unescape",
       "canonicalId": "json-unescape",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1854,7 +1854,7 @@
       "reference": "data/json-path",
       "title": "JSONPath Tester",
       "canonicalId": "json-path",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1863,7 +1863,7 @@
       "reference": "data/json-to-typescript",
       "title": "JSON to TypeScript",
       "canonicalId": "json-to-typescript",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1872,7 +1872,7 @@
       "reference": "data/csv-to-sql",
       "title": "CSV to SQL INSERT",
       "canonicalId": "csv-to-sql",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1881,7 +1881,7 @@
       "reference": "data/json-to-sql",
       "title": "JSON to SQL INSERT",
       "canonicalId": "json-to-sql",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1890,7 +1890,7 @@
       "reference": "data/mock-data-generator",
       "title": "Mock Data Generator",
       "canonicalId": "mock-data-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -1899,7 +1899,7 @@
       "reference": "data/mock-csv",
       "title": "Mock CSV Generator",
       "canonicalId": "mock-csv",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2039,7 +2039,7 @@
       "reference": "developer/sql-formatter",
       "title": "SQL Formatter",
       "canonicalId": "sql-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2048,7 +2048,7 @@
       "reference": "developer/sql-minifier",
       "title": "SQL Minifier",
       "canonicalId": "sql-minifier",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2057,7 +2057,7 @@
       "reference": "developer/yaml-formatter",
       "title": "YAML Formatter",
       "canonicalId": "yaml-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2066,7 +2066,7 @@
       "reference": "developer/xml-formatter",
       "title": "XML Formatter",
       "canonicalId": "xml-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2075,7 +2075,7 @@
       "reference": "developer/xml-validator",
       "title": "XML Validator",
       "canonicalId": "xml-validator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2093,7 +2093,7 @@
       "reference": "developer/user-agent",
       "title": "User-Agent Inspector",
       "canonicalId": "user-agent",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2120,7 +2120,7 @@
       "reference": "developer/binary-converter",
       "title": "Text ⇄ Binary",
       "canonicalId": "binary-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2129,7 +2129,7 @@
       "reference": "developer/ascii-converter",
       "title": "Text ⇄ ASCII Codes",
       "canonicalId": "ascii-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2138,7 +2138,7 @@
       "reference": "developer/octal-converter",
       "title": "Text ⇄ Octal",
       "canonicalId": "octal-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2156,7 +2156,7 @@
       "reference": "developer/code-point-converter",
       "title": "Text ⇄ Unicode Code Points",
       "canonicalId": "code-point-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2165,7 +2165,7 @@
       "reference": "developer/base32-encoder",
       "title": "Base32 Encode / Decode",
       "canonicalId": "base32-encoder",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2174,7 +2174,7 @@
       "reference": "developer/rot13",
       "title": "ROT13",
       "canonicalId": "rot13",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2183,7 +2183,7 @@
       "reference": "developer/morse-code",
       "title": "Morse Code Translator",
       "canonicalId": "morse-code",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2210,7 +2210,7 @@
       "reference": "developer/url-cleaner",
       "title": "URL Cleaner",
       "canonicalId": "url-cleaner",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2219,7 +2219,7 @@
       "reference": "developer/utm-cleaner",
       "title": "UTM Cleaner",
       "canonicalId": "utm-cleaner",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2237,7 +2237,7 @@
       "reference": "developer/query-string-parser",
       "title": "Query String Parser",
       "canonicalId": "query-string-parser",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2268,7 +2268,7 @@
       "reference": "developer/curl-converter",
       "title": "cURL Converter",
       "canonicalId": "curl-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2277,7 +2277,7 @@
       "reference": "developer/curl-generator",
       "title": "cURL Generator",
       "canonicalId": "curl-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2286,7 +2286,7 @@
       "reference": "developer/fetch-generator",
       "title": "fetch() Code Generator",
       "canonicalId": "fetch-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2295,7 +2295,7 @@
       "reference": "developer/axios-generator",
       "title": "Axios Code Generator",
       "canonicalId": "axios-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2304,7 +2304,7 @@
       "reference": "developer/httpie-generator",
       "title": "HTTPie Command Generator",
       "canonicalId": "httpie-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2313,7 +2313,7 @@
       "reference": "developer/http-headers-reference",
       "title": "HTTP Headers Reference",
       "canonicalId": "http-headers-reference",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2322,7 +2322,7 @@
       "reference": "developer/git-commands",
       "title": "Git Command Reference",
       "canonicalId": "git-commands",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2340,7 +2340,7 @@
       "reference": "developer/gitignore-generator",
       "title": "Gitignore Generator",
       "canonicalId": "gitignore-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2349,7 +2349,7 @@
       "reference": "developer/conventional-commit",
       "title": "Conventional Commit Builder",
       "canonicalId": "conventional-commit",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2358,7 +2358,7 @@
       "reference": "developer/git-branch-name",
       "title": "Git Branch Name Generator",
       "canonicalId": "git-branch-name",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2367,7 +2367,7 @@
       "reference": "developer/semver-calculator",
       "title": "SemVer Calculator",
       "canonicalId": "semver-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2376,7 +2376,7 @@
       "reference": "developer/semver-parser",
       "title": "SemVer Parser",
       "canonicalId": "semver-parser",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2385,7 +2385,7 @@
       "reference": "developer/github-url-parser",
       "title": "GitHub URL Parser",
       "canonicalId": "github-url-parser",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2394,7 +2394,7 @@
       "reference": "developer/sql-insert-generator",
       "title": "SQL INSERT Generator",
       "canonicalId": "sql-insert-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2403,7 +2403,7 @@
       "reference": "developer/sql-in-clause",
       "title": "SQL IN Clause Generator",
       "canonicalId": "sql-in-clause",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2412,7 +2412,7 @@
       "reference": "developer/mock-json",
       "title": "Mock JSON Generator",
       "canonicalId": "mock-json",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2439,7 +2439,7 @@
       "reference": "developer/css-formatter",
       "title": "CSS Formatter",
       "canonicalId": "css-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2484,7 +2484,7 @@
       "reference": "developer/regex-escape",
       "title": "Regex Escape",
       "canonicalId": "regex-escape",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2493,7 +2493,7 @@
       "reference": "developer/regex-splitter",
       "title": "Regex Splitter",
       "canonicalId": "regex-splitter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2502,7 +2502,7 @@
       "reference": "developer/regex-match-extractor",
       "title": "Regex Match Extractor",
       "canonicalId": "regex-match-extractor",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2511,7 +2511,7 @@
       "reference": "developer/jwt-generator",
       "title": "JWT Generator / Signer",
       "canonicalId": "jwt-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2520,7 +2520,7 @@
       "reference": "developer/subnet-calculator",
       "title": "Subnet / CIDR Calculator",
       "canonicalId": "subnet-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2529,7 +2529,7 @@
       "reference": "developer/cidr-splitter",
       "title": "Subnet Splitter",
       "canonicalId": "cidr-splitter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2538,7 +2538,7 @@
       "reference": "developer/ip-range-to-cidr",
       "title": "IP Range to CIDR",
       "canonicalId": "ip-range-to-cidr",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2547,7 +2547,7 @@
       "reference": "developer/ipv6-calculator",
       "title": "IPv6 Calculator",
       "canonicalId": "ipv6-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2556,7 +2556,7 @@
       "reference": "developer/ip-converter",
       "title": "IP Address Converter",
       "canonicalId": "ip-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2583,7 +2583,7 @@
       "reference": "developer/camel-case",
       "title": "camelCase",
       "canonicalId": "camel-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2592,7 +2592,7 @@
       "reference": "developer/pascal-case",
       "title": "PascalCase",
       "canonicalId": "pascal-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2601,7 +2601,7 @@
       "reference": "developer/snake-case",
       "title": "snake_case",
       "canonicalId": "snake-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2610,7 +2610,7 @@
       "reference": "developer/kebab-case",
       "title": "kebab-case",
       "canonicalId": "kebab-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2628,7 +2628,7 @@
       "reference": "developer/whitespace-visualizer",
       "title": "Whitespace Visualizer",
       "canonicalId": "whitespace-visualizer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2637,7 +2637,7 @@
       "reference": "developer/constant-case",
       "title": "CONSTANT_CASE",
       "canonicalId": "constant-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2646,7 +2646,7 @@
       "reference": "developer/dot-case",
       "title": "dot.case",
       "canonicalId": "dot-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2655,7 +2655,7 @@
       "reference": "developer/path-case",
       "title": "path/case",
       "canonicalId": "path-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2664,7 +2664,7 @@
       "reference": "developer/lowercase",
       "title": "lowercase",
       "canonicalId": "lowercase",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2673,7 +2673,7 @@
       "reference": "developer/uppercase",
       "title": "UPPERCASE",
       "canonicalId": "uppercase",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2682,7 +2682,7 @@
       "reference": "developer/title-case",
       "title": "Title Case",
       "canonicalId": "title-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2691,7 +2691,7 @@
       "reference": "developer/sentence-case",
       "title": "Sentence case",
       "canonicalId": "sentence-case",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2736,7 +2736,7 @@
       "reference": "developer/px-to-rem",
       "title": "px ⇄ rem / em Converter",
       "canonicalId": "px-to-rem",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2745,7 +2745,7 @@
       "reference": "developer/viewport-calculator",
       "title": "Viewport Unit Calculator",
       "canonicalId": "viewport-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2754,7 +2754,7 @@
       "reference": "developer/grid-calculator",
       "title": "8px Grid Calculator",
       "canonicalId": "grid-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2763,7 +2763,7 @@
       "reference": "developer/golden-ratio",
       "title": "Golden Ratio Calculator",
       "canonicalId": "golden-ratio",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2772,7 +2772,7 @@
       "reference": "developer/number-base-converter",
       "title": "Number Base Converter",
       "canonicalId": "number-base-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2790,7 +2790,7 @@
       "reference": "developer/totp-generator",
       "title": "2FA Code Generator (TOTP)",
       "canonicalId": "totp-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2853,7 +2853,7 @@
       "reference": "text/text-analyzer",
       "title": "Text Analyzer",
       "canonicalId": "text-analyzer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2916,7 +2916,7 @@
       "reference": "text/remove-empty-lines",
       "title": "Remove Empty Lines",
       "canonicalId": "remove-empty-lines",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2952,7 +2952,7 @@
       "reference": "text/extract-mentions",
       "title": "Extract Mentions",
       "canonicalId": "extract-mentions",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -2997,7 +2997,7 @@
       "reference": "text/line-numbers",
       "title": "Line Numbers",
       "canonicalId": "line-numbers",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3015,7 +3015,7 @@
       "reference": "text/html-to-markdown",
       "title": "HTML to Markdown",
       "canonicalId": "html-to-markdown",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3024,7 +3024,7 @@
       "reference": "text/markdown-toc",
       "title": "Markdown TOC Generator",
       "canonicalId": "markdown-toc",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3033,7 +3033,7 @@
       "reference": "text/markdown-link-extractor",
       "title": "Markdown Link Extractor",
       "canonicalId": "markdown-link-extractor",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3042,7 +3042,7 @@
       "reference": "text/markdown-formatter",
       "title": "Markdown Formatter",
       "canonicalId": "markdown-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3051,7 +3051,7 @@
       "reference": "text/duplicate-word-finder",
       "title": "Duplicate Word Finder",
       "canonicalId": "duplicate-word-finder",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3060,7 +3060,7 @@
       "reference": "text/repeated-phrase-finder",
       "title": "Repeated Phrase Finder",
       "canonicalId": "repeated-phrase-finder",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3069,7 +3069,7 @@
       "reference": "text/shuffle-lines",
       "title": "Shuffle Lines",
       "canonicalId": "shuffle-lines",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3078,7 +3078,7 @@
       "reference": "text/trim-whitespace",
       "title": "Trim Whitespace",
       "canonicalId": "trim-whitespace",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3087,7 +3087,7 @@
       "reference": "text/remove-extra-spaces",
       "title": "Remove Extra Spaces",
       "canonicalId": "remove-extra-spaces",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3096,7 +3096,7 @@
       "reference": "text/strip-html-tags",
       "title": "Strip HTML Tags",
       "canonicalId": "strip-html-tags",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3105,7 +3105,7 @@
       "reference": "text/smart-quotes",
       "title": "Smart Quotes to Straight",
       "canonicalId": "smart-quotes",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3114,7 +3114,7 @@
       "reference": "text/extract-numbers",
       "title": "Extract Numbers",
       "canonicalId": "extract-numbers",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3141,7 +3141,7 @@
       "reference": "text/paragraph-counter",
       "title": "Paragraph Counter",
       "canonicalId": "paragraph-counter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3168,7 +3168,7 @@
       "reference": "text/fancy-text-generator",
       "title": "Fancy Text Generator",
       "canonicalId": "fancy-text-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3177,7 +3177,7 @@
       "reference": "text/bold-text-generator",
       "title": "Bold Text Generator",
       "canonicalId": "bold-text-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3186,7 +3186,7 @@
       "reference": "text/italic-text-generator",
       "title": "Italic Text Generator",
       "canonicalId": "italic-text-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3195,7 +3195,7 @@
       "reference": "text/cursive-text-generator",
       "title": "Cursive Text Generator",
       "canonicalId": "cursive-text-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3204,7 +3204,7 @@
       "reference": "text/strikethrough-text",
       "title": "Strikethrough Text",
       "canonicalId": "strikethrough-text",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3213,7 +3213,7 @@
       "reference": "text/small-caps-text",
       "title": "Small Caps Text",
       "canonicalId": "small-caps-text",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3222,7 +3222,7 @@
       "reference": "text/bubble-text",
       "title": "Bubble Text",
       "canonicalId": "bubble-text",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3231,7 +3231,7 @@
       "reference": "text/fancy-to-plain-text",
       "title": "Fancy Text to Plain Text",
       "canonicalId": "fancy-to-plain-text",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3240,7 +3240,7 @@
       "reference": "text/text-redactor",
       "title": "Text Redactor",
       "canonicalId": "text-redactor",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3321,7 +3321,7 @@
       "reference": "design/svg-optimizer",
       "title": "SVG Optimizer",
       "canonicalId": "svg-optimizer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3330,7 +3330,7 @@
       "reference": "design/svg-inspector",
       "title": "SVG Inspector",
       "canonicalId": "svg-inspector",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3348,7 +3348,7 @@
       "reference": "design/text-shadow-generator",
       "title": "Text Shadow Generator",
       "canonicalId": "text-shadow-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3357,7 +3357,7 @@
       "reference": "design/neo-brutalism-generator",
       "title": "Neo-Brutalism Generator",
       "canonicalId": "neo-brutalism-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3366,7 +3366,7 @@
       "reference": "design/css-blob-generator",
       "title": "CSS Blob Generator",
       "canonicalId": "css-blob-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3401,8 +3401,8 @@
     {
       "reference": "files/zip-tool",
       "title": "ZIP Extractor",
-      "canonicalId": "zip-tool",
-      "implementation": "planned",
+      "canonicalId": "archive-browser",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3590,7 +3590,7 @@
       "reference": "utilities/compound-interest",
       "title": "Compound Interest",
       "canonicalId": "compound-interest",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3599,7 +3599,7 @@
       "reference": "utilities/cagr-calculator",
       "title": "CAGR Calculator",
       "canonicalId": "cagr-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3657,7 +3657,7 @@
       "reference": "utilities/inflation-calculator",
       "title": "Inflation Calculator",
       "canonicalId": "inflation-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3666,7 +3666,7 @@
       "reference": "utilities/savings-goal",
       "title": "Savings Goal Calculator",
       "canonicalId": "savings-goal",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3675,7 +3675,7 @@
       "reference": "utilities/rule-of-72",
       "title": "Rule of 72",
       "canonicalId": "rule-of-72",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3783,7 +3783,7 @@
       "reference": "utilities/split-bill",
       "title": "Split Bill Calculator",
       "canonicalId": "split-bill",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3815,7 +3815,7 @@
       "reference": "utilities/world-clock",
       "title": "World Clock",
       "canonicalId": "world-clock",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3823,8 +3823,8 @@
     {
       "reference": "utilities/wifi-qr",
       "title": "Wi-Fi QR Code",
-      "canonicalId": "wifi-qr",
-      "implementation": "planned",
+      "canonicalId": "qr-code-generator",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3875,8 +3875,8 @@
     {
       "reference": "utilities/ean-barcode",
       "title": "EAN-13 Barcode",
-      "canonicalId": "ean-barcode",
-      "implementation": "planned",
+      "canonicalId": "barcode-generator",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3884,8 +3884,8 @@
     {
       "reference": "utilities/upc-barcode",
       "title": "UPC-A Barcode",
-      "canonicalId": "upc-barcode",
-      "implementation": "planned",
+      "canonicalId": "barcode-generator",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3894,7 +3894,7 @@
       "reference": "utilities/iso-8601-formatter",
       "title": "ISO 8601 Formatter",
       "canonicalId": "iso-8601-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3903,7 +3903,7 @@
       "reference": "utilities/relative-time",
       "title": "Relative Time",
       "canonicalId": "relative-time",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3912,7 +3912,7 @@
       "reference": "utilities/countdown-timer",
       "title": "Countdown",
       "canonicalId": "countdown-timer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3957,7 +3957,7 @@
       "reference": "utilities/random-name",
       "title": "Random Name Generator",
       "canonicalId": "random-name",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3966,7 +3966,7 @@
       "reference": "utilities/random-picker",
       "title": "Random Picker",
       "canonicalId": "random-picker",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3984,7 +3984,7 @@
       "reference": "utilities/roman-numerals",
       "title": "Roman Numeral Converter",
       "canonicalId": "roman-numerals",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -3993,7 +3993,7 @@
       "reference": "utilities/number-to-words",
       "title": "Number to Words",
       "canonicalId": "number-to-words",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4016,7 +4016,7 @@
       "reference": "utilities/stopwatch",
       "title": "Stopwatch",
       "canonicalId": "stopwatch",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4025,7 +4025,7 @@
       "reference": "utilities/timer",
       "title": "Countdown Timer",
       "canonicalId": "timer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4034,7 +4034,7 @@
       "reference": "utilities/pomodoro-timer",
       "title": "Pomodoro Timer",
       "canonicalId": "pomodoro-timer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4052,7 +4052,7 @@
       "reference": "utilities/calorie-calculator",
       "title": "Calorie Calculator (TDEE)",
       "canonicalId": "calorie-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4061,7 +4061,7 @@
       "reference": "utilities/fuel-cost-calculator",
       "title": "Fuel Cost Calculator",
       "canonicalId": "fuel-cost-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4070,7 +4070,7 @@
       "reference": "utilities/electricity-cost-calculator",
       "title": "Electricity Cost Calculator",
       "canonicalId": "electricity-cost-calculator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4079,7 +4079,7 @@
       "reference": "utilities/tone-generator",
       "title": "Tone Generator",
       "canonicalId": "tone-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4088,7 +4088,7 @@
       "reference": "utilities/noise-generator",
       "title": "White / Pink / Brown Noise",
       "canonicalId": "noise-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4097,7 +4097,7 @@
       "reference": "utilities/metronome",
       "title": "Metronome",
       "canonicalId": "metronome",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4369,7 +4369,7 @@
       "reference": "social/social-character-counter",
       "title": "Social Character Counter",
       "canonicalId": "social-character-counter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4378,7 +4378,7 @@
       "reference": "social/caption-formatter",
       "title": "Caption Formatter",
       "canonicalId": "caption-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4387,7 +4387,7 @@
       "reference": "social/line-break-formatter",
       "title": "Line Break Formatter",
       "canonicalId": "line-break-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4396,7 +4396,7 @@
       "reference": "social/hashtag-formatter",
       "title": "Hashtag Formatter",
       "canonicalId": "hashtag-formatter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4405,7 +4405,7 @@
       "reference": "social/thread-splitter",
       "title": "Thread Splitter",
       "canonicalId": "thread-splitter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4423,7 +4423,7 @@
       "reference": "security/passphrase-generator",
       "title": "Passphrase Generator",
       "canonicalId": "passphrase-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4466,7 +4466,7 @@
       "reference": "security/random-hex",
       "title": "Random Hex Generator",
       "canonicalId": "random-hex",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4475,7 +4475,7 @@
       "reference": "security/random-base64",
       "title": "Random Base64 / Key Generator",
       "canonicalId": "random-base64",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4484,7 +4484,7 @@
       "reference": "security/pin-generator",
       "title": "PIN Generator",
       "canonicalId": "pin-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4493,7 +4493,7 @@
       "reference": "media/audio-inspector",
       "title": "Audio Inspector",
       "canonicalId": "audio-inspector",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4502,7 +4502,7 @@
       "reference": "media/audio-waveform",
       "title": "Waveform Viewer",
       "canonicalId": "audio-waveform",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4511,7 +4511,7 @@
       "reference": "media/audio-trimmer",
       "title": "Audio Trimmer",
       "canonicalId": "audio-trimmer",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4520,7 +4520,7 @@
       "reference": "media/video-inspector",
       "title": "Video Metadata",
       "canonicalId": "video-inspector",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4529,7 +4529,7 @@
       "reference": "media/video-frames",
       "title": "Video Frame Extractor",
       "canonicalId": "video-frames",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4538,7 +4538,7 @@
       "reference": "media/video-thumbnails",
       "title": "Video Thumbnails",
       "canonicalId": "video-thumbnails",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4565,7 +4565,7 @@
       "reference": "media/extract-audio",
       "title": "Extract Audio from Video",
       "canonicalId": "extract-audio",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4574,7 +4574,7 @@
       "reference": "media/audio-volume",
       "title": "Change Audio Volume",
       "canonicalId": "audio-volume",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4583,7 +4583,7 @@
       "reference": "media/audio-fade",
       "title": "Audio Fade In / Out",
       "canonicalId": "audio-fade",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4673,7 +4673,7 @@
       "reference": "media/audio-speed",
       "title": "Change Audio Speed",
       "canonicalId": "audio-speed",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4700,7 +4700,7 @@
       "reference": "media/reverse-audio",
       "title": "Reverse Audio",
       "canonicalId": "reverse-audio",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4709,7 +4709,7 @@
       "reference": "media/normalize-audio",
       "title": "Normalize Audio",
       "canonicalId": "normalize-audio",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4718,7 +4718,7 @@
       "reference": "media/remove-silence",
       "title": "Remove Silence",
       "canonicalId": "remove-silence",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4727,7 +4727,7 @@
       "reference": "media/stereo-to-mono",
       "title": "Stereo ↔ Mono",
       "canonicalId": "stereo-to-mono",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4736,7 +4736,7 @@
       "reference": "media/audio-converter",
       "title": "Audio to WAV Converter",
       "canonicalId": "audio-converter",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4745,7 +4745,7 @@
       "reference": "media/audio-joiner",
       "title": "Audio Joiner",
       "canonicalId": "audio-joiner",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4754,7 +4754,7 @@
       "reference": "media/frequency-sweep",
       "title": "Frequency Sweep",
       "canonicalId": "frequency-sweep",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4763,7 +4763,7 @@
       "reference": "media/binaural-beats",
       "title": "Binaural Beats",
       "canonicalId": "binaural-beats",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
@@ -4772,7 +4772,7 @@
       "reference": "media/dtmf-generator",
       "title": "DTMF Tone Generator",
       "canonicalId": "dtmf-generator",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []

@@ -1,6 +1,7 @@
 import type { ToolDefinition } from '@kitolune/tool-registry';
 import { businessDocumentKinds } from '@kitolune/processing-core/business-documents';
 import { converterFor } from '@kitolune/tool-registry/unit-converters';
+import { mediaActions } from './media-actions';
 
 const list = (items: string[]) =>
   items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
@@ -48,6 +49,63 @@ export function defaultToolSteps(tool: ToolDefinition): string[] {
       'Enter your text or choose your files.',
       'Run the tool and read the result.',
     ];
+  if (id === 'image-to-text' || id === 'ocr-pdf')
+    return [
+      id === 'ocr-pdf'
+        ? 'Choose a scanned PDF, or select Try a sample PDF.'
+        : 'Choose a photo or screenshot, or select Try a sample image.',
+      'Select Recognize text. The first run loads the OCR engine, about 7 MB, from this site.',
+      'Check the text, then select Copy text or Download text.',
+    ];
+  if (id === 'fill-pdf-form')
+    return [
+      'Choose a PDF form, or select Try a sample PDF.',
+      'Fill in the fields shown. Tick Flatten to make the answers permanent.',
+      'Select Save filled PDF, then Download filled PDF.',
+    ];
+  const sources: Record<string, string> = {
+    'markdown-to-pdf': 'Markdown',
+    'html-to-pdf': 'HTML',
+    'csv-to-pdf': 'CSV',
+  };
+  if (sources[id])
+    return [
+      `Paste ${sources[id]}, open a ${sources[id]} file, or select Try an example.`,
+      'Check the letter page preview.',
+      'Select Create PDF, then Download text PDF.',
+    ];
+  const exports: Record<string, string> = {
+    'pdf-to-word': 'Download Word document',
+    'pdf-to-html': 'Download HTML',
+    'pdf-to-markdown': 'Download Markdown',
+    'local-pdf-summary': 'Download summary',
+  };
+  if (exports[id])
+    return [
+      'Choose a PDF, or select Try a sample PDF. Its text is read straight away.',
+      id === 'local-pdf-summary'
+        ? 'Read the key sentences, and choose how many you want.'
+        : 'Check the preview of the text.',
+      `Select ${exports[id]}.`,
+    ];
+  if (mediaActions[id]) {
+    const generator = /tone|sweep|binaural|dtmf/.test(id);
+    return [
+      generator
+        ? 'Set the values, or keep the defaults.'
+        : id === 'audio-joiner'
+          ? 'Choose two or more audio files, in the order to join them.'
+          : `Choose ${id.startsWith('video') || id === 'extract-audio' ? 'a video' : 'an audio file'}, or select Try a sample.`,
+      `Select ${mediaActions[id]}.`,
+      /inspector/.test(id)
+        ? 'Read the details shown.'
+        : /waveform|frames/.test(id)
+          ? 'Check the image, then select Download PNG.'
+          : id === 'video-thumbnails'
+            ? 'Check the thumbnails, then select Download ZIP.'
+            : 'Play the result, then select Download WAV.',
+    ];
+  }
   if (category === 'images') {
     const many = id.startsWith('batch-');
     return [

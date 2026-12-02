@@ -1,3 +1,9 @@
+import { addedStringTools } from './added-string-tools';
+import { imageEffectTools, imageFormatTools } from './image-format-tools';
+import { clockTools, speechTool } from './clock-tools';
+import { batchTwoTools, cryptoStringTools } from './batch-two-tools';
+import { mediaTools } from './media-tools';
+import { ocrTools } from './ocr-tools';
 import { aiTools } from './ai-tools';
 import { businessTools } from './business-tools';
 import { businessDocumentTools } from './business-document-tools';
@@ -182,6 +188,15 @@ const existingTools = [
   ...pageTools,
   ...moreTools,
   ...localSectionTools,
+  ...addedStringTools,
+  ...batchTwoTools,
+  ...cryptoStringTools,
+  ...clockTools,
+  speechTool,
+  ...imageFormatTools,
+  ...imageEffectTools,
+  ...mediaTools,
+  ...ocrTools,
   ...exportTools,
   workflowBuilder,
   ...aiTools,
@@ -194,13 +209,7 @@ const existingTools = [
 ];
 
 // These draft operations do not yet deliver the behavior advertised by their names.
-const unfinished = new Set([
-  'ulid-generator',
-  'html-minifier',
-  'css-minifier',
-  'remove-exif',
-  'redact-image',
-]);
+const unfinished = new Set(['html-minifier', 'css-minifier', 'remove-exif', 'redact-image']);
 
 export const tools = [...existingTools, ...plannedTools(existingTools)]
   .map((tool) =>
