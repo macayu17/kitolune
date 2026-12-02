@@ -10,6 +10,9 @@ const structuredOutputs: Record<string, string[]> = {
   'csv-formatter': ['text/csv'],
   'csv-duplicate-rows': ['text/csv'],
   'csv-sort-filter': ['text/csv'],
+  'csv-column-picker': ['text/csv'],
+  'csv-merge': ['text/csv'],
+  'csv-delimiter-converter': ['text/plain', 'text/csv', 'text/tab-separated-values'],
   'json-formatter': ['application/json'],
   'json-viewer': ['application/json'],
   'json-minifier': ['application/json'],
@@ -1134,6 +1137,56 @@ export const dataTools: ToolDefinition[] = [
     : 'Nested tables are a best effort.';
   return local('data', id, title, description, limitation, textIn, textOut);
 });
+
+const csvLimits =
+  'The first row is the header. The input limit is 1,048,576 characters, 10,000 rows including the header, and 256 columns. Files must use UTF-8.';
+const additionalCsvTools = [
+  [
+    'csv-analyzer',
+    'CSV analyzer',
+    'Count data rows, columns, empty cells and repeated rows in a CSV.',
+    'Counts exact matches across whole rows. A cell with only spaces is still a value.',
+  ],
+  [
+    'csv-missing',
+    'CSV missing value analyzer',
+    'Find empty cells by column before importing a CSV.',
+    'Counts empty cells only. Spaces, zero and placeholders such as NA are treated as values.',
+  ],
+  [
+    'csv-column-picker',
+    'CSV column picker',
+    'Keep only the CSV columns you choose, in the order you enter.',
+    'Use comma-separated column numbers starting at 1. Each column can appear once.',
+  ],
+  [
+    'csv-merge',
+    'Merge CSV files',
+    'Stack the rows of two CSV files into one file with a shared header.',
+    'Both headers must match in order and spelling. The character and row limits apply to the combined data, including the output header.',
+  ],
+  [
+    'csv-delimiter-converter',
+    'CSV delimiter converter',
+    'Convert between comma, tab, semicolon and pipe separators while keeping cell values.',
+    'Choose the input separator explicitly. Every row must have the same number of cells.',
+  ],
+] as const;
+dataTools.push(
+  ...additionalCsvTools.map(([id, title, description, limitation]) =>
+    local(
+      'data',
+      id,
+      title,
+      description,
+      `${limitation} ${csvLimits}`,
+      id === 'csv-delimiter-converter'
+        ? ['text/csv', 'text/tab-separated-values', 'text/plain']
+        : ['text/csv', 'text/plain'],
+      textOut,
+    ),
+  ),
+);
 
 export const designTools: ToolDefinition[] = [
   ['color-picker', 'Color', 'Preview a hex color.'],

@@ -6,6 +6,8 @@ import { Button, useClientReady } from '@kitolune/ui';
 import type { ToolDefinition } from '@kitolune/tool-registry';
 import { createStringWorker, preloadLocalWorker } from '../lib/merge-worker';
 import { takeWorkspaceFiles, rememberFiles } from '../lib/workspace-files';
+import { csvExamples, delimitedOutputMime, readTextInputFile } from '../lib/csv-workbench';
+import { toolExamples } from '../lib/tool-examples';
 import { usePathname } from 'next/navigation';
 import { BusinessResults } from './business-results';
 
@@ -37,41 +39,55 @@ export function StringBench({
   );
   const text = values.text ?? '';
   const extra = values.extra ?? '';
-  const setValue = (key: string, value: string) =>
+  // Results follow the input live once the user has typed, or at once when every field has a value.
+  const [touched, setTouched] = useState(false);
+  const setValue = (key: string, value: string) => {
+    setTouched(true);
     setValues((previous) => ({ ...previous, [key]: value }));
+  };
   const [result, setResult] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [download, setDownload] = useState<OutputHandle | null>(null);
+  const [importing, setImporting] = useState(false);
+  const primaryText = useRef<HTMLTextAreaElement>(null);
   const pending = useRef<AbortController | null>(null);
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
-      const files = takeWorkspaceFiles(pathname);
-      const file = files[0];
-      if (!file) return;
-      if (file.size > 1024 * 1024) {
-        setError('Text tools accept files up to 1 MiB.');
-        return;
-      }
-      void file
-        .arrayBuffer()
-        .then((buffer) => {
-          const text = new TextDecoder('utf-8', { fatal: true }).decode(buffer);
+      const files = takeWorkspaceFiles(pathname).slice(0, id === 'csv-merge' ? 2 : 1);
+      if (!files.length) return;
+      setImporting(true);
+      void Promise.all(files.map(readTextInputFile))
+        .then(([text, second]) => {
           if (!active) return;
           rememberFiles(files, pathname);
-          setValues((previous) => ({ ...previous, text }));
+          setValues((previous) => ({
+            ...previous,
+            text: text!,
+            ...(second === undefined ? {} : { second }),
+          }));
         })
-        .catch(() => {
-          if (active) setError('This file could not be read.');
+        .catch((caught: Error) => {
+          if (active) setError(caught.message);
+        })
+        .finally(() => {
+          if (active) setImporting(false);
         });
     });
     return () => {
       active = false;
     };
-  }, [pathname]);
+  }, [id, pathname]);
+  const example = toolExamples[id];
+  const acceptsCsv = Boolean(csvExamples[id]);
+  const controlsDisabled = !ready || busy || importing;
+  // Inputs stay editable during a run, so live results never steal focus while typing.
+  const fieldsDisabled = !ready || importing;
+  const liveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const resultMime = id === 'csv-delimiter-converter' ? delimitedOutputMime(values.to) : outputMime;
   const output = useRef<OutputHandle | null>(null);
   const extension =
     (
@@ -81,10 +97,18 @@ export function StringBench({
         'text/tab-separated-values': 'tsv',
         'text/css': 'css',
       } as Record<string, string>
-    )[outputMime] ?? 'txt';
+    )[resultMime] ?? 'txt';
+  const filled = (key: string) => (values[key] ?? '').trim() !== '';
+  const live =
+    filled(fields[0]?.key ?? 'text') || (!fields.length && !touched)
+      ? touched || fields.every((field) => filled(field.key))
+      : false;
   useEffect(() => {
-    setResult('');
-    setError('');
+    // While results are live the previous one stays on screen until the next replaces it.
+    if (!live) {
+      setResult('');
+      setError('');
+    }
     setMessage('');
     setDownload(null);
     output.current?.revoke();
@@ -95,14 +119,28 @@ export function StringBench({
       controller?.abort();
       output.current?.revoke();
     };
+    // live is derived from values, which is already a dependency.
   }, [id, values]);
+  const importFile = async (key: string, file: File) => {
+    setImporting(true);
+    setError('');
+    try {
+      const contents = await readTextInputFile(file);
+      setValue(key, contents);
+      rememberFiles([file], pathname);
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : 'This file could not be read.');
+    } finally {
+      setImporting(false);
+    }
+  };
   const run = async () => {
-    if (!ready || pending.current) return;
+    clearTimeout(liveTimer.current);
+    if (controlsDisabled || pending.current) return;
     const controller = new AbortController();
     pending.current = controller;
     setBusy(true);
     setError('');
-    setResult('');
     setMessage('Processing locally…');
     setDownload(null);
     output.current?.revoke();
@@ -111,7 +149,7 @@ export function StringBench({
       const value = await runStringJob(createStringWorker, { id, values }, controller.signal);
       if (controller.signal.aborted) return;
       setResult(value);
-      const handle = createOutputUrl(new Blob([value], { type: `${outputMime};charset=utf-8` }));
+      const handle = createOutputUrl(new Blob([value], { type: `${resultMime};charset=utf-8` }));
       output.current = handle;
       setDownload(handle);
       setMessage('Result ready. Your input is unchanged.');
@@ -119,14 +157,37 @@ export function StringBench({
       if (pending.current !== controller) return;
       if (controller.signal.aborted) setMessage('Cancelled. Your input is unchanged.');
       else {
+        setResult('');
         setError(caught instanceof Error ? caught.message : 'This input could not be processed.');
         setMessage('');
       }
     } finally {
-      if (pending.current === controller) {
-        pending.current = null;
-        setBusy(false);
-      }
+      if (pending.current === controller) pending.current = null;
+      // An input change aborts the run and clears pending; the next run then owns busy.
+      if (!pending.current) setBusy(false);
+    }
+  };
+  useEffect(() => {
+    if (!ready || importing || !live) return;
+    liveTimer.current = setTimeout(() => void run(), 300);
+    return () => clearTimeout(liveTimer.current);
+    // Runs once per input change; run reads this render's values.
+  }, [values, ready, importing]);
+  const lines = result.split('\n');
+  const stats =
+    !calculation &&
+    !business &&
+    lines.length > 1 &&
+    lines.length <= 16 &&
+    lines.every((line) => /^[^:\n]{1,40}: \S/.test(line))
+      ? lines.map((line) => [line.slice(0, line.indexOf(': ')), line.slice(line.indexOf(': ') + 2)])
+      : null;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(result);
+      setMessage('Copied to the clipboard.');
+    } catch {
+      setError('Clipboard access is unavailable. Select the result or download it.');
     }
   };
   const previewStyle =
@@ -169,15 +230,16 @@ export function StringBench({
           {field.kind === 'textarea' ? (
             <textarea
               id={`${id}-${field.key}`}
+              ref={field.key === 'text' ? primaryText : undefined}
               rows={field.key === 'text' ? 8 : 4}
-              disabled={busy || !ready}
+              disabled={fieldsDisabled}
               value={values[field.key] ?? ''}
               onChange={(event) => setValue(field.key, event.target.value)}
             />
           ) : field.kind === 'select' ? (
             <select
               id={`${id}-${field.key}`}
-              disabled={busy || !ready}
+              disabled={fieldsDisabled}
               value={values[field.key] ?? ''}
               onChange={(event) => setValue(field.key, event.target.value)}
             >
@@ -193,11 +255,24 @@ export function StringBench({
               type={field.kind}
               step={field.kind === 'number' ? 'any' : undefined}
               placeholder={/hex/i.test(field.label) ? '#7c6aef' : undefined}
-              disabled={busy || !ready}
+              disabled={fieldsDisabled}
               value={values[field.key] ?? ''}
               onChange={(event) => setValue(field.key, event.target.value)}
             />
           )}
+          {acceptsCsv && field.kind === 'textarea' ? (
+            <input
+              type="file"
+              aria-label={`Choose file for ${field.label}`}
+              accept={id === 'csv-delimiter-converter' ? '.csv,.tsv,.txt' : '.csv,.txt,text/csv'}
+              disabled={controlsDisabled}
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = '';
+                if (file) void importFile(field.key, file);
+              }}
+            />
+          ) : null}
         </div>
       ))}
       {id === 'case-converter' ? (
@@ -206,7 +281,7 @@ export function StringBench({
           {(['lower', 'upper', 'title'] as const).map((mode) => (
             <label key={mode}>
               <input
-                disabled={busy || !ready}
+                disabled={fieldsDisabled}
                 type="radio"
                 name="case"
                 checked={extra === mode || (!extra && mode === 'lower')}
@@ -235,7 +310,9 @@ export function StringBench({
               Copy link
             </Button>
           ) : null}
-          {message ? <p role="status">{message}</p> : null}
+          {importing || message ? (
+            <p role="status">{importing ? 'Reading file…' : message}</p>
+          ) : null}
           {error ? <p role="alert">{error}</p> : null}
           {download ? (
             <a
@@ -248,7 +325,20 @@ export function StringBench({
           ) : null}
         </div>
         <div className="tool-actions">
-          <Button disabled={busy || !ready} onClick={() => void run()}>
+          {example && !touched ? (
+            <Button
+              variant="quiet"
+              disabled={controlsDisabled}
+              onClick={() => {
+                setTouched(true);
+                setValues((previous) => ({ ...previous, ...example }));
+                primaryText.current?.focus();
+              }}
+            >
+              {acceptsCsv ? 'Try sample data' : 'Try an example'}
+            </Button>
+          ) : null}
+          <Button disabled={controlsDisabled} onClick={() => void run()}>
             {id === 'utm-builder' ? 'Build link' : calculation ? 'Calculate' : 'Run tool'}
           </Button>
           {busy ? (
@@ -263,14 +353,42 @@ export function StringBench({
       ) : id === 'markdown-preview' || id === 'markdown-editor' ? (
         <div className="text-preview" dangerouslySetInnerHTML={{ __html: result }} />
       ) : (
-        <pre className="text-preview" tabIndex={0}>
-          {result ||
-            (id === 'utm-builder'
-              ? 'Enter a website and campaign details, then choose Build link.'
-              : calculation
-                ? 'Enter your values, then choose Calculate.'
-                : '')}
-        </pre>
+        <>
+          {stats ? (
+            <dl className="business-metrics result-stats" aria-hidden="true">
+              {stats.map(([label, value]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className={value!.length > 14 ? 'long' : undefined}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+          <pre
+            className={stats ? 'text-preview visually-hidden' : 'text-preview'}
+            tabIndex={stats ? undefined : 0}
+          >
+            {result ||
+              (id === 'utm-builder'
+                ? 'Enter a website and campaign details, then choose Build link.'
+                : calculation
+                  ? 'Enter your values, then choose Calculate.'
+                  : '')}
+          </pre>
+          {result && id !== 'utm-builder' ? (
+            <div className="result-toolbar">
+              <Button variant="quiet" onClick={() => void copy()}>
+                Copy result
+              </Button>
+              {stats ? null : (
+                <span>
+                  {result.length.toLocaleString('en')} characters ·{' '}
+                  {lines.length.toLocaleString('en')} {lines.length === 1 ? 'line' : 'lines'}
+                </span>
+              )}
+            </div>
+          ) : null}
+        </>
       )}
       {swatch ? (
         <div className="bench-swatch" style={previewStyle}>

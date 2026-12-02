@@ -1507,9 +1507,11 @@
       "reference": "data/csv-analyzer",
       "title": "CSV Analyzer",
       "canonicalId": "csv-analyzer",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress, including an offline run after shell setup"
+      ],
       "issues": []
     },
     {
@@ -1535,9 +1537,10 @@
       "title": "Duplicate Row Finder",
       "canonicalId": "csv-duplicate-rows",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1550,9 +1553,11 @@
       "reference": "data/csv-missing",
       "title": "Missing Value Analyzer",
       "canonicalId": "csv-missing",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress, including an offline run after shell setup"
+      ],
       "issues": []
     },
     {
@@ -1578,9 +1583,10 @@
       "title": "Sort &amp; Filter Data",
       "canonicalId": "csv-sort-filter",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1594,9 +1600,10 @@
       "title": "CSV to JSON",
       "canonicalId": "csv-to-json",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress, including an offline run after shell setup"
       ],
       "issues": [
         {
@@ -1610,9 +1617,10 @@
       "title": "JSON to CSV",
       "canonicalId": "json-to-csv",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1678,9 +1686,10 @@
       "title": "TSV to CSV",
       "canonicalId": "tsv-to-csv",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1694,9 +1703,10 @@
       "title": "CSV to TSV",
       "canonicalId": "csv-to-tsv",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1709,9 +1719,11 @@
       "reference": "data/csv-delimiter-converter",
       "title": "CSV Delimiter Converter",
       "canonicalId": "csv-delimiter-converter",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress, including an offline run after shell setup"
+      ],
       "issues": []
     },
     {
@@ -1719,9 +1731,10 @@
       "title": "CSV Validator",
       "canonicalId": "csv-validator",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -1735,9 +1748,10 @@
       "title": "CSV Formatter",
       "canonicalId": "csv-formatter",
       "implementation": "implemented",
-      "verification": "unit-pass-browser-pending",
+      "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after"
+        "2026-11-03: tests/data-tools.test.ts - 12 regression cases failed before, passed after",
+        "2026-12-02: e2e/data-tools.spec.ts confirmed exact Chromium downloads and no input egress"
       ],
       "issues": [
         {
@@ -2695,7 +2709,7 @@
       "reference": "developer/contrast-checker",
       "title": "Contrast Checker",
       "canonicalId": "contrast-checker",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []

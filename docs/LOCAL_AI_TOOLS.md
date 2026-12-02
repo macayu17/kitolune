@@ -35,8 +35,10 @@ removed without removing source inputs or saved documents.
   Five model/tokenizer assets total 23,685,172 bytes.
 - Transformers.js 4.3.2 (Apache-2.0), ONNX Runtime Web/Common 1.31.1 (MIT).
   Official browser distributions are pinned by npm SHA-512 integrity; upstream
-  runtime LICENSE/ThirdPartyNotices are pinned to source commit and SHA-256.
-  They ship with the model attribution in `/ai/THIRD_PARTY.txt`. The browser
+  runtime LICENSE and ThirdPartyNotices are retained in
+  `scripts/notices/onnxruntime-1.31.1/`. The build checks their existing SHA-256
+  pins and ships them with the model attribution in `/ai/THIRD_PARTY.txt`.
+  The browser
   bundle avoids installing/importing the SDK's native Node runtime and sharp.
 - `scripts/prepare-ai-runtime.mjs` and `prepare-ai-assets.mjs` verify every
   distribution/model before making public static assets. The original model

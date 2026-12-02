@@ -1,5 +1,29 @@
 # Technical SEO implementation
 
+## 2026-12-02 crawl and content checks
+
+The live homepage, Merge PDF, data hub, and JSON Formatter returned 200 with one
+H1, a self-referential canonical, and `index, follow`. The live sitemap contained
+283 URLs. The `www`, `kitolune.ayushh.in`, and `kitolune.vercel.app` homepage
+requests returned 308 to the apex. An unknown path returned 404. These checks
+covered representative routes and the public sitemap. [Live homepage](https://kitolune.com/)
+· [Live sitemap](https://kitolune.com/sitemap.xml)
+
+The local homepage H1 now names the PDF and file tools. The data hub describes
+the actual CSV preparation and conversion tasks, and the five new CSV pages
+answer common questions about their operation and output. Their sitemap dates
+reflect the reviewed changes. [Google Search Essentials](https://developers.google.com/search/docs/essentials)
+
+`pnpm check:seo` follows static HTML links from `/` and requires a reachable path
+to every indexable page. Links inside templates and links marked `nofollow` do
+not establish reachability. `pnpm test:seo` covers disconnected groups of pages
+and absolute links to the canonical origin. The route inventory reports the
+shortest link path from the home page. [Google’s guidance on crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)
+
+Search Console indexing, impressions, and field Core Web Vitals remain
+unverified. The anonymous PageSpeed Insights request hit its quota, so the build
+budget results remain the current performance evidence.
+
 Status on 2026-11-07: the owner released the site for indexing at
 `https://kitolune.com`. Implemented tools and information pages are published.
 Experimental (`spike`) and planned tools stay `noindex` or unpublished.
@@ -10,16 +34,16 @@ decision and is not evidence of passed tests.
 
 ## How publishing works
 
-A tool page is indexable only when all of these are true:
+A tool page needs a review record with evidence references, an editorial reviewer,
+and an owner approval reference. A review that records `passed` requires a
+`released` tool with `indexable: true`. The November 7 owner release permits
+working `implemented` tools to enter the sitemap with the `owner-released`
+verification state. Duplicate routes such as the JSON viewer are excluded from
+that release. An unsupported `indexable` flag fails the build.
 
-1. `tools.ts` marks it `status: 'released'` and `indexable: true`.
-2. `toolSeoReviews` holds a record with test evidence, an editorial reviewer and an
-   owner approval reference.
-
-Either half alone keeps the page `noindex`, and an `indexable` flag without a valid
-review fails the build. Home, hubs and trust pages use `publishedInformationPages`.
-Both lists are empty today. `robots.txt`, `sitemap.xml`, canonicals, social tags and
-structured data all follow from them.
+Home, hubs and trust pages use `publishedInformationPages`. The tool reviews
+and information-page approvals drive robots directives, sitemap entries and
+structured data eligibility.
 
 ## To publish a tool
 
@@ -30,8 +54,7 @@ structured data all follow from them.
 4. Set `NEXT_PUBLIC_SITE_URL=https://kitolune.com` in Vercel and in the GitHub
    repository variables, and redirect the other hosts to it.
 5. Run `pnpm build`, `pnpm check:export`, `pnpm check:seo` and the browser suite.
-6. Remove the "asks crawlers not to index it" line from `/privacy/`.
-7. Follow `OWNER_SEARCH_SETUP.md`.
+6. Follow `OWNER_SEARCH_SETUP.md` to verify the result on the live domain.
 
 ## What was added
 
@@ -61,11 +84,13 @@ structured data all follow from them.
 - **No software rich results claimed.** Google's software app markup requires
   `aggregateRating` or `review`, and Kitolune has neither. `WebApplication` markup
   describes the page truthfully, without any eligibility claim.
-- **No FAQ schema.** The questions are for readers.
+- **FAQ schema follows visible tool guides.** Only questions and answers on the
+  page are included, with regular search results as the expected outcome.
 - **No `BreadcrumbList`.** The visible breadcrumbs were removed in the compact tool
   chrome, and markup should match what is visible. A hub link in each tool's proof
   line carries the internal link instead.
-- **No `llms.txt`.** Google says it ignores these files and needs no special AI markup.
+- **Crawler discovery uses HTML links and the sitemap.** `llms.txt` is a separate
+  reference for readers and tools that choose to consume it.
 - **Merge page scrolls.** Its desktop layout used to lock the page to the viewport.
   The tool stage stays one screen tall, with the guide and footer below it.
 - **Privacy claims need a test.** Each guide names a browser test, and a unit test

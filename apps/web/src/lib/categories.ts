@@ -58,9 +58,9 @@ export const hubs = {
       'Format and validate JSON, encode and decode Base64 and URLs, decode JWTs, test regexes and generate UUIDs on your device. Free, with no account.',
   },
   data: {
-    title: 'Private data tools that run on your device | Kitolune',
+    title: 'CSV, TSV and JSON Tools for Data Cleanup | Kitolune',
     intro:
-      'Convert between CSV, TSV and JSON, validate and sort rows, and run quick statistics on your device. Free, with no account.',
+      'Analyze and merge CSV files, reorder columns, change delimiters, and convert between CSV, TSV and JSON. All processing stays on your device.',
   },
   design: {
     title: 'Private design tools that run on your device | Kitolune',

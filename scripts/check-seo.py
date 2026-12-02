@@ -64,8 +64,8 @@ def check(result, source, root, origin):
         if path in approved:
             if row['staticMainCharacters'] < 300:
                 failures.append(f'{path}: published page lacks substantial static content')
-            if not row['inboundLinks']:
-                failures.append(f'{path}: orphaned published page')
+            if row['crawlDepthFromHome'] is None:
+                failures.append(f'{path}: no crawlable static path from the homepage')
             review = source['seoReviews'].get(approved[path].get('id'), {})
             for evidence in review.get('verification', {}).get('evidence', []):
                 if not Path(evidence).is_file(): failures.append(f'{path}: missing verification evidence {evidence}')
@@ -112,8 +112,8 @@ if __name__ == '__main__':
     root = Path('apps/web/out')
     source = json.loads(Path('.bench/tool-ux-inventory.json').read_text(encoding='utf-8'))
     ledger = json.loads(Path('data/tool_verification.json').read_text(encoding='utf-8'))
-    result = audit.inventory(root, source['allTools'], ledger)
     origin = os.environ.get('NEXT_PUBLIC_SITE_URL', '').rstrip('/')
+    result = audit.inventory(root, source['allTools'], ledger, origin)
     failures = check(result, source, root, origin)
     Path('.bench/seo-check.json').write_text(json.dumps({'pass': not failures, 'failures': failures, 'summary': result['summary']}, indent=2) + '\n', encoding='utf-8')
     for failure in failures:

@@ -7,7 +7,35 @@ function fields(kind: Parameters[number]['kind'], ...labels: string[]): Paramete
   return labels.map((label, index) => ({ key: keys[index]!, label, kind }));
 }
 
+const delimiters = [
+  { value: 'comma', label: 'Comma (,)' },
+  { value: 'tab', label: 'Tab' },
+  { value: 'semicolon', label: 'Semicolon (;)' },
+  { value: 'pipe', label: 'Pipe (|)' },
+];
+
 export const stringParameters: Record<string, Parameters> = {
+  'csv-analyzer': fields('textarea', 'CSV input'),
+  'csv-missing': fields('textarea', 'CSV input'),
+  'csv-column-picker': [
+    { key: 'text', label: 'CSV input', kind: 'textarea' },
+    { key: 'columns', label: 'Column numbers, such as 3, 1', kind: 'text' },
+  ],
+  'csv-merge': [
+    { key: 'text', label: 'First CSV', kind: 'textarea' },
+    { key: 'second', label: 'Second CSV', kind: 'textarea' },
+  ],
+  'csv-delimiter-converter': [
+    { key: 'text', label: 'Table input', kind: 'textarea' },
+    { key: 'from', label: 'Input delimiter', kind: 'select', options: delimiters },
+    {
+      key: 'to',
+      label: 'Output delimiter',
+      kind: 'select',
+      options: delimiters,
+      defaultValue: 'tab',
+    },
+  ],
   'prime-checker': fields('number', 'Integer'),
   'gcd-lcm': fields('number', 'First integer', 'Second integer'),
   'factorial-calculator': fields('number', 'Integer n'),

@@ -98,21 +98,9 @@ export async function prepareAiRuntime(destination) {
     ['LICENSE', '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c'],
     ['ThirdPartyNotices.txt', '143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3'],
   ]) {
-    const local = resolve(cache, file);
-    let bytes;
-    try {
-      bytes = await readFile(local);
-    } catch {
-      const response = await fetch(
-        `https://raw.githubusercontent.com/microsoft/onnxruntime/6af1a932e2286d5c58166085d24c68783033edee/${file}`,
-        { signal: AbortSignal.timeout(60000) },
-      );
-      if (!response.ok) throw new Error(`Missing runtime notice: ${file}`);
-      bytes = Buffer.from(await response.arrayBuffer());
-    }
+    const bytes = await readFile(resolve(import.meta.dirname, 'notices/onnxruntime-1.31.1', file));
     if (createHash('sha256').update(bytes).digest('hex') !== expected)
       throw new Error(`Runtime notice integrity mismatch: ${file}`);
-    await writeFile(local, bytes);
     notices.push(`\n===== ONNX Runtime 1.31.1: ${file} =====\n${bytes.toString('utf8')}`);
   }
   await writeFile(resolve(destination, 'THIRD_PARTY.txt'), notices.join('\n'));

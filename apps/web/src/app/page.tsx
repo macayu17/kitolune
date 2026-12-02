@@ -105,7 +105,7 @@ export default function HomePage() {
         intro={
           <section className="home-hero" aria-labelledby="home-title">
             <h1 id="home-title">
-              Private by design. <span>Ready offline.</span>
+              PDF and file tools. <span>Work offline.</span>
             </h1>
             <p className="home-lede">
               PDF, image, text and file tools that run on your device, so your files stay with you.

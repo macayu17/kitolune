@@ -1,5 +1,11 @@
 # Full tool expansion and verification
 
+On 2026-12-02 the registry had 601 entries, with 267 implemented, 330 planned,
+three experimental, and one blocked. The saved Jellykit inventory has 496
+entries. Of those, 202 map to implemented tools, 291 are planned, two are
+experimental, and one is blocked. The new CSV tools and their evidence are in
+[the current status](STATUS.md).
+
 Owner instruction, 2026-11-03: implement the full saved Jellykit catalogue,
 test each operation, retain failures, and keep expansion smooth. This supersedes
 the earlier catalogue-only slice. The saved inventory has 496 reference entries;

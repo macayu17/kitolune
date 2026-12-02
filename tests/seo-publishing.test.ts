@@ -44,6 +44,7 @@ describe('SEO publication is gated independently of registry switches', () => {
   it('records an owner release as a decision, not as passed tests', () => {
     expect(toolSeoReviews['merge-pdf']!.verification.state).toBe('owner-released');
     expect(toolSeoReviews['merge-pdf']!.release.reference).toContain('Owner instruction');
+    expect(toolSeoPage(merge).verification).toBe('owner-released');
   });
   it('rejects an indexable toggle even after status promotion without evidence and owner approval', () => {
     const promoted = toolDefinitionSchema.parse({ ...merge, status: 'released', indexable: true });

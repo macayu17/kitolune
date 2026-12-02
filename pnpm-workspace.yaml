@@ -5,5 +5,10 @@ allowBuilds:
   esbuild: true
   workerd: true
   sharp: true
+overrides:
+  'compression@<1.8.2': 1.8.2
+  'cross-spawn@>=7.0.0 <7.1.0': 7.1.0
+  'minimatch@>=7.0.0 <11.0.8': 11.0.8
+  'ws@>=8.0.0 <8.23.0': 8.23.0
 patchedDependencies:
   '@embedpdf/engines@2.15.1': patches/@embedpdf__engines@2.15.1.patch

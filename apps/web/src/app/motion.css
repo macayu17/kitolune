@@ -75,8 +75,7 @@
 }
 
 /* Disclosures open smoothly where the browser supports it; others open instantly. */
-.merge-notes,
-.tool-related-menu {
+.merge-notes {
   interpolate-size: allow-keywords;
 }
 .merge-notes::details-content {
@@ -134,10 +133,6 @@
       opacity: 0;
       transform: translateY(4px);
     }
-  }
-
-  .tool-related-menu[open] .workflow-switch {
-    animation: notice-arrive 160ms var(--ease-out);
   }
 
   .dialog-overlay[data-state='open'] {

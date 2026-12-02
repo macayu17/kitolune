@@ -1,3 +1,61 @@
+## 2026-12-02 CSV tools and clean build
+
+Five local tools now have working pages. CSV Analyzer counts rows, columns,
+empty cells, and repeated rows. Missing Value Analyzer reports the empty cells
+per column. CSV Column Picker keeps columns in the requested order. Merge CSV
+Files joins two tables with the same header. CSV Delimiter Converter supports
+commas, tabs, semicolons, and pipes. All five accept UTF-8 files or pasted input
+and offer a built-in sample. The home file picker can send two CSVs to the merge
+tool in selection order. Processing uses the existing network-restricted worker.
+
+Clean builds use retained ONNX Runtime notices with their original SHA-256
+checks. Next.js is pinned to 16.4.6 and the lockfile resolves patched versions of
+the affected development dependencies. `pnpm audit` reports no known
+vulnerabilities. See the [Next.js security release](https://github.com/vercel/next.js/releases/tag/v16.4.5).
+
+The frozen install, lint, type checking, 656 Vitest cases, and the tool ledger
+check passed on Linux. Chromium passed 36 browser checks for CSV, Merge PDF,
+privacy, recovery, and SEO. That run verified exact CSV downloads, error
+recovery, offline processing, keyboard operation, and a 360-pixel-wide layout.
+The 19 online data checks also passed in Firefox and WebKit. WebKit's independent
+CSV read-back passed on rerun after the test was corrected to invoke `python3`
+on Linux. Offline CSV coverage in this checkpoint comes from Chromium.
+The final export produced 4,004 files and 295 HTML routes. The SEO, local
+routing, and performance budget checks passed. All 288 indexable pages are
+reachable in two static links or fewer from the home page. The five CSV pages
+appear in the generated sitemap with their December 2 modification date.
+The final build passed 33 Chromium route and SEO checks, including the updated
+homepage, JavaScript-free discovery, and real 404 responses.
+The string worker grew from 72,091 to 73,896 bytes. The five illustrations and
+their thumbnails add 94,948 bytes before HTTP compression.
+
+The registry has 267 implemented, 330 planned, three experimental, and one
+blocked entry. The [expansion plan](TOOL_EXPANSION_PLAN.md) and the [saved
+Jellykit verification ledger](../data/tool_verification.json) track the rest.
+Main gaps include advanced PDF editing, OCR and Office conversion, media and
+data tools, GST/POS workflows, and local AI summaries and chat. Physical Safari
+and phone coverage, the full offline and tool-output matrix, and search and
+traffic verification remain open. The Linux license scan found 13 unresolved
+notices, six review flags, and zero GPL/AGPL packages. These changes are in the
+local checkout.
+
+| Category | Implemented | Planned | Experimental | Blocked |
+| --- | ---: | ---: | ---: | ---: |
+| PDF | 46 | 44 | 1 | 1 |
+| Images | 52 | 64 | 0 | 0 |
+| Text | 21 | 31 | 0 | 0 |
+| Files | 14 | 3 | 0 | 0 |
+| Developer | 35 | 75 | 0 | 0 |
+| Utilities | 37 | 27 | 0 | 0 |
+| Business | 35 | 2 | 0 | 0 |
+| Data | 17 | 19 | 0 | 0 |
+| Design | 9 | 9 | 0 | 0 |
+| Workflows and AI | 1 | 2 | 2 | 0 |
+| Security | 0 | 8 | 0 | 0 |
+| Media | 0 | 35 | 0 | 0 |
+| Social | 0 | 11 | 0 | 0 |
+| Total | 267 | 330 | 3 | 1 |
+
 > 2026-11-05 studio enhancement / compact chrome checkpoint: six looks, twelve
 > background palettes, nine frame options, finishing controls and automatic local
 > source/canvas analysis are implemented. Shared tool pages use the slim title

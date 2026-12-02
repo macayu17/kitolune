@@ -30,7 +30,6 @@ test('compression keeps the original when structural repacking cannot reduce its
   const original = minimalPdf();
   expect((await PDFDocument.load(original)).getPageCount()).toBe(1);
   await page.goto('/pdf/compress-pdf/');
-  await page.getByText('Related tools', { exact: true }).click();
   await expect(page.getByRole('navigation', { name: 'Repair & size' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Repair PDF', exact: true })).toBeVisible();
   await expect(page.locator('input[type=file]')).toBeEnabled();

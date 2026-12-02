@@ -2,6 +2,8 @@
 apps/web/src/licenses/*.txt text eol=lf
 # Preserve verbatim third-party license grants, including upstream trailing spaces.
 apps/web/public/licenses/THIRD_PARTY.txt -text -whitespace
+scripts/notices/onnxruntime-1.31.1/* -text -whitespace
+docs/seo/ROUTE_INVENTORY.json whitespace=cr-at-eol
 patches/*.patch text eol=lf -whitespace
 # Build evidence is hashed verbatim, including native tool line endings.
 benchmarks/results/**/qpdf-rebuild/*.log -text -whitespace

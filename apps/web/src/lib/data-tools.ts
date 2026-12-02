@@ -59,7 +59,10 @@ export function writeDelimited(rows: string[][], delimiter = ','): string {
     .map((row) =>
       row
         .map((cell) =>
-          cell.includes(delimiter) || /["\r\n]/.test(cell)
+          (row.length === 1 && cell === '') ||
+          cell.startsWith('\uFEFF') ||
+          cell.includes(delimiter) ||
+          /["\r\n]/.test(cell)
             ? `"${cell.replaceAll('"', '""')}"`
             : cell,
         )
@@ -92,8 +95,50 @@ export function readJsonTable(text: string): string[][] {
   ];
 }
 
-export function runDataTool(id: string, text: string): string | undefined {
+function separator(value: string | undefined): string {
+  switch (value) {
+    case 'comma':
+      return ',';
+    case 'tab':
+      return '\t';
+    case 'semicolon':
+      return ';';
+    case 'pipe':
+      return '|';
+    default:
+      throw new Error('Choose a supported delimiter for both input and output.');
+  }
+}
+
+function columnOrder(selection: string, width: number): number[] {
+  const parts = selection.split(',', MAX_COLUMNS + 1).map((part) => part.trim());
+  if (parts.length > width || parts.some((part) => !/^[1-9]\d{0,2}$/.test(part)))
+    throw new Error(`Enter column numbers from 1 to ${width}, separated by commas.`);
+  const indices = parts.map((part) => Number(part) - 1);
+  if (indices.some((index) => index >= width))
+    throw new Error(`Enter column numbers from 1 to ${width}, separated by commas.`);
+  if (new Set(indices).size !== indices.length) throw new Error('List each column only once.');
+  return indices;
+}
+
+function mergeTables(first: string[][], second: string[][]): string {
+  const [header, ...rows] = second;
+  if (header!.length !== first[0]!.length || header!.some((cell, i) => cell !== first[0]![i]))
+    throw new Error('Both CSV files must have the same column names in the same order.');
+  if (first.length + rows.length > MAX_ROWS)
+    throw new Error('The merged table exceeds the 10,000-row limit.');
+  return writeDelimited([...first, ...rows]);
+}
+
+export function runDataTool(
+  id: string,
+  text: string,
+  second: string,
+  values: Record<string, string>,
+): string | undefined {
   if (id === 'json-to-csv') return writeDelimited(readJsonTable(text));
+  if (id === 'csv-delimiter-converter')
+    return writeDelimited(parseDelimited(text, separator(values.from)), separator(values.to));
   if (
     ![
       'csv-to-json',
@@ -103,11 +148,49 @@ export function runDataTool(id: string, text: string): string | undefined {
       'csv-validator',
       'csv-duplicate-rows',
       'csv-sort-filter',
+      'csv-analyzer',
+      'csv-missing',
+      'csv-column-picker',
+      'csv-merge',
     ].includes(id)
   )
     return undefined;
+  if (id === 'csv-merge' && text.length + second.length > MAX_CHARACTERS)
+    throw new Error('The two inputs together exceed the 1 Mi-character limit.');
   const table = parseDelimited(text, id === 'tsv-to-csv' ? '\t' : ',');
   const [header, ...rows] = table;
+  if (id === 'csv-merge') {
+    if (!second) throw new Error('Enter the second CSV to merge.');
+    return mergeTables(table, parseDelimited(second));
+  }
+  if (id === 'csv-column-picker') {
+    const indices = columnOrder(values.columns ?? '', header!.length);
+    return writeDelimited(table.map((row) => indices.map((index) => row[index]!)));
+  }
+  if (id === 'csv-analyzer' || id === 'csv-missing') {
+    const emptyByColumn = header!.map(() => 0);
+    for (const row of rows) {
+      row.forEach((cell, index) => {
+        if (cell === '') emptyByColumn[index]! += 1;
+      });
+    }
+    if (id === 'csv-missing') {
+      return [
+        `Data rows: ${rows.length}`,
+        ...header!.map(
+          (name, index) => `${index + 1}. ${JSON.stringify(name)}: ${emptyByColumn[index]} empty`,
+        ),
+      ].join('\n');
+    }
+    const emptyCells = emptyByColumn.reduce((sum, count) => sum + count, 0);
+    const distinctRows = new Set(rows.map((row) => JSON.stringify(row))).size;
+    return [
+      `Data rows: ${rows.length}`,
+      `Columns: ${header!.length}`,
+      `Empty cells: ${emptyCells}`,
+      `Repeated rows: ${rows.length - distinctRows}`,
+    ].join('\n');
+  }
   if (id === 'csv-to-json') {
     if (header!.some((key) => !key) || new Set(header).size !== header!.length)
       throw new Error('JSON property names must be nonempty and unique.');

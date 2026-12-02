@@ -2,7 +2,7 @@
 
 Kitolune is a private toolkit that runs in the browser. PDF files are opened, edited, and saved on the device. The app does not upload documents, ask for an account, or send file contents to a server.
 
-The name is Kitolune. A public domain and trademark clearance are still pending. Pages stay out of search indexes until a tool is finished and useful.
+The public site is [kitolune.com](https://kitolune.com/). Tool pages enter the sitemap after passing the publishing checks.
 
 ## Tools
 
@@ -28,6 +28,11 @@ source passages/similarity scores; see [support and privacy checks](docs/LOCAL_A
 AI summary/chat remain
 unavailable while model quality is evaluated; the first candidate failed its
 [browser quality test](benchmarks/local-ai/README.md).
+
+The data tools can analyze a CSV, report empty cells by column, keep selected
+columns, merge two tables with matching headers, or change delimiters. Open a
+UTF-8 file, paste data, or try a built-in sample. These tools work offline after
+the local pack is installed. See [current verification](docs/STATUS.md).
 
 [Screenshot Studio](/images/screenshot-studio/) adds a local composition canvas,
 annotation layers, editable projects and PNG/JPEG/WebP export. It includes built-in
@@ -91,7 +96,7 @@ pnpm exec playwright install chromium firefox webkit
 pnpm test:e2e
 ```
 
-Chrome and Edge are separate Playwright channels. Firefox currently crashes before navigation on this machine. WebKit here does not cover worker canvas or service workers. Those gaps are still open.
+Chrome and Edge are separate Playwright channels. The [status and support matrix](docs/STATUS.md) record which browser checks have run and which devices still need coverage.
 
 License and rendering checks can write local reports under `benchmarks/results/`. Generated fixtures, screenshots, and heavy artifacts stay out of Git.
 
@@ -101,7 +106,7 @@ The production build is a static export. There is no application server and no d
 
 Any static host can serve that folder, including Vercel. The browser still does the PDF work after the page loads. The host only delivers HTML, JavaScript, CSS, and the engine files.
 
-Response headers are part of the product. `apps/web/public/_headers` sets the content security policy, `noindex`, and cache rules. The local preview applies that file. Vercel does not read it, so the same headers have to be configured for a Vercel project before a public deploy. No domain is configured yet.
+Response headers are part of the product. The local preview uses `apps/web/public/_headers`. The Vercel configuration lives in `vercel.json` and applies its own content security, indexing, and cache rules.
 
 ## More detail
 

@@ -41,8 +41,29 @@
   "credit-note": "output",
   "cron-helper": "output",
   "crop-pdf": "output",
+  "csv-analyzer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "csv-column-picker": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "csv-delimiter-converter": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-duplicate-rows": "output",
   "csv-formatter": "output",
+  "csv-merge": { "kind": "output", "checkedOn": "2 December 2026", "browser": "desktop Chromium" },
+  "csv-missing": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
   "csv-sort-filter": "output",
   "csv-to-json": "output",
   "csv-to-tsv": "output",

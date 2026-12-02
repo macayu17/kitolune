@@ -35,4 +35,4 @@ jobs:
       - run: pnpm check:tools
       - run: pnpm check:routing
       - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm exec playwright test e2e/seo.spec.ts e2e/privacy.spec.ts e2e/merge.spec.ts --project chromium
+      - run: pnpm exec playwright test e2e/seo.spec.ts e2e/privacy.spec.ts e2e/merge.spec.ts e2e/data-tools.spec.ts --project chromium

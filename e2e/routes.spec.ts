@@ -23,7 +23,7 @@ const PAGES = [
   { path: '/pdf/pdf-headers-footers/', heading: 'PDF headers and footers' },
   { path: '/pdf/pdf-bates-numbering/', heading: 'PDF Bates numbering' },
   { path: '/pdf/text-to-pdf/', heading: 'Text to PDF' },
-  { path: '/', heading: 'Private by design. Ready offline.' },
+  { path: '/', heading: 'PDF and file tools. Work offline.' },
   { path: '/pdf/merge/', heading: 'Merge PDF' },
   { path: '/pdf/studio/', heading: 'PDF Studio' },
   { path: '/privacy/', heading: undefined },

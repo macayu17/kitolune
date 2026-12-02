@@ -1,7 +1,8 @@
 """Audit actual exported HTML without executing JavaScript. Python stdlib only."""
 import argparse
 import json
-from collections import Counter, defaultdict
+import os
+from collections import Counter, defaultdict, deque
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote
@@ -12,6 +13,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.titles, self.h1, self.meta, self.canonicals, self.links, self.schemas = [], [], {}, [], [], []
+        self.followable_links = set()
         self.body, self.main = [], []
         self.meta_counts = Counter()
         self.capture = None
@@ -28,8 +30,10 @@ class Page(HTMLParser):
             self.meta_counts[name] += 1
         if tag == 'link' and 'canonical' in attrs.get('rel', '').split():
             self.canonicals.append(attrs.get('href', ''))
-        if tag == 'a' and attrs.get('href'):
+        if tag == 'a' and attrs.get('href') and not self.ignored:
             self.links.append(attrs['href'])
+            if 'nofollow' not in (attrs.get('rel') or '').lower().split():
+                self.followable_links.add(attrs['href'])
         if tag == 'main':
             self.main_depth += 1
         if tag in ('script', 'style', 'template'):
@@ -70,7 +74,10 @@ def route_for(path, root):
     return '/' if relative == 'index.html' else '/' + (relative[:-10] if relative.endswith('index.html') else relative)
 
 
-def inventory(root, registry, ledger):
+ERROR_ROUTES = {'/404.html', '/404/', '/_not-found/'}
+
+
+def inventory(root, registry, ledger, origin=''):
     by_route = defaultdict(list)
     for tool in registry:
         by_route[tool['route']].append(tool)
@@ -85,18 +92,32 @@ def inventory(root, registry, ledger):
             if node.tag.endswith('}loc') or node.tag == 'loc':
                 sitemap.add(urlsplit(node.text or '').path)
     inbound = defaultdict(set)
+    outbound = defaultdict(set)
     broken = []
+    site_origin = origin.rstrip('/') or 'https://audit.invalid'
+    site_url = urlsplit(site_origin)
     for route, page in parsed.items():
         for href in page.links:
-            url = urlsplit(urljoin('https://audit.invalid' + route, href))
-            if url.netloc != 'audit.invalid':
+            url = urlsplit(urljoin(site_origin + route, href))
+            if (url.scheme, url.netloc) != (site_url.scheme, site_url.netloc):
                 continue
             target = unquote(url.path)
             if target in parsed:
                 if target != route:
                     inbound[target].add(route)
+                    if href in page.followable_links and target not in ERROR_ROUTES:
+                        outbound[route].add(target)
             elif not (root / target.lstrip('/')).is_file():
                 broken.append({'source': route, 'target': target})
+    crawl_depth = {'/': 0} if '/' in parsed else {}
+    queue = deque(crawl_depth)
+    while queue:
+        route = queue.popleft()
+        for target in outbound[route]:
+            if target not in crawl_depth:
+                crawl_depth[target] = crawl_depth[route] + 1
+                queue.append(target)
+
     verification = defaultdict(set)
     for row in ledger.get('tools', []):
         verification[row['canonicalId']].add(row['verification'])
@@ -108,7 +129,7 @@ def inventory(root, registry, ledger):
             classification = 'planned'
         elif not page:
             classification = 'not-found'
-        elif route in ('/404.html', '/404/', '/_not-found/'):
+        elif route in ERROR_ROUTES:
             classification = 'not-found'
         elif any(t['status'] == 'spike' or t['fidelity'] == 'experimental' for t in tools):
             classification = 'experimental'
@@ -124,7 +145,7 @@ def inventory(root, registry, ledger):
             if len(page.h1) != 1 or not page.h1[0]: issues.append('missing-or-multiple-h1')
             if not page.meta.get('description'): issues.append('missing-description')
             if not page.canonicals: issues.append('canonical-origin-unconfigured')
-            if not inbound[route] and route not in ('/', '/404.html', '/404/', '/_not-found/'): issues.append('no-inbound-static-link')
+            if not inbound[route] and route != '/' and route not in ERROR_ROUTES: issues.append('no-inbound-static-link')
             if not ' '.join(page.main).strip(): issues.append('empty-static-main')
         rows.append({
             'pathname': route, 'toolIds': [t['id'] for t in tools],
@@ -140,6 +161,7 @@ def inventory(root, registry, ledger):
             'indexableInHtml': bool(page and 'noindex' not in page.meta.get('robots', '').lower()),
             'inSitemap': route in sitemap, 'htmlExists': page is not None,
             'deployedHttpStatus': None, 'inboundLinks': sorted(inbound[route]),
+            'crawlDepthFromHome': crawl_depth.get(route),
             'contentPurpose': tools[0]['seo']['description'] if tools else 'Site information, navigation or error route',
             'staticMainCharacters': len(' '.join(page.main).strip()) if page else 0,
             'mainText': ' '.join(page.main) if page else '',
@@ -167,7 +189,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     registry = json.loads(Path('.bench/tool-ux-inventory.json').read_text(encoding='utf-8'))['allTools']
     ledger = json.loads(Path('data/tool_verification.json').read_text(encoding='utf-8'))
-    result = inventory(Path(args.html), registry, ledger)
+    result = inventory(Path(args.html), registry, ledger, os.environ.get('NEXT_PUBLIC_SITE_URL', ''))
     destination = Path(args.out)
     if destination.is_file():
         previous = {row['pathname']: row for row in json.loads(destination.read_text(encoding='utf-8'))['routes']}

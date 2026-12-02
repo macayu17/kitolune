@@ -1,3 +1,4 @@
+import { FavoriteToggle } from '@/components/favorite-toggle';
 import { JsonLd } from '@/components/json-ld';
 import { ToolGuideSection } from '@/components/tool-guide';
 import { ToolIllustration } from '@/components/tool-illustration';
@@ -36,7 +37,10 @@ export function ToolPageFrame({
           <div className="tool-workspace-title">
             <ToolIllustration id={tool.id} category={tool.category} sizes="48px" />
             <div>
-              <h1>{toolSeoName(tool)}</h1>
+              <div className="tool-title-line">
+                <h1>{toolSeoName(tool)}</h1>
+                <FavoriteToggle id={tool.id} title={toolSeoName(tool)} />
+              </div>
               <p>{intro}</p>
               <p className="tool-trust">
                 <a href="/how-it-works/">Runs on your device</a>
@@ -50,23 +54,22 @@ export function ToolPageFrame({
             </div>
           </div>
         )}
-        {tool.id !== 'screenshot-studio' ? (
-          <details className="tool-related-menu">
-            <summary>Related tools</summary>
-            <nav className="workflow-switch" aria-label={group}>
-              {siblings.map((item) => (
-                <a
-                  key={item.id}
-                  href={item.route}
-                  aria-current={item.id === tool.id ? 'page' : undefined}
-                >
-                  {item.title}
-                </a>
-              ))}
-            </nav>
-          </details>
-        ) : null}
       </div>
+      {tool.id !== 'screenshot-studio' && siblings.length > 1 ? (
+        // Related tools stay in view, so the next task is one click away rather than a search.
+        <nav className="workflow-switch tool-related-row" aria-label={group}>
+          <span aria-hidden="true">{group}</span>
+          {siblings.map((item) => (
+            <a
+              key={item.id}
+              href={item.route}
+              aria-current={item.id === tool.id ? 'page' : undefined}
+            >
+              {item.title}
+            </a>
+          ))}
+        </nav>
+      ) : null}
       {children}
       {screenshot ? (
         <figure className="tool-screenshot">

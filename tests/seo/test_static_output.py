@@ -39,11 +39,11 @@ class StaticOutputTests(unittest.TestCase):
                 ('og:image', origin + '/icons/icon-512.png')])
         path.write_text(f"<html><head><title>{title}</title><meta content='{title} description' name='description'><meta name='robots' content='{robots}'>{extra}</head><body><main><h1><span>{title}</span></h1><p>Useful original task explanation.</p><a href='{href}'>Related page</a></main></body></html>", encoding='utf-8')
 
-    def result(self):
-        return seo.audit.inventory(self.root, [self.tool], {'tools':[]})
+    def result(self, origin=''):
+        return seo.audit.inventory(self.root, [self.tool], {'tools':[]}, origin)
 
     def failures(self, origin=''):
-        return seo.check(self.result(), self.source, self.root, origin)
+        return seo.check(self.result(origin), self.source, self.root, origin)
 
     def test_nonpublished_export_with_crawlable_links_is_valid(self):
         self.assertEqual(self.failures(), [])
@@ -67,6 +67,26 @@ class StaticOutputTests(unittest.TestCase):
         self.assertTrue(any('Broken internal link' in issue for issue in failures))
         self.assertTrue(any('no-inbound' in issue for issue in failures))
         self.assertTrue(any('duplicate-title' in issue for issue in failures))
+
+    def test_inbound_links_in_a_disconnected_cycle_do_not_make_a_route_discoverable(self):
+        self.page('/', 'Home', '/')
+        self.page('/tools/synthetic/', 'Synthetic tool', '/group/', robots='index, follow')
+        self.page('/group/', 'Tools group', '/tools/synthetic/')
+        self.source['seoPages'][0]['seoEligible'] = True
+        row = next(row for row in self.result()['routes'] if row['pathname'] == '/tools/synthetic/')
+        self.assertEqual(row['inboundLinks'], ['/group/'])
+        self.assertIsNone(row['crawlDepthFromHome'])
+        self.assertIn('/tools/synthetic/: no crawlable static path from the homepage', self.failures())
+
+    def test_static_path_counts_absolute_same_origin_links_but_skips_nofollow_and_templates(self):
+        origin = 'https://host.site'
+        self.page('/', 'Home', origin + '/group/')
+        self.page('/group/', 'Tools group', '/tools/synthetic/')
+        def tool_row():
+            return next(row for row in self.result(origin)['routes'] if row['pathname'] == '/tools/synthetic/')
+        self.assertEqual(tool_row()['crawlDepthFromHome'], 2)
+        self.page('/', 'Home', '/', extra='<template><a href="/tools/synthetic/">Hidden</a></template><a href="/group/" rel="nofollow noopener">Excluded link</a>')
+        self.assertIsNone(tool_row()['crawlDepthFromHome'])
 
     def test_canonicals_must_be_absolute_self_referential_and_single(self):
         origin = 'https://kitolune.vercel.app'

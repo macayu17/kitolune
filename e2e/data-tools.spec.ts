@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
 import { trackToolOutputUrls, waitForOfflineCore, watchNetwork } from './support';
 
 test.beforeEach(async ({ page }) => trackToolOutputUrls(page));
@@ -43,6 +44,138 @@ const cases = [
     'csv',
   ],
 ] as const;
+
+const csvInput = 'name,place,note\nPRIVATE_CSV,North,"first\nline"\nLin,South,\nLin,South,';
+const newCases = [
+  {
+    id: 'csv-analyzer',
+    route: '/data/csv-analyzer/',
+    field: 'CSV input',
+    expected: 'Data rows: 3\nColumns: 3\nEmpty cells: 2\nRepeated rows: 1',
+    extension: 'txt',
+  },
+  {
+    id: 'csv-missing',
+    route: '/data/csv-missing/',
+    field: 'CSV input',
+    expected: 'Data rows: 3\n1. "name": 0 empty\n2. "place": 0 empty\n3. "note": 2 empty',
+    extension: 'txt',
+  },
+  {
+    id: 'csv-column-picker',
+    route: '/data/csv-column-picker/',
+    field: 'CSV input',
+    configure: (page: Page) => page.getByLabel('Column numbers, such as 3, 1').fill('3, 1'),
+    expected: 'note,name\r\n"first\nline",PRIVATE_CSV\r\n,Lin\r\n,Lin',
+    extension: 'csv',
+  },
+  {
+    id: 'csv-merge',
+    route: '/data/csv-merge/',
+    field: 'First CSV',
+    configure: (page: Page) => importCsv(page, 'Second CSV', 'name,place,note\nSam,West,Confirmed'),
+    expected:
+      'name,place,note\r\nPRIVATE_CSV,North,"first\nline"\r\nLin,South,\r\nLin,South,\r\nSam,West,Confirmed',
+    extension: 'csv',
+  },
+  {
+    id: 'csv-delimiter-converter',
+    route: '/data/csv-delimiter-converter/',
+    field: 'Table input',
+    configure: (page: Page) => page.getByLabel('Output delimiter').selectOption('tab'),
+    expected:
+      'name\tplace\tnote\r\nPRIVATE_CSV\tNorth\t"first\nline"\r\nLin\tSouth\t\r\nLin\tSouth\t',
+    extension: 'tsv',
+  },
+];
+
+async function importCsv(page: Page, field: string, contents: string) {
+  await page.getByLabel(`Choose file for ${field}`, { exact: true }).setInputFiles({
+    name: 'PRIVATE_CSV.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from(contents),
+  });
+  await expect(page.getByRole('textbox', { name: field, exact: true })).toHaveValue(contents);
+}
+
+async function runCsv(page: Page) {
+  await page.getByRole('button', { name: 'Run tool', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('Result ready. Your input is unchanged.');
+}
+
+for (const { id, route, field, configure, expected, extension } of newCases) {
+  test(`${id} opens UTF-8 files and downloads the exact result without egress`, async ({
+    page,
+    context,
+  }) => {
+    const network = await watchNetwork(context);
+    await page.goto(route);
+    await importCsv(page, field, csvInput);
+    await configure?.(page);
+    await runCsv(page);
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('link', { name: 'Download result', exact: true }).click(),
+    ]);
+    expect(download.suggestedFilename()).toBe(`kitolune-${id}.${extension}`);
+    expect(await readFile((await download.path())!, 'utf8')).toBe(expected);
+    expect(network.external).toEqual([]);
+    expect(JSON.stringify(network.requests)).not.toContain('PRIVATE_CSV');
+    expect(network.requests.every(({ method }) => method === 'GET')).toBe(true);
+    await expect(page.getByRole('textbox', { name: field, exact: true })).toHaveValue(csvInput);
+  });
+}
+
+test('two CSVs dropped at home open in the same order in Merge CSV files', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#drop-anything input[type=file]').setInputFiles([
+    { name: 'first.csv', mimeType: 'text/csv', buffer: Buffer.from('name\nLin') },
+    { name: 'second.csv', mimeType: 'text/csv', buffer: Buffer.from('name\nAda') },
+  ]);
+  await page.getByLabel('Suggested tools').getByRole('button', { name: 'Merge CSV files' }).click();
+  await expect(page.getByRole('textbox', { name: 'First CSV' })).toHaveValue('name\nLin');
+  await expect(page.getByRole('textbox', { name: 'Second CSV' })).toHaveValue('name\nAda');
+  await runCsv(page);
+  expect(await page.locator('pre.text-preview').textContent()).toBe('name\r\nLin\r\nAda');
+});
+
+test('sample data opens with the keyboard on a narrow screen and leaves room for every control', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.goto('/data/csv-delimiter-converter/');
+  const sample = page.getByRole('button', { name: 'Try sample data' });
+  await expect(sample).toBeEnabled();
+  await sample.focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('textbox', { name: 'Table input' })).toHaveValue(/Follow up/);
+  await expect(page.getByRole('textbox', { name: 'Table input' })).toBeFocused();
+  await expect(sample).toHaveCount(0);
+  await runCsv(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
+  expect((await new AxeBuilder({ page }).include('.tool-panel').analyze()).violations).toEqual([]);
+});
+
+test('invalid UTF-8 and mismatched merge headers show errors and allow correction', async ({
+  page,
+}) => {
+  await page.goto('/data/csv-merge/');
+  await importCsv(page, 'First CSV', 'name,note\nAda,one');
+  await page.getByLabel('Choose file for Second CSV').setInputFiles({
+    name: 'invalid.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from([0xc3, 0x28]),
+  });
+  await expect(page.getByRole('alert').filter({ hasText: 'UTF-8' })).toBeVisible();
+  const second = page.getByRole('textbox', { name: 'Second CSV' });
+  await expect(second).toHaveValue('');
+  await second.fill('note,name\nfirst,Lin');
+  await page.getByRole('button', { name: 'Run tool', exact: true }).click();
+  await expect(page.getByRole('alert').filter({ hasText: 'same column names' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Download result' })).toHaveCount(0);
+  await second.fill('name,note\nLin,first');
+  await runCsv(page);
+});
 
 test('tool input waits for hydration so early typing cannot be silently lost', async ({ page }) => {
   let release: () => void = () => undefined;
@@ -87,7 +220,7 @@ for (const [id, input, expected, extension] of cases) {
     if (id === 'json-to-csv') {
       const parsed = JSON.parse(
         execFileSync(
-          'python',
+          process.platform === 'win32' ? 'python' : 'python3',
           [
             '-c',
             'import csv,io,json,sys; print(json.dumps(list(csv.reader(io.StringIO(sys.stdin.read(), newline="")))))',
@@ -170,6 +303,13 @@ test('CSV transforms work offline after the verified local pack is installed', a
     expect(JSON.parse((await page.locator('pre.text-preview').textContent())!)).toEqual([
       { name: 'Ada', note: 'x,y' },
     ]);
+    for (const { route, field, configure, expected } of newCases) {
+      await page.goto(route);
+      await importCsv(page, field, csvInput);
+      await configure?.(page);
+      await runCsv(page);
+      expect(await page.locator('pre.text-preview').textContent()).toBe(expected);
+    }
   } finally {
     await context.setOffline(false);
   }

@@ -532,6 +532,96 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
     relatedToolIds: ['json-to-csv', 'csv-validator', 'json-formatter'],
     networkEvidence: 'e2e/tool-guides.spec.ts',
   },
+  'csv-analyzer': {
+    steps: [
+      'Paste a CSV or choose a file. Put column names in the first row.',
+      'Select Run tool to count rows, columns, empty cells and repeated rows.',
+      'Download the report as text. Use the missing value analyzer to find which columns have gaps.',
+    ],
+    questions: [
+      {
+        question: 'Why does the CSV have fewer rows than my text editor shows?',
+        answer:
+          'The first record is the header. A line break inside a quoted cell also stays in that record, so it does not count as a new row.',
+      },
+      {
+        question: 'What counts as a repeated row?',
+        answer:
+          'Every cell has to match an earlier row, including spaces and capitalization. Three copies of a row count as two repeats.',
+      },
+    ],
+    relatedToolIds: ['csv-missing', 'csv-duplicate-rows', 'csv-validator'],
+    networkEvidence: 'e2e/data-tools.spec.ts',
+  },
+  'csv-missing': {
+    steps: [
+      'Paste a CSV or choose a file with a header.',
+      'Select Run tool to get an empty-cell count for each column in its original order.',
+      'Review or download the report. Cells containing spaces or placeholder text do not count as empty.',
+    ],
+    questions: [
+      {
+        question: 'Does the report distinguish columns with the same name?',
+        answer:
+          'Yes. Each report line starts with the column number, so two columns with identical or blank headers still have separate counts.',
+      },
+    ],
+    relatedToolIds: ['csv-analyzer', 'csv-column-picker', 'csv-validator'],
+    networkEvidence: 'e2e/data-tools.spec.ts',
+  },
+  'csv-column-picker': {
+    steps: [
+      'Paste a CSV or choose a file with a header.',
+      'Enter the column numbers in the order you want them. Enter 3, 1 to keep the third and first columns.',
+      'Select Run tool, check the output, then download the new CSV.',
+    ],
+    questions: [
+      {
+        question: 'How do I move a column without removing the others?',
+        answer:
+          'List all the column numbers in the new order. For a three-column CSV, 3, 1, 2 moves the third column to the front and keeps both of the others.',
+      },
+    ],
+    relatedToolIds: ['csv-analyzer', 'csv-missing', 'csv-merge'],
+    networkEvidence: 'e2e/data-tools.spec.ts',
+  },
+  'csv-merge': {
+    steps: [
+      'Paste or choose the two CSV files in the order you want their rows.',
+      'Check that their headers use the same column names in the same order.',
+      'Select Run tool, then download the combined CSV. The header appears once and repeated rows stay in the output.',
+    ],
+    questions: [
+      {
+        question: 'Can I combine two files with the same columns in different orders?',
+        answer:
+          'First use CSV Column Picker to put the columns in the same order. Merge CSV Files then checks the headers and appends the second file’s rows below the first.',
+      },
+    ],
+    relatedToolIds: ['csv-column-picker', 'csv-validator', 'csv-duplicate-rows'],
+    networkEvidence: 'e2e/data-tools.spec.ts',
+  },
+  'csv-delimiter-converter': {
+    steps: [
+      'Paste your table or choose a UTF-8 file.',
+      'Set the input delimiter to the separator the file already uses, then choose the output delimiter.',
+      'Select Run tool and download the new table. Fields are quoted as needed for the output delimiter.',
+    ],
+    questions: [
+      {
+        question: 'What happens if a value contains the new delimiter?',
+        answer:
+          'The converter wraps that value in double quotes. Commas, tabs and pipes inside cell values stay part of the cell.',
+      },
+      {
+        question: 'What format will the download use?',
+        answer:
+          'A comma-separated download uses .csv. A tab-separated download uses .tsv. Semicolon and pipe output use .txt.',
+      },
+    ],
+    relatedToolIds: ['csv-formatter', 'csv-to-tsv', 'tsv-to-csv'],
+    networkEvidence: 'e2e/data-tools.spec.ts',
+  },
   'zip-creator': {
     steps: [
       'Select Choose files and pick up to 20 files.',

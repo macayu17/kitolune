@@ -25,6 +25,14 @@ const ownerRelease = {
 // Pages that run the same code as another page. Google reported json-viewer as crawled but not
 // indexed on 2026-11-11; it stays usable but out of search so it doesn't compete with json-formatter.
 const searchDuplicates = new Set(['json-viewer']);
+const csvUpdatedOn = '2026-12-02';
+const csvPreparationTools = new Set([
+  'csv-analyzer',
+  'csv-missing',
+  'csv-column-picker',
+  'csv-merge',
+  'csv-delimiter-converter',
+]);
 
 export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fromEntries(
   tools
@@ -37,10 +45,12 @@ export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fr
       {
         primaryIntent: toolSeoName(tool),
         summary: toolSeoDescription(tool),
-        modifiedOn: ownerRelease.approvedOn,
+        modifiedOn: csvPreparationTools.has(tool.id) ? csvUpdatedOn : ownerRelease.approvedOn,
         verification: {
           state: 'owner-released',
-          evidence: ['docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md'],
+          evidence: csvPreparationTools.has(tool.id)
+            ? ['tests/data-tools.test.ts', 'e2e/data-tools.spec.ts']
+            : ['docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md'],
         },
         editorial: { state: 'approved', reviewedBy: 'Project owner' },
         release: ownerRelease,
@@ -81,7 +91,7 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/privacy/',
 ].map((pathname) => ({
   pathname,
-  modifiedOn: ownerRelease.approvedOn,
+  modifiedOn: pathname === '/' || pathname === '/data/' ? csvUpdatedOn : ownerRelease.approvedOn,
   release: ownerRelease,
 }));
 
@@ -125,7 +135,7 @@ export function toolSeoPage(tool: ToolDefinition, review = toolSeoReviews[tool.i
     category: tool.category,
     availability: hasToolRoute(tool) ? ('available' as const) : ('unavailable' as const),
     featureStatus: tool.status,
-    verification: reviewed ? ('passed' as const) : ('release-not-verified' as const),
+    verification: reviewed ? review!.verification.state : ('release-not-verified' as const),
     seoEligible: eligible,
     primaryIntent: review?.primaryIntent ?? tool.title,
     title: toolSeoTitle(tool),

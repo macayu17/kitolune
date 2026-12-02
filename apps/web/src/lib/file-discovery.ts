@@ -7,6 +7,7 @@ export type FileKind =
   | 'SVG'
   | 'JSON'
   | 'CSV'
+  | 'TSV'
   | 'Text'
   | 'ZIP'
   | 'Audio'
@@ -56,7 +57,8 @@ export async function identifyFile(file: File): Promise<FileKind> {
   const trimmed = text.trimStart();
   if (/^(?:<\?xml[^>]*>\s*)?<svg[\s>]/i.test(trimmed)) return 'SVG';
   if (/^[{[]/.test(trimmed)) return 'JSON';
-  if (/\.(csv|tsv)$/i.test(file.name) && /[,\t]/.test(text)) return 'CSV';
+  if (/\.csv$/i.test(file.name) && trimmed) return 'CSV';
+  if (/\.tsv$/i.test(file.name) && trimmed) return 'TSV';
   // A misleading binary/document extension must not be offered as ordinary text.
   if (/\.(pdf|png|jpe?g|webp|gif|zip|docx?|xlsx?|pptx?|mp[34]|woff2?|ttf)$/i.test(file.name))
     return 'Unknown';
@@ -87,7 +89,10 @@ export function suggestedToolIds(kinds: FileKind[]): string[] {
     return ids;
   }
   if (single && kinds[0] === 'JSON') return ['json-formatter', 'json-validator', 'json-to-csv'];
-  if (single && kinds[0] === 'CSV') return ['csv-to-json', 'csv-to-tsv'];
+  if (single && kinds[0] === 'CSV')
+    return ['csv-to-json', 'csv-analyzer', 'csv-column-picker', 'csv-to-tsv'];
+  if (single && kinds[0] === 'TSV') return ['tsv-to-csv'];
+  if (kinds.length === 2 && kinds.every((kind) => kind === 'CSV')) return ['csv-merge'];
   if (single && kinds[0] === 'Text') return ['word-counter', 'text-case', 'remove-duplicate-lines'];
   if (single && kinds[0] === 'ZIP') return ['archive-browser', 'zip-extractor'];
   return ['file-type-detector', 'hex-viewer', 'file-size-analyzer'].filter(

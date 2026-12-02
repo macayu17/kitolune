@@ -49,6 +49,31 @@ function luminance(hex: string): number {
     .reduce((sum, value, index) => sum + value * weights[index]!, 0);
 }
 
+const minutes = (count: number, perMinute: number) => {
+  const seconds = Math.round((count / perMinute) * 60);
+  return seconds < 60 ? `${seconds} sec` : `${Math.floor(seconds / 60)} min ${seconds % 60} sec`;
+};
+
+// Every counter shows the same full set, with the one the page is named for first.
+export function textStats(text: string, first: string): string {
+  const list = words(text);
+  const lines = text ? linesOf(text).length : 0;
+  const stats: Array<[string, string | number]> = [
+    ['Words', list.length],
+    ['Characters', text.length],
+    ['Characters without spaces', text.replace(/\s/g, '').length],
+    ['Sentences', text.split(/[.!?]+/).filter((part) => part.trim()).length],
+    ['Paragraphs', text.split(/\n\s*\n/).filter((part) => part.trim()).length],
+    ['Lines', lines],
+    ['Unique words', new Set(list.map((word) => word.toLowerCase())).size],
+    ['Reading time', minutes(list.length, 238)],
+    ['Speaking time', minutes(list.length, 150)],
+    ['Bytes (UTF-8)', new TextEncoder().encode(text).length],
+  ];
+  stats.sort(([a], [b]) => Number(b === first) - Number(a === first));
+  return stats.map(([label, value]) => `${label}: ${value}`).join('\n');
+}
+
 // Trims trailing zeros so generated CSS stays readable: 1.2500 becomes 1.25.
 const short = (value: number) => `${Number(value.toFixed(4))}`;
 
@@ -112,17 +137,17 @@ export function runStringTool(
   if (mathResult !== undefined) return mathResult;
   const numberResult = runNumericTool(id, text, extra, second, values);
   if (numberResult !== undefined) return numberResult;
-  const dataResult = runDataTool(id, text);
+  const dataResult = runDataTool(id, text, second, values);
   if (dataResult !== undefined) return dataResult;
   const lines = linesOf(text);
-  if (id === 'word-counter') return `${words(text).length} words`;
-  if (id === 'character-counter')
-    return `${text.length} characters\n${text.replace(/\s/g, '').length} without spaces`;
-  if (id === 'line-counter') return `${text.length ? lines.length : 0} lines`;
-  if (id === 'sentence-counter')
-    return `${text.split(/[.!?]+/).filter((part) => part.trim()).length} sentences`;
-  if (id === 'reading-time')
-    return `${Math.max(1, Math.ceil(words(text).length / 220))} minute read`;
+  const counters: Record<string, string> = {
+    'word-counter': 'Words',
+    'character-counter': 'Characters',
+    'line-counter': 'Lines',
+    'sentence-counter': 'Sentences',
+    'reading-time': 'Reading time',
+  };
+  if (id in counters) return textStats(text, counters[id]!);
   if (id === 'case-converter')
     return extra === 'upper'
       ? text.toUpperCase()
@@ -254,10 +279,34 @@ export function runStringTool(
     return `${Date.now().toString(36)}${crypto.randomUUID().replace(/-/g, '').slice(0, 16)}`.toUpperCase();
   if (id === 'hash-generator' || id === 'checksum-calculator') return 'Computing SHA-256…';
   if (id === 'timestamp-converter') {
-    const number = Number(text);
-    if (Number.isFinite(number) && text.trim())
-      return new Date(number < 10_000_000_000 ? number * 1000 : number).toISOString();
-    return `${Math.floor(Date.now() / 1000)}`;
+    const input = text.trim();
+    const number = Number(input);
+    // Numbers are Unix time (seconds below 10^10, else milliseconds); other text is a date string.
+    const date = !input
+      ? new Date()
+      : Number.isFinite(number)
+        ? new Date(number < 10_000_000_000 ? number * 1000 : number)
+        : new Date(input);
+    if (Number.isNaN(date.getTime()))
+      throw new Error('Enter Unix seconds, milliseconds, or a date such as 2026-12-02T10:30:00Z.');
+    const seconds = Math.round((date.getTime() - Date.now()) / 1000);
+    const units: Array<[Intl.RelativeTimeFormatUnit, number]> = [
+      ['year', 31_536_000],
+      ['month', 2_592_000],
+      ['day', 86_400],
+      ['hour', 3_600],
+      ['minute', 60],
+      ['second', 1],
+    ];
+    const [unit, size] = units.find(([, size]) => Math.abs(seconds) >= size) ?? units.at(-1)!;
+    return [
+      `ISO 8601 (UTC): ${date.toISOString()}`,
+      `Unix seconds: ${Math.floor(date.getTime() / 1000)}`,
+      `Unix milliseconds: ${date.getTime()}`,
+      `UTC: ${date.toUTCString()}`,
+      `Your time zone: ${date.toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'long' })}`,
+      `Relative: ${new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(Math.round(seconds / size), unit)}`,
+    ].join('\n');
   }
   if (id === 'binary-to-hex') {
     const clean = text.replace(/\s/g, '');
