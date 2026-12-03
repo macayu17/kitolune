@@ -5,26 +5,35 @@ import { AdjustPreview } from './adjust-preview';
 import { PdfSession } from './pdf-session';
 import { PageScopeFields, pageIncluded, pageSelection } from './page-scope';
 
-export function HeaderTool({ limitations }: { limitations: string[] }) {
+export function HeaderTool({
+  limitations,
+  dateStamp = false,
+}: {
+  limitations: string[];
+  dateStamp?: boolean;
+}) {
   const [pageCount, setPageCount] = useState(0);
-  const [text, setText] = useState('Draft');
+  const [text, setText] = useState(dateStamp ? '' : 'Draft');
   const [place, setPlace] = useState<'header' | 'footer' | 'both'>('header');
   const [scope, setScope] = useState<'all' | 'selected'>('all');
   const [ranges, setRanges] = useState('1');
   const trimmed = text.trim();
   const singleLine = [...trimmed].every((char) => char.charCodeAt(0) >= 32);
-  const textProblem =
-    pageCount && (trimmed.length < 1 || trimmed.length > 80 || !singleLine)
-      ? 'Use 1 to 80 characters on one line.'
-      : null;
+  const validText = dateStamp
+    ? /^\d{4}-\d{2}-\d{2}$/.test(trimmed)
+    : trimmed.length >= 1 && trimmed.length <= 80 && singleLine;
+  const requiredText = dateStamp
+    ? 'Choose a date to stamp.'
+    : 'Use 1 to 80 characters on one line.';
+  const textProblem = pageCount && !validText ? requiredText : null;
   const problem = textProblem ?? pageSelection(pageCount, scope, ranges);
 
   return (
     <PdfSession
       limitations={limitations}
-      action="Add text"
+      action={dateStamp ? 'Add date' : 'Add text'}
       cancelName="header"
-      downloadLabel="Download labeled PDF"
+      downloadLabel={dateStamp ? 'Download dated PDF' : 'Download labeled PDF'}
       confirmTitle="Remove the labeled PDF?"
       confirmBody="This forgets the download link. Save it first if you want to keep it. Your original PDF is unchanged."
       ready={Boolean(pageCount) && !problem}
@@ -55,10 +64,10 @@ export function HeaderTool({ limitations }: { limitations: string[] }) {
         onRanges={setRanges}
       >
         <label className="tool-option-field">
-          Header or footer text
+          {dateStamp ? 'Date to stamp' : 'Header or footer text'}
           <input
-            type="text"
-            maxLength={80}
+            type={dateStamp ? 'date' : 'text'}
+            maxLength={dateStamp ? undefined : 80}
             value={text}
             onChange={(event) => setText(event.target.value)}
           />
@@ -98,7 +107,7 @@ export function HeaderTool({ limitations }: { limitations: string[] }) {
           note="The line is centered on the pages you choose."
           marksFor={() => {
             const mark = {
-              text: trimmed || 'Header',
+              text: trimmed || (dateStamp ? 'YYYY-MM-DD' : 'Header'),
               size: 11,
               inset: 24,
               color: '#1f1f24',
@@ -108,7 +117,9 @@ export function HeaderTool({ limitations }: { limitations: string[] }) {
                 { ...mark, anchor: 'top' as const },
                 { ...mark, anchor: 'bottom' as const },
               ];
-            return [{ ...mark, anchor: place === 'header' ? ('top' as const) : ('bottom' as const) }];
+            return [
+              { ...mark, anchor: place === 'header' ? ('top' as const) : ('bottom' as const) },
+            ];
           }}
         />
       ) : null}

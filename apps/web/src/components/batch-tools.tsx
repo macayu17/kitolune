@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { FileDropzone } from '@/components/local-file-drop';
 
@@ -34,28 +35,43 @@ export function ReportTool({
   limitations: string[];
 }) {
   const runner = useRunner();
+  const request = useRef<AbortController | null>(null);
+  const reportUrl = useRef<string | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [text, setText] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState('Choose one PDF.');
+  useEffect(
+    () => () => {
+      request.current?.abort();
+      if (reportUrl.current) URL.revokeObjectURL(reportUrl.current);
+    },
+    [],
+  );
 
   async function open(files: File[]) {
     const selected = files[0];
     if (!selected) return;
+    request.current?.abort();
+    const controller = new AbortController();
+    request.current = controller;
+    if (reportUrl.current) URL.revokeObjectURL(reportUrl.current);
+    reportUrl.current = null;
+    setDownloadUrl(null);
+    setText('');
     setFile(selected);
     setError(null);
     setStatus('Reading on this device.');
     try {
-      const report = await runner.report(kind, selected, new AbortController().signal);
+      const report = await runner.report(kind, selected, controller.signal);
+      if (controller.signal.aborted) return;
       setText(report);
-      setDownloadUrl((current) => {
-        if (current) URL.revokeObjectURL(current);
-        return URL.createObjectURL(new Blob([report], { type: 'text/plain' }));
-      });
+      reportUrl.current = URL.createObjectURL(new Blob([report], { type: 'text/plain' }));
+      setDownloadUrl(reportUrl.current);
       setStatus('Ready. Nothing downloads automatically.');
     } catch (caught) {
-      setText('');
+      if (controller.signal.aborted) return;
       setError(caught instanceof JobError ? caught.safeMessage : 'This PDF could not be read.');
       setStatus('Choose another PDF.');
     }
@@ -279,9 +295,12 @@ export function MixTool({ limitations }: { limitations: string[] }) {
             </p>
           ) : null}
           {url ? (
-            <a className="download-button" href={url} download={downloadName}>
-              Download mixed PDF
-            </a>
+            <>
+              <ResultPreview url={url} name={downloadName} />
+              <a className="download-button" href={url} download={downloadName}>
+                Download mixed PDF
+              </a>
+            </>
           ) : null}
         </div>
         <div className="tool-actions">
@@ -611,9 +630,12 @@ export function SizeSplitTool({ limitations }: { limitations: string[] }) {
             </p>
           ) : null}
           {url ? (
-            <a className="download-button" href={url} download={name}>
-              Download parts
-            </a>
+            <>
+              <ResultPreview url={url} name={name} />
+              <a className="download-button" href={url} download={name}>
+                Download parts
+              </a>
+            </>
           ) : null}
         </div>
         <div className="tool-actions">
@@ -907,9 +929,12 @@ export function BlankTool({ limitations }: { limitations: string[] }) {
         </p>
       ) : null}
       {url ? (
-        <a className="download-button" href={url} download="kitolune-trimmed.pdf">
-          Download PDF
-        </a>
+        <>
+          <ResultPreview url={url} name={'kitolune-trimmed.pdf'} />
+          <a className="download-button" href={url} download="kitolune-trimmed.pdf">
+            Download PDF
+          </a>
+        </>
       ) : null}
       <details className="merge-notes">
         <summary>Limits</summary>

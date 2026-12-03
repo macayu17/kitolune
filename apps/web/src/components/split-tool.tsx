@@ -1,6 +1,7 @@
 'use client';
 
 import { FileDropzone } from '@/components/local-file-drop';
+import { PageStrip } from '@/components/page-strip';
 
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -13,9 +14,16 @@ import {
   type SplitRunResult,
 } from '@kitolune/processing-core';
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
-import { planPdfSplit } from '@kitolune/pdf-engine/split-plan';
+import {
+  planPdfSplit,
+  splitRangesAtPages,
+  splitRangesAtText,
+} from '@kitolune/pdf-engine/split-plan';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
+import { bookmarkPages, extractPageText } from '@/lib/page-preview';
+
+const TEXT_SCAN_LIMIT = 100;
 
 export function SplitTool({ limitations }: { limitations: string[] }) {
   const runner = useRef<MergeRunner | null>(null);
@@ -24,8 +32,10 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
   const alive = useRef(true);
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
-  const [mode, setMode] = useState<SplitOptions['mode']>('pages');
+  const [mode, setMode] = useState<SplitOptions['mode'] | 'text' | 'bookmarks'>('pages');
   const [ranges, setRanges] = useState('1');
+  const [marker, setMarker] = useState('');
+  const [includeNested, setIncludeNested] = useState(false);
   const [every, setEvery] = useState('2');
   const [busy, setBusy] = useState<'reading' | 'splitting' | null>(null);
   const [status, setStatus] = useState('Choose one PDF to begin.');
@@ -44,20 +54,24 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
     };
   }, []);
 
-  const options: SplitOptions =
-    mode === 'ranges'
-      ? { mode, ranges }
-      : mode === 'every'
-        ? { mode, every: Number(every) }
-        : { mode };
+  const options: SplitOptions | null =
+    mode === 'text' || mode === 'bookmarks'
+      ? null
+      : mode === 'ranges'
+        ? { mode, ranges }
+        : mode === 'every'
+          ? { mode, every: Number(every) }
+          : { mode };
   let groups: number[][] = [];
   let rangeError: string | null = null;
-  if (pageCount) {
+  if (pageCount && options) {
     try {
       groups = planPdfSplit(pageCount, options);
     } catch (caught) {
       rangeError = caught instanceof JobError ? caught.safeMessage : 'Check the selected pages.';
     }
+  } else if (pageCount > TEXT_SCAN_LIMIT && mode === 'text') {
+    rangeError = `Split by text accepts documents up to ${TEXT_SCAN_LIMIT} pages. Use a custom range for longer PDFs.`;
   }
 
   async function open(files: File[]) {
@@ -111,14 +125,39 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
   }
 
   async function split() {
-    if (abort.current || !file || !runner.current || rangeError) return;
+    if (
+      abort.current ||
+      !file ||
+      !runner.current ||
+      rangeError ||
+      (mode === 'text' && !marker.trim())
+    )
+      return;
     const controller = new AbortController();
     abort.current = controller;
     setBusy('splitting');
     setError(null);
     setStatus('Splitting pages on this device.');
     try {
-      const output = await runner.current.split(file, options, {
+      let selected = options;
+      if (mode === 'bookmarks') {
+        setStatus('Reading PDF bookmarks on this device…');
+        const starts = await bookmarkPages(file, includeNested, controller.signal);
+        controller.signal.throwIfAborted();
+        if (!starts)
+          throw new JobError('engine-error', 'This browser could not read the PDF bookmarks.');
+        selected = { mode: 'ranges', ranges: splitRangesAtPages(pageCount, starts) };
+      }
+      if (!selected) {
+        setStatus('Finding matching pages on this device…');
+        const indexes = Array.from({ length: pageCount }, (_, index) => index);
+        const pages = await extractPageText(file, indexes, controller.signal);
+        controller.signal.throwIfAborted();
+        if (pages?.length !== pageCount)
+          throw new JobError('engine-error', 'This browser could not read the PDF text layer.');
+        selected = { mode: 'ranges', ranges: splitRangesAtText(pages, marker) };
+      }
+      const output = await runner.current.split(file, selected, {
         signal: controller.signal,
         onProgress(update) {
           if (alive.current)
@@ -162,6 +201,8 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
     setResult(null);
     setFile(null);
     setPageCount(0);
+    setMarker('');
+    setIncludeNested(false);
     setError(null);
     setConfirmClear(false);
     setStatus('Choose one PDF to begin.');
@@ -188,6 +229,22 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
               </span>
             </p>
           ) : null}
+          <PageStrip
+            file={file}
+            label={
+              !options ? 'Your PDF pages' : 'Your pages, marked with the PDF each one goes into'
+            }
+            pageCount={pageCount}
+            compact
+            mark={
+              !options
+                ? undefined
+                : (index) => {
+                    const group = groups.findIndex((pages) => pages.includes(index));
+                    return group < 0 ? 'Left out' : `PDF ${group + 1}`;
+                  }
+            }
+          />
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
           {result ? (
             <p className="text-sm text-muted">
@@ -204,6 +261,8 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
                 ['pages', 'Every page'],
                 ['every', 'Every N pages'],
                 ['ranges', 'Custom ranges'],
+                ['text', 'By text'],
+                ['bookmarks', 'By bookmarks'],
               ] as const
             ).map(([value, title]) => (
               <label key={value}>
@@ -242,10 +301,33 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
                 />
               </label>
             ) : null}
+            {mode === 'text' ? (
+              <label className="split-option-field">
+                Text that starts a new PDF
+                <input
+                  value={marker}
+                  maxLength={160}
+                  onChange={(event) => setMarker(event.target.value)}
+                />
+              </label>
+            ) : null}
+            {mode === 'bookmarks' ? (
+              <label>
+                <input
+                  type="checkbox"
+                  checked={includeNested}
+                  onChange={(event) => setIncludeNested(event.target.checked)}
+                />{' '}
+                Include nested bookmarks
+              </label>
+            ) : null}
           </fieldset>
           <p id="range-help" className="text-sm text-muted">
-            Pages start at 1. Each comma-separated group creates one PDF. Example: 1-3, 5, 7-9.
-            Overlapping ranges are refused.
+            {mode === 'text'
+              ? 'Each matching page starts a new file. Pages before the first match stay together. Scans need searchable text first.'
+              : mode === 'bookmarks'
+                ? 'Each bookmarked page starts a new file. Pages before the first bookmark stay together.'
+                : 'Pages start at 1. Each comma-separated group creates one PDF. Example: 1-3, 5, 7-9. Overlapping ranges are refused.'}
           </p>
           {rangeError ? (
             <p role="alert" className="text-danger">
@@ -296,7 +378,10 @@ export function SplitTool({ limitations }: { limitations: string[] }) {
             ) : null}
           </div>
           <div className="tool-actions">
-            <Button disabled={!file || !!busy || !!rangeError} onClick={() => void split()}>
+            <Button
+              disabled={!file || !!busy || !!rangeError || (mode === 'text' && !marker.trim())}
+              onClick={() => void split()}
+            >
               Split PDF
             </Button>
             {busy ? (

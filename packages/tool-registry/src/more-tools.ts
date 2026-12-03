@@ -48,10 +48,129 @@ const rows: ToolDefinition[] = [
   tool(
     'pdf-page-size',
     '/pdf/pdf-page-size/',
-    'Page size',
-    'See the point size and rotation of each page.',
-    [...local, 'Sizes come from the page box, not from a printed measurement.'],
+    'PDF page count and size',
+    'Count the pages in a PDF and check each page’s size and orientation. Download a text report from your browser.',
+    [...local, 'Sizes come from the page box in points. Orientation accounts for page rotation.'],
   ),
+  tool(
+    'pdf-size-analyzer',
+    '/pdf/pdf-size-analyzer/',
+    'PDF Size Analyzer',
+    'See how much space images, fonts, attachments and page content take up in a PDF. Check the PDF version and download a local report.',
+    [
+      ...local,
+      'Stream sizes describe the current parsed objects. Inline images count as page content.',
+    ],
+  ),
+  tool(
+    'pdf-organizer',
+    '/pdf/pdf-organizer/',
+    'Organize PDF Pages',
+    'Reorder, rotate, duplicate or remove PDF pages together. Preview your edits and download a new PDF on your device.',
+    [
+      ...local,
+      'Page images preview the first 36 source pages. Document-wide bookmarks and form behavior may change when pages are copied.',
+    ],
+  ),
+  {
+    ...tool(
+      'pdf-structure',
+      '/pdf/pdf-structure/',
+      'PDF Structure Inspector',
+      'Check PDF version, encryption, tags, fonts, image color spaces, attachments and annotation types. Download the report from your browser.',
+      [
+        ...local,
+        'Encrypted PDFs show the header and encryption state. Other details require an unlocked document. Image color space counts cover stored image objects.',
+      ],
+    ),
+    outputMime: ['text/plain'],
+    safetyNotes: ['The report reads the PDF on this device.'],
+  },
+  {
+    ...tool(
+      'extract-pdf-attachments',
+      '/pdf/extract-pdf-attachments/',
+      'Extract PDF Attachments',
+      'Save files embedded in a PDF as a ZIP while keeping their original bytes. The document stays on this device.',
+      [
+        ...local,
+        'Up to 100 attachments and 16 MiB of extracted data. Supports uncompressed and Flate-compressed files. Open only attachments you trust.',
+      ],
+    ),
+    outputMime: ['application/zip'],
+  },
+  {
+    ...tool(
+      'extract-pdf-images',
+      '/pdf/extract-pdf-images/',
+      'Extract PDF Images',
+      'Save JPEG and PNG copies of images embedded in a PDF. Export the image objects themselves as a local ZIP.',
+      [
+        ...local,
+        'Up to 60 distinct image objects and 32 MiB of output. Complex color spaces, predictors, masks, and inline images may be skipped.',
+      ],
+    ),
+    outputMime: ['application/zip'],
+  },
+  {
+    ...tool(
+      'pdf-screenshot',
+      '/pdf/pdf-screenshot/',
+      'PDF Screenshot',
+      'Capture part of a PDF page as a PNG. Draw the region or set its edges, choose the resolution, and save it locally.',
+      [
+        ...local,
+        'The selected page is rendered at 72, 150 or 300 DPI. Use a lower resolution if a page exceeds the renderer limits.',
+      ],
+    ),
+    outputMime: ['image/png'],
+    engineId: 'pdfium',
+    requiredPack: 'pdf-studio',
+  },
+  {
+    ...tool(
+      'pdf-presentation',
+      '/pdf/pdf-presentation/',
+      'PDF Presentation Mode',
+      'Present a local PDF one page at a time with keyboard and touch controls. The PDF stays on your device.',
+      [
+        ...local,
+        'The current page is rendered for presentation. Native full screen depends on browser support.',
+      ],
+    ),
+    outputMime: ['application/pdf'],
+    engineId: 'pdfium',
+    requiredPack: 'pdf-studio',
+  },
+  {
+    ...tool(
+      'deskew-pdf',
+      '/pdf/deskew-pdf/',
+      'Deskew Scanned PDF',
+      'Straighten tilted PDF scan pages with a live preview. Set the angle for each page and save a new PDF locally.',
+      [
+        'One unencrypted PDF up to 32 MiB and 12 pages.',
+        'The exported pages are images with white padding. Run OCR PDF afterwards if you need selectable text.',
+      ],
+    ),
+    engineId: 'pdfium',
+    requiredPack: 'pdf-studio',
+  },
+  {
+    ...tool(
+      'pdf-to-csv',
+      '/pdf/pdf-to-csv/',
+      'PDF Tables to CSV or Excel',
+      'Extract selectable table text from PDF pages into a CSV or Excel workbook. Preview column boundaries before saving locally.',
+      [
+        ...local,
+        'Choose up to 10 upright pages with a text layer. Set column dividers for the table. Merged cells, drawn borders and formulas are not reconstructed.',
+      ],
+    ),
+    outputMime: ['text/csv', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'],
+    engineId: 'pdfium',
+    requiredPack: 'pdf-studio',
+  },
   tool(
     'pdf-word-count',
     '/pdf/pdf-word-count/',
@@ -160,8 +279,8 @@ const rows: ToolDefinition[] = [
   tool(
     'edit-pdf-info',
     '/pdf/edit-pdf-info/',
-    'Edit PDF info',
-    'Set the title, author, subject, and keywords.',
+    'View and edit PDF metadata',
+    'Read and edit the title, author, subject, and keywords of a PDF. Save a separate copy on your device.',
     [...local, 'This changes the info dictionary. It does not remove hidden metadata.'],
   ),
   tool(
@@ -315,5 +434,7 @@ const textLayerReaders = new Set([
 export const moreTools: ToolDefinition[] = rows.map((item) =>
   textLayerReaders.has(item.id)
     ? { ...item, engineId: 'pdfium', requiredPack: 'pdf-studio' }
-    : item,
+    : item.id === 'pdf-size-analyzer'
+      ? { ...item, outputMime: ['text/plain'] }
+      : item,
 );

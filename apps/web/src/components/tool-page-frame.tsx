@@ -1,14 +1,12 @@
 import { FavoriteToggle } from '@/components/favorite-toggle';
 import { JsonLd } from '@/components/json-ld';
-import { ToolGuideSection } from '@/components/tool-guide';
+import { ToolGuideSection, ToolInstructions } from '@/components/tool-guide';
 import { ToolIllustration } from '@/components/tool-illustration';
 import type { ReactNode } from 'react';
 import { toolGuide, toolSeoName, tools, type ToolDefinition } from '@kitolune/tool-registry';
 import { categoryNames, hubs } from '@/lib/categories';
 import { toolStructuredData } from '@/lib/seo-metadata';
-import { screenshotSize, toolScreenshots } from '@/lib/tool-screenshots';
 import { isAvailable, toolGroup } from '@/lib/tool-groups';
-import { toolCheckNote } from '@/lib/tool-checks';
 import { defaultToolSteps } from '@/lib/tool-steps';
 
 export function ToolPageFrame({
@@ -27,11 +25,14 @@ export function ToolPageFrame({
     (item) => item.category === tool.category && toolGroup(item) === group && isAvailable(item),
   );
   const guide = toolGuide(tool.id);
-  const screenshot = toolScreenshots[tool.id];
+  const instructions = (
+    <ToolInstructions tool={tool} steps={guide?.steps ?? defaultToolSteps(tool)} />
+  );
+  const screenshotStudio = tool.id === 'screenshot-studio';
   return (
     <main className={`site-container tool-work-page ${className}`}>
-      <div className={tool.id === 'screenshot-studio' ? 'visually-hidden' : 'tool-context-row'}>
-        {tool.id === 'screenshot-studio' ? (
+      <div className={screenshotStudio ? 'visually-hidden' : 'tool-context-row'}>
+        {screenshotStudio ? (
           <p>{intro}</p>
         ) : (
           <div className="tool-workspace-title">
@@ -42,23 +43,18 @@ export function ToolPageFrame({
                 <FavoriteToggle id={tool.id} title={toolSeoName(tool)} />
               </div>
               <p>{intro}</p>
-              <p className="tool-trust">
-                <a href="/how-it-works/">Runs on your device</a>
-                {tool.offlineAfterInstall ? (
-                  <a href="/offline/">Works offline after setup</a>
-                ) : null}
-                {tool.category in hubs ? (
-                  <a href={`/${tool.category}/`}>All {categoryNames[tool.category]}</a>
-                ) : null}
-              </p>
             </div>
           </div>
         )}
       </div>
-      {tool.id !== 'screenshot-studio' && siblings.length > 1 ? (
+      {!screenshotStudio && siblings.length > 1 ? (
         // Related tools stay in view, so the next task is one click away rather than a search.
         <nav className="workflow-switch tool-related-row" aria-label={group}>
-          <span aria-hidden="true">{group}</span>
+          {tool.category in hubs ? (
+            <a className="tool-related-hub" href={`/${tool.category}/`}>
+              {categoryNames[tool.category]}
+            </a>
+          ) : null}
           {siblings.map((item) => (
             <a
               key={item.id}
@@ -70,26 +66,13 @@ export function ToolPageFrame({
           ))}
         </nav>
       ) : null}
+      {screenshotStudio ? null : instructions}
       {children}
-      {screenshot ? (
-        <figure className="tool-screenshot">
-          <img src={screenshot.src} alt={screenshot.alt} {...screenshotSize} loading="lazy" />
-          <figcaption>{screenshot.caption}</figcaption>
-        </figure>
-      ) : null}
+      {screenshotStudio ? instructions : null}
       {guide ? (
         <ToolGuideSection tool={tool} guide={guide} />
       ) : (
         <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
-          <div>
-            <h2>How to use {toolSeoName(tool)}</h2>
-            <ol>
-              {defaultToolSteps(tool).map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            {toolCheckNote(tool.id) ? <p className="tool-check">{toolCheckNote(tool.id)}</p> : null}
-          </div>
           <div>
             <h2>What happens to your data</h2>
             <p>

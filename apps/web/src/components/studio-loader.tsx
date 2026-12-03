@@ -8,7 +8,7 @@ const LazyStudioViewer = dynamic(
   () => import('@/components/studio-viewer').then((mod) => mod.StudioViewer),
   {
     ssr: false,
-    loading: () => <p className="mt-8 text-muted">Preparing the experimental viewer.</p>,
+    loading: () => <p className="mt-8 text-muted">Opening PDF Studio.</p>,
   },
 );
 
@@ -23,10 +23,10 @@ class ViewerBoundary extends Component<{ children: ReactNode }, { failed: boolea
     if (this.state.failed) {
       return (
         <div className="mt-8" role="alert">
-          <p>PDF Studio could not load. A viewer file is missing or unavailable.</p>
+          <p>PDF Studio could not load. A Studio file is missing or unavailable.</p>
           <p className="mt-2 text-sm text-muted">Reconnect and reload this page to try again.</p>
           <Button className="mt-3" onClick={() => window.location.reload()}>
-            Reload viewer
+            Reload Studio
           </Button>
         </div>
       );

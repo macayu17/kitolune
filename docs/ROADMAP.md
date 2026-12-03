@@ -1,5 +1,25 @@
 # Roadmap and Execution Work Breakdown
 
+## PDF catalogue before PDF Studio
+
+The owner asked to complete the PDF tools before refining PDF Studio. Use the
+PDF registry and `data/tool_verification.json` to track each capability. Tools
+that share the same operation should share a route when callers can achieve the
+same result without a duplicate page.
+
+1. Complete scan, OCR, page ordering, splitting, and inspection with the
+   existing workers. Verify real downloads and offline behavior before
+   recording tool completion.
+2. Verify visual exports, attachment extraction, and Office conversions.
+   Establish document fidelity, supported formats, and license provenance
+   for any new engine before adoption.
+3. Complete document security operations after independent output inspection
+   proves their guarantees. Keep insecure or unverified operations out of the
+   live tool catalogue. Follow the relevant ADRs for qpdf and redaction.
+4. Integrate the verified operations into PDF Studio. Verify the open, edit,
+   undo, save, and reopen flow with real documents, including mobile layout,
+   keyboard controls, cancellation, and preservation of the original PDF.
+
 Current owner-authorized expansion checkpoint (2026-11-04): the local PDF
 [workflow builder](WORKFLOW_ENGINE.md) is implemented over nine existing tools.
 Two experimental [semantic AI tools](LOCAL_AI_TOOLS.md) pass local browser checks

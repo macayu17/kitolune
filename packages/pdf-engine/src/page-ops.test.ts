@@ -61,6 +61,14 @@ async function text(bytes: Uint8Array): Promise<string[]> {
 }
 
 describe('page plans', () => {
+  it('maps odd and even physical pages without changing range handling for other operations', () => {
+    expect(planExtract(5, 'odd')).toEqual([0, 2, 4]);
+    expect(planExtract(5, 'even')).toEqual([1, 3]);
+    expect(planExtract(1, 'odd')).toEqual([0]);
+    expect(() => planExtract(1, 'even')).toThrow('no even-numbered pages');
+    expect(planExtract(1000, 'even').at(-1)).toBe(999);
+    expect(() => planDelete(5, 'odd')).toThrow(/comma-separated/);
+  });
   it('keeps typed order, refuses overlaps, and always leaves a page when deleting', () => {
     expect(planExtract(5, '5, 1-2')).toEqual([4, 0, 1]);
     expect(() => planExtract(5, '1-2, 2')).toThrow(/overlap/i);

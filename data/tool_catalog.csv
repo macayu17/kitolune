@@ -1,36 +1,36 @@
 id,category,name,route,priority,engine_candidate,status,indexable,offline_after_pack,source_type,gate,notes
 pdf-viewer,pdf,PDF Viewer,/pdf/viewer/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-studio,pdf,PDF Studio,/pdf/studio/,P0,pdfium,spike,false,supported-desktop-after-verified-install,scope_backlog,G1,M0 read-only EmbedPDF v2 spike; G1 partial; no text selection; worker canvas required; no editing
+pdf-studio,pdf,PDF Studio,/pdf/studio/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,EmbedPDF annotation editor: select and copy text; highlight underline strike-out; pen; text boxes; notes; shapes; images; rotate or delete pages; up to 128 MiB; worker canvas required
 merge-pdf,pdf,Merge PDF,/pdf/merge/,P0,pdf-lib,implemented,false,yes-after-verified-install,scope_backlog,tool-specific,M0 worker merge verified; unencrypted PDFs only; desktop limits and gaps in docs/M0_REPORT.md
-split-pdf,pdf,Split PDF,/pdf/split/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Local ranges and every-N splitting with PDF or ZIP; 100 output PDFs; independent output and browser verification required before release
+split-pdf,pdf,Split PDF,/pdf/split/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Local ranges and every-N or literal text or bookmark splitting with PDF or ZIP; up to 100 output PDFs
 rotate-pdf,pdf,Rotate PDF,/pdf/rotate/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Local clockwise 90/180/270 rotation of all or selected pages; text remains in the page; browser verification required before release
 reorder-pdf,pdf,Reorder PDF Pages,/pdf/reorder/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Keyboard and drag reorder of every page; local worker; browser verification required before release
 extract-pdf-pages,pdf,Extract PDF Pages,/pdf/extract/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,One PDF of chosen pages in typed order; local worker; browser verification required before release
+pdf-extract-odd-even,pdf,Extract odd or even PDF pages,/pdf/pdf-extract-odd-even/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Copy either alternating set of physical pages in document order
 delete-pdf-pages,pdf,Delete PDF Pages,/pdf/delete-pages/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Removes named pages and keeps at least one; local worker; browser verification required before release
 duplicate-pdf-pages,pdf,Duplicate PDF Pages,/pdf/duplicate-pdf-pages/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Repeats selected pages 1 to 9 extra times; local worker; browser verification required before release
 reverse-pdf-pages,pdf,Reverse PDF Pages,/pdf/reverse-pdf-pages/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Reverses every page; local worker; browser verification required before release
-organize-pdf-pages,pdf,Organize PDF Pages,/pdf/organize-pdf-pages/,P0,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+pdf-organizer,pdf,Organize PDF Pages,/pdf/pdf-organizer/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,tool-specific,Reorder rotate duplicate and remove pages with undo and touch controls
 images-to-pdf,pdf,Images to PDF,/pdf/images-to-pdf/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,PNG and JPEG only; aspect kept; one image per page; local worker; browser verification required before release
-pdf-to-images,pdf,PDF to Images,/pdf/pdf-to-images/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,G1,Local PNG or JPEG render at 72 150 or 300 DPI; 24 pages; pixel budget; ZIP for multiple pages
+pdf-to-images,pdf,PDF to Images,/pdf/pdf-to-images/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,G1,Local PNG JPEG WebP or TIFF render at 72 150 or 300 DPI; 24 pages; pixel budget; ZIP for multiple pages
 watermark-pdf,pdf,Add Watermark to PDF,/pdf/watermark/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Text watermark only; position strength and angle; local worker; browser verification required before release
 page-numbers-pdf,pdf,Add PDF Page Numbers,/pdf/page-numbers/,P0,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,"Numbers every page in 1, 1 / N, or Page N form; local worker; browser verification required before release"
 extract-pdf-text,pdf,Extract PDF Text,/pdf/extract-text/,P0,pdfium,implemented,false,supported-desktop-after-verified-install,implemented_local,G1,Local text-layer extract; empty pages labeled as possible scans; not OCR
 pdf-metadata,pdf,PDF Metadata Viewer,/pdf/pdf-metadata/,P0,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+edit-pdf-info,pdf,View and Edit PDF Metadata,/pdf/edit-pdf-info/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,tool-specific,Read and update the title author subject and keywords
 crop-pdf,pdf,Crop PDF,/pdf/crop-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Even margin crop box only; hidden content remains; not redaction
 resize-pdf,pdf,Resize PDF Pages,/pdf/resize-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Scale or fit Letter or A4; text stays selectable; aspect kept
 alternate-mix-pdf,pdf,Alternate and Mix PDFs,/pdf/alternate-mix-pdf/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 flip-pdf,pdf,Flip or Mirror PDF Pages,/pdf/flip-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Horizontal or vertical mirror with a live preview; text stays selectable
 remove-blank-pdf-pages,pdf,Remove Blank PDF Pages,/pdf/remove-blank-pdf-pages/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 split-pdf-in-half,pdf,Split PDF in Half,/pdf/split-pdf-in-half/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Left/right or top/bottom cut with a live preview; not secure deletion
-split-pdf-by-bookmarks,pdf,Split PDF by Bookmarks,/pdf/split-pdf-by-bookmarks/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-split-pdf-by-text,pdf,Split PDF by Text,/pdf/split-pdf-by-text/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 split-pdf-by-size,pdf,Split PDF by Size,/pdf/split-pdf-by-size/,P1,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 n-up-pdf,pdf,Multiple Pages per Sheet,/pdf/n-up-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,2 or 4 pages per sheet with a sheet preview; text stays selectable
 booklet-pdf,pdf,PDF Booklet Maker,/pdf/booklet-pdf/,P2,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 pdf-margins,pdf,PDF Margin Maker,/pdf/pdf-margins/,P2,pdf-lib,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 pdf-headers-footers,pdf,PDF Headers and Footers,/pdf/pdf-headers-footers/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,"One centered line at the top, bottom, or both, with a live preview"
+pdf-add-date,pdf,Add date to PDF,/pdf/pdf-add-date/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Stamp an ISO date on all or selected pages
 pdf-bates-numbering,pdf,Bates Numbering,/pdf/pdf-bates-numbering/,P2,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Bottom-right increasing number with a live preview; not a certified stamp
-annotate-pdf,pdf,PDF Annotator,/pdf/annotate-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 sign-pdf,pdf,Sign PDF Visually,/pdf/sign-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 fill-pdf-form,pdf,Fill PDF Forms,/pdf/fill-pdf-form/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 flatten-pdf,pdf,Flatten PDF,/pdf/flatten-pdf/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
@@ -48,42 +48,41 @@ pdf-fingerprint,pdf,PDF Fingerprint,/pdf/pdf-fingerprint/,P2,qpdf,planned,false,
 repair-pdf,pdf,Repair PDF,/pdf/repair-pdf/,P2,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 compress-pdf-lossless,pdf,Compress PDF Lossless,/pdf/compress-pdf-lossless/,P1,qpdf,planned,false,yes-after-verified-install,scope_backlog,G2,Requires independent engine/security/fidelity gate
 compress-pdf-images,pdf,Compress PDF Images,/pdf/compress-pdf-images/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requires independent engine/security/fidelity gate
-pdf-size-analyzer,pdf,PDF Size Analyzer,/pdf/pdf-size-analyzer/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-ocr-pdf,pdf,OCR PDF,/pdf/ocr-pdf/,P1,ocr,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
+pdf-size-analyzer,pdf,PDF Size Analyzer,/pdf/pdf-size-analyzer/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,tool-specific,Report stored bytes by stream type and show PDF header version
+pdf-structure,pdf,PDF Structure Inspector,/pdf/pdf-structure/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,tool-specific,Read version and encryption declarations and inspect fonts embedded files image color spaces and annotations
+ocr-pdf,pdf,OCR PDF,/pdf/ocr-pdf/,P1,tesseract,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,English OCR up to 1000 pages; searchable PDF keeps the original pages and adds an invisible text layer; optional plain-text download
 searchable-pdf,pdf,Searchable PDF Creator,/pdf/searchable-pdf/,P1,ocr,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
-scan-to-pdf,pdf,Scan to PDF,/pdf/scan-to-pdf/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
-deskew-pdf,pdf,Deskew Scans,/pdf/deskew-pdf/,P2,image,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+scans-to-pdf,pdf,Scans to PDF,/pdf/scans-to-pdf/,P2,image,implemented,true,yes-after-verified-install,implemented_local,tool-specific,Camera or file picker with per-photo rotation and reorder; up to 100 photos
+deskew-pdf,pdf,Deskew Scanned PDF,/pdf/deskew-pdf/,P2,pdfium,implemented,true,yes-after-verified-install,implemented_local,tool-specific,Manual per-page straightening; raster PDF; up to 12 pages
 compare-pdfs,pdf,Compare PDFs,/pdf/compare-pdfs/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-screenshot,pdf,PDF Screenshot,/pdf/pdf-screenshot/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-extract-pdf-images,pdf,Extract PDF Images,/pdf/extract-pdf-images/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-extract-pdf-attachments,pdf,Extract PDF Attachments,/pdf/extract-pdf-attachments/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+pdf-screenshot,pdf,PDF Screenshot,/pdf/pdf-screenshot/,P1,pdfium,implemented,true,yes-after-verified-install,implemented_local,G1,Local PNG capture for a whole page or an area at 72 150 or 300 DPI
+extract-pdf-images,pdf,Extract PDF Images,/pdf/extract-pdf-images/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,G1,Copy original JPEG streams and export supported image objects as PNG in a ZIP
+extract-pdf-attachments,pdf,Extract PDF Attachments,/pdf/extract-pdf-attachments/,P1,pdf-lib,implemented,true,supported-desktop-after-verified-install,implemented_local,G1,Extract supported embedded files as a bounded ZIP
 pdf-to-zip,pdf,PDF to ZIP,/pdf/pdf-to-zip/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 word-to-pdf,pdf,Word to PDF,/pdf/word-to-pdf/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 excel-to-pdf,pdf,Excel to PDF,/pdf/excel-to-pdf/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pptx-to-pdf,pdf,PowerPoint to PDF,/pdf/pptx-to-pdf/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-to-word,pdf,PDF to Word,/pdf/pdf-to-word/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
-pdf-to-excel,pdf,PDF to Excel,/pdf/pdf-to-excel/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-to-pptx,pdf,PDF to PowerPoint,/pdf/pdf-to-pptx/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 text-to-pdf,pdf,Text to PDF,/pdf/text-to-pdf/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Typed text on letter pages with a live page preview; Helvetica only
 markdown-to-pdf,pdf,Markdown to PDF,/pdf/markdown-to-pdf/,P1,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 html-to-pdf,pdf,HTML to PDF,/pdf/html-to-pdf/,P2,html,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 csv-to-pdf,pdf,CSV to PDF,/pdf/csv-to-pdf/,P2,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
 pdf-to-html,pdf,PDF to HTML,/pdf/pdf-to-html/,P3,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-to-csv,pdf,PDF to CSV,/pdf/pdf-to-csv/,P3,data,planned,false,yes-after-verified-install,scope_backlog,tool-specific,Requested backlog capability; test before release
+pdf-to-csv,pdf,PDF Table to CSV or Excel,/pdf/pdf-to-csv/,P3,pdfium,implemented,true,yes-after-verified-install,implemented_local,tool-specific,Text-based tables with manual column dividers; CSV and XLSX; up to 10 pages
 pdf-to-epub,pdf,PDF to EPUB,/pdf/pdf-to-epub/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 epub-to-pdf,pdf,EPUB to PDF,/pdf/epub-to-pdf/,P3,office,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-to-audio,pdf,PDF to Audio,/pdf/pdf-to-audio/,P3,media,planned,false,yes-after-verified-install,scope_backlog,G3,Requested backlog capability; test before release
-pdf-to-tiff,pdf,PDF to TIFF,/pdf/pdf-to-tiff/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 pdf-grayscale-preview,pdf,PDF Grayscale Preview,/pdf/pdf-grayscale-preview/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 dark-pdf-preview,pdf,Dark PDF Preview,/pdf/dark-pdf-preview/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 invert-pdf-export,pdf,Invert PDF Export,/pdf/invert-pdf-export/,P3,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 sepia-pdf-preview,pdf,Sepia PDF Preview,/pdf/sepia-pdf-preview/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 pdf-links,pdf,Add PDF Links,/pdf/pdf-links/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-presentation,pdf,PDF Presentation Mode,/pdf/pdf-presentation/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+pdf-presentation,pdf,PDF Presentation Mode,/pdf/pdf-presentation/,P1,pdfium,implemented,true,yes-after-verified-install,implemented_local,G1,Local slide-style PDF playback with keyboard and touch controls
 pdf-table-extract,pdf,PDF Table Extractor,/pdf/pdf-table-extract/,P3,ocr,planned,false,yes-after-verified-install,scope_backlog,G3,Requires independent engine/security/fidelity gate
 pdf-word-count,pdf,PDF Word Count,/pdf/pdf-word-count/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 pdf-font-inspector,pdf,PDF Font Inspector,/pdf/pdf-font-inspector/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
-pdf-page-size,pdf,PDF Page Size Inspector,/pdf/pdf-page-size/,P1,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
+pdf-page-size,pdf,PDF Page Count and Size,/pdf/pdf-page-size/,P1,pdf-lib,implemented,false,supported-desktop-after-verified-install,implemented_local,tool-specific,Local page count and a downloadable size rotation and displayed-orientation report
 pdf-color-inspector,pdf,PDF Color Inspector,/pdf/pdf-color-inspector/,P3,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 pdf-compare-overlay,pdf,PDF Compare Overlay,/pdf/pdf-compare-overlay/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release
 pdf-bookmarks,pdf,PDF Bookmark Editor,/pdf/pdf-bookmarks/,P2,pdfium,planned,false,yes-after-verified-install,scope_backlog,G1,Requested backlog capability; test before release

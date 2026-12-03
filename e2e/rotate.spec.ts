@@ -22,6 +22,9 @@ test('selected pages turn clockwise and keep selectable text without uploading',
 }) => {
   const network = await watchNetwork(context);
   await page.goto('/pdf/rotate/');
+  expect(
+    network.requests.some((request) => /\/pdfium\/|\/workers\/studio\./.test(request.url)),
+  ).toBe(false);
   await page
     .locator('input[type=file]')
     .setInputFiles(
@@ -31,6 +34,11 @@ test('selected pages turn clockwise and keep selectable text without uploading',
       ),
     );
   await expect(page.getByRole('status')).toContainText('3 pages ready');
+  if (await page.evaluate(() => typeof OffscreenCanvas !== 'undefined')) {
+    await expect(
+      page.getByRole('figure', { name: 'Adjustment preview' }).locator('img'),
+    ).toBeVisible();
+  }
   await page.getByRole('radio', { name: '90 degrees clockwise', exact: true }).check();
   await page.getByRole('radio', { name: 'Selected pages', exact: true }).check();
   await page.getByLabel('Pages to rotate', { exact: true }).fill('2');
@@ -68,9 +76,6 @@ test('selected pages turn clockwise and keep selectable text without uploading',
   expect(requests).not.toContain('PRIVATE_ROTATE');
   expect(network.external).toEqual([]);
   expect(network.requests.every((request) => request.method === 'GET')).toBe(true);
-  expect(
-    network.requests.some((request) => /\/pdfium\/|\/workers\/studio\./.test(request.url)),
-  ).toBe(false);
 });
 
 test('every page can turn 180 degrees and an existing turn is added to', async ({ page }) => {

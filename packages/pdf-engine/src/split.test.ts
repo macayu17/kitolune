@@ -6,7 +6,7 @@ import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
 import { PDFDocument, degrees } from 'pdf-lib';
 import { createTextPdf, createEncryptedMarkerPdf } from '@kitolune/testing-fixtures';
 import { splitPdfDocument } from './split';
-import { planPdfSplit } from './split-plan';
+import { planPdfSplit, splitRangesAtText } from './split-plan';
 
 const require = createRequire(import.meta.url);
 const standardFontDataUrl =
@@ -35,6 +35,12 @@ async function text(bytes: Uint8Array): Promise<string[]> {
 }
 
 describe('PDF splitting', () => {
+  it('starts new sections at matching pages and retains the material before the first match', () => {
+    const pages = ['Cover', 'CONTENTS', 'SECTION\nSTART', 'Body', 'section   start'];
+    expect(splitRangesAtText(pages, ' section start ')).toBe('1-2, 3-4, 5');
+    expect(() => splitRangesAtText(pages, 'Cover')).toThrow(/after page 1/);
+    expect(() => splitRangesAtText(pages, ' ')).toThrow(/Enter text/);
+  });
   it('plans one-based ranges as separate outputs and partitions every N pages', () => {
     expect(planPdfSplit(7, { mode: 'ranges', ranges: '1 - 3, 5, 6-7' })).toEqual([
       [0, 1, 2],

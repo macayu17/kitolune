@@ -44,15 +44,19 @@ export const ocrTools: ToolDefinition[] = [
     category: 'pdf',
     title: 'OCR PDF',
     inputMime: ['application/pdf'],
+    outputMime: ['application/pdf', 'text/plain'],
     limitations: [
-      'One PDF; the first 20 pages are read at 300 DPI.',
-      'The result is a text file. A searchable PDF is not made yet.',
+      'Pages with existing selectable text keep that layer. Image-only pages receive OCR.',
+      'One unencrypted PDF up to 32 MiB and 1,000 pages. Every page is read at 300 DPI; a long book can take several minutes.',
+      'The searchable PDF keeps your original pages unchanged and adds invisible, selectable text over them. A digital signature on the original will no longer validate.',
+      'The on-page preview shows the first 20 pages. Characters outside Western European text are saved as "?" in the PDF text layer; the text download keeps them.',
+      'Install the OCR and PDF Studio packs from Offline setup to work without a connection.',
       ...common,
     ],
     seo: {
-      title: 'OCR PDF privately | Kitolune',
+      title: 'OCR PDF and make scans searchable | Kitolune',
       description:
-        'Recognize the text in a scanned PDF on your device and copy or download it. No upload and no account.',
+        'Make a scanned PDF searchable on your device. Check the recognized English text and download a searchable PDF or plain text.',
       canonicalPath: '/pdf/ocr-pdf/',
     },
   },

@@ -154,7 +154,7 @@ test('signature tools preserve ink, export alpha, refine controls and reopen off
           .getByLabel('Removal method', { exact: true })
           .evaluate((node) => getComputedStyle(node).backgroundColor),
       )
-      .toBe(theme === 'dark' ? 'rgb(27, 30, 37)' : 'rgb(255, 252, 246)');
+      .toBe(theme === 'dark' ? 'rgb(19, 21, 29)' : 'rgb(255, 255, 255)');
     expect(
       (await new AxeBuilder({ page }).include('.signature-studio').analyze()).violations,
     ).toEqual([]);

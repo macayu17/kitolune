@@ -25,7 +25,28 @@ const ownerRelease = {
 // Pages that run the same code as another page. Google reported json-viewer as crawled but not
 // indexed on 2026-11-11; it stays usable but out of search so it doesn't compete with json-formatter.
 const searchDuplicates = new Set(['json-viewer']);
-const csvUpdatedOn = '2026-12-02';
+const decemberReleaseDate = '2026-12-02';
+const pdfFinishingDate = '2026-12-03';
+const pdfFinishingTools = new Map([
+  ['pdf-add-date', 'e2e/pdf-finishing.spec.ts'],
+  ['pdf-extract-odd-even', 'e2e/pdf-finishing.spec.ts'],
+  ['ocr-pdf', 'e2e/document-media-tools.spec.ts'],
+  ['pdf-to-images', 'e2e/export-tools.spec.ts'],
+  ['pdf-page-size', 'e2e/export-tools.spec.ts'],
+  ['pdf-size-analyzer', 'e2e/export-tools.spec.ts'],
+  ['pdf-structure', 'e2e/pdf-inspection.spec.ts'],
+  ['pdf-screenshot', 'e2e/pdf-display.spec.ts'],
+  ['deskew-pdf', 'e2e/pdf-display.spec.ts'],
+  ['pdf-to-csv', 'e2e/pdf-table.spec.ts'],
+  ['scans-to-pdf', 'e2e/student-kits.spec.ts'],
+  ['pdf-presentation', 'e2e/pdf-display.spec.ts'],
+  ['edit-pdf-info', 'e2e/pdf-inspection.spec.ts'],
+  ['extract-pdf-attachments', 'e2e/pdf-inspection.spec.ts'],
+  ['extract-pdf-images', 'e2e/pdf-inspection.spec.ts'],
+  ['pdf-organizer', 'e2e/pdf-finishing.spec.ts'],
+  ['pdf-studio', 'e2e/studio-editing.spec.ts'],
+  ['split-pdf', 'e2e/split.spec.ts'],
+]);
 const csvPreparationTools = new Set([
   'csv-analyzer',
   'csv-missing',
@@ -33,6 +54,13 @@ const csvPreparationTools = new Set([
   'csv-merge',
   'csv-delimiter-converter',
 ]);
+const studentTools = new Set([
+  'scans-to-pdf',
+  'pdf-size-limit',
+  'slides-to-notes',
+  'exam-photo-resizer',
+]);
+const revisedInformationPages = new Set(['/', '/data/', '/tools/', '/media/', '/students/']);
 
 export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fromEntries(
   tools
@@ -45,12 +73,16 @@ export const toolSeoReviews: Readonly<Record<string, ToolSeoReview>> = Object.fr
       {
         primaryIntent: toolSeoName(tool),
         summary: toolSeoDescription(tool),
-        modifiedOn: csvPreparationTools.has(tool.id) ? csvUpdatedOn : ownerRelease.approvedOn,
+        modifiedOn: pdfFinishingTools.has(tool.id)
+          ? pdfFinishingDate
+          : csvPreparationTools.has(tool.id) || studentTools.has(tool.id)
+            ? decemberReleaseDate
+            : ownerRelease.approvedOn,
         verification: {
           state: 'owner-released',
           evidence: csvPreparationTools.has(tool.id)
             ? ['tests/data-tools.test.ts', 'e2e/data-tools.spec.ts']
-            : ['docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md'],
+            : [pdfFinishingTools.get(tool.id) ?? 'docs/seo/TECHNICAL_SEO_IMPLEMENTATION.md'],
         },
         editorial: { state: 'approved', reviewedBy: 'Project owner' },
         release: ownerRelease,
@@ -80,6 +112,7 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/business/',
   '/media/',
   '/how-it-works/',
+  '/students/',
   '/guides/merge-pdf-without-uploading/',
   '/guides/compress-pdf-without-uploading/',
   '/guides/compress-images-without-uploading/',
@@ -92,7 +125,12 @@ export const publishedInformationPages: readonly InformationPageApproval[] = [
   '/privacy/',
 ].map((pathname) => ({
   pathname,
-  modifiedOn: pathname === '/' || pathname === '/data/' ? csvUpdatedOn : ownerRelease.approvedOn,
+  modifiedOn:
+    pathname === '/pdf/' || pathname === '/tools/'
+      ? pdfFinishingDate
+      : revisedInformationPages.has(pathname)
+        ? decemberReleaseDate
+        : ownerRelease.approvedOn,
   release: ownerRelease,
 }));
 

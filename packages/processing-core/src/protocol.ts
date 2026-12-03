@@ -96,6 +96,7 @@ export type PdfSaveKind =
   | 'extract'
   | 'delete'
   | 'reorder'
+  | 'organize'
   | 'reverse'
   | 'duplicate'
   | 'watermark'
@@ -118,13 +119,18 @@ export type PdfSaveKind =
   | 'repack'
   | 'repair'
   | 'props'
-  | 'invoice';
+  | 'invoice'
+  | 'ocr-layer'
+  | 'attachments'
+  | 'embedded-images';
 
-export type ReportKind = 'meta' | 'sizes' | 'fonts' | 'outline';
+export type ReportKind =
+  'meta' | 'sizes' | 'fonts' | 'outline' | 'storage' | 'structure' | 'info-fields';
 
 export type ExtractOptions = { pages: string };
 export type DeleteOptions = { pages: string };
 export type ReorderOptions = { order: number[] };
+export type OrganizeOptions = { pages: { page: number; turns: number }[] };
 export type DuplicateOptions = { pages: string; copies: number };
 export type ReverseOptions = { pages: 'all' };
 export type WatermarkFont =
@@ -181,13 +187,27 @@ export type SignOptions = {
 export type FlattenOptions = { pages: 'all' };
 export type InsertOptions = { where: 'start' | 'end'; count: 1 | 2 | 3 };
 export type RepackOptions = { pages: 'all' };
-export type InfoOptions = { title: string; author: string; subject: string; keywords: string };
+export type InfoOptions = Partial<{
+  title: string;
+  author: string;
+  subject: string;
+  keywords: string;
+}>;
 export type InvoiceOptions = { title: string; body: string } | { document: BusinessDocument };
 export type SizeSplitOptions = { maxKiB: number };
+/** Recognized words per page, in pixels of the rendered page image (origin top-left). */
+export type OcrLayerOptions = {
+  pages: {
+    width: number;
+    height: number;
+    words: { text: string; x0: number; y0: number; x1: number; y1: number }[];
+  }[];
+};
 export type PdfSaveOptions =
   | ExtractOptions
   | DeleteOptions
   | ReorderOptions
+  | OrganizeOptions
   | DuplicateOptions
   | ReverseOptions
   | WatermarkOptions
@@ -209,7 +229,8 @@ export type PdfSaveOptions =
   | InsertOptions
   | RepackOptions
   | InfoOptions
-  | InvoiceOptions;
+  | InvoiceOptions
+  | OcrLayerOptions;
 
 export interface WorkerSplitSuccess {
   type: 'split-result';

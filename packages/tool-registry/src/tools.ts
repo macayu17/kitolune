@@ -1,6 +1,7 @@
 import { addedStringTools } from './added-string-tools';
 import { imageEffectTools, imageFormatTools } from './image-format-tools';
 import { clockTools, speechTool } from './clock-tools';
+import { studentTools } from './student-tools';
 import { batchTwoTools, cryptoStringTools } from './batch-two-tools';
 import { mediaTools } from './media-tools';
 import { ocrTools } from './ocr-tools';
@@ -94,29 +95,26 @@ const pdfStudio: ToolDefinition = {
   category: 'pdf',
   title: 'PDF Studio',
   priority: 'P0',
-  status: 'spike',
+  status: 'implemented',
   inputMime: ['application/pdf'],
   outputMime: ['application/pdf'],
   engineId: 'embedpdf-pdfium',
   requiredPack: 'pdf-studio',
   requiresNetwork: false,
   offlineAfterInstall: true,
-  fidelity: 'experimental',
+  fidelity: 'best-effort',
   indexable: false,
-  safetyNotes: [
-    'The experimental viewer renders a local file with PDFium. It does not send the file anywhere.',
-    'PDF.js is not used as a fallback in the product.',
-  ],
+  safetyNotes: ['The PDF and its edits stay on this device. Download PDF saves a separate copy.'],
   limitations: [
-    'A read-only viewer for now. It does not edit PDFs.',
-    'Needs a browser that can draw pages in the background. Some older browsers cannot.',
-    'Annotation, redaction, forms, and export editing are not part of this build.',
-    'The PDFium pack is downloaded from this site only when the viewer is opened.',
+    'Opens one PDF up to 128 MiB (64 MiB on devices with 4 GB of memory or less) in a browser with worker canvas support.',
+    'Text selection and text markup require a text layer. Use OCR PDF for image-only scans.',
+    'Edits are saved as standard PDF annotations. The original page text cannot be retyped; cover or strike it out instead.',
+    'Rotate page and Delete page work on PDFs up to 32 MiB. Deleting a page clears undo history.',
   ],
   seo: {
-    title: 'Experimental PDF Studio | Kitolune',
+    title: 'PDF Studio – Highlight and Annotate PDF | Kitolune',
     description:
-      'Open a PDF on this device. View pages, zoom and search text. Editing and text selection are not available in this experimental viewer.',
+      'Highlight, underline, draw, sign, add notes, shapes and images, and rotate or delete pages privately. Download an edited copy without uploading the original.',
     canonicalPath: '/pdf/studio/',
   },
 };
@@ -143,6 +141,8 @@ const splitPdf: ToolDefinition = {
   limitations: [
     'One PDF, up to 32 MiB and 1,000 pages. Up to 100 output PDFs and 64 MiB of output PDF data.',
     'Ranges are one-based and non-overlapping. Each comma-separated group becomes one PDF; multiple PDFs download as ZIP.',
+    'Split by text accepts up to 100 pages and matches a phrase without regard to case. It requires a text layer and uses the PDF Studio pack for offline text reading.',
+    'Split by bookmarks can include nested bookmarks. Only destinations within the PDF are used. Install the PDF Studio pack to read bookmarks offline.',
     'Splitting does not securely erase hidden content or sanitize copied PDF resources.',
     'Page content, rotation and boxes are copied without rasterization. Document-level bookmarks, attachments, form behavior and signature validity are not preserved as a complete workspace.',
     'Tested in desktop browsers. Very large files may be slow or fail on phones.',
@@ -150,7 +150,7 @@ const splitPdf: ToolDefinition = {
   seo: {
     title: 'Split PDF Privately | Kitolune',
     description:
-      'Separate PDF pages or ranges into new PDFs on this device. Download one PDF or a ZIP of multiple parts.',
+      'Split a PDF by pages, ranges, bookmarks, or a text marker on your device. Download individual parts as a ZIP.',
     canonicalPath: '/pdf/split/',
   },
 };
@@ -193,6 +193,7 @@ const existingTools = [
   ...cryptoStringTools,
   ...clockTools,
   speechTool,
+  ...studentTools,
   ...imageFormatTools,
   ...imageEffectTools,
   ...mediaTools,

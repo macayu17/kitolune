@@ -787,3 +787,72 @@ Closes the largest gaps against the reference catalogue while keeping every byte
   service is contacted. World clock offsets come from the browser's own time zone data.
 - **Image effects and format pages.** Per-pixel effects are pure functions run in the image worker;
   format pages (JPG/PNG/WebP/AVIF/BMP) reuse the browser's decoder and encoders.
+
+### Student kits: size targets, scans and exam photos — 2026-12-02
+
+- **Size targets.** Scans to PDF, Make PDF fit a size limit and the exam photo resizer reach a byte
+  limit by binary-searching JPEG quality on an OffscreenCanvas, then lowering resolution in steps.
+  The search is a tested pure function (`lib/size-target.ts`). PDFs are built by the existing
+  pdf-lib worker (`images`, `merge`, `number`), so no new dependency was added.
+- **Rasterizing to fit.** Make PDF fit a size limit first recompresses photos and keeps text. Only
+  when that is not enough does it redraw each page as a JPEG on A4. The result page says that text
+  can no longer be selected, and the original is never changed.
+- **Exam presets.** Only the NTA NEET (UG) 2026 Information Bulletin is used as a source (photo
+  JPG 10–200 KB, signature JPG 10–100 KB). Third-party pages disagree about JEE limits, so no JEE
+  preset is shipped; a Custom rule takes the numbers from the user's own notice. Pixel sizes are
+  our choice for the stated 3.5 × 4.5 cm and 3.5 × 1.5 cm shapes.
+- **Previews.** Page thumbnails of the input and of every PDF result are drawn with the existing
+  PDFium preview engine, so people check the output before downloading. OCR output is shown as
+  the page image with an invisible SVG text layer (`textLength` per line), so text can be selected
+  on the page itself.
+### Searchable scans and PDF export coverage — 2026-12-03
+
+- The pinned Tesseract worker emits a searchable PDF for each rasterized page.
+  PDFium supplies a 300 DPI image and the existing merge worker joins the
+  per-page PDFs. This keeps an image of each page and searchable recognized text.
+  It is a scan conversion and does not preserve interactive PDF features.
+  Searchable export requires an unencrypted document of at most 20 pages. Larger
+  documents keep the existing first-20-page text workflow with an explicit notice.
+- OCR now has its own integrity-checked installer in Offline setup. PDF OCR also
+  needs the PDF Studio rendering pack. No new package was added for OCR, WebP,
+  or counting pages by displayed orientation.
+- The ZetaOffice client-side PDF example is a plausible Office engine candidate.
+  Its documented server configuration requires COOP and COEP. In the upstream
+  demo on December 3, the default CDN exposed a 161,667,499-byte `soffice.wasm`
+  and 99,520,604-byte `soffice.data` with identity encoding. Both exceed the
+  project's 25 MiB per-file static asset limit. Adoption needs a pinned,
+  license-reviewed distribution, integrity-checked self-hosting compatible with
+  that limit, and a Word, spreadsheet, and presentation fidelity corpus.
+  [ZetaOffice conversion example](https://github.com/allotropia/zetajs/blob/main/examples/convertpdf/README.md)
+
+### OCR text layer over the original pages; Studio editing — 2026-12-03
+
+- Supersedes the per-page Tesseract PDF above. Tesseract now returns word boxes
+  only. The PDF worker (`ocr-layer`, pdf-lib) draws each recognized word as
+  invisible text (render mode 3, Helvetica, horizontally scaled to the word box)
+  over the original page. Original page content, images, links and form fields
+  are kept; output size stays near the input size, which lifts the 20-page
+  limit to the existing 1,000-page / 32 MiB PDF input limit. Words sharing a
+  line share one font size so readers join them into one text run. Characters
+  outside WinAnsi become "?" in the layer; the text download keeps them. A
+  digital signature on the input no longer validates after the rewrite.
+- PDF Studio uses the EmbedPDF annotation plugin's built-in tools; no new
+  package. Rotate page and Delete page export the edited copy, run the existing
+  rotate/delete worker operations and reopen the result, so marks survive and
+  undo history restarts.
+
+### PDF inspection, extraction and qpdf runtime rerun — 2026-12-03
+
+The structure inspector uses the local PDF parser for unlocked documents and
+reports only the PDF header and its encryption state for locked files. The
+attachment extractor limits expanded data to 16 MiB and uses flattened ZIP
+names. Embedded image extraction exports supported objects without rasterizing
+whole PDF pages. The PDF TIFF mode uses the existing image worker to encode
+uncompressed RGB with the requested DPI. [TIFF 6.0 specification](https://printtechnologies.org/standards/files/tiff-v6.pdf#page=24)
+
+The temporary qpdf fixture worker claims its benchmark client, and the harness
+waits for activation before navigating under service-worker control. The
+production service worker still establishes control by navigation. The rerun
+matched both pinned source rebuild artifacts and independently reopened the
+authenticated output with Poppler. It exercises a synthetic AES-256 fixture and
+leaves the wider production encryption and redaction verification gates open.

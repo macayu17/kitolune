@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { createTextPdf, installEgressTrap, pdfFile, readTrap, watchNetwork } from './support';
 
-test.describe('experimental PDF Studio', () => {
+test.describe('PDF Studio', () => {
   test('renders privately when supported or explains the missing browser capability', async ({
     page,
     context,
@@ -21,7 +21,7 @@ test.describe('experimental PDF Studio', () => {
       expect(network.requests.filter((request) => request.url.endsWith('.wasm'))).toEqual([]);
       return;
     }
-    await expect(page.getByText('Experimental viewer · read only')).toBeVisible();
+    await expect(page.getByText('Highlight text, draw, and add notes to a PDF on your device.')).toBeVisible();
     const input = page.locator('label input[type="file"]');
     await expect(input).toBeEnabled({ timeout: 60_000 });
     await input.setInputFiles(

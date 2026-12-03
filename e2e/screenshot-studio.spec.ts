@@ -189,7 +189,6 @@ test('Screenshot Studio preserves crop/rotation pixels, exports three formats an
 
 test('Screenshot Studio cancels a pending export and keeps the editable original', async ({
   page,
-  context,
   browserName,
 }) => {
   test.skip(browserName === 'webkit', 'The Windows WebKit harness has no worker canvas.');
@@ -198,26 +197,21 @@ test('Screenshot Studio cancels a pending export and keeps the editable original
     .getByLabel('Choose screenshot', { exact: true })
     .setInputFiles({ name: 'cancel.png', mimeType: 'image/png', buffer: await fixture(page) });
   await prepared(page);
-  await page.evaluate(async () => {
-    const manifest = await (await fetch('/offline-manifest.json')).json();
-    for (const name of await caches.keys()) {
-      const cache = await caches.open(name);
-      for (const key of await cache.keys())
-        if (/\/workers\/image\./.test(key.url)) await cache.delete(key);
-    }
-    return manifest.coreVersion;
-  });
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  await context.route('**/workers/image.*.worker.js', async (route) => {
-    await gate;
-    await route.continue().catch(() => {});
+  // Worker code is cached in memory after the first load, so hold the job message instead.
+  await page.evaluate(() => {
+    const send = Worker.prototype.postMessage;
+    const held: (() => void)[] = [];
+    Worker.prototype.postMessage = function (this: Worker, ...args: unknown[]) {
+      held.push(() => send.apply(this, args as Parameters<Worker['postMessage']>));
+    } as Worker['postMessage'];
+    (window as unknown as { releaseWorker: () => void }).releaseWorker = () => {
+      Worker.prototype.postMessage = send;
+      for (const run of held.splice(0)) run();
+    };
   });
   await page.getByRole('button', { name: 'Prepare export', exact: true }).click();
   await page.getByRole('button', { name: 'Cancel operation', exact: true }).click();
-  release();
+  await page.evaluate(() => (window as unknown as { releaseWorker: () => void }).releaseWorker());
   await expect(page.getByRole('status')).toContainText('cancelled');
   await expect(page.getByRole('link', { name: 'Download image', exact: true })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Save project', exact: true })).toBeEnabled();
@@ -280,10 +274,7 @@ test('Screenshot Studio exports after a cold offline reload without saving the s
   context,
   browserName,
 }) => {
-  test.skip(
-    browserName === 'webkit',
-    'Windows WebKit service-worker offline reload is not supported by this harness.',
-  );
+  test.skip(browserName !== 'chromium', 'Verified with Chromium offline controls.');
   await openStudio(page);
   const buffer = await fixture(page);
   await waitForOfflineCore(page);

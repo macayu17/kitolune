@@ -255,4 +255,28 @@ export const pageTools: ToolDefinition[] = [
     ),
     priority: 'P1',
   },
+  {
+    ...tool(
+      'pdf-extract-odd-even',
+      '/pdf/pdf-extract-odd-even/',
+      'Extract odd or even PDF pages',
+      'Pick odd or even pages from a PDF and save them in order. Separate the front and back of a duplex scan on your device.',
+      [...copiedLimits, 'Page numbers use document order, starting at 1.'],
+    ),
+    priority: 'P1',
+  },
+  {
+    ...tool(
+      'pdf-add-date',
+      '/pdf/pdf-add-date/',
+      'Add date to PDF',
+      'Stamp a date at the top or bottom of all or selected PDF pages. Preview the stamp before saving a new copy.',
+      [
+        'One PDF, up to 32 MiB and 1,000 pages. The result can be up to 64 MiB.',
+        'The date appears as YYYY-MM-DD. It is drawn as text on the page.',
+        'Tested in desktop browsers. Very large files may be slow or fail on phones.',
+      ],
+    ),
+    priority: 'P1',
+  },
 ];

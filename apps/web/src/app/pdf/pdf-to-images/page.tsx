@@ -10,7 +10,7 @@ export const metadata: Metadata = toolMetadata(tool);
 
 export default function PdfToImagesPage() {
   return (
-    <ToolPageFrame tool={tool} intro="Turn the pages you choose into PNG or JPEG images.">
+    <ToolPageFrame tool={tool} intro="Turn the pages you choose into PNG, JPEG, WebP, or TIFF images.">
       <PdfToImagesTool limitations={tool.limitations} />
     </ToolPageFrame>
   );

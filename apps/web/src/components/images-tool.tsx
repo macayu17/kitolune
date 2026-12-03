@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { FileDropzone } from '@/components/local-file-drop';
 
@@ -273,9 +274,12 @@ export function ImagesTool({ limitations }: { limitations: string[] }) {
               </p>
             ) : null}
             {result ? (
-              <a className="download-button" href={result.url} download={result.suggestedName}>
-                Download image PDF
-              </a>
+              <>
+                <ResultPreview url={result.url} name={result.suggestedName} />
+                <a className="download-button" href={result.url} download={result.suggestedName}>
+                  Download image PDF
+                </a>
+              </>
             ) : null}
           </div>
           <div className="tool-actions">

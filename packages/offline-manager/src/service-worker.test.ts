@@ -72,3 +72,53 @@ it.each(['new-core', 'active-core'])(
     if (version === 'new-core') expect(storage.has('kitolune-core-new-core')).toBe(false);
   },
 );
+
+it('serves an older stylesheet from a previous core cache without forwarding unknown requests', async () => {
+  const stylesheet = '/_next/static/chunks/old-release.css';
+  const previousCore = 'kitolune-core-aaaaaaaaaaaaaaaa';
+  const fetches: string[] = [];
+  let onFetch!: (event: {
+    request: Request;
+    respondWith: (response: Promise<Response>) => void;
+  }) => void;
+  const origin = 'https://kitolune.invalid';
+  vm.runInNewContext(source, {
+    MANIFEST: {
+      coreVersion: 'bbbbbbbbbbbbbbbb',
+      coreAssets: [],
+      packs: [{ id: 'merge-pdf', version: 'shared', assets: [] }],
+    },
+    self: {
+      location: { origin },
+      addEventListener: (name: string, handler: typeof onFetch) => {
+        if (name === 'fetch') onFetch = handler;
+      },
+    },
+    caches: {
+      keys: async () => ['unrelated-cache', previousCore],
+      open: async (name: string) => ({
+        match: async (url: string) => {
+          if (url === stylesheet && name === previousCore)
+            return new Response('body { margin: 0 }');
+          if (name === 'unrelated-cache') throw new Error('Unexpected cache lookup');
+        },
+      }),
+    },
+    URL,
+    Request,
+    Response,
+    fetch: async (url: string) => {
+      fetches.push(url);
+      return new Response('unexpected');
+    },
+  });
+  const request = (path: string) =>
+    new Promise<Response>((resolve) =>
+      onFetch({ request: new Request(origin + path), respondWith: resolve }),
+    );
+  expect(await (await request(stylesheet)).text()).toBe('body { margin: 0 }');
+  expect((await request('/_next/static/chunks/missing.css')).type).toBe('error');
+  expect((await request(`${stylesheet}?private=data`)).type).toBe('error');
+  expect((await request('/unknown.js')).type).toBe('error');
+  expect(fetches).toEqual([]);
+});

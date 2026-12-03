@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+// Keep the engine request check independent of background offline prefetching.
+test.use({ serviceWorkers: 'block' });
+
+// With JavaScript disabled, start without the analytics preferences seeded via JavaScript.
+const anonymousStorage = { cookies: [], origins: [] };
+
 test('published signals remain coherent and missing deep links really return 404', async ({
   request,
 }) => {
@@ -24,12 +30,17 @@ test('published signals remain coherent and missing deep links really return 404
 });
 
 test('the static directory exposes the formerly orphaned tools with JavaScript disabled', async ({
+  baseURL,
   browser,
 }) => {
-  const context = await browser.newContext({ javaScriptEnabled: false });
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    storageState: anonymousStorage,
+  });
   try {
     const page = await context.newPage();
-    await page.goto('http://127.0.0.1:4183/tools/');
+    await page.goto('/tools/');
     await expect(page.getByRole('heading', { name: 'Find a tool', exact: true })).toBeVisible();
     for (const path of ['/images/image-compare/', '/text/text-compare/', '/pdf/merge/']) {
       const link = page.locator(`main a[href="${path}"]`);
@@ -49,11 +60,66 @@ test('landing page navigation loads no PDF engine or model before an actual tool
 }) => {
   const engines: string[] = [];
   page.on('request', (request) => {
-    if (/\.(wasm|onnx)(?:\?|$)|\/workers\/.*\.worker\.js/.test(request.url()))
-      engines.push(request.url());
+    const { pathname } = new URL(request.url());
+    if (/\.(wasm|onnx)$|^\/(ocr|pdfium|workers)\//.test(pathname)) engines.push(pathname);
   });
-  await page.goto('/pdf/merge/');
-  await expect(page.locator('.theme-switch')).toBeEnabled();
-  await page.waitForLoadState('networkidle');
-  expect(engines).toEqual([]);
+  for (const route of ['/students/', '/pdf/merge/', '/pdf/scans-to-pdf/', '/pdf/ocr-pdf/']) {
+    await page.goto(route);
+    await expect(page.locator('.theme-switch')).toBeEnabled();
+    await page.waitForLoadState('networkidle');
+    expect(engines, `Engine requests while opening ${route}`).toEqual([]);
+  }
+});
+
+test('tool instructions sit by the controls and open with the keyboard without JavaScript', async ({
+  baseURL,
+  browser,
+}) => {
+  const context = await browser.newContext({
+    baseURL,
+    javaScriptEnabled: false,
+    storageState: anonymousStorage,
+    viewport: { width: 390, height: 844 },
+  });
+  try {
+    const page = await context.newPage();
+    for (const [route, firstStep] of [
+      ['/pdf/merge/', 'Choose PDF files'],
+      ['/images/exam-photo-resizer/', 'Choose a photo or signature'],
+    ] as const) {
+      await page.goto(route);
+      const stylesheets = await page
+        .locator('link[rel="stylesheet"][href^="/_next/static/"]')
+        .evaluateAll((links) =>
+          links.map((link) => ({
+            href: link.getAttribute('href'),
+            rules: (link as HTMLLinkElement).sheet?.cssRules.length ?? 0,
+          })),
+        );
+      expect(stylesheets.length, `Stylesheets for ${route}`).toBeGreaterThan(0);
+      for (const { href, rules } of stylesheets) expect(rules, href ?? route).toBeGreaterThan(0);
+      const instructions = page.locator('.tool-instructions');
+      await expect(instructions).toHaveCount(1);
+      const first = instructions.getByRole('listitem').first();
+      await expect(first).toBeHidden();
+      const summary = instructions.locator('summary');
+      await summary.focus();
+      await page.keyboard.press('Enter');
+      await expect(first).toContainText(firstStep);
+      await expect(first).toBeVisible();
+      expect(
+        await page.evaluate(() => {
+          const instructions = document.querySelector('.tool-instructions');
+          const filePicker = document.querySelector('main input[type=file]');
+          return !!(
+            instructions &&
+            filePicker &&
+            instructions.compareDocumentPosition(filePicker) & Node.DOCUMENT_POSITION_FOLLOWING
+          );
+        }),
+      ).toBe(true);
+    }
+  } finally {
+    await context.close();
+  }
 });

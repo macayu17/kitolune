@@ -109,10 +109,10 @@ test.describe('merge PDF', () => {
     ]);
     await expectPageCounts(page, 2);
     await page.getByRole('button', { name: 'Move file 2 up' }).click();
-    await expect(page.locator('ol li').first()).toContainText('second.pdf');
+    await expect(page.locator('.merge-file-list li').first()).toContainText('second.pdf');
     const supported = await page.evaluate(() => typeof OffscreenCanvas !== 'undefined');
     if (supported) {
-      const preview = page.locator('ol li').first().locator('img');
+      const preview = page.locator('.merge-file-list li').first().locator('img');
       await expect(preview).toBeVisible();
       const pixels = await preview.evaluate((node) => {
         const image = node as HTMLImageElement;

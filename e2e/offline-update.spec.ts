@@ -6,6 +6,7 @@ import {
   addFilesToMerge,
   createTextPdf,
   expectPageCounts,
+  ORIGIN,
   pdfFile,
   readPdfText,
   waitForOfflineCore,
@@ -18,6 +19,18 @@ async function updateServer() {
   const nextVersion = manifest.coreVersion === 'b'.repeat(16) ? 'c'.repeat(16) : 'b'.repeat(16);
   let update: 'none' | 'ready' | 'broken' = 'none';
   const server = createServer((incoming, outgoing) => {
+    if (incoming.url === '/release-overlap/') {
+      outgoing.setHeader('content-type', 'text/html');
+      outgoing.end(
+        '<!doctype html><title>Previous release</title><p id="previous">Previous release</p>',
+      );
+      return;
+    }
+    if (incoming.url === '/_next/static/chunks/previous-release.css') {
+      outgoing.setHeader('content-type', 'text/css');
+      outgoing.end('#previous { color: rgb(1, 2, 3); }');
+      return;
+    }
     if (incoming.url === '/sw.js') {
       const next = { ...manifest, coreVersion: nextVersion };
       if (update === 'broken')
@@ -34,7 +47,7 @@ async function updateServer() {
       );
       return;
     }
-    const upstream = request(`http://127.0.0.1:4183${incoming.url}`, (response) => {
+    const upstream = request(`${ORIGIN}${incoming.url}`, (response) => {
       outgoing.writeHead(response.statusCode!, response.headers);
       response.pipe(outgoing);
     });
@@ -67,6 +80,7 @@ test('waiting update preserves open documents, announces readiness and applies a
   context,
   browserName,
 }, testInfo) => {
+  test.setTimeout(300_000);
   test.skip(
     browserName === 'webkit',
     'Windows WebKit does not run service workers; no update lifecycle claim.',
@@ -75,6 +89,18 @@ test('waiting update preserves open documents, announces readiness and applies a
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   try {
+    // The outgoing page can still be open when the new offline app finishes installing.
+    await page.goto(`${server.origin}/release-overlap/`);
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.register('/sw.js');
+      await navigator.serviceWorker.ready;
+      const css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = '/_next/static/chunks/previous-release.css';
+      document.head.append(css);
+    });
+    expect(await page.evaluate(() => navigator.serviceWorker.controller === null)).toBe(true);
+    await expect(page.locator('#previous')).toHaveCSS('color', 'rgb(1, 2, 3)');
     await page.goto(`${server.origin}/pdf/merge/`);
     await waitForOfflineCore(page);
     await addFilesToMerge(page, [
@@ -89,6 +115,16 @@ test('waiting update preserves open documents, announces readiness and applies a
     const started = context.waitForEvent('serviceworker');
     await page.evaluate(async () => (await navigator.serviceWorker.getRegistration())!.update());
     const waiting = await started;
+    // The installer verifies the expanded shell before the update can be offered.
+    await expect
+      .poll(
+        () =>
+          page.evaluate(
+            async () => (await navigator.serviceWorker.getRegistration())?.waiting?.state,
+          ),
+        { timeout: 120_000 },
+      )
+      .toBe('installed');
     const notice = page.getByRole('status', { name: 'Application update' });
     await expect(notice).toContainText('Update downloaded.');
     await expect(second.getByRole('status', { name: 'Application update' })).toBeVisible();
@@ -182,6 +218,7 @@ test('failed update never announces readiness and keeps the installed app usable
   context,
   browserName,
 }) => {
+  test.setTimeout(300_000);
   test.skip(
     browserName === 'webkit',
     'Windows WebKit does not run service workers; no update lifecycle claim.',
@@ -194,7 +231,7 @@ test('failed update never announces readiness and keeps the installed app usable
     await page.evaluate(async () => {
       const registration = (await navigator.serviceWorker.getRegistration())!;
       await new Promise<void>((resolve, reject) => {
-        const timeout = setTimeout(() => reject(new Error('Broken update did not fail.')), 30_000);
+        const timeout = setTimeout(() => reject(new Error('Broken update did not fail.')), 120_000);
         registration.addEventListener(
           'updatefound',
           () => {

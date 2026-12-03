@@ -17,10 +17,11 @@
       "reference": "pdf/pdf-studio",
       "title": "PDF Studio",
       "canonicalId": "pdf-studio",
-      "implementation": "spike",
+      "implementation": "implemented",
       "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03 Chromium: e2e/offline.spec.ts"
+        "2026-11-03 Chromium: e2e/offline.spec.ts",
+        "2026-12-03 Chromium and Firefox: e2e/studio-annotations.spec.ts verified text selection and native Highlight export. Chromium Pixel emulation also passed e2e/pdf-mobile.spec.ts."
       ],
       "issues": [
         {
@@ -33,10 +34,11 @@
       "reference": "pdf/pdf-viewer",
       "title": "PDF Viewer",
       "canonicalId": "pdf-studio",
-      "implementation": "spike",
+      "implementation": "implemented",
       "verification": "partial-browser-pass",
       "evidence": [
-        "2026-11-03 Chromium: e2e/offline.spec.ts"
+        "2026-11-03 Chromium: e2e/offline.spec.ts",
+        "2026-12-03 Chromium Pixel emulation: e2e/pdf-mobile.spec.ts verified the locally staged searchable PDF opens in Studio at phone width."
       ],
       "issues": [
         {
@@ -83,9 +85,17 @@
       "title": "Split PDF",
       "canonicalId": "split-pdf",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
-      "issues": []
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-02 Chromium: e2e/split.spec.ts verified independently decoded page text in the output ZIP, no private input egress, and no Axe violations in the populated preview.",
+        "2026-12-03 Chromium and Firefox: e2e/split.spec.ts verified nested bookmark destinations, front matter and downloaded page order at 390 px."
+      ],
+      "issues": [
+        {
+          "status": "fixed-browser-tested",
+          "finding": "The horizontal thumbnail strip was unreachable with the keyboard once the preview populated. Its scroll region now has a focus stop and an accessible name."
+        }
+      ]
     },
     {
       "reference": "pdf/pdf-extract",
@@ -119,8 +129,10 @@
       "title": "Rotate Pages",
       "canonicalId": "rotate-pdf",
       "implementation": "implemented",
-      "verification": "not-run",
-      "evidence": [],
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-02 Chromium: e2e/rotate.spec.ts verified selected pages rotate, downloaded text stays selectable, and private input does not leave the browser."
+      ],
       "issues": []
     },
     {
@@ -145,18 +157,22 @@
       "reference": "pdf/pdf-organizer",
       "title": "Page Organizer",
       "canonicalId": "pdf-organizer",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-finishing.spec.ts verified page order, per-copy rotation, undo and retained text at 360 px."
+      ],
       "issues": []
     },
     {
       "reference": "pdf/pdf-annotate",
       "title": "PDF Annotator",
-      "canonicalId": "annotate-pdf",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "pdf-studio",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/studio-annotations.spec.ts verified a native Highlight annotation persisted on an OCR PDF after download and reopen."
+      ],
       "issues": []
     },
     {
@@ -203,10 +219,12 @@
     {
       "reference": "pdf/pdf-inspector",
       "title": "PDF Metadata",
-      "canonicalId": "pdf-inspector",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "edit-pdf-info",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified field prefilling and independent readback of edited and preserved metadata at 390 px."
+      ],
       "issues": []
     },
     {
@@ -222,9 +240,11 @@
       "reference": "pdf/pdf-size-analyzer",
       "title": "PDF Size Analyzer",
       "canonicalId": "pdf-size-analyzer",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/export-tools.spec.ts verified a shared image was counted once and checked the local report at 390 px."
+      ],
       "issues": []
     },
     {
@@ -248,19 +268,23 @@
     {
       "reference": "pdf/pdf-images",
       "title": "Extract PDF Images",
-      "canonicalId": "pdf-images",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "extract-pdf-images",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified byte-identical JPEG, PNG decoding, and no private data requests at 390 px."
+      ],
       "issues": []
     },
     {
       "reference": "pdf/pdf-screenshot",
       "title": "PDF Screenshot",
       "canonicalId": "pdf-screenshot",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium, Firefox and WebKit: e2e/pdf-display.spec.ts checks exact PNG signature and crop dimensions at 390 px with no private egress. Chromium also captures offline."
+      ],
       "issues": []
     },
     {
@@ -303,9 +327,11 @@
       "reference": "pdf/pdf-add-date",
       "title": "Add Date to PDF",
       "canonicalId": "pdf-add-date",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03: e2e/pdf-finishing.spec.ts verifies a leap-day stamp on only the selected page, with independent PDF text readback, no Axe violations, and no private egress. Chromium also exported offline after shell setup."
+      ],
       "issues": []
     },
     {
@@ -330,18 +356,22 @@
       "reference": "pdf/pdf-structure",
       "title": "PDF Structure Inspector",
       "canonicalId": "pdf-structure",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified report features, an encrypted header, and download at 360 px."
+      ],
       "issues": []
     },
     {
       "reference": "pdf/pdf-page-counter",
       "title": "PDF Page Counter",
-      "canonicalId": "pdf-page-counter",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "pdf-page-size",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03: e2e/export-tools.spec.ts verified total, portrait, landscape, and square page counts with a rotated fixture, the downloaded report, and no private egress in Chromium and Firefox."
+      ],
       "issues": []
     },
     {
@@ -356,10 +386,12 @@
     {
       "reference": "pdf/pdf-version",
       "title": "PDF Version Checker",
-      "canonicalId": "pdf-version",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "pdf-structure",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified PDF header and catalog versions and the encryption marker."
+      ],
       "issues": []
     },
     {
@@ -375,18 +407,22 @@
       "reference": "pdf/pdf-attachments",
       "title": "PDF Attachment Extractor",
       "canonicalId": "extract-pdf-attachments",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified flattened filenames and exact archived bytes. Chromium also passed offline extraction."
+      ],
       "issues": []
     },
     {
       "reference": "pdf/pdf-color-space",
       "title": "PDF Color Space Inspector",
-      "canonicalId": "pdf-color-space",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "pdf-structure",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium and Firefox: e2e/pdf-inspection.spec.ts verified the image color space report and page annotation type."
+      ],
       "issues": []
     },
     {
@@ -438,18 +474,22 @@
       "reference": "pdf/pdf-presentation",
       "title": "PDF Presentation Mode",
       "canonicalId": "pdf-presentation",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03 Chromium, Firefox and WebKit: e2e/pdf-display.spec.ts checks navigation by keyboard and controls at 360 px with no private egress. Chromium also presents offline."
+      ],
       "issues": []
     },
     {
       "reference": "pdf/pdf-to-webp",
       "title": "PDF to WebP",
-      "canonicalId": "pdf-to-webp",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "canonicalId": "pdf-to-images",
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03: e2e/export-tools.spec.ts verified two WebP ZIP members, independent browser decoding and dimensions, and no private egress in Chromium and Firefox."
+      ],
       "issues": []
     },
     {
@@ -474,9 +514,11 @@
       "reference": "pdf/pdf-extract-odd-even",
       "title": "Extract Odd or Even Pages",
       "canonicalId": "pdf-extract-odd-even",
-      "implementation": "planned",
-      "verification": "not-run",
-      "evidence": [],
+      "implementation": "implemented",
+      "verification": "partial-browser-pass",
+      "evidence": [
+        "2026-12-03: e2e/pdf-finishing.spec.ts verifies odd and even output in document order with independent PDF text readback, keyboard selection, a no-even-pages error, and no private egress. Chromium also exported offline after shell setup."
+      ],
       "issues": []
     },
     {

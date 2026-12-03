@@ -6,6 +6,7 @@ import {
   type ImageFile,
   type ImageOptions,
   type ImageRequest,
+  type ImageRegion,
 } from '../lib/image-render';
 
 const scope = self as unknown as {
@@ -72,6 +73,23 @@ function readFile(value: unknown): ImageFile {
   return { name: file.name.slice(0, 180), type: file.type.slice(0, 80), buffer: file.buffer };
 }
 
+function readRegion(value: unknown): ImageRegion | undefined {
+  if (value === undefined) return undefined;
+  if (!value || typeof value !== 'object') throw new Error('Check the capture edges.');
+  const { left, top, right, bottom } = value as ImageRegion;
+  if (
+    ![left, top, right, bottom].every(Number.isFinite) ||
+    left < 0 ||
+    top < 0 ||
+    right > 100 ||
+    bottom > 100 ||
+    left >= right ||
+    top >= bottom
+  )
+    throw new Error('Check the capture edges.');
+  return { left, top, right, bottom };
+}
+
 function readOptions(value: unknown): ImageOptions {
   const options = (value ?? {}) as Partial<ImageOptions>;
   const edge = Number(options.edge);
@@ -85,6 +103,8 @@ function readOptions(value: unknown): ImageOptions {
   }
   return {
     edge: Math.min(8192, Math.max(1, edge)),
+    region: readRegion(options.region),
+    dpi: options.dpi === 150 || options.dpi === 300 ? options.dpi : 72,
     brightness: Math.min(1, Math.max(-1, brightness)),
     turn,
     text: String(options.text ?? '').slice(0, 200),

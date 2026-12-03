@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { useEffect, useState } from 'react';
 import { Button } from '@kitolune/ui';
@@ -153,13 +154,16 @@ export function FillFormTool({ limitations }: { limitations: string[] }) {
             </p>
           ) : null}
           {url ? (
-            <a
-              className="download-button"
-              href={url}
-              download={`${file?.name.replace(/\.pdf$/i, '') ?? 'form'}-filled.pdf`}
-            >
-              Download filled PDF
-            </a>
+            <>
+              <ResultPreview url={url} name="filled.pdf" />
+              <a
+                className="download-button"
+                href={url}
+                download={`${file?.name.replace(/\.pdf$/i, '') ?? 'form'}-filled.pdf`}
+              >
+                Download filled PDF
+              </a>
+            </>
           ) : null}
         </div>
         <div className="tool-actions">

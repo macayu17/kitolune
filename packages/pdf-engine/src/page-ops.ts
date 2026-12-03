@@ -37,12 +37,17 @@ async function assemble(
   source: PDFDocument,
   indexes: readonly number[],
   handlers: Handlers,
+  turns?: readonly number[],
 ): Promise<{ bytes: Uint8Array; pageCount: number }> {
   cancelled(handlers.signal);
   handlers.onProgress?.({ phase: 'processing', completed: 0, total: indexes.length });
   const output = await PDFDocument.create();
   const copied = await output.copyPages(source, [...indexes]);
-  for (const page of copied) output.addPage(page);
+  for (const [index, page] of copied.entries()) {
+    const turn = turns?.[index] ?? 0;
+    if (turn) page.setRotation(degrees((page.getRotation().angle + turn * 90) % 360));
+    output.addPage(page);
+  }
   cancelled(handlers.signal);
   handlers.onProgress?.({ phase: 'writing', completed: indexes.length, total: indexes.length });
   const bytes = await output.save();
@@ -401,6 +406,33 @@ export async function savePdf(
         planDuplicate(count, String(options.pages), Number(options.copies)),
         handlers,
       );
+    }
+    if (kind === 'organize') {
+      if (
+        !Array.isArray(options.pages) ||
+        options.pages.length < 1 ||
+        options.pages.length > MERGE_LIMITS.maxPages
+      )
+        invalidPages('Keep between 1 and 1,000 pages in the result.');
+      const indexes: number[] = [];
+      const turns: number[] = [];
+      for (const row of options.pages) {
+        if (
+          !isRecord(row) ||
+          typeof row.page !== 'number' ||
+          !Number.isInteger(row.page) ||
+          row.page < 1 ||
+          row.page > count ||
+          typeof row.turns !== 'number' ||
+          !Number.isInteger(row.turns) ||
+          row.turns < 0 ||
+          row.turns > 3
+        )
+          invalidPages('Check the selected pages and rotations.');
+        indexes.push(row.page - 1);
+        turns.push(row.turns);
+      }
+      return await assemble(source, indexes, handlers, turns);
     }
     if (kind === 'reorder') {
       if (!Array.isArray(options.order)) invalidPages('The page list does not match this PDF.');

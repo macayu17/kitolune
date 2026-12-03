@@ -12,15 +12,6 @@ export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide:
   return (
     <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
       <div>
-        <h2>How to use {toolSeoName(tool)}</h2>
-        <ol>
-          {guide.steps.map((step) => (
-            <li key={step}>{step}</li>
-          ))}
-        </ol>
-        {toolCheckNote(tool.id) ? <p className="tool-check">{toolCheckNote(tool.id)}</p> : null}
-      </div>
-      <div>
         <h2>What happens to your data</h2>
         <p>{toolPrivacyNote(tool)}</p>
         <p>
@@ -66,5 +57,20 @@ export function ToolGuideSection({ tool, guide }: { tool: ToolDefinition; guide:
         </nav>
       ) : null}
     </section>
+  );
+}
+
+export function ToolInstructions({ tool, steps }: { tool: ToolDefinition; steps: string[] }) {
+  const check = toolCheckNote(tool.id);
+  return (
+    <details className="tool-instructions">
+      <summary>How to use {toolSeoName(tool)}</summary>
+      <ol>
+        {steps.map((step) => (
+          <li key={step}>{step}</li>
+        ))}
+      </ol>
+      {check ? <p className="tool-check">{check}</p> : null}
+    </details>
   );
 }

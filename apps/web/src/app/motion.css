@@ -297,23 +297,6 @@
 }
 
 /* Proof, not slogans: each line links to where the claim can be checked. */
-.tool-workspace-title .tool-trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px 14px;
-  margin-top: 4px;
-  font-size: 12px;
-}
-.tool-trust a {
-  color: var(--text-muted);
-  text-decoration: underline;
-  text-decoration-color: var(--border);
-  text-underline-offset: 3px;
-}
-.tool-trust a:hover {
-  color: var(--text);
-  text-decoration-color: currentColor;
-}
 
 a.dashboard-local-note {
   color: inherit;

@@ -35,7 +35,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
+          "value": "default-src 'self'; script-src 'self'  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob:; media-src 'self' blob:; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
         },
         {
           "key": "Referrer-Policy",
@@ -60,7 +60,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
+          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; media-src 'self' blob:; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
         }
       ]
     },
@@ -69,7 +69,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
+          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; media-src 'self' blob:; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
         }
       ]
     },
@@ -78,7 +78,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
+          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; media-src 'self' blob:; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
         }
       ]
     },
@@ -87,7 +87,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
+          "value": "default-src 'self'; script-src 'self' https://*.clarity.ms https://c.bing.com  'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: https://*.clarity.ms https://c.bing.com; media-src 'self' blob:; img-src 'self' blob: data: https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; manifest-src 'self'"
         }
       ]
     },

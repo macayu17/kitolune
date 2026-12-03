@@ -67,6 +67,7 @@ const SAVE_NAME: Record<PdfSaveKind, string> = {
   extract: 'kitolune-extracted.pdf',
   delete: 'kitolune-trimmed.pdf',
   reorder: 'kitolune-reordered.pdf',
+  organize: 'kitolune-organized.pdf',
   reverse: 'kitolune-reversed.pdf',
   duplicate: 'kitolune-duplicated.pdf',
   watermark: 'kitolune-watermarked.pdf',
@@ -90,6 +91,9 @@ const SAVE_NAME: Record<PdfSaveKind, string> = {
   repair: 'kitolune-repaired.pdf',
   props: 'kitolune-info.pdf',
   invoice: 'kitolune-invoice.pdf',
+  'ocr-layer': 'kitolune-searchable.pdf',
+  attachments: 'kitolune-attachments.zip',
+  'embedded-images': 'kitolune-embedded-images.zip',
 };
 const JOB_TIMEOUT_MS = 120_000;
 
@@ -308,7 +312,7 @@ export function createMergeRunner(
             fail(new JobError('engine-error', 'The PDF worker returned an unreadable result.'));
             return;
           }
-          const blob = new Blob([message.buffer], { type: 'application/pdf' });
+          const blob = new Blob([message.buffer], { type: kind === 'attachments' || kind === 'embedded-images' ? 'application/zip' : 'application/pdf' });
           const output = createOutputUrl(blob);
           handlers.onProgress({
             phase: 'done',

@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@kitolune/ui';
@@ -171,9 +172,12 @@ export function TextPdfTool({ limitations, source }: { limitations: string[]; so
               </p>
             ) : null}
             {result ? (
-              <a className="download-button" href={result.url} download={result.suggestedName}>
-                Download text PDF
-              </a>
+              <>
+                <ResultPreview url={result.url} name={result.suggestedName} />
+                <a className="download-button" href={result.url} download={result.suggestedName}>
+                  Download text PDF
+                </a>
+              </>
             ) : null}
           </div>
           <div className="tool-actions">

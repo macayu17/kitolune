@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { ORIGIN } from './support';
 
 test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
 
@@ -8,8 +9,8 @@ test('categories, search and availability distinguish real tools from coming-soo
 }) => {
   const external: string[] = [];
   page.on('request', (request) => {
-    if (!request.url().startsWith('http://127.0.0.1:4183/') && !request.url().startsWith('data:'))
-      external.push(request.url());
+    const url = new URL(request.url());
+    if (url.origin !== ORIGIN && url.protocol !== 'data:') external.push(request.url());
   });
   await page.goto('/');
   const catalogue = page.getByRole('region', { name: 'Find your next tool' });
@@ -81,7 +82,7 @@ test('catalogue fits desktop and mobile in both themes with accessible controls'
         await page.evaluate(() =>
           getComputedStyle(document.documentElement).getPropertyValue('--page').trim(),
         ),
-      ).toBe(theme === 'dark' ? '#111319' : '#f5f2eb');
+      ).toBe(theme === 'dark' ? '#0b0c12' : '#f6f7fb');
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
         true,
       );

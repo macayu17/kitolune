@@ -54,7 +54,7 @@ These page tools work locally:
 - Watermark PDF
 - Page numbers
 
-PDF Studio is an experimental viewer. Encrypt, unlock, and redaction are not published. Release checks are still open, including Firefox, real Safari, and phones. See [docs/STATUS.md](docs/STATUS.md).
+PDF Studio supports local annotation, text selection and edited PDF downloads. OCR PDF adds selectable text to scanned pages. See [project status](docs/STATUS.md) for the remaining tools and device checks.
 
 ## Privacy
 

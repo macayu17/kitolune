@@ -24,6 +24,7 @@ export function OfflinePanel() {
   const [estimate, setEstimate] = useState<StorageEstimate>({ usage: null, quota: null });
   const [online, setOnline] = useState(true);
   const [packReady, setPackReady] = useState(false);
+  const [ocrReady, setOcrReady] = useState(false);
   const [packBytes, setPackBytes] = useState<number | null>(null);
   const [installing, setInstalling] = useState(false);
   const [coreReady, setCoreReady] = useState(false);
@@ -39,8 +40,13 @@ export function OfflinePanel() {
     window.addEventListener('online', updateOnline);
     window.addEventListener('offline', updateOnline);
     void refresh();
+    let disposed = false;
+    void navigator.serviceWorker?.ready.then(() => {
+      if (!disposed) void refresh();
+    });
     navigator.serviceWorker?.addEventListener('controllerchange', refresh);
     return () => {
+      disposed = true;
       window.removeEventListener('online', updateOnline);
       window.removeEventListener('offline', updateOnline);
       navigator.serviceWorker?.removeEventListener('controllerchange', refresh);
@@ -68,6 +74,8 @@ export function OfflinePanel() {
       setPackBytes(pack.expectedBytes);
       setPackVersion(pack.version);
       setPackReady(await isStudioPackInstalled(pack));
+      const ocr = manifest.packs.find((item) => item.id === 'ocr');
+      setOcrReady(!!ocr && (await verifyCache(packCacheName(ocr), ocr.assets)));
     } catch (caught) {
       setMessage(
         caught instanceof PackError
@@ -140,6 +148,33 @@ export function OfflinePanel() {
     setMessage('PDF Studio pack removed from this device.');
   }
 
+  async function updateOcrPack(remove = false): Promise<void> {
+    if (installRef.current) return;
+    const controller = new AbortController();
+    installRef.current = controller;
+    setInstalling(true);
+    setMessage(
+      remove ? 'Removing the OCR pack…' : 'Downloading and verifying the English OCR pack…',
+    );
+    try {
+      const manifest = await readOfflineManifest(controller.signal);
+      const pack = manifest.packs.find((item) => item.id === 'ocr');
+      if (!pack) throw new Error('The OCR pack is unavailable.');
+      const name = packCacheName(pack);
+      if (remove) await caches.delete(name);
+      else await installAssets(name, pack.assets, controller.signal);
+      setOcrReady(!remove);
+      setMessage(remove ? 'OCR pack removed.' : 'OCR pack verified and saved on this device.');
+    } catch (caught) {
+      setMessage(
+        caught instanceof PackError ? caught.safeMessage : 'Could not change the OCR pack.',
+      );
+    } finally {
+      installRef.current = null;
+      setInstalling(false);
+    }
+  }
+
   async function forgetLocalPreferences(): Promise<void> {
     await clearPreferences().catch(() => undefined);
     try {
@@ -210,6 +245,26 @@ export function OfflinePanel() {
               Remove Studio pack
             </Button>
           ) : null}
+        </div>
+      </article>
+      <article className="rounded-control border border-line bg-surface p-4">
+        <h2 className="text-lg font-semibold">OCR pack</h2>
+        <p className="mt-1 text-sm text-muted">
+          {ocrReady
+            ? 'Verified on this device.'
+            : 'Install English OCR for offline text recognition.'}{' '}
+          OCR for scanned PDFs also needs the PDF Studio pack.
+        </p>
+        <div className="mt-3">
+          {ocrReady ? (
+            <Button variant="quiet" disabled={installing} onClick={() => void updateOcrPack(true)}>
+              Remove OCR pack
+            </Button>
+          ) : (
+            <Button disabled={!online || installing} onClick={() => void updateOcrPack()}>
+              Install OCR pack
+            </Button>
+          )}
         </div>
       </article>
       <div className="flex flex-wrap gap-2">

@@ -1,5 +1,11 @@
 import type { WebWorkerEngine } from '@embedpdf/engines/worker';
-import { PdfErrorCode, type PdfDocumentObject, type PdfPageObject } from '@embedpdf/models';
+import {
+  PdfActionType,
+  PdfErrorCode,
+  type PdfBookmarkObject,
+  type PdfDocumentObject,
+  type PdfPageObject,
+} from '@embedpdf/models';
 import type { StudioEngine } from './studio-engine';
 
 const TARGET_EDGE = 144;
@@ -292,6 +298,7 @@ async function renderSelection(
 export class PreviewLimitError extends Error {}
 
 export type RasterImage = { page: number; blob: Blob; width: number; height: number };
+export type PdfRasterFormat = 'image/png' | 'image/jpeg' | 'image/webp';
 
 const MAX_EDGE = 4096;
 const MAX_PIXELS = 12_000_000;
@@ -328,7 +335,7 @@ export function renderPageImages(
   options: {
     pages: number[];
     dpi: 72 | 150 | 300;
-    format: 'image/png' | 'image/jpeg';
+    format: PdfRasterFormat;
     transparent: boolean;
     signal: AbortSignal;
   },
@@ -341,7 +348,7 @@ async function renderImages(
   options: {
     pages: number[];
     dpi: 72 | 150 | 300;
-    format: 'image/png' | 'image/jpeg';
+    format: PdfRasterFormat;
     transparent: boolean;
     signal: AbortSignal;
   },
@@ -373,7 +380,7 @@ async function renderImages(
         scaleFactor: scale,
         dpr: 1,
         imageType: options.format,
-        imageQuality: options.format === 'image/jpeg' ? 0.92 : undefined,
+        imageQuality: options.format === 'image/png' ? undefined : 0.92,
         withAnnotations: true,
         withForms: true,
         transparentBackground: options.format === 'image/png' && options.transparent,
@@ -385,6 +392,8 @@ async function renderImages(
       try {
         const blob = await task.toPromise();
         if (options.signal.aborted || current?.engine !== pdf || current.disposed) return images;
+        if (options.format === 'image/webp' && blob.type !== 'image/webp')
+          throw new PreviewLimitError('This browser cannot encode WebP. Choose PNG or JPEG.');
         images.push({ page: index + 1, blob, width: pxW, height: pxH });
       } finally {
         options.signal.removeEventListener('abort', cancel);
@@ -392,6 +401,34 @@ async function renderImages(
     }
     return images;
   });
+}
+
+export function bookmarkPages(file: File, includeNested: boolean, signal: AbortSignal) {
+  return enqueue(() =>
+    withDocument(file, signal, async (pdf, doc) => {
+      const task = pdf.getBookmarks(doc);
+      const cancel = () =>
+        task.abort({ code: PdfErrorCode.Cancelled, message: 'Bookmark reading cancelled.' });
+      signal.addEventListener('abort', cancel, { once: true });
+      if (signal.aborted) cancel();
+      try {
+        const { bookmarks } = await task.toPromise();
+        const pages: number[] = [];
+        const lists: PdfBookmarkObject[][] = [bookmarks];
+        while (lists.length) {
+          for (const { target, children } of lists.pop()!) {
+            if (includeNested && children?.length) lists.push(children);
+            if (target?.type === 'destination') pages.push(target.destination.pageIndex + 1);
+            if (target?.type === 'action' && target.action.type === PdfActionType.Goto)
+              pages.push(target.action.destination.pageIndex + 1);
+          }
+        }
+        return pages;
+      } finally {
+        signal.removeEventListener('abort', cancel);
+      }
+    }),
+  );
 }
 
 export function extractPageText(
@@ -417,6 +454,43 @@ export function extractPageText(
         }
       }
       return lines;
+    }),
+  );
+}
+
+export function extractPdfTableRuns(file: File, indexes: number[], signal: AbortSignal) {
+  return enqueue(() =>
+    withDocument(file, signal, async (pdf, doc) => {
+      const pages: { width: number; runs: { x: number; y: number; text: string }[] }[] = [];
+      for (const index of indexes) {
+        signal.throwIfAborted();
+        const page = doc.pages[index];
+        if (!page || page.size.width <= 0)
+          throw new PreviewLimitError(`Page ${index + 1} has no usable size.`);
+        if (page.rotation)
+          throw new PreviewLimitError(`Page ${index + 1} is rotated. Select upright pages.`);
+        const task = pdf.getPageTextRuns(doc, page);
+        const cancel = () =>
+          task.abort({ code: PdfErrorCode.Cancelled, message: 'Reading cancelled.' });
+        signal.addEventListener('abort', cancel, { once: true });
+        if (signal.aborted) cancel();
+        try {
+          const { runs } = await task.toPromise();
+          if (runs.length > 15_000)
+            throw new PreviewLimitError(`Page ${index + 1} has too many text runs.`);
+          pages.push({
+            width: page.size.width,
+            runs: runs.map(({ text, rect }) => ({
+              x: rect.origin.x,
+              y: rect.origin.y + rect.size.height,
+              text,
+            })),
+          });
+        } finally {
+          signal.removeEventListener('abort', cancel);
+        }
+      }
+      return pages;
     }),
   );
 }

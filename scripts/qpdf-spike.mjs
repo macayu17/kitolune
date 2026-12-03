@@ -100,7 +100,7 @@ const manifest = {
 };
 await writeFile(
   path.join(site, 'sw.js'),
-  `const MANIFEST=${JSON.stringify(manifest)};\n${await readFile(path.join(root, 'packages/offline-manager/src/service-worker.js'), 'utf8')}`,
+  `const MANIFEST=${JSON.stringify(manifest)};\n${await readFile(path.join(root, 'packages/offline-manager/src/service-worker.js'), 'utf8')}\nself.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));`,
 );
 const server = await serveBenchmark(site, 4185);
 const browser = await chromium.launch();
@@ -128,6 +128,11 @@ try {
   );
   const page = await context.newPage();
   await page.goto(server.origin);
+  await page.waitForFunction(async () => {
+    const registration = await navigator.serviceWorker.getRegistration();
+    return !!window.runQpdf && registration?.active?.state === 'activated';
+  });
+  await page.reload();
   await page.waitForFunction(() => !!window.runQpdf && !!navigator.serviceWorker.controller);
   for (const offline of [false, true]) {
     if (offline) {

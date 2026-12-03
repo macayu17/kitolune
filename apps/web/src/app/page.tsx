@@ -8,7 +8,7 @@ import {
 } from '@kitolune/tool-registry';
 import { ToolCatalogue } from '@/components/tool-catalogue';
 import { ToolIllustration } from '@/components/tool-illustration';
-import { ArrowRight, FileText, ShieldCheck, UserX, WifiOff } from 'lucide-react';
+import { ArrowRight, FileText } from 'lucide-react';
 import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 
 export const metadata: Metadata = informationMetadata(
@@ -70,7 +70,7 @@ function ToolSection({
     <section className="home-tools" aria-labelledby={id}>
       <div className="section-heading">
         <h2 id={id}>{title}</h2>
-        <span>{note}</span>
+        {note ? <span>{note}</span> : null}
       </div>
       <ul className={className}>
         {tools.map((tool) => (
@@ -108,20 +108,9 @@ export default function HomePage() {
               PDF and file tools. <span>Work offline.</span>
             </h1>
             <p className="home-lede">
-              PDF, image, text and file tools that run on your device, so your files stay with you.
-              After a one-time <a href="/offline/">offline setup</a>, they work without internet.
+              Your files never leave this device. Works without internet after a one-time{' '}
+              <a href="/offline/">offline setup</a>.
             </p>
-            <ul className="hero-proof">
-              <li>
-                <ShieldCheck size={14} aria-hidden="true" /> Runs on your device
-              </li>
-              <li>
-                <UserX size={14} aria-hidden="true" /> No account
-              </li>
-              <li>
-                <WifiOff size={14} aria-hidden="true" /> Works offline after setup
-              </li>
-            </ul>
           </section>
         }
         featured={
@@ -129,7 +118,7 @@ export default function HomePage() {
             <ToolSection
               id="popular-tools"
               title="Quick actions"
-              note="Common PDF tasks"
+              note=""
               tools={popular}
               className="quick-actions-grid"
             />

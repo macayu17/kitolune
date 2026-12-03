@@ -24,6 +24,7 @@ export {
   parseWorkerOutbound,
 } from './protocol';
 export type {
+  OcrLayerOptions,
   DeleteOptions,
   DuplicateOptions,
   ExtractOptions,
@@ -51,6 +52,7 @@ export type {
   PdfSaveKind,
   PdfSaveOptions,
   ReorderOptions,
+  OrganizeOptions,
   ReverseOptions,
   RotateOptions,
   SplitOptions,

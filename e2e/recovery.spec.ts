@@ -115,7 +115,7 @@ test('mobile layout and theme keep document controls usable', async ({ page }) =
   const move = page.getByRole('button', { name: 'Move file 2 up' });
   await move.focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('ol li').first()).toContainText('touch-b.pdf');
+  await expect(page.locator('.merge-file-list li').first()).toContainText('touch-b.pdf');
   await page.getByRole('button', { name: 'Merge PDFs', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Download merged PDF' })).toBeVisible();
 });

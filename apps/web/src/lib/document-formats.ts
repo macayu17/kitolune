@@ -3,7 +3,7 @@ import { zipSync, strToU8 } from 'fflate';
 // Conversions between plain document text and simple office/web formats. No layout engine:
 // formatting is reduced to paragraphs, headings, lists and table rows.
 
-const escapeXml = (text: string) =>
+export const escapeXml = (text: string) =>
   text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

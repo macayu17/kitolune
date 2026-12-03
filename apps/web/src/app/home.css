@@ -101,7 +101,8 @@
   max-width: none;
   margin: 0;
   color: var(--night-text);
-  font-size: clamp(2.1rem, 3.5vw, 3.2rem);
+  /* Paper Mono is wide: this keeps "PDF and file tools." on one line on desktop. */
+  font-size: clamp(2rem, 2.9vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -121,28 +122,6 @@
 }
 .home-start .home-lede a {
   color: var(--night-text);
-}
-.hero-proof {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 22px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.hero-proof li {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 11px;
-  border: 1px solid var(--night-line);
-  border-radius: 999px;
-  background: rgb(255 255 255 / 6%);
-  color: var(--night-text);
-  font-size: 12px;
-}
-.hero-proof svg {
-  color: var(--night-accent);
 }
 
 :root[data-offline='ready'] .home-start::before,

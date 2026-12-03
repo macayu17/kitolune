@@ -42,6 +42,12 @@ export function parsePageSelection(pageCount: number, spec: string): number[] {
 }
 
 export function planExtract(pageCount: number, spec: string): number[] {
+  if (spec === 'odd' || spec === 'even') {
+    assertPageCount(pageCount);
+    const first = spec === 'odd' ? 0 : 1;
+    if (first >= pageCount) invalidPages('This PDF has no even-numbered pages.');
+    return Array.from({ length: Math.ceil((pageCount - first) / 2) }, (_, i) => first + i * 2);
+  }
   return parsePageSelection(pageCount, spec);
 }
 

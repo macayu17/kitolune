@@ -15,6 +15,7 @@ import {
   WifiOff,
   Workflow,
   X,
+  GraduationCap,
 } from 'lucide-react';
 import { toolPresentation, categoryIcons } from '@/lib/tool-presentation';
 
@@ -101,6 +102,14 @@ export function WorkspaceNavigation({
         {toolLinks}
       </div>
       <p className="nav-section-label">On this device</p>
+      <a
+        href="/students/"
+        aria-label="Student toolkit"
+        aria-current={current('/students/') ? 'page' : undefined}
+      >
+        <GraduationCap size={18} strokeWidth={1.7} aria-hidden="true" />
+        <span className="nav-link-label">Student toolkit</span>
+      </a>
       <a
         href="/workflows/"
         aria-label="Workflow builder"

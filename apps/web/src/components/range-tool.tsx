@@ -56,10 +56,21 @@ function ResultPages({ indexes }: { indexes: number[] }) {
   );
 }
 
-export function RangeTool({ kind, limitations }: { kind: Kind; limitations: string[] }) {
+export function RangeTool({
+  kind,
+  limitations,
+  alternating = false,
+}: {
+  kind: Kind;
+  limitations: string[];
+  alternating?: boolean;
+}) {
   const [pageCount, setPageCount] = useState(0);
   const [ranges, setRanges] = useState('');
   const [copies, setCopies] = useState('1');
+  const [parity, setParity] = useState('odd');
+  const selection = alternating ? parity : ranges;
+  const label = alternating ? 'Pages to keep' : copy[kind].label;
   const details = copy[kind];
   let indexes: number[] = [];
   let problem: string | null = null;
@@ -67,7 +78,7 @@ export function RangeTool({ kind, limitations }: { kind: Kind; limitations: stri
     try {
       indexes =
         kind === 'extract'
-          ? planExtract(pageCount, ranges)
+          ? planExtract(pageCount, selection)
           : kind === 'delete'
             ? planDelete(pageCount, ranges)
             : planDuplicate(pageCount, ranges, Number(copies));
@@ -107,7 +118,8 @@ export function RangeTool({ kind, limitations }: { kind: Kind; limitations: stri
         ) : null
       }
       run={(file, runner, handlers) => {
-        if (kind === 'extract') return runner.save('extract', [file], { pages: ranges }, handlers);
+        if (kind === 'extract')
+          return runner.save('extract', [file], { pages: selection }, handlers);
         if (kind === 'delete') return runner.save('delete', [file], { pages: ranges }, handlers);
         return runner.save(
           'duplicate',
@@ -118,15 +130,22 @@ export function RangeTool({ kind, limitations }: { kind: Kind; limitations: stri
       }}
     >
       <fieldset className="tool-options" disabled={pageCount === 0}>
-        <legend className="visually-hidden">{details.label}</legend>
+        <legend className="visually-hidden">{label}</legend>
         <label className="tool-option-field">
-          {details.label}
-          <input
-            type="text"
-            maxLength={2000}
-            value={ranges}
-            onChange={(event) => setRanges(event.target.value)}
-          />
+          {label}
+          {alternating ? (
+            <select value={parity} onChange={(event) => setParity(event.target.value)}>
+              <option value="odd">Odd pages</option>
+              <option value="even">Even pages</option>
+            </select>
+          ) : (
+            <input
+              type="text"
+              maxLength={2000}
+              value={ranges}
+              onChange={(event) => setRanges(event.target.value)}
+            />
+          )}
         </label>
         {kind === 'duplicate' ? (
           <label className="tool-option-field">
@@ -142,9 +161,11 @@ export function RangeTool({ kind, limitations }: { kind: Kind; limitations: stri
           </label>
         ) : null}
       </fieldset>
-      <p className="text-sm text-muted">
-        Pages start at 1. Example: 1-3, 5. The result keeps that order and the original text.
-      </p>
+      {alternating ? null : (
+        <p className="text-sm text-muted">
+          Pages start at 1. Example: 1-3, 5. The result keeps that order and the original text.
+        </p>
+      )}
     </PdfSession>
   );
 }

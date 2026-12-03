@@ -326,14 +326,12 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
   const controls = (
     <div className="merge-controls">
       <div className="merge-job-summary">
-        <p className="merge-lead">
-          {files.length > 0 ? `${totalPages} pages · ${formatBytes(totalBytes)}` : 'No files yet.'}
-        </p>
-        <p className="file-order-hint">
-          {files.length > 0
-            ? 'Files merge from top to bottom. Changing the list clears the previous download.'
-            : 'The preview opens after you add a PDF.'}
-        </p>
+        {files.length > 0 ? (
+          <>
+            <p className="merge-lead">{`${totalPages} pages · ${formatBytes(totalBytes)}`}</p>
+            <p className="file-order-hint">Merged top to bottom.</p>
+          </>
+        ) : null}
         <p className="merge-status" role="status">
           {status}
         </p>
@@ -384,11 +382,6 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
         >
           Remove from list
         </Button>
-        <p className="save-note">
-          {result
-            ? 'Save when you’re ready. Nothing downloads automatically.'
-            : 'Nothing is saved automatically.'}
-        </p>
       </div>
     </div>
   );
@@ -407,18 +400,12 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
                 <p className="files-sub">
                   {files.length} {files.length === 1 ? 'file' : 'files'} · {formatBytes(totalBytes)}
                 </p>
-              ) : (
-                <p className="files-sub">Add two or more PDFs, then arrange them.</p>
-              )}
+              ) : null}
             </div>
             {files.length > 0 ? picker : null}
           </div>
           {files.length === 0 ? picker : null}
-          {files.length === 0 ? (
-            <p className="file-limits">
-              Up to 20 files · 32 MiB per file · 64 MiB total · 1,000 pages
-            </p>
-          ) : (
+          {files.length === 0 ? null : (
             <ol className="merge-file-list">
               {files.map((item, index) => {
                 const viewing = !viewResult && item.id === selectedId;
@@ -505,18 +492,22 @@ export function MergeTool({ limitations }: { limitations: string[] }) {
               })}
             </ol>
           )}
-          <p className="local-note">
-            <LockKeyhole size={14} aria-hidden="true" /> Local processing. Your originals stay
-            untouched.
-          </p>
+          {files.length > 0 ? (
+            <p className="local-note">
+              <LockKeyhole size={14} aria-hidden="true" /> Your originals stay untouched.
+            </p>
+          ) : null}
         </section>
         {files.length === 0 ? (
-          <section className="merge-result" aria-labelledby="merge-action">
-            <div className="result-heading">
-              <h2 id="merge-action">Combine</h2>
-            </div>
-            {controls}
-          </section>
+          // Empty: the drop zone is the only action; status appears only while reading or on error.
+          reading || error ? (
+            <section className="merge-result" aria-labelledby="merge-action">
+              <div className="result-heading">
+                <h2 id="merge-action">Combine</h2>
+              </div>
+              {controls}
+            </section>
+          ) : null
         ) : (
           <section className="preview-panel" aria-labelledby="merge-preview">
             <div className="preview-heading">

@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { FileDropzone } from '@/components/local-file-drop';
 
@@ -80,13 +81,19 @@ export function RepackTool({
             </p>
           ) : null}
           {url ? (
-            <a
-              className="download-button"
-              href={url}
-              download={kind === 'repack' ? 'kitolune-compressed.pdf' : 'kitolune-repaired.pdf'}
-            >
-              Download PDF
-            </a>
+            <>
+              <ResultPreview
+                url={url}
+                name={kind === 'repack' ? 'kitolune-compressed.pdf' : 'kitolune-repaired.pdf'}
+              />
+              <a
+                className="download-button"
+                href={url}
+                download={kind === 'repack' ? 'kitolune-compressed.pdf' : 'kitolune-repaired.pdf'}
+              >
+                Download PDF
+              </a>
+            </>
           ) : null}
         </div>
         <div className="tool-actions">
@@ -163,26 +170,27 @@ export function RepackTool({
   );
 }
 
+const infoLabels = {
+  title: 'Title',
+  author: 'Author',
+  subject: 'Subject',
+  keywords: 'Keywords',
+} as const;
+const infoKeys = ['title', 'author', 'subject', 'keywords'] as const;
+type InfoFields = Record<(typeof infoKeys)[number], string>;
+const emptyInfo: InfoFields = { title: '', author: '', subject: '', keywords: '' };
+
 export function InfoTool({ limitations }: { limitations: string[] }) {
   const runner = useRunner();
   const [file, setFile] = useState<File | null>(null);
-  const [title, setTitle] = useState('');
-  const [author, setAuthor] = useState('');
-  const [subject, setSubject] = useState('');
-  const [keywords, setKeywords] = useState('');
+  const [fields, setFields] = useState<InfoFields>(emptyInfo);
+  const original = useRef<InfoFields>(emptyInfo);
   const [status, setStatus] = useState('Choose one PDF.');
   const [url, setUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const pending = useRef<AbortController | null>(null);
   const saved = useRef<OutputHandle | null>(null);
-  useEffect(() => {
-    saved.current?.revoke();
-    saved.current = null;
-    setUrl(null);
-    setError(null);
-    setStatus(file ? 'Ready. Edit the fields, then save a new copy.' : 'Choose one PDF.');
-  }, [file, title, author, subject, keywords]);
   useEffect(
     () => () => {
       const controller = pending.current;
@@ -192,6 +200,58 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
     },
     [],
   );
+
+  async function open(files: File[]) {
+    if (pending.current) return;
+    const selected = files[0];
+    if (files.length !== 1 || !selected?.size || selected.size > 32 * 1024 * 1024) {
+      setError('Choose one nonempty PDF up to 32 MiB.');
+      return;
+    }
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setError(null);
+    setStatus('Reading PDF information on this device…');
+    try {
+      const report = await runner.report('info-fields', selected, controller.signal);
+      if (pending.current !== controller || controller.signal.aborted) return;
+      const values = JSON.parse(report) as InfoFields;
+      if (!values || infoKeys.some((key) => typeof values[key] !== 'string'))
+        throw new Error('Invalid information fields.');
+      saved.current?.revoke();
+      saved.current = null;
+      setUrl(null);
+      original.current = values;
+      setFields(values);
+      setFile(selected);
+      setStatus('Ready. Edit the fields, then save a new copy.');
+    } catch (caught) {
+      if (pending.current !== controller) return;
+      setStatus(file ? 'The previous PDF is still open.' : 'Choose one PDF.');
+      if (!controller.signal.aborted)
+        setError(
+          caught instanceof JobError
+            ? caught.safeMessage
+            : 'The PDF information could not be read.',
+        );
+    } finally {
+      if (pending.current === controller) {
+        pending.current = null;
+        setBusy(false);
+      }
+    }
+  }
+
+  function edit(key: keyof InfoFields, value: string) {
+    saved.current?.revoke();
+    saved.current = null;
+    setUrl(null);
+    setError(null);
+    setFields((current) => ({ ...current, [key]: value }));
+    setStatus('Ready. Edit the fields, then save a new copy.');
+  }
+
   async function save() {
     if (!file || pending.current) return;
     const controller = new AbortController();
@@ -206,7 +266,11 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
       const output = await runner.save(
         'props',
         [file],
-        { title, author, subject, keywords },
+        Object.fromEntries(
+          infoKeys
+            .filter((key) => fields[key] !== original.current[key])
+            .map((key) => [key, fields[key]]),
+        ),
         { signal: controller.signal, onProgress() {} },
       );
       if (pending.current !== controller || controller.signal.aborted) {
@@ -237,53 +301,20 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
         description="Info fields stay on this device."
         accept="application/pdf,.pdf"
         disabled={busy}
-        onFiles={(files) => {
-          if (files.length !== 1 || !files[0]?.size || files[0].size > 32 * 1024 * 1024) {
-            setError('Choose one nonempty PDF up to 32 MiB. Your current file was kept.');
-            return;
-          }
-          setFile(files[0] ?? null);
-          setUrl(null);
-        }}
+        onFiles={(files) => void open(files)}
       />
       {file ? <PdfThumbnail file={file} /> : null}
-      {(['Title', 'Author', 'Subject', 'Keywords'] as const).map((label) => {
-        const value =
-          label === 'Title'
-            ? title
-            : label === 'Author'
-              ? author
-              : label === 'Subject'
-                ? subject
-                : keywords;
-        const set =
-          label === 'Title'
-            ? setTitle
-            : label === 'Author'
-              ? setAuthor
-              : label === 'Subject'
-                ? setSubject
-                : setKeywords;
-        return (
-          <label key={label} className="tool-option-field">
-            {label}
-            <input
-              disabled={busy}
-              value={value}
-              maxLength={200}
-              onChange={(event) => set(event.target.value)}
-            />
-          </label>
-        );
-      })}
-      <pre className="text-preview">
-        {[
-          `Title: ${title || 'None'}`,
-          `Author: ${author || 'None'}`,
-          `Subject: ${subject || 'None'}`,
-          `Keywords: ${keywords || 'None'}`,
-        ].join('\n')}
-      </pre>
+      {infoKeys.map((key) => (
+        <label key={key} className="tool-option-field">
+          {infoLabels[key]}
+          <input
+            disabled={!file || busy}
+            value={fields[key]}
+            maxLength={200}
+            onChange={(event) => edit(key, event.target.value)}
+          />
+        </label>
+      ))}
       <Button disabled={!file || busy} onClick={() => void save()}>
         Save info
       </Button>
@@ -299,9 +330,12 @@ export function InfoTool({ limitations }: { limitations: string[] }) {
         </p>
       ) : null}
       {url ? (
-        <a className="download-button" href={url} download="kitolune-info.pdf">
-          Download PDF
-        </a>
+        <>
+          <ResultPreview url={url} name={'kitolune-info.pdf'} />
+          <a className="download-button" href={url} download="kitolune-info.pdf">
+            Download PDF
+          </a>
+        </>
       ) : null}
       <details className="merge-notes">
         <summary>Limits</summary>
@@ -464,9 +498,12 @@ export function PdfTextExportTool({
         </p>
       ) : null}
       {url ? (
-        <a className="download-button" href={url} download={info.name}>
-          {info.download}
-        </a>
+        <>
+          <ResultPreview url={url} name={info.name} />
+          <a className="download-button" href={url} download={info.name}>
+            {info.download}
+          </a>
+        </>
       ) : null}
       <details className="merge-notes">
         <summary>Limits</summary>
@@ -565,9 +602,12 @@ export function ImagePdfTool({
         </p>
       ) : null}
       {url ? (
-        <a className="download-button" href={url} download="kitolune-images.pdf">
-          Download PDF
-        </a>
+        <>
+          <ResultPreview url={url} name={'kitolune-images.pdf'} />
+          <a className="download-button" href={url} download="kitolune-images.pdf">
+            Download PDF
+          </a>
+        </>
       ) : null}
       <details className="merge-notes">
         <summary>Limits</summary>

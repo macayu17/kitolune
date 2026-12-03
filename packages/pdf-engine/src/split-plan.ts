@@ -6,6 +6,39 @@ export function invalidSplit(message: string): never {
   throw new JobError('invalid-input', message);
 }
 
+export function splitRangesAtText(pages: readonly string[], marker: string): string {
+  const normalize = (text: string) => text.trim().replace(/\s+/g, ' ').toLowerCase();
+  const search = normalize(marker);
+  if (!search) invalidSplit('Enter text to start a new section.');
+  const starts = [1];
+  for (let index = 1; index < pages.length; index += 1) {
+    if (normalize(pages[index]!).includes(search)) starts.push(index + 1);
+  }
+  if (starts.length === 1)
+    invalidSplit('No matching page after page 1. Check the text or try OCR for scanned pages.');
+  return splitRangesAtPages(pages.length, starts);
+}
+
+export function splitRangesAtPages(pageCount: number, starts: readonly number[]): string {
+  const ordered = [
+    ...new Set([
+      1,
+      ...starts.filter((page) => Number.isInteger(page) && page > 1 && page <= pageCount),
+    ]),
+  ].sort((first, second) => first - second);
+  if (ordered.length < 2) invalidSplit('No bookmark points to a page after page 1.');
+  if (ordered.length > SPLIT_LIMITS.maxOutputs)
+    invalidSplit(
+      'This build creates at most 100 output PDFs. Try top-level bookmarks or custom ranges.',
+    );
+  return ordered
+    .map((start, index) => {
+      const end = (ordered[index + 1] ?? pageCount + 1) - 1;
+      return end === start ? String(start) : `${start}-${end}`;
+    })
+    .join(', ');
+}
+
 export function planPdfSplit(pageCount: number, options: SplitOptions): number[][] {
   if (!Number.isSafeInteger(pageCount) || pageCount < 1 || pageCount > MERGE_LIMITS.maxPages)
     invalidSplit('Choose a PDF with 1 to 1,000 pages.');

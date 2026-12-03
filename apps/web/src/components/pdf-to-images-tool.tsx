@@ -4,7 +4,9 @@ import { useState } from 'react';
 import { zipSync } from 'fflate';
 import { JobError } from '@kitolune/processing-core';
 import { parsePageSelection } from '@kitolune/pdf-engine/page-plan';
-import { renderPageImages } from '@/lib/page-preview';
+import { runImageJob } from '@/lib/image-job';
+import { createImageWorker } from '@/lib/merge-worker';
+import { renderPageImages, type PdfRasterFormat } from '@/lib/page-preview';
 import { AdjustPreview } from './adjust-preview';
 import { OptionBreak } from './page-scope';
 import { StudioFileTool } from './studio-file-tool';
@@ -24,7 +26,7 @@ export function PdfToImagesTool({
   const [scope, setScope] = useState<'all' | 'selected'>('all');
   const [ranges, setRanges] = useState('1');
   const [dpi, setDpi] = useState<72 | 150 | 300>(72);
-  const [format, setFormat] = useState<'image/png' | 'image/jpeg'>(initialFormat);
+  const [format, setFormat] = useState<PdfRasterFormat | 'image/tiff'>(initialFormat);
   const [transparent, setTransparent] = useState(false);
   let indexes: number[] = [];
   let problem: string | null = null;
@@ -39,7 +41,12 @@ export function PdfToImagesTool({
       problem = caught instanceof JobError ? caught.safeMessage : 'Check the selected pages.';
     }
   }
-  const extension = format === 'image/jpeg' ? 'jpg' : 'png';
+  const extension = {
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/webp': 'webp',
+    'image/tiff': 'tiff',
+  }[format];
 
   return (
     <StudioFileTool
@@ -69,12 +76,50 @@ export function PdfToImagesTool({
         const images = await renderPageImages(file, {
           pages: indexes,
           dpi,
-          format,
+          format: format === 'image/tiff' ? 'image/png' : format,
           transparent: format === 'image/png' && transparent,
           signal,
         });
         if (signal.aborted) throw new Error('Export cancelled.');
         if (!images?.length) throw new Error('This browser could not render the PDF.');
+        if (format === 'image/tiff') {
+          if (
+            images.reduce((sum, image) => sum + image.width * image.height * 3, 0) >
+            32 * 1024 * 1024
+          )
+            throw new JobError(
+              'invalid-input',
+              'The TIFF images exceed 32 MiB. Choose fewer pages or a lower DPI.',
+            );
+          for (const image of images) {
+            const result = await runImageJob(
+              createImageWorker,
+              {
+                kind: 'render',
+                id: 'pdf-to-tiff',
+                files: [
+                  { name: 'page.png', type: 'image/png', buffer: await image.blob.arrayBuffer() },
+                ],
+                options: {
+                  edge: 1,
+                  dpi,
+                  brightness: 0,
+                  turn: 0,
+                  text: '',
+                  color: '',
+                  straighten: 0,
+                  trim: 10,
+                  level: 245,
+                },
+              },
+              signal,
+            );
+            if (!result.shots[0])
+              throw new JobError('engine-error', 'The TIFF could not be encoded.');
+            image.blob = new Blob([result.shots[0].buffer], { type: 'image/tiff' });
+          }
+        }
+
         if (images.length === 1) {
           const image = images[0]!;
           return {
@@ -134,6 +179,24 @@ export function PdfToImagesTool({
             onChange={() => setFormat('image/jpeg')}
           />{' '}
           JPEG
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="image-format"
+            checked={format === 'image/webp'}
+            onChange={() => setFormat('image/webp')}
+          />{' '}
+          WebP
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="image-format"
+            checked={format === 'image/tiff'}
+            onChange={() => setFormat('image/tiff')}
+          />{' '}
+          TIFF
         </label>
         <label>
           <input

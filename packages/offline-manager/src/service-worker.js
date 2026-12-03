@@ -75,7 +75,7 @@ async function install() {
 }
 
 self.addEventListener('install', (event) => event.waitUntil(install()));
-self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+// Let navigation establish control. A page already loading may still reference the previous build.
 
 async function notFound() {
   const cached = await (await caches.open(CORE_CACHE)).match('/404.html');
@@ -99,7 +99,19 @@ async function handle(request) {
   let key = url.pathname;
   if (request.mode === 'navigate' && !key.endsWith('/') && !key.split('/').pop().includes('.'))
     key += '/';
-  if (!ALLOWED.has(key)) return request.mode === 'navigate' ? notFound() : Response.error();
+  if (!ALLOWED.has(key)) {
+    if (request.mode === 'navigate') return notFound();
+    // Reopened documents can still reference an immutable asset from a previous offline cache.
+    // These fallback requests never reach the network.
+    if (/^\/_next\/static\/(chunks|media)\/[\w.~%-]+\.(css|js|woff2)$/.test(key)) {
+      for (const name of await caches.keys()) {
+        if (!/^kitolune-core-[a-f0-9]{16}$/.test(name) || name === CORE_CACHE) continue;
+        const cached = await (await caches.open(name)).match(key);
+        if (cached) return cached;
+      }
+    }
+    return Response.error();
+  }
   const core = await caches.open(CORE_CACHE);
   let response = await core.match(key);
   if (response) return response;

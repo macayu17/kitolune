@@ -896,10 +896,14 @@ export function ScreenshotStudio() {
         <button onClick={() => void exportImage(true)} disabled={!image || busy || !ready}>
           <Copy size={16} /> Copy PNG
         </button>
+        {/* Distinct keys: a click aimed at Cancel must never land on a recycled Prepare button. */}
         {busy ? (
-          <button onClick={cancel}>Cancel operation</button>
+          <button key="cancel" onClick={cancel}>
+            Cancel operation
+          </button>
         ) : (
           <button
+            key="prepare"
             className="shot-export-primary"
             onClick={() => void exportImage()}
             disabled={!image || !ready}

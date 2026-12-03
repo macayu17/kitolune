@@ -10,8 +10,11 @@ const KB = 1024;
 const budgets = {
   'index.html': { html: 15, js: 265, css: 30 },
   'tools/index.html': { html: 20, js: 240, css: 30 },
+  'students/index.html': { html: 6, js: 230, css: 30 },
   'pdf/index.html': { html: 10, js: 230, css: 30 },
   'pdf/merge/index.html': { html: 10, js: 430, css: 30 },
+  'pdf/scans-to-pdf/index.html': { html: 7, js: 240, css: 30 },
+  'pdf/ocr-pdf/index.html': { html: 7, js: 240, css: 30 },
   'developer/json-formatter/index.html': { html: 10, js: 530, css: 30 },
 };
 

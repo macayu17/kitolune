@@ -40,19 +40,24 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
   'split-pdf': {
     steps: [
       'Select Choose a PDF.',
-      'Pick Every page, Every N pages or Custom ranges.',
-      'For custom ranges, type groups such as 1-3, 5. Each comma-separated group becomes one PDF.',
-      'Check the planned outputs and select Split PDF.',
+      'Pick every page, a fixed group size, custom ranges, a text marker, or bookmarks.',
+      'For custom ranges, enter groups such as 1-3, 5. For text, enter a phrase present at the start of each new section.',
+      'Select Split PDF.',
       'Download the split PDF, or the ZIP if there are several parts.',
     ],
     questions: [
+      {
+        question: 'How does splitting by bookmarks work?',
+        answer:
+          'Each bookmarked page starts a part. Pages before the first bookmark stay together. Turn on Include nested bookmarks to split at subsections too.',
+      },
       {
         question: 'Does splitting remove hidden content from the file?',
         answer:
           'No. Pages are copied as they are, so splitting is not a way to securely erase or sanitize a document.',
       },
     ],
-    relatedToolIds: ['extract-pdf-pages', 'merge-pdf', 'rotate-pdf'],
+    relatedToolIds: ['extract-pdf-pages', 'merge-pdf', 'ocr-pdf'],
     networkEvidence: 'e2e/split.spec.ts',
   },
   'rotate-pdf': {
@@ -106,6 +111,38 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
     relatedToolIds: ['split-pdf', 'reorder-pdf', 'merge-pdf'],
     networkEvidence: 'e2e/page-tools.spec.ts',
   },
+  'pdf-extract-odd-even': {
+    steps: [
+      'Choose a PDF and pick Odd pages or Even pages.',
+      'Check Pages in the result, then select Extract pages.',
+      'Download the extracted PDF. Run the other set if you need both sides of the scan.',
+    ],
+    questions: [
+      {
+        question: 'How does the tool decide which pages are odd?',
+        answer:
+          'It counts from the first page in the file. Printed page numbers and page labels do not affect the selection.',
+      },
+    ],
+    relatedToolIds: ['extract-pdf-pages', 'split-pdf', 'alternate-mix-pdf'],
+    networkEvidence: 'e2e/pdf-finishing.spec.ts',
+  },
+  'pdf-add-date': {
+    steps: [
+      'Choose a PDF and select the date to stamp.',
+      'Choose Header, Footer or Both and pick the pages to label.',
+      'Check the preview, select Add date and download the dated PDF.',
+    ],
+    questions: [
+      {
+        question: 'Does the tool change the date stored in the PDF metadata?',
+        answer:
+          'The selected date is visible text drawn onto the pages you choose. It is separate from the document’s metadata dates.',
+      },
+    ],
+    relatedToolIds: ['pdf-headers-footers', 'page-numbers-pdf', 'pdf-bates-numbering'],
+    networkEvidence: 'e2e/pdf-finishing.spec.ts',
+  },
   'images-to-pdf': {
     steps: [
       'Select Choose images and pick PNG or JPEG files.',
@@ -119,7 +156,7 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
   'pdf-to-images': {
     steps: [
       'Select Choose a PDF.',
-      'Choose 72, 150 or 300 DPI and PNG or JPEG.',
+      'Choose 72, 150 or 300 DPI and PNG, JPEG, WebP or TIFF.',
       'Export all pages, or name the pages to export.',
       'Select Create images, then download the image, or the ZIP if there are several.',
     ],
@@ -131,6 +168,161 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
       },
     ],
     relatedToolIds: ['images-to-pdf', 'extract-pdf-text', 'extract-pdf-pages'],
+    networkEvidence: 'e2e/export-tools.spec.ts',
+  },
+  'pdf-page-size': {
+    steps: [
+      'Choose a PDF. The page report appears after the file is read.',
+      'Check the page total and counts by displayed orientation.',
+      'Review the dimensions and rotation for each page, or select Download sizes.',
+    ],
+    questions: [
+      {
+        question: 'Can a portrait-shaped page count as landscape?',
+        answer:
+          'Yes. A portrait-shaped page rotated by 90 or 270 degrees displays in landscape. The report keeps the stored dimensions and uses the displayed orientation for the count.',
+      },
+    ],
+    relatedToolIds: ['pdf-metadata', 'rotate-pdf', 'resize-pdf'],
+    networkEvidence: 'e2e/export-tools.spec.ts',
+  },
+  'pdf-organizer': {
+    steps: [
+      'Choose a PDF. Select a page to rotate, duplicate or remove it.',
+      'Drag a page or use the up and down buttons to move it. Select Undo to reverse an edit.',
+      'Select Save organized PDF, then download the finished copy.',
+    ],
+    questions: [
+      {
+        question: 'Can I edit pages without dragging?',
+        answer:
+          'Yes. Select a page and use the labeled move buttons. They work with touch and keyboard navigation.',
+      },
+    ],
+    relatedToolIds: ['reorder-pdf', 'rotate-pdf', 'pdf-studio'],
+    networkEvidence: 'e2e/pdf-finishing.spec.ts',
+  },
+  'pdf-to-csv': {
+    steps: [
+      'Choose a PDF and enter the pages with the table.',
+      'Line up the dividers with column gaps. Adjust the row tolerance if text joins the wrong row.',
+      'Choose CSV or Excel workbook, extract the table, and check the rows before downloading.',
+    ],
+    questions: [
+      {
+        question: 'Does this extract an image of a table?',
+        answer:
+          'This tool reads selectable PDF text. Run OCR first for a scanned page, then verify the extracted rows.',
+      },
+    ],
+    relatedToolIds: ['ocr-pdf', 'extract-pdf-text', 'csv-to-pdf'],
+    networkEvidence: 'e2e/pdf-table.spec.ts',
+  },
+  'deskew-pdf': {
+    steps: [
+      'Choose a scanned PDF.',
+      'Pick a page and adjust the correction angle until it looks straight.',
+      'Select Save straightened PDF and download the new copy.',
+    ],
+    questions: [
+      {
+        question: 'Will the output still have selectable text?',
+        answer:
+          'The straightened copy contains page images. Run OCR PDF on that copy to create a new selectable text layer.',
+      },
+    ],
+    relatedToolIds: ['scans-to-pdf', 'ocr-pdf', 'rotate-pdf'],
+    networkEvidence: 'e2e/pdf-display.spec.ts',
+  },
+  'pdf-screenshot': {
+    steps: [
+      'Choose a PDF and page.',
+      'Draw the capture area or enter the four edges.',
+      'Choose a resolution, select Capture PNG, and download the image.',
+    ],
+    questions: [
+      {
+        question: 'What does the PNG include?',
+        answer:
+          'It captures the selected part of the displayed page, including visible marks and form values.',
+      },
+    ],
+    relatedToolIds: ['pdf-to-images', 'crop-pdf', 'pdf-presentation'],
+    networkEvidence: 'e2e/pdf-display.spec.ts',
+  },
+  'pdf-presentation': {
+    steps: [
+      'Choose a PDF.',
+      'Select Start presentation.',
+      'Move with the arrow keys or with Previous page and Next page. Use Exit presentation to return.',
+    ],
+    questions: [
+      {
+        question: 'Can I present without an internet connection?',
+        answer: 'Yes, after installing the PDF Studio pack from Offline setup.',
+      },
+    ],
+    relatedToolIds: ['pdf-studio', 'pdf-screenshot'],
+    networkEvidence: 'e2e/pdf-display.spec.ts',
+  },
+  'pdf-structure': {
+    steps: [
+      'Choose a PDF.',
+      'Review the version, embedded resources and annotation types.',
+      'Select Download structure report to keep a text copy.',
+    ],
+    questions: [
+      {
+        question: 'Does the report validate tagging or fast web view?',
+        answer:
+          'It shows what the file declares. Accessibility and linearization need separate validation.',
+      },
+    ],
+    relatedToolIds: ['pdf-size-analyzer', 'pdf-metadata', 'extract-pdf-attachments'],
+    networkEvidence: 'e2e/pdf-inspection.spec.ts',
+  },
+  'extract-pdf-attachments': {
+    steps: ['Choose a PDF.', 'Select Extract attachments.', 'Download the ZIP.'],
+    questions: [
+      {
+        question: 'Can I extract a file embedded as an annotation?',
+        answer:
+          'Yes. The tool reads standard attachment annotations and associated files, as well as the document attachment list.',
+      },
+    ],
+    relatedToolIds: ['pdf-structure', 'pdf-size-analyzer'],
+    networkEvidence: 'e2e/pdf-inspection.spec.ts',
+  },
+  'extract-pdf-images': {
+    steps: [
+      'Choose a PDF.',
+      'Select Extract images, then download the ZIP.',
+      'If the ZIP includes a skipped-images report, check which formats this tool supports.',
+    ],
+    questions: [
+      {
+        question: 'How is this different from PDF to Images?',
+        answer:
+          'This tool copies embedded image objects. PDF to Images makes a picture of each whole page, including its text and layout.',
+      },
+    ],
+    relatedToolIds: ['pdf-to-images', 'pdf-structure', 'pdf-size-analyzer'],
+    networkEvidence: 'e2e/pdf-inspection.spec.ts',
+  },
+  'pdf-size-analyzer': {
+    steps: [
+      'Choose a PDF. The size breakdown appears once the file is read.',
+      'Compare the stored bytes used by images, embedded fonts, page content, and attachments.',
+      'Check the PDF version or select Download size report.',
+    ],
+    questions: [
+      {
+        question: 'Why do the stream sizes differ from the total file size?',
+        answer:
+          'The total includes indexes, headers and any older revisions. The breakdown counts the stored bytes of streams in the parsed document once each.',
+      },
+    ],
+    relatedToolIds: ['compress-pdf', 'pdf-metadata', 'pdf-page-size'],
     networkEvidence: 'e2e/export-tools.spec.ts',
   },
   'watermark-pdf': {
@@ -823,7 +1015,7 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
       'Select Choose a scanned PDF, or select Try a sample PDF.',
       'Select Recognize text. The first run loads the OCR engine, about 7 MB, from this site.',
       'Check the recognized text page by page.',
-      'Select Copy text or Download text.',
+      'Select Download searchable PDF to keep the page images with a text layer, or Download text for the plain-text result.',
     ],
     questions: [
       {
@@ -839,6 +1031,11 @@ export const toolGuides: Readonly<Record<string, ToolGuide>> = {
         question: 'How accurate is it?',
         answer:
           'Clean, straight printed pages usually read well. Low contrast, skewed pages and handwriting do not. Check names, numbers and amounts before you rely on them.',
+      },
+      {
+        question: 'Can I make a long PDF searchable?',
+        answer:
+          'Yes. Scans up to 1,000 pages and 32 MiB are read page by page, and the searchable PDF covers every page. A long book can take several minutes; the progress line shows the time left, and you can cancel at any point.',
       },
     ],
     relatedToolIds: ['image-to-text', 'pdf-to-word', 'extract-pdf-text'],

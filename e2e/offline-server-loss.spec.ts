@@ -11,7 +11,10 @@ import {
 // Kills the local server, so it runs alone: SERVER_LOSS=1 playwright test e2e/offline-server-loss.spec.ts
 // Firefox needs this: Playwright's setOffline also blocks its service-worker navigations.
 test('tools keep working after the server disappears', async ({ page }) => {
-  test.skip(!process.env.SERVER_LOSS, 'Set SERVER_LOSS=1 to run this alone.');
+  test.skip(
+    !process.env.SERVER_LOSS || Boolean(process.env.KITOLUNE_TEST_ORIGIN),
+    'Set SERVER_LOSS=1 and run this alone with the managed preview.',
+  );
   test.setTimeout(300_000);
   await page.goto('/');
   await waitForOfflineCore(page);

@@ -46,6 +46,40 @@ describe('SEO publication is gated independently of registry switches', () => {
     expect(toolSeoReviews['merge-pdf']!.release.reference).toContain('Owner instruction');
     expect(toolSeoPage(merge).verification).toBe('owner-released');
   });
+  it('uses the December release date for the student toolkit and its tools', () => {
+    for (const id of ['pdf-size-limit', 'slides-to-notes', 'exam-photo-resizer']) {
+      expect(toolSeoPage(getTool(id)!)).toMatchObject({
+        seoEligible: true,
+        lastSubstantialModification: '2026-12-02',
+      });
+    }
+    for (const pathname of ['/students/', '/media/']) {
+      expect(publishedInformationPages.find((page) => page.pathname === pathname)?.modifiedOn).toBe(
+        '2026-12-02',
+      );
+    }
+  });
+  it('publishes the PDF finishing tools and updated directories with their December 3 date', () => {
+    for (const id of [
+      'pdf-extract-odd-even',
+      'pdf-add-date',
+      'scans-to-pdf',
+      'deskew-pdf',
+      'pdf-presentation',
+      'pdf-screenshot',
+      'pdf-to-csv',
+    ]) {
+      expect(toolSeoPage(getTool(id)!)).toMatchObject({
+        seoEligible: true,
+        lastSubstantialModification: '2026-12-03',
+      });
+    }
+    for (const pathname of ['/tools/', '/pdf/']) {
+      expect(publishedInformationPages.find((page) => page.pathname === pathname)?.modifiedOn).toBe(
+        '2026-12-03',
+      );
+    }
+  });
   it('rejects an indexable toggle even after status promotion without evidence and owner approval', () => {
     const promoted = toolDefinitionSchema.parse({ ...merge, status: 'released', indexable: true });
     expect(() => toolSeoPage(promoted)).toThrow('gates');

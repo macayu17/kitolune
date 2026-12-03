@@ -90,7 +90,9 @@ const newCases = [
 ];
 
 async function importCsv(page: Page, field: string, contents: string) {
-  await page.getByLabel(`Choose file for ${field}`, { exact: true }).setInputFiles({
+  const picker = page.getByLabel(`Choose file for ${field}`, { exact: true });
+  await expect(picker).toBeEnabled();
+  await picker.setInputFiles({
     name: 'PRIVATE_CSV.csv',
     mimeType: 'text/csv',
     buffer: Buffer.from(contents),

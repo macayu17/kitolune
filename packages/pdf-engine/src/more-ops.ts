@@ -1,14 +1,17 @@
 import {
+  PDFArray,
   PDFDict,
   PDFDocument,
   PDFHexString,
   PDFName,
   PDFString,
+  PDFStream,
   StandardFonts,
   rgb,
 } from 'pdf-lib';
 import { zipSync } from 'fflate';
 import { JobError, type ReportKind } from '@kitolune/processing-core';
+import { reportPdfStructure } from './pdf-structure';
 import { recompressJpegs } from './compress-pdf';
 import { loadPdf, type MergeProgress } from './merge';
 import { MERGE_LIMITS } from './limits';
@@ -50,8 +53,82 @@ function shown(value: string | undefined): string {
   return text ? text : 'None';
 }
 
+function sizeReport(source: PDFDocument, input: Uint8Array): string {
+  const streamKinds = {
+    images: 'Images',
+    fonts: 'Embedded fonts',
+    pages: 'Page content',
+    attachments: 'Attachments',
+    other: 'Other streams',
+  } as const;
+  const totals = { images: 0, fonts: 0, pages: 0, attachments: 0, other: 0 };
+  const counts = { images: 0, fonts: 0, pages: 0, attachments: 0, other: 0 };
+  const names = Object.keys(totals) as (keyof typeof totals)[];
+  const known = new Map<PDFStream, keyof typeof totals>();
+  const objects = source.context.enumerateIndirectObjects();
+  for (const page of source.getPages()) {
+    const contents = page.node.Contents();
+    const parts = contents instanceof PDFArray ? contents.asArray() : [contents];
+    for (const part of parts) {
+      const stream = source.context.lookup(part);
+      if (stream instanceof PDFStream) known.set(stream, 'pages');
+    }
+  }
+  for (const [, object] of objects) {
+    if (
+      !(object instanceof PDFDict) ||
+      object.get(PDFName.of('Type')) !== PDFName.of('FontDescriptor')
+    )
+      continue;
+    for (const key of ['FontFile', 'FontFile2', 'FontFile3']) {
+      const stream = object.lookup(PDFName.of(key));
+      if (stream instanceof PDFStream) known.set(stream, 'fonts');
+    }
+  }
+  for (const [, stream] of objects) {
+    if (!(stream instanceof PDFStream)) continue;
+    const type = stream.dict.get(PDFName.of('Type'));
+    const subtype = stream.dict.get(PDFName.of('Subtype'));
+    const kind =
+      type === PDFName.of('EmbeddedFile')
+        ? 'attachments'
+        : subtype === PDFName.of('Image')
+          ? 'images'
+          : (known.get(stream) ?? 'other');
+    counts[kind] += 1;
+    totals[kind] += stream.getContentsSize();
+  }
+  const header = /%PDF-(\d\.\d)/.exec(new TextDecoder().decode(input.subarray(0, 1024)))?.[1];
+  const catalog = source.catalog.get(PDFName.of('Version'));
+  return [
+    `File size: ${input.byteLength.toLocaleString('en-US')} bytes`,
+    `Pages: ${source.getPageCount()}`,
+    `PDF header version: ${header ?? 'Unknown'}`,
+    ...(catalog instanceof PDFName ? [`Catalog version: ${catalog.decodeText()}`] : []),
+    '',
+    'Stream data (stored bytes, shared objects counted once)',
+    ...names
+      .sort((first, second) => totals[second] - totals[first])
+      .map(
+        (kind) =>
+          `${streamKinds[kind]}: ${totals[kind].toLocaleString('en-US')} bytes across ${counts[kind]} streams`,
+      ),
+    '',
+    'Inline images are included in page content. Object headers, indexes and older revisions are outside this breakdown.',
+  ].join('\n');
+}
+
 export async function reportPdf(kind: ReportKind, input: Uint8Array): Promise<string> {
+  if (kind === 'structure') return reportPdfStructure(input);
   const source = await onePdf(input);
+  if (kind === 'storage') return sizeReport(source, input);
+  if (kind === 'info-fields')
+    return JSON.stringify({
+      title: source.getTitle() ?? '',
+      author: source.getAuthor() ?? '',
+      subject: source.getSubject() ?? '',
+      keywords: source.getKeywords() ?? '',
+    });
   if (kind === 'meta') {
     const created = source.getCreationDate();
     const modified = source.getModificationDate();
@@ -68,13 +145,24 @@ export async function reportPdf(kind: ReportKind, input: Uint8Array): Promise<st
     ].join('\n');
   }
   if (kind === 'sizes') {
-    return source
-      .getPages()
-      .map((page, index) => {
-        const size = page.getSize();
-        return `Page ${index + 1}: ${Math.round(size.width)} by ${Math.round(size.height)} points, rotated ${page.getRotation().angle} degrees`;
-      })
-      .join('\n');
+    const counts = { portrait: 0, landscape: 0, square: 0 };
+    const pages = source.getPages().map((page, index) => {
+      const size = page.getSize();
+      const rotation = page.getRotation().angle;
+      const quarterTurn = Math.abs(rotation % 180) === 90;
+      const width = quarterTurn ? size.height : size.width;
+      const height = quarterTurn ? size.width : size.height;
+      const orientation =
+        Math.abs(width - height) < 0.01 ? 'square' : width > height ? 'landscape' : 'portrait';
+      counts[orientation] += 1;
+      return `Page ${index + 1}: ${Math.round(size.width)} by ${Math.round(size.height)} points, rotated ${rotation} degrees (${orientation})`;
+    });
+    return [
+      `Pages: ${pages.length}`,
+      `Portrait: ${counts.portrait} | Landscape: ${counts.landscape} | Square: ${counts.square}`,
+      '',
+      ...pages,
+    ].join('\n');
   }
   if (kind === 'fonts') {
     const names = new Set<string>();
@@ -173,10 +261,11 @@ export async function editMore(
   }
   if (kind === 'props') {
     const clip = (value: unknown) => (typeof value === 'string' ? value.trim().slice(0, 200) : '');
-    source.setTitle(clip(settings.title));
-    source.setAuthor(clip(settings.author));
-    source.setSubject(clip(settings.subject));
-    source.setKeywords([clip(settings.keywords)].filter(Boolean));
+    if (typeof settings.title === 'string') source.setTitle(clip(settings.title));
+    if (typeof settings.author === 'string') source.setAuthor(clip(settings.author));
+    if (typeof settings.subject === 'string') source.setSubject(clip(settings.subject));
+    if (typeof settings.keywords === 'string')
+      source.setKeywords([clip(settings.keywords)].filter(Boolean));
     return finish(source, handlers);
   }
   if (kind === 'margin') {

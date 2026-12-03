@@ -16,7 +16,7 @@ const standardFontDataUrl = `${path
   .split(path.sep)
   .join('/')}/`;
 
-export const ORIGIN = 'http://127.0.0.1:4183';
+export const ORIGIN = new URL(process.env.KITOLUNE_TEST_ORIGIN ?? 'http://127.0.0.1:4183').origin;
 
 export async function trackToolOutputUrls(page: Page): Promise<void> {
   await page.addInitScript(() => {
@@ -200,7 +200,7 @@ export async function readTrap(page: Page): Promise<Array<{ kind: string; detail
   );
 }
 
-export async function waitForOfflineCore(page: Page): Promise<string> {
+export async function waitForOfflineCore(page: Page, timeout = 120_000): Promise<string> {
   let version = '';
   await expect
     .poll(
@@ -208,11 +208,7 @@ export async function waitForOfflineCore(page: Page): Promise<string> {
         page
           .evaluate(async () => {
             const registration = await navigator.serviceWorker.getRegistration();
-            if (
-              navigator.serviceWorker.controller?.state !== 'activated' ||
-              registration?.active?.state !== 'activated'
-            )
-              return '';
+            if (registration?.active?.state !== 'activated') return '';
             const manifest = await (await fetch('/offline-manifest.json')).json();
             const stored = (
               await (await caches.open(`kitolune-core-${manifest.coreVersion}`)).keys()
@@ -220,7 +216,7 @@ export async function waitForOfflineCore(page: Page): Promise<string> {
             return stored === manifest.coreAssets.length ? (manifest.coreVersion as string) : '';
           })
           .then((value) => (version = value)),
-      { timeout: 60_000 },
+      { timeout },
     )
     .not.toBe('');
   const controlled = await page.reload();

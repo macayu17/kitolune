@@ -113,9 +113,9 @@ test('the workspace search is keyboard accessible and opens a working tool', asy
         .map((font) => font.family),
     };
   });
-  expect(fonts.body).toMatch(/paperMono/i);
+  expect(fonts.body).toMatch(/paper ?mono/i);
   expect(fonts.display).toMatch(/doto/i);
-  expect(fonts.loaded.some((family) => /paperMono/i.test(family))).toBe(true);
+  expect(fonts.loaded.some((family) => /paper ?mono/i.test(family))).toBe(true);
   expect(fonts.loaded.some((family) => /doto/i.test(family))).toBe(true);
   await page.waitForLoadState('networkidle');
   await page.keyboard.press('Control+k');

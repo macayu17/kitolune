@@ -53,7 +53,7 @@ test('business codes export independently readable SVG/PNG without leaking conte
           .getByLabel('Website URL', { exact: true })
           .evaluate((node) => getComputedStyle(node).backgroundColor),
       )
-      .toBe(theme === 'dark' ? 'rgb(27, 30, 37)' : 'rgb(255, 252, 246)');
+      .toBe(theme === 'dark' ? 'rgb(19, 21, 29)' : 'rgb(255, 255, 255)');
     expect((await new AxeBuilder({ page }).include('.code-studio').analyze()).violations).toEqual(
       [],
     );

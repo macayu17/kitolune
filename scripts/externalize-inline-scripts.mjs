@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,25 +33,37 @@ export function externalizeScripts(html, emit) {
 
 async function main() {
   const out = fileURLToPath(new URL('../apps/web/out/', import.meta.url));
-  const scripts = new Map();
+  const scripts = new Set();
+  await mkdir(path.join(out, '_next/static/kitolune-inline'), { recursive: true });
   let pages = 0;
+  const writeAtomically = async (file, content) => {
+    const temporary = `${file}.externalizing`;
+    await writeFile(temporary, content);
+    await rename(temporary, file);
+  };
   const visit = async (directory) => {
     for (const entry of await readdir(directory, { withFileTypes: true })) {
       const file = path.join(directory, entry.name);
       if (entry.isDirectory()) await visit(file);
       else if (entry.name.endsWith('.html')) {
         const original = await readFile(file, 'utf8');
-        const transformed = externalizeScripts(original, (url, body) => scripts.set(url, body));
+        const pending = new Map();
+        const transformed = externalizeScripts(original, (url, body) => {
+          if (!scripts.has(url)) pending.set(url, body);
+        });
         if (original !== transformed) {
-          await writeFile(file, transformed);
+          // Publish assets before their HTML references so an interrupted run can be retried.
+          for (const [url, body] of pending) {
+            await writeAtomically(path.join(out, url.slice(1)), body);
+            scripts.add(url);
+          }
+          await writeAtomically(file, transformed);
           pages += 1;
         }
       }
     }
   };
   await visit(out);
-  await mkdir(path.join(out, '_next/static/kitolune-inline'), { recursive: true });
-  for (const [url, body] of scripts) await writeFile(path.join(out, url.slice(1)), body);
   console.log(
     `Externalized inline JavaScript: ${scripts.size} shared/local assets across ${pages} HTML files.`,
   );

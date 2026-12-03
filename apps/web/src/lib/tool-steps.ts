@@ -25,6 +25,31 @@ export function defaultToolSteps(tool: ToolDefinition): string[] {
       'Select the generate button.',
       'Select Download SVG or Download PNG.',
     ];
+  const kit: Record<string, string[]> = {
+    'scans-to-pdf': [
+      'Select Choose page photos and pick the photos of your pages, or take them with your phone camera.',
+      'Put the pages in order with the arrows, and remove any you do not want.',
+      'Type the size limit your portal allows, then select Make PDF.',
+      'Check every page in the preview and the size, then select Download PDF.',
+    ],
+    'pdf-size-limit': [
+      'Select Choose a PDF and pick the file the portal refused.',
+      'Type the size limit, such as 2 MB.',
+      'Select Make it fit.',
+      'Check the pages and the new size, then select Download PDF.',
+    ],
+    'slides-to-notes': [
+      'Export your slides as PDF, then select Choose slides (PDF).',
+      'Edit the notes: each slide becomes a heading with its text as bullet points.',
+      'Select Make notes PDF, check the pages, then download the PDF or the text file.',
+    ],
+    'exam-photo-resizer': [
+      'Select Choose a photo or signature.',
+      'Pick the upload rule from your form, or choose Custom and type its pixel size and KB range.',
+      'Check the result and its size, then select Download JPEG.',
+    ],
+  };
+  if (kit[id]) return kit[id]!;
   if (id === 'screenshot-studio')
     return [
       'Choose a screenshot.',
@@ -34,8 +59,8 @@ export function defaultToolSteps(tool: ToolDefinition): string[] {
   if (id === 'pdf-studio')
     return [
       'Select Open a PDF in Studio and pick a file.',
-      'Scroll, zoom and search the pages.',
-      'Close the file when you are done. Nothing is edited or saved.',
+      'Pick a tool: highlight, draw or sign, add text, a note, a shape or an image.',
+      'Choose Download PDF to save a copy with your edits.',
     ];
   if (converterFor(id))
     return [

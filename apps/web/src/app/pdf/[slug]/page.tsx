@@ -6,8 +6,20 @@ import { ToolBody } from '@/components/tool-body';
 import { ToolPageFrame } from '@/components/tool-page-frame';
 
 const extra = new Set([
+  'scans-to-pdf',
+  'pdf-size-limit',
+  'slides-to-notes',
   'pdf-metadata',
   'pdf-page-size',
+  'pdf-size-analyzer',
+  'pdf-structure',
+  'pdf-screenshot',
+  'deskew-pdf',
+  'pdf-to-csv',
+  'pdf-presentation',
+  'extract-pdf-attachments',
+  'extract-pdf-images',
+  'pdf-organizer',
   'pdf-word-count',
   'pdf-font-inspector',
   'pdf-outline',

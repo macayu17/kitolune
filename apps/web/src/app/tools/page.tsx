@@ -27,7 +27,7 @@ export default function ToolsPage() {
       {categories.map((category) => (
         <section key={category} id={category} aria-labelledby={`directory-${category}`}>
           <h2 id={`directory-${category}`}>{categoryNames[category] ?? category}</h2>
-          <ToolLinks category={category} />
+          <ToolLinks category={category} compact />
         </section>
       ))}
     </main>

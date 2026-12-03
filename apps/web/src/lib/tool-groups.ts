@@ -8,15 +8,15 @@ const pdfGroups: Array<[string, RegExp]> = [
   ['Convert to PDF', /to-pdf$|invoice-pdf/],
   [
     'Export & inspect',
-    /pdf-to-|extract-pdf-text|extract-text|word-count|metadata|page-size|font-inspector|outline|compare-pdf/,
+    /pdf-to-|slides-to-notes|extract-pdf-text|extract-text|word-count|metadata|page-size|font-inspector|outline|compare-pdf/,
   ],
   [
     'Edit & annotate',
-    /watermark|page-number|header|bates|sign-pdf|margin|flatten|annotat|grayscale|edit-pdf-text|fill-pdf/,
+    /watermark|page-number|header|add-date|bates|sign-pdf|margin|flatten|annotat|grayscale|edit-pdf-text|fill-pdf/,
   ],
   [
     'Page management',
-    /merge|split|rotate|extract-pdf-pages|delete-pdf|reorder|reverse-pdf|duplicate-pdf|crop-pdf|resize-pdf|n-up|booklet|flip-pdf|insert-blank|remove-blank|alternate-mix|half|organizer|pdf-studio/,
+    /merge|split|rotate|extract-pdf-pages|extract-odd-even|delete-pdf|reorder|reverse-pdf|duplicate-pdf|crop-pdf|resize-pdf|n-up|booklet|flip-pdf|insert-blank|remove-blank|alternate-mix|half|organizer|pdf-studio/,
   ],
 ];
 

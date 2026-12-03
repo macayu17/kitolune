@@ -1,4 +1,5 @@
 import './network-lockdown';
+import { extractEmbeddedPdfImages } from './pdf-images';
 import {
   JobError,
   isJobError,
@@ -11,7 +12,9 @@ import {
   type SplitOptions,
 } from '@kitolune/processing-core';
 import {
+  addOcrTextLayer,
   editMore,
+  extractPdfAttachments,
   inspectPdf,
   mergePdfDocuments,
   reportPdf,
@@ -34,13 +37,33 @@ interface WorkerRequest {
   options?: SplitOptions | RotateOptions | PdfSaveOptions | SizeSplitOptions;
 }
 
-const REPORT_KINDS: readonly ReportKind[] = ['meta', 'sizes', 'fonts', 'outline'];
-const MORE_KINDS = ['margin', 'booklet', 'mix', 'sign', 'flatten', 'insert', 'repack', 'repair', 'props', 'invoice'] as const;
+const REPORT_KINDS: readonly ReportKind[] = [
+  'meta',
+  'sizes',
+  'fonts',
+  'outline',
+  'storage',
+  'structure',
+  'info-fields',
+];
+const MORE_KINDS = [
+  'margin',
+  'booklet',
+  'mix',
+  'sign',
+  'flatten',
+  'insert',
+  'repack',
+  'repair',
+  'props',
+  'invoice',
+] as const;
 
 const SAVE_KINDS: readonly PdfSaveKind[] = [
   'extract',
   'delete',
   'reorder',
+  'organize',
   'reverse',
   'duplicate',
   'watermark',
@@ -64,6 +87,9 @@ const SAVE_KINDS: readonly PdfSaveKind[] = [
   'repair',
   'props',
   'invoice',
+  'ocr-layer',
+  'attachments',
+  'embedded-images',
 ];
 
 function isSaveKind(type: string): type is PdfSaveKind {
@@ -111,7 +137,9 @@ async function run(
   try {
     const textOnly = type === 'text' || type === 'invoice';
     if (
-      !['inspect', 'merge', 'split', 'rotate', 'sized', ...REPORT_KINDS, ...SAVE_KINDS].includes(type) ||
+      !['inspect', 'merge', 'split', 'rotate', 'sized', ...REPORT_KINDS, ...SAVE_KINDS].includes(
+        type,
+      ) ||
       !Array.isArray(files) ||
       files.length > MERGE_LIMITS.maxFiles ||
       (textOnly ? files.length !== 0 : files.length < 1) ||
@@ -186,18 +214,45 @@ async function run(
       return;
     }
 
+    if (type === 'attachments' || type === 'embedded-images') {
+      if (inputs.length !== 1) throw new JobError('invalid-input', 'Choose one PDF.');
+      const result =
+        type === 'attachments'
+          ? await extractPdfAttachments(inputs[0]!, signal)
+          : await extractEmbeddedPdfImages(inputs[0]!, signal);
+      const buffer = Uint8Array.from(result.bytes).buffer;
+      scope.postMessage({ type: 'result', jobId, buffer, pageCount: result.pageCount }, [buffer]);
+      return;
+    }
+
+    if (type === 'ocr-layer') {
+      if (inputs.length !== 1) throw new JobError('invalid-input', 'Choose one PDF.');
+      const layered = await addOcrTextLayer(inputs[0]!, options, handlers);
+      const layeredBuffer = new Uint8Array(layered.bytes).buffer;
+      scope.postMessage(
+        { type: 'result', jobId, buffer: layeredBuffer, pageCount: layered.pageCount },
+        [layeredBuffer],
+      );
+      return;
+    }
+
     if ((MORE_KINDS as readonly string[]).includes(type)) {
-      if (type === 'invoice' ? inputs.length !== 0 : type === 'mix' ? inputs.length !== 2 : inputs.length !== 1)
+      if (
+        type === 'invoice'
+          ? inputs.length !== 0
+          : type === 'mix'
+            ? inputs.length !== 2
+            : inputs.length !== 1
+      )
         throw new JobError(
           'invalid-input',
-          type === 'invoice' ? 'An invoice does not take a file.' : type === 'mix' ? 'Choose two PDFs.' : 'Choose one PDF.',
+          type === 'invoice'
+            ? 'An invoice does not take a file.'
+            : type === 'mix'
+              ? 'Choose two PDFs.'
+              : 'Choose one PDF.',
         );
-      const saved = await editMore(
-        type as (typeof MORE_KINDS)[number],
-        inputs,
-        options,
-        handlers,
-      );
+      const saved = await editMore(type as (typeof MORE_KINDS)[number], inputs, options, handlers);
       const savedBytes = saved.bytes;
       const savedBuffer =
         savedBytes.buffer instanceof ArrayBuffer &&
@@ -213,7 +268,13 @@ async function run(
     }
 
     if (isSaveKind(type)) {
-      if (type === 'text' ? inputs.length !== 0 : type === 'images' ? inputs.length < 1 : inputs.length !== 1)
+      if (
+        type === 'text'
+          ? inputs.length !== 0
+          : type === 'images'
+            ? inputs.length < 1
+            : inputs.length !== 1
+      )
         throw new JobError(
           'invalid-input',
           type === 'text'

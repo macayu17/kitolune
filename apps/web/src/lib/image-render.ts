@@ -1,5 +1,6 @@
 import { applyPixelEffect, pixelEffects } from './pixel-effects';
 import { zipSync } from 'fflate';
+import { encodeTiff } from './tiff';
 import { dataUri } from './file-tools';
 import type { ScreenshotAnalysis } from './screenshot-analysis';
 import {
@@ -11,8 +12,11 @@ import {
 } from './image-guard';
 
 export type ImageFile = { name: string; type: string; buffer: ArrayBuffer };
+export type ImageRegion = { left: number; top: number; right: number; bottom: number };
 export type ImageOptions = {
   edge: number;
+  dpi?: 72 | 150 | 300;
+  region?: ImageRegion;
   brightness: number;
   turn: number;
   text: string;
@@ -87,6 +91,51 @@ export async function renderImageBytes(
     }
     const first = bitmaps[0];
     if (!first) throw new Error('Choose an image.');
+    if (id === 'pdf-screenshot') {
+      const region = options.region;
+      if (!region) throw new Error('Choose the area to capture.');
+      const x = Math.floor((region.left / 100) * first.width);
+      const y = Math.floor((region.top / 100) * first.height);
+      const width = Math.ceil((region.right / 100) * first.width) - x;
+      const height = Math.ceil((region.bottom / 100) * first.height) - y;
+      const canvas = canvasOf(width, height);
+      contextOf(canvas).drawImage(first, x, y, width, height, 0, 0, width, height);
+      return finish(`${width} by ${height} pixels.`, [
+        await shotOf(canvas, 'pdf-screenshot.png', 'image/png'),
+      ]);
+    }
+    if (id === 'pdf-deskew') {
+      const angle = (options.straighten * Math.PI) / 180;
+      const cos = Math.abs(Math.cos(angle));
+      const sin = Math.abs(Math.sin(angle));
+      const width = Math.ceil(first.width * cos + first.height * sin);
+      const height = Math.ceil(first.height * cos + first.width * sin);
+      const canvas = canvasOf(width, height);
+      const context = contextOf(canvas);
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.translate(canvas.width / 2, canvas.height / 2);
+      context.rotate(angle);
+      context.drawImage(first, -first.width / 2, -first.height / 2);
+      return finish('Straightened page is ready.', [
+        await shotOf(canvas, 'page.jpg', 'image/jpeg', 0.92),
+      ]);
+    }
+    if (id === 'pdf-to-tiff') {
+      const { width, height } = first;
+      const canvas = canvasOf(width, height);
+      const context = contextOf(canvas);
+      context.fillStyle = '#fff';
+      context.fillRect(0, 0, width, height);
+      context.drawImage(first, 0, 0);
+      return finish('TIFF page is ready.', [
+        {
+          name: 'page.tiff',
+          type: 'image/tiff',
+          buffer: encodeTiff(context.getImageData(0, 0, width, height), options.dpi ?? 72),
+        },
+      ]);
+    }
     const frameSize = socialFrames[id];
     if (frameSize) {
       const [width, height] = frameSize;

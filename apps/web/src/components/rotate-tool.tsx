@@ -39,7 +39,6 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<MergeRunResult | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
 
   useEffect(() => {
     alive.current = true;
@@ -266,7 +265,7 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
               </p>
             </div>
           ) : null}
-          {file && pageCount && showPreview ? (
+          {file && pageCount ? (
             <AdjustPreview
               file={file}
               pageCount={pageCount}
@@ -274,15 +273,6 @@ export function RotateTool({ limitations }: { limitations: string[] }) {
               included={(index) => selected.includes(index)}
               note={`${turn}.`}
             />
-          ) : file && pageCount ? (
-            <>
-              <Button variant="quiet" onClick={() => setShowPreview(true)}>
-                Show page preview
-              </Button>
-              <p className="text-sm text-muted">
-                The preview uses the on-device page viewer. Turning the pages does not need it.
-              </p>
-            </>
           ) : null}
         </section>
         <div className="tool-action-bar">

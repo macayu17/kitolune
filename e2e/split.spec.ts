@@ -3,7 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Download, type TestInfo } from '@playwright/test';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, PDFName, PDFString } from 'pdf-lib';
 import {
   createTextPdf,
   createEncryptedMarkerPdf,
@@ -51,6 +51,9 @@ test('split ranges preserve exact pages in a standard ZIP without leaking input 
 }, info) => {
   const network = await watchNetwork(context);
   await page.goto('/pdf/split/');
+  expect(
+    network.requests.some((request) => /\/pdfium\/|\/workers\/studio\./.test(request.url)),
+  ).toBe(false);
   await page
     .locator('input[type=file]')
     .setInputFiles(
@@ -71,6 +74,15 @@ test('split ranges preserve exact pages in a standard ZIP without leaking input 
   await expect(
     page.getByRole('list', { name: 'Planned outputs' }).getByRole('listitem'),
   ).toHaveCount(2);
+  if (await page.evaluate(() => typeof OffscreenCanvas !== 'undefined')) {
+    const thumbnails = page.getByRole('list', { name: 'Page thumbnails' });
+    const previews = thumbnails.getByRole('listitem');
+    await expect(previews).toHaveCount(5);
+    await expect(thumbnails).toHaveAttribute('tabindex', '0');
+    await expect(previews.nth(0)).toContainText('PDF 1');
+    await expect(previews.nth(2)).toContainText('Left out');
+    await expect(previews.nth(3)).toContainText('PDF 2');
+  }
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   let downloads = 0;
   page.on('download', () => downloads++);
@@ -100,7 +112,66 @@ test('split ranges preserve exact pages in a standard ZIP without leaking input 
   expect(requests).not.toContain('PRIVATE_SPLIT');
   expect(network.external).toEqual([]);
   expect(network.requests.every((r) => r.method === 'GET')).toBe(true);
-  expect(network.requests.some((r) => /\/pdfium\/|\/workers\/studio\./.test(r.url))).toBe(false);
+});
+
+test('splitting by text preserves pages before and between literal matches', async ({
+  page,
+  context,
+}, info) => {
+  const network = await watchNetwork(context);
+  const first = ['PRIVATE COVER PAGE', 'CONTENTS'];
+  const second = ['PRIVATE SECTION START', 'SECOND BODY'];
+  const third = ['Private Section Start THIRD'];
+  await page.goto('/pdf/split/');
+  await page
+    .locator('input[type=file]')
+    .setInputFiles(
+      pdfFile('PRIVATE_TEXT_SPLIT.pdf', await createTextPdf([...first, ...second, ...third])),
+    );
+  await expect(page.getByRole('status')).toContainText('5 pages ready');
+  await page.getByRole('radio', { name: 'By text' }).check();
+  const marker = page.getByLabel('Text that starts a new PDF');
+  await marker.fill('missing marker');
+  const split = page.getByRole('button', { name: 'Split PDF', exact: true });
+  await split.click();
+  await expect(page.getByRole('main').getByRole('alert')).toContainText('No matching page');
+  await expect(page.getByRole('link', { name: 'Download split ZIP' })).toHaveCount(0);
+  await marker.fill('private section start');
+  await split.click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Download split ZIP' }).click(),
+  ]);
+  await checkZip(download, [first, second, third], info, 'by-text');
+  expect(network.external).toEqual([]);
+  expect(network.requests.every((request) => request.method === 'GET')).toBe(true);
+  expect(JSON.stringify(network.requests)).not.toMatch(/PRIVATE_TEXT_SPLIT|PRIVATE SECTION START/i);
+});
+
+test('split by text runs offline after installing the PDF Studio pack', async ({
+  page,
+  context,
+  browserName,
+}, info) => {
+  test.skip(browserName !== 'chromium', 'Verified with Chromium offline controls.');
+  await page.goto('/offline/');
+  await waitForOfflineCore(page);
+  await page.getByRole('button', { name: 'Install PDF Studio pack', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('PDF Studio pack verified');
+  await context.setOffline(true);
+  await page.goto('/pdf/split/');
+  await page
+    .locator('input[type=file]')
+    .setInputFiles(pdfFile('scan.pdf', await createTextPdf(['COVER', 'SECTION START', 'BODY'])));
+  await expect(page.getByRole('status')).toContainText('3 pages ready');
+  await page.getByRole('radio', { name: 'By text' }).check();
+  await page.getByLabel('Text that starts a new PDF').fill('section start');
+  await page.getByRole('button', { name: 'Split PDF', exact: true }).click();
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Download split ZIP' }).click(),
+  ]);
+  await checkZip(download, [['COVER'], ['SECTION START', 'BODY']], info, 'by-text-offline');
 });
 
 test('every-N grouping, single-range PDF and individual pages work in repeated jobs', async ({
@@ -235,4 +306,84 @@ self.postMessage = (message, transfer) => message.type === 'split-result' ? setT
   await expect(page.getByRole('link', { name: /Download split/ })).toHaveCount(0);
   await page.getByRole('button', { name: 'Split PDF', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Download split ZIP' })).toBeVisible();
+});
+
+test('split by bookmarks keeps front matter and supports nested targets on a phone width', async ({
+  page,
+  context,
+}, info) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const network = await watchNetwork(context);
+  const privateMarker = 'PRIVATE_BOOKMARK_TARGET';
+  const pdf = await PDFDocument.load(
+    await createTextPdf(['Front matter', 'First chapter', 'Subsection', 'Second chapter']),
+  );
+  const [, chapter, section, closing] = pdf.getPages();
+  const ctx = pdf.context;
+  const root = ctx.nextRef();
+  const first = ctx.nextRef();
+  const child = ctx.nextRef();
+  const last = ctx.nextRef();
+  ctx.assign(root, ctx.obj({ Type: 'Outlines', First: first, Last: last, Count: 3 }));
+  ctx.assign(
+    first,
+    ctx.obj({
+      Title: PDFString.of(privateMarker),
+      Parent: root,
+      Dest: [chapter!.ref, 'Fit'],
+      Next: last,
+      First: child,
+      Last: child,
+      Count: 1,
+    }),
+  );
+  ctx.assign(
+    child,
+    ctx.obj({
+      Title: PDFString.of('Nested'),
+      Parent: first,
+      A: { S: 'GoTo', D: [section!.ref, 'Fit'] },
+    }),
+  );
+  ctx.assign(
+    last,
+    ctx.obj({
+      Title: PDFString.of('Last'),
+      Parent: root,
+      Dest: [closing!.ref, 'Fit'],
+      Prev: first,
+    }),
+  );
+  pdf.catalog.set(PDFName.of('Outlines'), root);
+  await page.goto('/pdf/split/');
+  await page.locator('input[type=file]').setInputFiles(pdfFile('chapters.pdf', await pdf.save()));
+  await expect(page.getByRole('status')).toContainText('4 pages ready');
+  await page.getByRole('radio', { name: 'By bookmarks' }).check();
+  const download = async (count: number) =>
+    (
+      await Promise.all([
+        page.waitForEvent('download'),
+        (async () => {
+          await page.getByRole('button', { name: 'Split PDF', exact: true }).click();
+          await expect(page.getByRole('status')).toContainText(`Ready: ${count} PDFs`);
+          await page.getByRole('link', { name: /Download.*ZIP/i }).click();
+        })(),
+      ])
+    )[0];
+  await checkZip(
+    await download(3),
+    [['Front matter'], ['First chapter', 'Subsection'], ['Second chapter']],
+    info,
+    'bookmarks',
+  );
+  await page.getByRole('checkbox', { name: 'Include nested bookmarks' }).check();
+  await checkZip(
+    await download(4),
+    [['Front matter'], ['First chapter'], ['Subsection'], ['Second chapter']],
+    info,
+    'nested-bookmarks',
+  );
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+  expect(network.external).toEqual([]);
+  expect(JSON.stringify(network.requests)).not.toContain(privateMarker);
 });

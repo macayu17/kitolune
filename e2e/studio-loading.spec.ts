@@ -26,7 +26,7 @@ test('a missing viewer script explains the failure and reload recovers', async (
   ).toBeVisible();
   await expect(page.getByText('Preparing the experimental viewer.')).toHaveCount(0);
   await page.unroute(url);
-  await page.getByRole('button', { name: 'Reload viewer', exact: true }).click();
+  await page.getByRole('button', { name: 'Reload Studio', exact: true }).click();
   if (await page.evaluate(() => typeof OffscreenCanvas !== 'undefined')) {
     await expect(page.locator('label input[type=file]')).toBeEnabled();
   } else {

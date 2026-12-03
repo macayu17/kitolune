@@ -71,15 +71,6 @@
     font-size: 13px;
     line-height: 1.4;
   }
-  .tool-workspace-title .tool-trust {
-    gap: 0 12px;
-    margin-top: 2px;
-  }
-  .tool-trust a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 26px;
-  }
 
   /* Drop zones are a target, not a billboard. */
   .file-drop,
@@ -156,14 +147,6 @@
     margin-top: 10px;
     font-size: 13px;
     line-height: 1.5;
-  }
-  .hero-proof {
-    gap: 5px;
-    margin-top: 12px;
-  }
-  .hero-proof li {
-    padding: 3px 8px;
-    font-size: 11px;
   }
   .home-start .home-drop-panel {
     padding: 8px;
@@ -437,5 +420,43 @@
 @media (max-width: 767px) {
   .workflow-view-switch .kit-button {
     min-height: 44px;
+  }
+}
+
+/* Labels stay on one line everywhere: tiles stack icon over label, controls truncate instead of wrapping. */
+.quick-actions-grid .illustrated-tile:not(.illustrated-lead) {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.illustrated-copy {
+  min-width: 0;
+  max-width: 100%;
+}
+.tool-link-title,
+.nav-link-label,
+.workflow-switch a,
+button,
+.kit-button,
+.download-button {
+  white-space: nowrap;
+}
+.tool-link-title,
+.nav-link-label {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 480px) {
+  /* The illustration already shows the category, so the title gets the icon's column. */
+  .home-collection-grid .catalogue-item > .tool-tile.compact-tile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-collection-grid .compact-tile > .tool-symbol {
+    display: none;
+  }
+  .home-collection-grid .compact-tile .tool-link-title {
+    font-size: 13px;
   }
 }

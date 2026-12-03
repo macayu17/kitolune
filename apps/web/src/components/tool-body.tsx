@@ -25,6 +25,10 @@ const FillFormTool = dynamic(() => import('./fill-form-tool').then((m) => m.Fill
 const OcrTool = dynamic(() => import('./ocr-tool').then((m) => m.OcrTool));
 const MediaBench = dynamic(() => import('./media-bench').then((m) => m.MediaBench));
 const SpeechTool = dynamic(() => import('./speech-tool').then((m) => m.SpeechTool));
+const ScansToPdfTool = dynamic(() => import('./student-kits').then((m) => m.ScansToPdfTool));
+const PdfSizeLimitTool = dynamic(() => import('./student-kits').then((m) => m.PdfSizeLimitTool));
+const SlidesToNotesTool = dynamic(() => import('./student-kits').then((m) => m.SlidesToNotesTool));
+const ExamPhotoTool = dynamic(() => import('./student-kits').then((m) => m.ExamPhotoTool));
 const ClockTool = dynamic(() => import('./clock-tool').then((m) => m.ClockTool));
 const StringBench = dynamic(() => import('./string-bench').then((m) => m.StringBench));
 const UnitConverter = dynamic(() => import('./unit-converter').then((m) => m.UnitConverter));
@@ -36,6 +40,16 @@ const GrayTool = dynamic(() => import('./batch-tools').then((m) => m.GrayTool));
 const InsertTool = dynamic(() => import('./batch-tools').then((m) => m.InsertTool));
 const MarginTool = dynamic(() => import('./batch-tools').then((m) => m.MarginTool));
 const MixTool = dynamic(() => import('./batch-tools').then((m) => m.MixTool));
+const OrganizeTool = dynamic(() => import('./organize-tool').then((m) => m.OrganizeTool));
+const PdfTableTool = dynamic(() => import('./pdf-table-tool').then((m) => m.PdfTableTool));
+const DeskewPdfTool = dynamic(() => import('./deskew-pdf-tool').then((m) => m.DeskewPdfTool));
+const PdfScreenshotTool = dynamic(() =>
+  import('./pdf-screenshot-tool').then((m) => m.PdfScreenshotTool),
+);
+const PdfPresentationTool = dynamic(() =>
+  import('./pdf-presentation-tool').then((m) => m.PdfPresentationTool),
+);
+const PdfArchiveTool = dynamic(() => import('./pdf-archive-tool').then((m) => m.PdfArchiveTool));
 const ReportTool = dynamic(() => import('./batch-tools').then((m) => m.ReportTool));
 const SignTool = dynamic(() => import('./batch-tools').then((m) => m.SignTool));
 const SizeSplitTool = dynamic(() => import('./batch-tools').then((m) => m.SizeSplitTool));
@@ -52,6 +66,8 @@ const RepackTool = dynamic(() => import('./reference-tools').then((m) => m.Repac
 const reports = {
   'pdf-metadata': ['meta', 'Download report'],
   'pdf-page-size': ['sizes', 'Download sizes'],
+  'pdf-size-analyzer': ['storage', 'Download size report'],
+  'pdf-structure': ['structure', 'Download structure report'],
   'pdf-font-inspector': ['fonts', 'Download font list'],
   'pdf-outline': ['outline', 'Download outline'],
 } as const;
@@ -69,6 +85,15 @@ export function ToolBody({
   outputMime?: string;
   parameters?: ToolDefinition['parameters'];
 }) {
+  if (id === 'extract-pdf-attachments')
+    return <PdfArchiveTool kind="attachments" limitations={limitations} />;
+  if (id === 'extract-pdf-images')
+    return <PdfArchiveTool kind="embedded-images" limitations={limitations} />;
+  if (id === 'deskew-pdf') return <DeskewPdfTool limitations={limitations} />;
+  if (id === 'pdf-screenshot') return <PdfScreenshotTool limitations={limitations} />;
+  if (id === 'pdf-presentation') return <PdfPresentationTool limitations={limitations} />;
+  if (id === 'pdf-to-csv') return <PdfTableTool limitations={limitations} />;
+  if (id === 'pdf-organizer') return <OrganizeTool limitations={limitations} />;
   if (id === 'signature-extractor') return <SignatureTool limitations={limitations} />;
   if (['qr-code-generator', 'vcard-qr', 'barcode-generator'].includes(id))
     return <BusinessCodeTool key={id} id={id} limitations={limitations} />;
@@ -85,6 +110,10 @@ export function ToolBody({
   if (id === 'image-to-text' || id === 'ocr-pdf')
     return <OcrTool key={id} kind={id === 'ocr-pdf' ? 'pdf' : 'image'} limitations={limitations} />;
   if (category === 'media') return <MediaBench key={id} id={id} limitations={limitations} />;
+  if (id === 'scans-to-pdf') return <ScansToPdfTool limitations={limitations} />;
+  if (id === 'pdf-size-limit') return <PdfSizeLimitTool limitations={limitations} />;
+  if (id === 'slides-to-notes') return <SlidesToNotesTool limitations={limitations} />;
+  if (id === 'exam-photo-resizer') return <ExamPhotoTool limitations={limitations} />;
   if (category === 'images') return <ImageBench id={id} limitations={limitations} />;
   if (category === 'files') return <FileBench id={id} limitations={limitations} />;
   if (id in reports) {

@@ -1,4 +1,5 @@
 'use client';
+import { ResultPreview } from '@/components/page-strip';
 
 import { FileDropzone } from '@/components/local-file-drop';
 
@@ -41,6 +42,7 @@ export function StudioFileTool({
   const abort = useRef<AbortController | null>(null);
   const saved = useRef<string | null>(null);
   const alive = useRef(true);
+  const [mounted, setMounted] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const [pageCount, setPageCount] = useState(0);
   const [busy, setBusy] = useState<'reading' | 'working' | null>(null);
@@ -52,6 +54,7 @@ export function StudioFileTool({
   useEffect(() => {
     alive.current = true;
     runner.current = createMergeRunner(createMergeWorker);
+    setMounted(true);
     return () => {
       alive.current = false;
       abort.current?.abort();
@@ -159,7 +162,7 @@ export function StudioFileTool({
             label="Choose a PDF"
             description="Or drop one here. Up to 32 MiB and 1,000 pages."
             accept="application/pdf,.pdf"
-            disabled={!!busy || !!result}
+            disabled={!mounted || !!busy || !!result}
             onFiles={(files) => void open(files)}
           />
           {file ? <PdfThumbnail file={file} pageCount={pageCount} /> : null}
@@ -181,9 +184,12 @@ export function StudioFileTool({
               </p>
             ) : null}
             {result ? (
-              <a className="download-button" href={result.url} download={result.name}>
-                {downloadLabel}
-              </a>
+              <>
+                <ResultPreview url={result.url} name={result.name} />
+                <a className="download-button" href={result.url} download={result.name}>
+                  {downloadLabel}
+                </a>
+              </>
             ) : null}
           </div>
           <div className="tool-actions">

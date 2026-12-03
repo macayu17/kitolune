@@ -15,6 +15,7 @@ import {
 import { MERGE_LIMITS } from '@kitolune/pdf-engine/limits';
 import { isPdfBytes } from '@kitolune/pdf-engine/signature';
 import { createMergeWorker } from '@/lib/merge-worker';
+import { PageStrip } from '@/components/page-strip';
 
 export const PdfFileContext = createContext<{ file: File | null; pageCount: number }>({
   file: null,
@@ -195,6 +196,7 @@ export function PdfSession({
               </span>
             </p>
           ) : null}
+          <PageStrip file={file} label="Pages in your PDF" pageCount={pageCount} compact />
           <p className="local-note">Your original stays on this device and is never overwritten.</p>
           {result ? (
             <p className="text-sm text-muted">
@@ -245,6 +247,13 @@ export function PdfSession({
           </div>
         </div>
       </div>
+      {result ? (
+        <PageStrip
+          file={result.blob}
+          label={`Result preview: ${result.pageCount} ${result.pageCount === 1 ? 'page' : 'pages'}. This is what downloads.`}
+          pageCount={result.pageCount}
+        />
+      ) : null}
       <details className="merge-notes">
         <summary>File limits and compatibility</summary>
         <ul>

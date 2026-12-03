@@ -2,6 +2,33 @@ import { describe, expect, it } from 'vitest';
 import { externalizeScripts } from '../scripts/externalize-inline-scripts.mjs';
 
 describe('static script externalization', () => {
+  it('keeps inline scripts in place if publishing an asset fails and can retry', () => {
+    const directory = mkdtempSync(join(tmpdir(), 'kitolune-export-'));
+    try {
+      const script = join(directory, 'scripts/externalize-inline-scripts.mjs');
+      const output = join(directory, 'apps/web/out');
+      mkdirSync(join(directory, 'scripts'));
+      mkdirSync(output, { recursive: true });
+      copyFileSync(new URL('../scripts/externalize-inline-scripts.mjs', import.meta.url), script);
+      const html = '<script>first()</script>';
+      const page = join(output, 'index.html');
+      writeFileSync(page, html);
+      let assetUrl = '';
+      const expected = externalizeScripts(html, (url) => {
+        assetUrl = url;
+      });
+      const asset = join(output, assetUrl.slice(1));
+      mkdirSync(asset, { recursive: true });
+      expect(spawnSync(process.execPath, [script]).status).not.toBe(0);
+      expect(readFileSync(page, 'utf8')).toBe(html);
+      rmdirSync(asset);
+      expect(spawnSync(process.execPath, [script]).status).toBe(0);
+      expect(readFileSync(asset, 'utf8')).toBe('first()');
+      expect(readFileSync(page, 'utf8')).toBe(expected);
+    } finally {
+      rmSync(directory, { recursive: true, force: true });
+    }
+  });
   it('preserves script bodies and parser order, sharing identical content', () => {
     const assets = new Map<string, string>();
     const html =
@@ -34,3 +61,15 @@ describe('static script externalization', () => {
     ).toBe(html);
   });
 });
+import { spawnSync } from 'node:child_process';
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  rmdirSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';

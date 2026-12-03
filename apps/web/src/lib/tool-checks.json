@@ -762,13 +762,32 @@
     "checkedOn": "2 December 2026",
     "browser": "desktop Chromium"
   },
+  "pdf-add-date": {
+    "kind": "output",
+    "checkedOn": "3 December 2026",
+    "browser": "desktop Chromium and Firefox"
+  },
   "pdf-bates-numbering": "output",
+  "pdf-extract-odd-even": {
+    "kind": "output",
+    "checkedOn": "3 December 2026",
+    "browser": "desktop Chromium and Firefox"
+  },
   "pdf-font-inspector": "output",
   "pdf-grayscale-preview": "manual",
   "pdf-headers-footers": "output",
   "pdf-margins": "output",
   "pdf-metadata": "output",
   "pdf-outline": "output",
+  "pdf-size-analyzer": "output",
+  "pdf-structure": "output",
+  "pdf-screenshot": "output",
+  "deskew-pdf": "output",
+  "pdf-to-csv": "output",
+  "pdf-presentation": "page",
+  "extract-pdf-attachments": "output",
+  "extract-pdf-images": "output",
+  "pdf-organizer": "output",
   "pdf-page-size": "output",
   "pdf-studio": "page",
   "pdf-to-html": {
@@ -1258,5 +1277,25 @@
   },
   "youtube-thumbnail": "output",
   "zip-creator": "output",
-  "zip-extractor": "output"
+  "zip-extractor": "output",
+  "scans-to-pdf": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "pdf-size-limit": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "slides-to-notes": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  },
+  "exam-photo-resizer": {
+    "kind": "output",
+    "checkedOn": "2 December 2026",
+    "browser": "desktop Chromium"
+  }
 }

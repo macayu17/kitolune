@@ -2,7 +2,7 @@ import { toolSeoName, toolsWithRoutes } from '@kitolune/tool-registry';
 import { categoryNames, hubs, type HubCategory } from '@/lib/categories';
 import { informationMetadata } from '@/lib/seo-metadata';
 
-export function ToolLinks({ category }: { category: string }) {
+export function ToolLinks({ category, compact = false }: { category: string; compact?: boolean }) {
   return (
     <ul>
       {toolsWithRoutes()
@@ -12,7 +12,7 @@ export function ToolLinks({ category }: { category: string }) {
             <a href={tool.route}>
               <strong>{toolSeoName(tool)}</strong>
               {tool.status === 'spike' ? <span> · Experimental</span> : null}
-              <p>{tool.seo.description}</p>
+              {compact ? null : <p>{tool.seo.description}</p>}
             </a>
           </li>
         ))}

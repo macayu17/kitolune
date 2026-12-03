@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { encode } from 'jpeg-js';
-import { PDFDocument, PDFName, PDFNumber, PDFRawStream, StandardFonts } from 'pdf-lib';
+import { degrees, PDFDocument, PDFName, PDFNumber, PDFRawStream, StandardFonts } from 'pdf-lib';
 import { unzipSync } from 'fflate';
 import { createTextPdf } from '@kitolune/testing-fixtures';
 import { editMore, reportPdf, splitPdfBySize } from './more-ops';
@@ -40,6 +40,16 @@ describe('more pdf operations', () => {
     expect(await reportPdf('sizes', input)).toContain('612 by 792');
     expect(await reportPdf('fonts', input)).toMatch(/Helvetica/);
     expect(await reportPdf('outline', input)).toContain('no outline');
+  });
+
+  it('counts physical pages and uses rotation to classify their displayed orientation', async () => {
+    const document = await PDFDocument.create();
+    document.addPage([612, 792]);
+    document.addPage([612, 792]).setRotation(degrees(90));
+    document.addPage([400, 400]);
+    const report = await reportPdf('sizes', await document.save());
+    expect(report).toContain('Pages: 3\nPortrait: 1 | Landscape: 1 | Square: 1');
+    expect(report).toContain('Page 2: 612 by 792 points, rotated 90 degrees (landscape)');
   });
 
   it('adds a margin, signs, inserts blanks, and mixes two files', async () => {

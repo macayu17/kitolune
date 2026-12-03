@@ -9,7 +9,7 @@ export const exportTools: ToolDefinition[] = [
     priority: 'P0',
     status: 'implemented',
     inputMime: ['application/pdf'],
-    outputMime: ['image/png', 'image/jpeg', 'application/zip'],
+    outputMime: ['image/png', 'image/jpeg', 'image/webp', 'image/tiff', 'application/zip'],
     engineId: 'pdfium',
     requiredPack: 'pdf-studio',
     requiresNetwork: false,
@@ -23,14 +23,15 @@ export const exportTools: ToolDefinition[] = [
     limitations: [
       'One PDF, up to 32 MiB and 24 exported pages. DPI is 72, 150, or 300.',
       'A page edge cannot exceed 4096 pixels, and one export stays under 12 million pixels.',
-      'PNG can keep a transparent background. JPEG is white. Annotations and form appearances are drawn into the image.',
-      'One image downloads directly. Several images download as a ZIP named page-001.png and so on.',
+      'PNG can keep a transparent background. JPEG and WebP have white backgrounds. WebP export requires a browser that can encode it.',
+      'TIFF exports uncompressed RGB with a white background. One export can contain up to 32 MiB of TIFF pixel data.',
+      'Annotations and form appearances are drawn into the image. One image downloads directly. Several download in a ZIP.',
       'The PDF Studio pack loads from this site when needed.',
     ],
     seo: {
       title: 'PDF to images privately | Kitolune',
       description:
-        'Render PDF pages to PNG or JPEG on this device. Choose the pages and DPI, then download the images.',
+        'Render PDF pages to PNG, JPEG, WebP, or TIFF on this device. Choose the pages and DPI, then download the images.',
       canonicalPath: '/pdf/pdf-to-images/',
     },
   },
