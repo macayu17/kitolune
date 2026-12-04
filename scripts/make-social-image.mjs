@@ -44,7 +44,7 @@ await card.setContent(`<!doctype html>
 </style>
 <img class="shot" src="${shot}">
 <img class="logo" src="${logo}">
-<div class="count">260+ tools.</div>
+<div class="count">460+ tools.</div>
 <h1>Private by design.<br>Ready offline.</h1>
 <p>PDF, image, text and file tools that run on your device.</p>
 <ul><li>Runs on your device</li><li>No account</li><li>Works offline after setup</li></ul>`);
