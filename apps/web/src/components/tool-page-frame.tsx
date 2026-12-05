@@ -74,42 +74,47 @@ export function ToolPageFrame({
           <figcaption>{screenshot.caption}</figcaption>
         </figure>
       ) : null}
-      {guide ? (
-        <ToolGuideSection tool={tool} guide={guide} />
-      ) : (
-        <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
-          <div>
-            <h2>How to use {toolSeoName(tool)}</h2>
-            <ol>
-              {defaultToolSteps(tool).map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            {toolCheckNote(tool.id) ? <p className="tool-check">{toolCheckNote(tool.id)}</p> : null}
-          </div>
-          <div>
-            <h2>What happens to your data</h2>
-            <p>
-              {toolSeoName(tool)} runs inside this browser tab, and the page&apos;s code comes from
-              this site. There is no application server to receive your data, and the site&apos;s
-              security policy limits connections to this site.
-            </p>
-            <p>
-              <a href="/how-it-works/">How local processing works</a>
-            </p>
-          </div>
-          {tool.limitations.length ? (
+      <details className="tool-about">
+        <summary>About this tool</summary>
+        {guide ? (
+          <ToolGuideSection tool={tool} guide={guide} />
+        ) : (
+          <section className="tool-guide" aria-label={`About ${toolSeoName(tool)}`}>
             <div>
-              <h2>Good to know</h2>
-              <ul>
-                {tool.limitations.slice(0, 5).map((limit) => (
-                  <li key={limit}>{limit}</li>
+              <h2>How to use {toolSeoName(tool)}</h2>
+              <ol>
+                {defaultToolSteps(tool).map((step) => (
+                  <li key={step}>{step}</li>
                 ))}
-              </ul>
+              </ol>
+              {toolCheckNote(tool.id) ? (
+                <p className="tool-check">{toolCheckNote(tool.id)}</p>
+              ) : null}
             </div>
-          ) : null}
-        </section>
-      )}
+            <div>
+              <h2>What happens to your data</h2>
+              <p>
+                {toolSeoName(tool)} runs inside this browser tab, and the page&apos;s code comes
+                from this site. There is no application server to receive your data, and the
+                site&apos;s security policy limits connections to this site.
+              </p>
+              <p>
+                <a href="/how-it-works/">How local processing works</a>
+              </p>
+            </div>
+            {tool.limitations.length ? (
+              <div>
+                <h2>Good to know</h2>
+                <ul>
+                  {tool.limitations.slice(0, 5).map((limit) => (
+                    <li key={limit}>{limit}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </section>
+        )}
+      </details>
       <JsonLd data={toolStructuredData(tool)} />
     </main>
   );

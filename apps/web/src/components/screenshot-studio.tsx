@@ -13,6 +13,7 @@ import {
   ArrowUpFromLine,
   Undo2,
   Redo2,
+  Shuffle,
   RotateCw,
   RotateCcw,
   Trash2,
@@ -58,6 +59,7 @@ import {
   screenshotFrames,
   screenshotLayouts,
   screenshotShadows,
+  backgroundCss,
 } from '@/lib/screenshot-looks';
 import type { ScreenshotAnalysis } from '@/lib/screenshot-analysis';
 
@@ -111,6 +113,14 @@ const inkColors = [
   ['Ink', '#111827'],
   ['White', '#ffffff'],
 ] as const;
+// Background for small previews; the blurred style uses the screenshot itself.
+const stageCss = (d: ScreenshotDesign, source: string) =>
+  d.background === 'blurred' && source
+    ? `url(${source}) center / cover`
+    : backgroundCss(
+        { mode: d.background, color: d.color, secondary: d.secondary },
+        d.gradientAngle,
+      );
 const hides = (kind: Annotation['kind']) => kind === 'blur' || kind === 'pixelate';
 const initialHistory = (): History => ({
   past: [],
@@ -169,6 +179,26 @@ export function ScreenshotStudio() {
   }
   function change(patch: Partial<ScreenshotDesign>) {
     commit({ ...d, ...patch });
+  }
+  // One click to a random but tidy composition: background, frame, shadow and layout.
+  function surprise() {
+    const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]!;
+    const bg = pick(screenshotBackgrounds.filter((b) => b.mode !== 'solid'));
+    const frame = pick(screenshotFrames);
+    const { name: _shadow, ...shadow } = pick(screenshotShadows.slice(1));
+    const { name: _layout, ...layout } = pick(screenshotLayouts.slice(0, 12));
+    change({
+      background: bg.mode,
+      color: bg.color,
+      secondary: bg.secondary,
+      frame: frame.frame,
+      ...shadow,
+      ...layout,
+      reflection: false,
+      texture: Math.random() < 0.5 ? 'grain' : 'none',
+      textureAmount: 10,
+    });
+    setFrameGroup(frame.group);
   }
   function undo() {
     setHistory((h) =>
@@ -645,6 +675,14 @@ export function ScreenshotStudio() {
           >
             <Redo2 size={16} />
           </button>
+          <button
+            onClick={surprise}
+            disabled={!mounted || busy}
+            aria-label="Surprise me"
+            data-tooltip="Surprise me · random style"
+          >
+            <Shuffle size={16} /> <span className="shot-action-label">Surprise me</span>
+          </button>
         </div>
         <div className="shot-toolbar-group">
           <button
@@ -898,6 +936,55 @@ export function ScreenshotStudio() {
                   </button>
                 </details>
               </section>
+              <section className="shot-section" aria-label="Text">
+                <h2>Text</h2>
+                <label>
+                  Headline
+                  <input
+                    maxLength={120}
+                    value={d.headline}
+                    placeholder="e.g. Your files never leave the browser"
+                    onChange={(e) => change({ headline: e.target.value })}
+                  />
+                </label>
+                <div className="shot-pair shot-inline-color">
+                  <div className="shot-segmented" role="group" aria-label="Headline position">
+                    {(['top', 'bottom'] as const).map((p) => (
+                      <button
+                        key={p}
+                        aria-pressed={d.headlinePosition === p}
+                        onClick={() => change({ headlinePosition: p })}
+                      >
+                        {p === 'top' ? 'Above' : 'Below'}
+                      </button>
+                    ))}
+                  </div>
+                  <input
+                    type="color"
+                    aria-label="Text color"
+                    value={d.headlineColor}
+                    onChange={(e) => change({ headlineColor: e.target.value })}
+                  />
+                </div>
+                <label>
+                  Watermark
+                  <input
+                    maxLength={60}
+                    value={d.watermark}
+                    placeholder="e.g. @yourhandle"
+                    onChange={(e) => change({ watermark: e.target.value })}
+                  />
+                </label>
+                <label className="shot-check">
+                  <input
+                    type="checkbox"
+                    checked={d.reflection}
+                    disabled={Boolean(d.rotateX || d.rotateY)}
+                    onChange={(e) => change({ reflection: e.target.checked })}
+                  />
+                  Reflection{d.rotateX || d.rotateY ? ' (flat layouts only)' : ''}
+                </label>
+              </section>
               <section className="shot-section" aria-label="Canvas size">
                 <h2>Canvas size</h2>
                 <div className="shot-pair">
@@ -937,13 +1024,21 @@ export function ScreenshotStudio() {
                   <option value="gradient">Gradient</option>
                   <option value="radial">Radial glow</option>
                   <option value="mesh">Soft mesh</option>
+                  <option value="conic">Color wheel</option>
+                  <option value="aurora">Aurora</option>
+                  <option value="streaks">Light streaks</option>
+                  <option value="blurred">Blurred screenshot</option>
                   <option value="solid">Solid color</option>
                   <option value="transparent">Transparent</option>
                 </select>
               </label>
               {(
                 [
+                  ['From your screenshot', 'blurred'],
+                  ['Light streaks', 'streaks'],
+                  ['Aurora', 'aurora'],
                   ['Gradients', 'gradient'],
+                  ['Color wheels', 'conic'],
                   ['Glows', 'radial'],
                   ['Mesh', 'mesh'],
                   ['Solid', 'solid'],
@@ -964,13 +1059,10 @@ export function ScreenshotStudio() {
                           }
                           style={{
                             background:
-                              mode === 'solid'
-                                ? color
-                                : mode === 'radial'
-                                  ? `radial-gradient(circle at 30% 20%,${color},${secondary})`
-                                  : mode === 'mesh'
-                                    ? `radial-gradient(circle at 85% 15%,${secondary},transparent 70%),radial-gradient(circle at 10% 90%,#ffffff88,transparent 60%),${color}`
-                                    : `linear-gradient(135deg,${color},${secondary})`,
+                              mode === 'blurred' && sourcePreview
+                                ? `url(${sourcePreview}) center / cover`
+                                : backgroundCss({ mode, color, secondary }),
+                            filter: mode === 'blurred' ? 'blur(3px)' : undefined,
                           }}
                           onClick={() => change({ background: mode, color, secondary })}
                         />
@@ -1018,6 +1110,7 @@ export function ScreenshotStudio() {
                     <option value="grain">Fine grain</option>
                     <option value="grid">Grid</option>
                     <option value="dots">Dots</option>
+                    <option value="lines">Diagonal lines</option>
                   </select>
                 </label>
                 <Range
@@ -1254,23 +1347,35 @@ export function ScreenshotStudio() {
                 />
               </div>
             ) : (
-              <div className="shot-empty">
-                <ImagePlus size={44} strokeWidth={1} />
-                <h2>Drop, paste or choose a screenshot.</h2>
-                <p>
-                  PNG, JPEG or WebP. Press <kbd>Ctrl</kbd> <kbd>V</kbd> to paste. Nothing is
-                  uploaded.
-                </p>
-                <button disabled={!mounted || busy} onClick={() => importer.current?.click()}>
-                  Choose screenshot
-                </button>
-                <button
-                  className="shot-demo-button"
-                  disabled={!mounted || busy}
-                  onClick={() => void loadDemo()}
-                >
-                  Try a demo screenshot
-                </button>
+              <div
+                className="shot-empty-canvas"
+                style={{
+                  aspectRatio: `${d.width}/${d.height}`,
+                  width: `min(100%, calc((100dvh - 330px) * ${d.width / d.height}))`,
+                  background: backgroundCss(
+                    { mode: d.background, color: d.color, secondary: d.secondary },
+                    d.gradientAngle,
+                  ),
+                }}
+              >
+                <div className="shot-empty">
+                  <ImagePlus size={44} strokeWidth={1} />
+                  <h2>Drop, paste or choose a screenshot.</h2>
+                  <p>
+                    PNG, JPEG or WebP. Press <kbd>Ctrl</kbd> <kbd>V</kbd> to paste. Nothing is
+                    uploaded.
+                  </p>
+                  <button disabled={!mounted || busy} onClick={() => importer.current?.click()}>
+                    Choose screenshot
+                  </button>
+                  <button
+                    className="shot-demo-button"
+                    disabled={!mounted || busy}
+                    onClick={() => void loadDemo()}
+                  >
+                    Try a demo screenshot
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -1407,7 +1512,7 @@ export function ScreenshotStudio() {
                   <span
                     className="shot-layout-art"
                     style={{
-                      background: `linear-gradient(135deg,${d.color},${d.secondary})`,
+                      background: stageCss(d, sourcePreview),
                     }}
                   >
                     <span
@@ -1531,7 +1636,7 @@ function TiltPad({
       className="shot-tilt-pad"
       aria-hidden
       data-dragging={dragging || undefined}
-      style={{ background: `linear-gradient(135deg,${d.color},${d.secondary})` }}
+      style={{ background: stageCss(d, source) }}
       onPointerDown={(e) => {
         pad.current?.setPointerCapture(e.pointerId);
         setDragging(true);

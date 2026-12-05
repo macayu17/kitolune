@@ -2,7 +2,7 @@ import { assertImageFile, assertImageGrid } from './image-guard';
 import { parseScreenshotDesign, screenshotMime, type ScreenshotDesign } from './screenshot-project';
 import type { ImageFile, ImageResult } from './image-render';
 import { analyzeScreenshotPixels } from './screenshot-analysis';
-import { screenshotLayout } from './screenshot-composition';
+import { headlineBand, screenshotLayout } from './screenshot-composition';
 import {
   paintScreenshotBackground,
   paintFrameBase,
@@ -85,7 +85,7 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     if (d.background === 'transparent' && request.format === 'image/jpeg') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, d.width, d.height);
-    } else paintScreenshotBackground(ctx, d);
+    } else paintScreenshotBackground(ctx, d, bitmap);
     const crop = d.crop;
     const sx = (bitmap.width * crop.left) / 100,
       sy = (bitmap.height * crop.top) / 100;
@@ -120,9 +120,11 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
       screenHeight,
       d.frame === 'phone'
         ? 22
-        : d.frame.startsWith('glass') || d.frame.startsWith('border')
-          ? Math.max(0, frameRadius(d, layout) - inset.side)
-          : 0,
+        : d.frame === 'tablet'
+          ? 10
+          : ['glass', 'glass-dark', 'border', 'border-dark', 'neon', 'stack'].includes(d.frame)
+            ? Math.max(0, frameRadius(d, layout) - inset.side)
+            : 0,
     );
     content.clip();
     content.translate(inset.side + screenWidth / 2, inset.top + screenHeight / 2);
@@ -163,8 +165,28 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
       ctx.shadowBlur = d.shadow * scale;
       ctx.shadowOffsetY = d.shadowOffset * scale;
       ctx.drawImage(layer, 0, 0, layer.width, layer.height, -w / 2, -h / 2, w, h);
+      if (d.reflection) {
+        // A mirrored copy that fades out below the frame, as if standing on glass.
+        const mirror = new OffscreenCanvas(layer.width, layer.height);
+        const m = mirror.getContext('2d');
+        if (m) {
+          m.translate(0, layer.height);
+          m.scale(1, -1);
+          m.drawImage(layer, 0, 0);
+          m.setTransform(1, 0, 0, 1, 0, 0);
+          m.globalCompositeOperation = 'destination-in';
+          const fade = m.createLinearGradient(0, 0, 0, layer.height * 0.45);
+          fade.addColorStop(0, '#0000004d');
+          fade.addColorStop(1, '#00000000');
+          m.fillStyle = fade;
+          m.fillRect(0, 0, mirror.width, mirror.height);
+          ctx.shadowColor = 'transparent';
+          ctx.drawImage(mirror, 0, 0, mirror.width, mirror.height, -w / 2, h / 2 + 6, w, h);
+        }
+      }
     }
     ctx.restore();
+    paintHeadline(ctx, d);
     for (const a of d.annotations) {
       const ax = (d.width * a.x) / 100,
         ay = (d.height * a.y) / 100,
@@ -273,6 +295,52 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
   } finally {
     bitmap.close();
   }
+}
+
+function paintHeadline(ctx: OffscreenCanvasRenderingContext2D, d: ScreenshotDesign) {
+  const band = headlineBand(d);
+  ctx.save();
+  ctx.fillStyle = d.headlineColor;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  if (band) {
+    const size = Math.max(16, Math.min(band * 0.3, d.width / 14));
+    ctx.font = `700 ${size}px system-ui, sans-serif`;
+    // Greedy wrap into at most two lines.
+    const lines: string[] = [];
+    let line = '';
+    for (const word of d.headline.trim().split(/\s+/)) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && ctx.measureText(next).width > d.width * 0.86) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    lines.push(line);
+    const shown = lines.slice(0, 2);
+    if (lines.length > 2) shown[1] += '…';
+    const center =
+      d.headlinePosition === 'top'
+        ? d.padding * 0.6 + band / 2
+        : d.height - d.padding * 0.6 - band / 2;
+    shown.forEach((text, i) =>
+      ctx.fillText(
+        text,
+        d.width / 2,
+        center + (i - (shown.length - 1) / 2) * size * 1.18,
+        d.width * 0.9,
+      ),
+    );
+  }
+  if (d.watermark.trim()) {
+    const size = Math.max(12, d.height * 0.022);
+    ctx.font = `600 ${size}px system-ui, sans-serif`;
+    ctx.globalAlpha = 0.75;
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(d.watermark.trim(), d.width - size * 1.2, d.height - size, d.width * 0.5);
+  }
+  ctx.restore();
 }
 
 // Hides a region of what is already drawn. Built from scaling, not ctx.filter, so it cannot

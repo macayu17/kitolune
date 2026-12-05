@@ -3259,13 +3259,45 @@ body:has(.workspace-sidebar[data-expanded='true']) {
   }
 }
 
+.tool-about {
+  margin-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.tool-about > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-block: 12px;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 14px;
+  list-style: none;
+}
+.tool-about > summary::-webkit-details-marker {
+  display: none;
+}
+.tool-about > summary::before {
+  content: '+';
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 13px;
+}
+.tool-about[open] > summary::before {
+  content: '−';
+}
+.tool-about > summary:hover {
+  color: var(--text);
+}
 .tool-guide {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
-  margin-top: 48px;
-  padding-top: 32px;
-  border-top: 1px solid var(--border);
+  padding-block: 8px 16px;
 }
 .tool-guide > * {
   min-width: 0;

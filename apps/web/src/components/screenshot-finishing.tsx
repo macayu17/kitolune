@@ -26,7 +26,7 @@ export function ScreenshotLooks({
   return (
     <details className="shot-section shot-look-section" open>
       <summary>
-        Start with a look <span>6 built in</span>
+        Start with a look <span>{screenshotLooks.length} built in</span>
       </summary>
       <div className="shot-look-grid">
         {screenshotLooks.map((look) => {

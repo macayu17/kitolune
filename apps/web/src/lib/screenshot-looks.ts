@@ -75,6 +75,42 @@ export const screenshotBackgrounds = [
   { name: 'Stone', color: '#e7e5e4', secondary: '#e7e5e4', mode: 'solid' },
   { name: 'Bubblegum', color: '#ffd1e8', secondary: '#ffd1e8', mode: 'solid' },
   { name: 'Pistachio', color: '#dff0d8', secondary: '#dff0d8', mode: 'solid' },
+  { name: 'Spectrum', color: '#ff5f6d', secondary: '#4f46e5', mode: 'conic' },
+  { name: 'Candy wheel', color: '#f9a8d4', secondary: '#93c5fd', mode: 'conic' },
+  { name: 'Citrus wheel', color: '#fde047', secondary: '#fb7185', mode: 'conic' },
+  { name: 'Ocean wheel', color: '#22d3ee', secondary: '#6366f1', mode: 'conic' },
+  { name: 'Forest wheel', color: '#86efac', secondary: '#0f766e', mode: 'conic' },
+  { name: 'Northern lights', color: '#22d3a6', secondary: '#7c3aed', mode: 'aurora' },
+  { name: 'Ember aurora', color: '#f97316', secondary: '#db2777', mode: 'aurora' },
+  { name: 'Ice aurora', color: '#38bdf8', secondary: '#a5b4fc', mode: 'aurora' },
+  { name: 'Lime aurora', color: '#a3e635', secondary: '#0ea5e9', mode: 'aurora' },
+  { name: 'Rose aurora', color: '#fb7185', secondary: '#c084fc', mode: 'aurora' },
+  { name: 'Gold aurora', color: '#fbbf24', secondary: '#f43f5e', mode: 'aurora' },
+  { name: 'Red light', color: '#ef233c', secondary: '#3a86ff', mode: 'streaks' },
+  { name: 'Blue light', color: '#3a86ff', secondary: '#8338ec', mode: 'streaks' },
+  { name: 'Sun light', color: '#ffbe0b', secondary: '#fb5607', mode: 'streaks' },
+  { name: 'Mint light', color: '#2ec4b6', secondary: '#cbf3f0', mode: 'streaks' },
+  { name: 'Pink light', color: '#ff006e', secondary: '#ffbe0b', mode: 'streaks' },
+  { name: 'Violet light', color: '#9d4edd', secondary: '#48cae4', mode: 'streaks' },
+  { name: 'Screenshot blur', color: '#000000', secondary: '#000000', mode: 'blurred' },
+  { name: 'Screenshot haze', color: '#ffffff', secondary: '#ffffff', mode: 'blurred' },
+  { name: 'Dusk', color: '#355c7d', secondary: '#c06c84', mode: 'gradient' },
+  { name: 'Mojito', color: '#1d976c', secondary: '#93f9b9', mode: 'gradient' },
+  { name: 'Hydrangea', color: '#a18cd1', secondary: '#fbc2eb', mode: 'gradient' },
+  { name: 'Peony', color: '#ee9ca7', secondary: '#ffdde1', mode: 'gradient' },
+  { name: 'Volcano', color: '#200122', secondary: '#6f0000', mode: 'gradient' },
+  { name: 'Abyss', color: '#000428', secondary: '#004e92', mode: 'gradient' },
+  { name: 'Matcha', color: '#c9d6a3', secondary: '#6b8f47', mode: 'radial' },
+  { name: 'Lava lamp', color: '#ff4e50', secondary: '#1a0b2e', mode: 'radial' },
+  { name: 'Moonlight', color: '#7f8fa6', secondary: '#0c1222', mode: 'radial' },
+  { name: 'Cherry', color: '#eb3349', secondary: '#f45c43', mode: 'mesh' },
+  { name: 'Lagoon night', color: '#0f2027', secondary: '#2c5364', mode: 'mesh' },
+  { name: 'Mauve', color: '#e0b0ff', secondary: '#6a4c93', mode: 'mesh' },
+  { name: 'Ink black', color: '#0a0a0a', secondary: '#0a0a0a', mode: 'solid' },
+  { name: 'Signal red', color: '#ef4444', secondary: '#ef4444', mode: 'solid' },
+  { name: 'Electric blue', color: '#2563eb', secondary: '#2563eb', mode: 'solid' },
+  { name: 'Butter yellow', color: '#fde68a', secondary: '#fde68a', mode: 'solid' },
+  { name: 'Lilac solid', color: '#ddd6fe', secondary: '#ddd6fe', mode: 'solid' },
 ] satisfies Array<{
   name: string;
   color: string;
@@ -128,6 +164,54 @@ export const screenshotLooks = [
     description: 'Just the image, with room to breathe.',
     background: 'Porcelain',
     frame: 'none',
+    tilt: 0,
+    texture: 'none',
+  },
+  {
+    name: 'Spotlight',
+    description: 'Bold light streaks behind a glass edge.',
+    background: 'Red light',
+    frame: 'glass-dark',
+    tilt: 0,
+    texture: 'grain',
+  },
+  {
+    name: 'Aurora',
+    description: 'Glowing colour on near-black.',
+    background: 'Northern lights',
+    frame: 'neon',
+    tilt: 0,
+    texture: 'grain',
+  },
+  {
+    name: 'Scrapbook',
+    description: 'Taped to warm paper.',
+    background: 'Cream',
+    frame: 'tape',
+    tilt: -2,
+    texture: 'grain',
+  },
+  {
+    name: 'Terminal',
+    description: 'A dark shell window for code.',
+    background: 'Abyss',
+    frame: 'terminal',
+    tilt: 0,
+    texture: 'dots',
+  },
+  {
+    name: 'Tablet',
+    description: 'A tablet on a soft gradient.',
+    background: 'Hydrangea',
+    frame: 'tablet',
+    tilt: 0,
+    texture: 'none',
+  },
+  {
+    name: 'Stacked',
+    description: 'Cards stacked behind the shot.',
+    background: 'Spectrum',
+    frame: 'stack',
     tilt: 0,
     texture: 'none',
   },
@@ -300,6 +384,29 @@ export const screenshotLayouts = [
   },
   { name: 'Half right', rotateX: 0, rotateY: 0, tilt: 0, imageScale: 1.2, offsetX: 30, offsetY: 0 },
   { name: 'Float tilt', rotateX: 0, rotateY: 0, tilt: -6, imageScale: 0.9, offsetX: 0, offsetY: 0 },
+  { name: 'Half top', rotateX: 0, rotateY: 0, tilt: 0, imageScale: 1.2, offsetX: 0, offsetY: -28 },
+  { name: 'Half left', rotateX: 0, rotateY: 0, tilt: 0, imageScale: 1.2, offsetX: -30, offsetY: 0 },
+  {
+    name: 'Corner peek',
+    rotateX: 0,
+    rotateY: 0,
+    tilt: 0,
+    imageScale: 1.3,
+    offsetX: 22,
+    offsetY: 22,
+  },
+  { name: 'Ramp', rotateX: 30, rotateY: 0, tilt: 0, imageScale: 1.05, offsetX: 0, offsetY: 8 },
+  {
+    name: 'Billboard',
+    rotateX: -18,
+    rotateY: 0,
+    tilt: 0,
+    imageScale: 0.95,
+    offsetX: 0,
+    offsetY: -4,
+  },
+  { name: 'Spin', rotateX: 12, rotateY: -30, tilt: 8, imageScale: 0.9, offsetX: 0, offsetY: 0 },
+  { name: 'Small', rotateX: 0, rotateY: 0, tilt: 0, imageScale: 0.7, offsetX: 0, offsetY: 0 },
 ] satisfies Array<
   Pick<ScreenshotDesign, 'rotateX' | 'rotateY' | 'tilt' | 'imageScale' | 'offsetX' | 'offsetY'> & {
     name: string;
@@ -311,6 +418,9 @@ export const screenshotShadows = [
   { name: 'Hug', shadow: 10, shadowOpacity: 30, shadowOffset: 4 },
   { name: 'Soft', shadow: 40, shadowOpacity: 22, shadowOffset: 14 },
   { name: 'Strong', shadow: 70, shadowOpacity: 40, shadowOffset: 34 },
+  { name: 'Float', shadow: 90, shadowOpacity: 30, shadowOffset: 60 },
+  { name: 'Halo', shadow: 80, shadowOpacity: 45, shadowOffset: 0 },
+  { name: 'Hard', shadow: 1, shadowOpacity: 55, shadowOffset: 18 },
 ] satisfies Array<
   Pick<ScreenshotDesign, 'shadow' | 'shadowOpacity' | 'shadowOffset'> & { name: string }
 >;
@@ -323,14 +433,47 @@ export const screenshotFrames = [
   { group: 'Image', frame: 'border', name: 'Border' },
   { group: 'Image', frame: 'border-dark', name: 'Border dark' },
   { group: 'Image', frame: 'polaroid', name: 'Polaroid' },
+  { group: 'Image', frame: 'stack', name: 'Stack' },
+  { group: 'Image', frame: 'neon', name: 'Neon' },
+  { group: 'Image', frame: 'tape', name: 'Tape' },
   { group: 'Browser', frame: 'browser', name: 'Browser light' },
   { group: 'Browser', frame: 'browser-dark', name: 'Browser dark' },
   { group: 'Browser', frame: 'desktop', name: 'Window light' },
   { group: 'Browser', frame: 'desktop-dark', name: 'Window dark' },
+  { group: 'Browser', frame: 'terminal', name: 'Terminal' },
   { group: 'Device', frame: 'phone', name: 'Phone' },
   { group: 'Device', frame: 'laptop', name: 'Laptop' },
+  { group: 'Device', frame: 'tablet', name: 'Tablet' },
 ] satisfies Array<{
   group: 'Image' | 'Browser' | 'Device';
   frame: ScreenshotDesign['frame'];
   name: string;
 }>;
+
+// CSS that approximates a background, for swatches and the empty canvas.
+export function backgroundCss(
+  b: { mode: ScreenshotDesign['background']; color: string; secondary: string },
+  angle = 135,
+) {
+  const { color: a, secondary: c } = b;
+  switch (b.mode) {
+    case 'solid':
+      return a;
+    case 'radial':
+      return `radial-gradient(circle at 30% 20%, ${a}, ${c} 80%)`;
+    case 'mesh':
+      return `radial-gradient(circle at 15% 90%, #ffffff88, transparent 55%), radial-gradient(circle at 85% 15%, ${c}, transparent 70%), ${a}`;
+    case 'conic':
+      return `conic-gradient(from ${angle}deg, ${a}, ${c}, ${a})`;
+    case 'aurora':
+      return `radial-gradient(circle at 15% 20%, ${a}dd, transparent 60%), radial-gradient(circle at 90% 35%, ${c}dd, transparent 60%), radial-gradient(circle at 50% 105%, ${a}99, transparent 55%), #07080c`;
+    case 'streaks':
+      return `linear-gradient(${angle - 90}deg, transparent 20%, ${c}aa 27%, transparent 34%, transparent 38%, ${a} 50%, transparent 62%, transparent 66%, ${c}88 72%, transparent 78%), #08090d`;
+    case 'blurred':
+      return `linear-gradient(135deg, #94a3b8, #475569)`;
+    case 'transparent':
+      return 'repeating-conic-gradient(#8884 0 25%, transparent 0 50%) 0 0 / 12px 12px';
+    default:
+      return `linear-gradient(${angle}deg, ${a}, ${c})`;
+  }
+}

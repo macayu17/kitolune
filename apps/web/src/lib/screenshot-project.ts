@@ -36,7 +36,24 @@ export const frameKinds = [
   'polaroid',
   'phone',
   'laptop',
+  'tablet',
+  'terminal',
+  'stack',
+  'neon',
+  'tape',
 ] as const;
+export const backgroundKinds = [
+  'solid',
+  'gradient',
+  'radial',
+  'mesh',
+  'conic',
+  'aurora',
+  'streaks',
+  'blurred',
+  'transparent',
+] as const;
+export const textureKinds = ['none', 'grain', 'grid', 'dots', 'lines'] as const;
 export type Annotation = {
   id: string;
   kind: (typeof annotationKinds)[number];
@@ -53,7 +70,7 @@ export type Annotation = {
 export type ScreenshotDesign = {
   width: number;
   height: number;
-  background: 'solid' | 'gradient' | 'radial' | 'mesh' | 'transparent';
+  background: (typeof backgroundKinds)[number];
   color: string;
   secondary: string;
   padding: number;
@@ -62,7 +79,13 @@ export type ScreenshotDesign = {
   frame: (typeof frameKinds)[number];
   frameTitle: string;
   gradientAngle: number;
-  texture: 'none' | 'grain' | 'grid' | 'dots';
+  texture: (typeof textureKinds)[number];
+  // Optional headline band above or below the screenshot, for store and social posts.
+  headline: string;
+  headlineColor: string;
+  headlinePosition: 'top' | 'bottom';
+  watermark: string;
+  reflection: boolean;
   textureAmount: number;
   imageScale: number;
   offsetX: number;
@@ -84,9 +107,9 @@ export type ScreenshotDesign = {
 export const defaultScreenshot: ScreenshotDesign = {
   width: 1600,
   height: 1000,
-  background: 'gradient',
-  color: '#dce4ed',
-  secondary: '#b6bdcf',
+  background: 'streaks',
+  color: '#ef233c',
+  secondary: '#3a86ff',
   padding: 100,
   radius: 18,
   shadow: 28,
@@ -95,6 +118,11 @@ export const defaultScreenshot: ScreenshotDesign = {
   crop: { left: 0, top: 0, right: 0, bottom: 0 },
   annotations: [],
   frameTitle: '',
+  headline: '',
+  headlineColor: '#ffffff',
+  headlinePosition: 'top',
+  watermark: '',
+  reflection: false,
   gradientAngle: 135,
   texture: 'none',
   textureAmount: 12,
@@ -152,7 +180,7 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
     !number(v.width, 128, 4096) ||
     !number(v.height, 128, 4096) ||
     v.width * v.height > 16_000_000 ||
-    !['solid', 'gradient', 'radial', 'mesh', 'transparent'].includes(v.background) ||
+    !backgroundKinds.includes(v.background) ||
     !color(v.color) ||
     !color(v.secondary) ||
     !number(v.padding, 0, Math.min(v.width, v.height) * 0.4) ||
@@ -162,7 +190,14 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
     v.height - 2 * v.padding - frameInsets(v.frame).top - frameInsets(v.frame).bottom < 1 ||
     v.width - 2 * v.padding - 2 * frameInsets(v.frame).side < 1 ||
     !number(v.gradientAngle, 0, 360) ||
-    !['none', 'grain', 'grid', 'dots'].includes(v.texture) ||
+    !textureKinds.includes(v.texture) ||
+    typeof v.headline !== 'string' ||
+    v.headline.length > 120 ||
+    !color(v.headlineColor) ||
+    !['top', 'bottom'].includes(v.headlinePosition) ||
+    typeof v.watermark !== 'string' ||
+    v.watermark.length > 60 ||
+    typeof v.reflection !== 'boolean' ||
     !number(v.textureAmount, 0, 40) ||
     !number(v.imageScale, 0.3, 1.6) ||
     !number(v.offsetX, -60, 60) ||

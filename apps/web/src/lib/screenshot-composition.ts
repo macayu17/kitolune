@@ -7,8 +7,18 @@ export function frameInsets(frame: ScreenshotDesign['frame']) {
   if (frame === 'glass' || frame === 'glass-dark') return { side: 14, top: 14, bottom: 14 };
   if (frame === 'border' || frame === 'border-dark') return { side: 12, top: 12, bottom: 12 };
   if (frame === 'polaroid') return { side: 18, top: 18, bottom: 58 };
+  if (frame === 'tablet') return { side: 22, top: 22, bottom: 22 };
+  if (frame === 'terminal') return { side: 0, top: 34, bottom: 0 };
+  if (frame === 'stack') return { side: 0, top: 26, bottom: 0 };
+  if (frame === 'neon') return { side: 6, top: 6, bottom: 6 };
+  if (frame === 'tape') return { side: 16, top: 16, bottom: 16 };
   if (frame.startsWith('desktop')) return { side: 0, top: 34, bottom: 0 };
   return { side: 0, top: frame.startsWith('browser') ? 40 : 0, bottom: 0 };
+}
+
+// Height reserved for the headline text; none when the headline is empty.
+export function headlineBand(d: ScreenshotDesign) {
+  return d.headline.trim() ? Math.round(d.height * 0.2) : 0;
 }
 
 export function screenshotLayout(d: ScreenshotDesign, width: number, height: number) {
@@ -17,10 +27,18 @@ export function screenshotLayout(d: ScreenshotDesign, width: number, height: num
   const quarter = d.turn === 90 || d.turn === 270,
     iw = quarter ? sh : sw,
     ih = quarter ? sw : sh;
-  const inset = frameInsets(d.frame),
+  const band = headlineBand(d),
+    inset = frameInsets(d.frame),
     availableWidth = d.width - 2 * d.padding,
-    availableHeight = d.height - 2 * d.padding;
-  const ratio = d.frame === 'phone' ? 9 / 19.5 : d.frame === 'laptop' ? 16 / 10 : iw / ih;
+    availableHeight = Math.max(1, d.height - 2 * d.padding - band);
+  const ratio =
+    d.frame === 'phone'
+      ? 9 / 19.5
+      : d.frame === 'laptop'
+        ? 16 / 10
+        : d.frame === 'tablet'
+          ? 4 / 3
+          : iw / ih;
   const screenHeight = Math.max(
     1,
     Math.min(availableHeight - inset.top - inset.bottom, (availableWidth - 2 * inset.side) / ratio),
@@ -45,7 +63,10 @@ export function screenshotLayout(d: ScreenshotDesign, width: number, height: num
   const factor =
     Math.min(1, availableWidth / rotatedWidth, availableHeight / rotatedHeight) * d.imageScale;
   const centerX = d.width / 2 + (d.width * d.offsetX) / 100,
-    centerY = d.height / 2 + (d.height * d.offsetY) / 100;
+    centerY =
+      d.height / 2 +
+      (d.height * d.offsetY) / 100 +
+      (d.headlinePosition === 'top' ? band / 2 : -band / 2);
   const sourceScale = Math.min(screenWidth / iw, screenHeight / ih);
   return {
     screenWidth,

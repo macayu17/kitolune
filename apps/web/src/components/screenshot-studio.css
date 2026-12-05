@@ -4,18 +4,47 @@
   padding: 6px 10px 10px;
 }
 .screenshot-studio {
-  --shot-stage: color-mix(in srgb, var(--page) 82%, #000 18%);
+  /* The editor is always a dark app surface, whatever the site theme. */
+  --page: #0b0b0d;
+  --surface: #121215;
+  --shot-raised: #1a1a1f;
+  --border: #ffffff17;
+  --text: #ededf0;
+  --text-muted: #a1a1aa;
+  --accent: #a594ff;
+  --accent-soft: #a594ff1f;
+  --accent-strong: #c9bfff;
+  --on-accent: #0b0b0f;
+  --danger: #ff8a8a;
+  --success: #4ade80;
+  --shot-stage: #060607;
+  --shot-glow: linear-gradient(135deg, #b9adff, #ff9bd6 55%, #ffc39b);
+  color-scheme: dark;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto auto auto;
   height: calc(100dvh - 64px);
   min-height: 660px;
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  border: 1px solid #ffffff1a;
+  border-radius: 18px;
   overflow: hidden;
   background: var(--surface);
+  color: var(--text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  letter-spacing: -0.005em;
+  box-shadow: 0 30px 80px -30px #000000aa;
 }
-:root[data-theme='dark'] .screenshot-studio {
-  --shot-stage: color-mix(in srgb, var(--page) 70%, #000 30%);
+.screenshot-studio .tool-workspace-title,
+.screenshot-studio h1 {
+  font-family: inherit;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
 /* Controls */
@@ -1099,4 +1128,305 @@
   .screenshot-studio *::before {
     transition: none !important;
   }
+}
+
+/* ---- Look: a dark, quiet editor where the canvas supplies the colour ---- */
+.screenshot-studio,
+.shot-controls-pane {
+  scrollbar-color: #ffffff26 transparent;
+}
+.screenshot-studio button {
+  background: transparent;
+  border-color: #ffffff12;
+  color: var(--text);
+}
+.screenshot-studio button:hover:not(:disabled) {
+  background: #ffffff0d;
+  border-color: #ffffff26;
+}
+.screenshot-studio button[aria-pressed='true'] {
+  background: #ffffff10;
+  border-color: #ffffffd9;
+  box-shadow: none;
+}
+.screenshot-studio input,
+.screenshot-studio select {
+  background: #0b0b0d;
+  border-color: #ffffff14;
+}
+.screenshot-studio input:hover,
+.screenshot-studio select:hover {
+  border-color: #ffffff2e;
+}
+.shot-toolbar {
+  background: #0e0e11;
+  border-bottom-color: #ffffff0f;
+  padding-block: 10px;
+}
+.shot-size-picker select {
+  background: #18181c;
+  border-radius: 10px;
+}
+.shot-controls-pane,
+.shot-layers-pane {
+  background: #0f0f12;
+  border-color: #ffffff0f;
+}
+.shot-tabs {
+  background: #0f0f12;
+  border-bottom-color: #ffffff0f;
+}
+.screenshot-studio .shot-tabs {
+  margin: 10px 12px 0;
+  padding: 3px;
+  border: 1px solid #ffffff12;
+  border-radius: 12px;
+  background: #0b0b0d;
+}
+.screenshot-studio .shot-tabs button[aria-selected='true'] {
+  background: #232329;
+  border-color: transparent;
+  color: #fff;
+}
+.shot-section > h2,
+.shot-subheading,
+.shot-section > summary {
+  color: #8f8f99;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+.shot-segmented {
+  background: #0b0b0d;
+  border-color: #ffffff12;
+}
+.screenshot-studio .shot-segmented button[aria-pressed='true'] {
+  background: #26262c;
+  border-color: transparent;
+  box-shadow: 0 1px 2px #0008;
+}
+
+/* Sliders: thin track, bright thumb. */
+.screenshot-studio input[type='range'] {
+  appearance: none;
+  height: 20px;
+  background: transparent;
+}
+.screenshot-studio input[type='range']::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #ffffff1f;
+}
+.screenshot-studio input[type='range']::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: #ffffff1f;
+}
+.screenshot-studio input[type='range']::-moz-range-progress {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.screenshot-studio input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 0 3px #a594ff40,
+    0 1px 3px #000a;
+}
+.screenshot-studio input[type='range']::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px #a594ff40;
+}
+.shot-range output,
+.shot-range > span > span {
+  color: #d4d4d8;
+}
+
+/* Preset tiles: white cards on dark tiles, a white ring when chosen. */
+.screenshot-studio .shot-card,
+.screenshot-studio .shot-look-grid > button,
+.screenshot-studio .shot-layout-grid > button {
+  border-color: transparent;
+  background: transparent;
+  color: #a1a1aa;
+}
+.screenshot-studio .shot-card[aria-pressed='true'],
+.screenshot-studio .shot-look-grid > button[aria-pressed='true'],
+.screenshot-studio .shot-layout-grid > button[aria-pressed='true'] {
+  border-color: #ffffffd9;
+  background: #ffffff08;
+  color: #fff;
+}
+.shot-frame-art,
+.shot-shadow-art {
+  background: linear-gradient(135deg, #2b2b33, #1a1a1f);
+  border: 1px solid #ffffff0f;
+}
+.shot-frame-art[data-frame='stack'] > span {
+  box-shadow:
+    0 -5px 0 -2px #ffffff55,
+    0 -9px 0 -4px #ffffff33;
+}
+.shot-frame-art[data-frame='neon'] > span {
+  outline: 3px solid #a594ff;
+  box-shadow: 0 0 12px #ff6ad5aa;
+}
+.shot-frame-art[data-frame='tape'] > span {
+  border: 3px solid #fbfaf7;
+}
+.shot-frame-art[data-frame='tape'] > span::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 16px;
+  height: 6px;
+  background: #f3e6b8cc;
+  transform: rotate(-30deg);
+}
+.shot-frame-art[data-frame='terminal'] > span {
+  border-top: 7px solid #16181d;
+  background: #0f1115;
+}
+.shot-frame-art[data-frame='tablet'] > span {
+  width: 54%;
+  height: 76%;
+  border: 4px solid #1c2129;
+  border-radius: 6px;
+}
+.shot-shadow-art[data-shadow='float'] > span {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 18px -4px #000000a0;
+}
+.shot-shadow-art[data-shadow='halo'] > span {
+  box-shadow: 0 0 18px 2px #ffffff55;
+}
+.shot-shadow-art[data-shadow='hard'] > span {
+  box-shadow: 5px 5px 0 #000000b0;
+}
+.shot-swatches {
+  gap: 7px;
+}
+.screenshot-studio .shot-swatches button {
+  border: 1px solid #ffffff14;
+  border-radius: 10px;
+}
+.screenshot-studio .shot-swatches button[aria-pressed='true'] {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Stage */
+.shot-center {
+  background-color: var(--shot-stage);
+  background-image: radial-gradient(#ffffff12 1px, transparent 1px);
+}
+.shot-canvas-controls {
+  color: #8f8f99;
+}
+.shot-preview-wrap {
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 1px #ffffff14,
+    0 30px 80px -20px #000000cc;
+}
+.shot-empty-canvas {
+  position: relative;
+  display: grid;
+  place-items: center;
+  max-height: 100%;
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px #ffffff14,
+    0 30px 80px -20px #000000cc;
+}
+.shot-empty-canvas > .shot-empty {
+  border: 1px solid #ffffff24;
+  background: #0b0b0db8;
+  backdrop-filter: blur(18px) saturate(1.3);
+  color: #fff;
+}
+.shot-empty svg {
+  color: #fff;
+}
+.screenshot-studio .shot-empty button:first-of-type,
+.screenshot-studio .shot-export-primary {
+  background: var(--shot-glow);
+  border: 0;
+  color: #0b0b0f;
+  font-weight: 650;
+}
+.screenshot-studio .shot-empty button:first-of-type:hover:not(:disabled),
+.screenshot-studio .shot-export-primary:hover:not(:disabled) {
+  background: var(--shot-glow);
+  filter: brightness(1.08);
+}
+
+/* Floating dock */
+.shot-dock {
+  border-color: #ffffff1a;
+  background: #17171bd9;
+  backdrop-filter: blur(16px);
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px #00000066,
+    0 18px 40px -10px #000000cc;
+}
+.screenshot-studio .shot-dock-tools button:hover:not(:disabled) {
+  background: #ffffff12;
+}
+.screenshot-studio .shot-dock-tools button[aria-pressed='true'] {
+  background: #f4f4f5;
+  border-color: #f4f4f5;
+  color: #0b0b0f;
+}
+.screenshot-studio .shot-ink {
+  border-color: #17171b;
+  box-shadow: 0 0 0 1px #ffffff26;
+}
+.screenshot-studio .shot-ink[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px #fff;
+}
+.shot-dock-inks,
+.shot-dock-stroke {
+  border-left-color: #ffffff17;
+}
+
+.shot-tilt-pad {
+  border-color: #ffffff14;
+}
+.shot-layer-settings,
+.shot-insight {
+  background: #16161a;
+  border-color: #ffffff12;
+}
+.shot-export {
+  background: #0e0e11;
+  border-top-color: #ffffff0f;
+}
+.shot-limitations,
+.shot-error {
+  background: #0e0e11;
+  border-top-color: #ffffff0f;
+}
+.shot-check {
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+  color: var(--text) !important;
+  font-size: 12px !important;
+}
+.screenshot-studio .shot-check input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--accent);
 }

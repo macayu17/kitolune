@@ -3,6 +3,8 @@ import { encode } from 'jpeg-js';
 import { canvasPresets } from './screenshot-looks';
 import {
   annotationKinds,
+  backgroundKinds,
+  textureKinds,
   defaultScreenshot,
   frameKinds,
   parseScreenshotDesign,
@@ -85,5 +87,22 @@ describe('screenshot projects', () => {
           parseScreenshotDesign({ ...defaultScreenshot, width, height, frame, padding }),
         ).not.toThrow();
       }
+  });
+  it('accepts every background and texture and bounds headline text', () => {
+    for (const background of backgroundKinds)
+      for (const texture of textureKinds)
+        expect(
+          parseScreenshotDesign({ ...defaultScreenshot, background, texture }).background,
+        ).toBe(background);
+    expect(
+      parseScreenshotDesign({ ...defaultScreenshot, headline: 'Hi', reflection: true }).reflection,
+    ).toBe(true);
+    expect(() =>
+      parseScreenshotDesign({ ...defaultScreenshot, headline: 'x'.repeat(121) }),
+    ).toThrow();
+    expect(() =>
+      parseScreenshotDesign({ ...defaultScreenshot, headlinePosition: 'left' }),
+    ).toThrow();
+    expect(() => parseScreenshotDesign({ ...defaultScreenshot, reflection: 'yes' })).toThrow();
   });
 });
