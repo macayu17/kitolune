@@ -32,7 +32,7 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     !Array.isArray(request.files) ||
     request.files.length !== 1 ||
     !['image/png', 'image/jpeg', 'image/webp'].includes(request.format) ||
-    ![1, 2].includes(request.scale) ||
+    ![1, 2, 3, 4].includes(request.scale) ||
     typeof request.preview !== 'boolean' ||
     (request.analyze !== undefined && typeof request.analyze !== 'boolean')
   )
@@ -118,7 +118,11 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
       inset.top,
       screenWidth,
       screenHeight,
-      d.frame === 'phone' ? 22 : 0,
+      d.frame === 'phone'
+        ? 22
+        : d.frame.startsWith('glass') || d.frame.startsWith('border')
+          ? Math.max(0, frameRadius(d, layout) - inset.side)
+          : 0,
     );
     content.clip();
     content.translate(inset.side + screenWidth / 2, inset.top + screenHeight / 2);
@@ -127,19 +131,39 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
     content.drawImage(bitmap, sx, sy, sw, sh, (-sw * fit) / 2, (-sh * fit) / 2, sw * fit, sh * fit);
     content.restore();
     paintFrameDetails(content, d, layout);
-    ctx.save();
-    ctx.translate(layout.centerX, layout.centerY);
-    ctx.rotate((d.tilt * Math.PI) / 180);
-    ctx.scale(layout.factor, layout.factor);
-    ctx.shadowColor = d.shadow
+    const shadowColor = d.shadow
       ? d.shadowColor +
         Math.round((d.shadowOpacity / 100) * 255)
           .toString(16)
           .padStart(2, '0')
       : 'transparent';
-    ctx.shadowBlur = d.shadow * scale;
-    ctx.shadowOffsetY = d.shadowOffset * scale;
-    ctx.drawImage(layer, 0, 0, layer.width, layer.height, -w / 2, -h / 2, w, h);
+    ctx.save();
+    if (d.rotateX || d.rotateY) {
+      // Perspective cannot be drawn with a 2D transform, so warp the frame onto a mesh first.
+      const warped = new OffscreenCanvas(width, height);
+      const target = warped.getContext('2d');
+      if (!target) throw new Error('This browser could not draw the 3D view.');
+      warpLayer(target, layer, (u, v) => {
+        const [px, py] = layout.project(u * w - w / 2, v * h - h / 2);
+        return [
+          (layout.centerX + (px + layout.shiftX) * layout.factor) * scale,
+          (layout.centerY + (py + layout.shiftY) * layout.factor) * scale,
+        ];
+      });
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.shadowColor = shadowColor;
+      ctx.shadowBlur = d.shadow * scale;
+      ctx.shadowOffsetY = d.shadowOffset * scale;
+      ctx.drawImage(warped, 0, 0);
+    } else {
+      ctx.translate(layout.centerX, layout.centerY);
+      ctx.rotate((d.tilt * Math.PI) / 180);
+      ctx.scale(layout.factor, layout.factor);
+      ctx.shadowColor = shadowColor;
+      ctx.shadowBlur = d.shadow * scale;
+      ctx.shadowOffsetY = d.shadowOffset * scale;
+      ctx.drawImage(layer, 0, 0, layer.width, layer.height, -w / 2, -h / 2, w, h);
+    }
     ctx.restore();
     for (const a of d.annotations) {
       const ax = (d.width * a.x) / 100,
@@ -151,8 +175,27 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
       ctx.fillStyle = a.color;
       ctx.lineWidth = Math.max(2, a.size / 8);
       ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       if (a.kind === 'rectangle') {
-        ctx.strokeRect(ax, ay, aw, ah);
+        ctx.beginPath();
+        ctx.roundRect(ax, ay, aw, ah, Math.min(10, Math.abs(aw) / 2, Math.abs(ah) / 2));
+        ctx.stroke();
+      }
+      if (a.kind === 'line') {
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(ax + aw, ay + ah);
+        ctx.stroke();
+      }
+      if (a.kind === 'pen' && a.points) {
+        ctx.beginPath();
+        for (let i = 0; i < a.points.length; i += 2) {
+          const px = (d.width * a.points[i]!) / 100,
+            py = (d.height * a.points[i + 1]!) / 100;
+          if (i) ctx.lineTo(px, py);
+          else ctx.moveTo(px, py);
+        }
+        ctx.stroke();
       }
       if (a.kind === 'ellipse') {
         ctx.beginPath();
@@ -267,5 +310,70 @@ export function obscure(
   ctx.imageSmoothingQuality = 'high';
   ctx.clearRect(left, top, w, h);
   ctx.drawImage(small, 0, 0, small.width, small.height, left, top, w, h);
+  ctx.restore();
+}
+
+// Draws a source canvas onto a curved mesh. map takes 0-1 source coordinates to device pixels.
+export function warpLayer(
+  ctx: OffscreenCanvasRenderingContext2D,
+  source: OffscreenCanvas,
+  map: (u: number, v: number) => [number, number],
+  cells = 18,
+) {
+  const grid: [number, number][][] = [];
+  for (let i = 0; i <= cells; i++) {
+    grid[i] = [];
+    for (let j = 0; j <= cells; j++) grid[i]![j] = map(i / cells, j / cells);
+  }
+  const sw = source.width / cells,
+    sh = source.height / cells;
+  for (let i = 0; i < cells; i++)
+    for (let j = 0; j < cells; j++) {
+      const s00: [number, number] = [i * sw, j * sh],
+        s10: [number, number] = [(i + 1) * sw, j * sh],
+        s01: [number, number] = [i * sw, (j + 1) * sh],
+        s11: [number, number] = [(i + 1) * sw, (j + 1) * sh];
+      const d00 = grid[i]![j]!,
+        d10 = grid[i + 1]![j]!,
+        d01 = grid[i]![j + 1]!,
+        d11 = grid[i + 1]![j + 1]!;
+      triangle(ctx, source, [s00, s10, s01], [d00, d10, d01]);
+      triangle(ctx, source, [s10, s11, s01], [d10, d11, d01]);
+    }
+}
+
+type Point = [number, number];
+function triangle(
+  ctx: OffscreenCanvasRenderingContext2D,
+  source: OffscreenCanvas,
+  [[x0, y0], [x1, y1], [x2, y2]]: [Point, Point, Point],
+  dest: [Point, Point, Point],
+) {
+  const [[u0, v0], [u1, v1], [u2, v2]] = dest;
+  const denom = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+  if (!denom) return;
+  const a = ((u1 - u0) * (y2 - y0) - (u2 - u0) * (y1 - y0)) / denom,
+    c = ((u2 - u0) * (x1 - x0) - (u1 - u0) * (x2 - x0)) / denom,
+    b = ((v1 - v0) * (y2 - y0) - (v2 - v0) * (y1 - y0)) / denom,
+    d = ((v2 - v0) * (x1 - x0) - (v1 - v0) * (x2 - x0)) / denom;
+  // Grow each triangle slightly from its center so neighbours overlap and no seams show.
+  const cx = (u0 + u1 + u2) / 3,
+    cy = (v0 + v1 + v2) / 3;
+  const grow = ([u, v]: Point): Point => {
+    const dx = u - cx,
+      dy = v - cy,
+      length = Math.hypot(dx, dy) || 1;
+    return [u + (dx / length) * 0.8, v + (dy / length) * 0.8];
+  };
+  ctx.save();
+  ctx.beginPath();
+  const [p0, p1, p2] = dest.map(grow) as [Point, Point, Point];
+  ctx.moveTo(...p0);
+  ctx.lineTo(...p1);
+  ctx.lineTo(...p2);
+  ctx.closePath();
+  ctx.clip();
+  ctx.setTransform(a, b, c, d, u0 - a * x0 - c * y0, v0 - b * x0 - d * y0);
+  ctx.drawImage(source, 0, 0);
   ctx.restore();
 }

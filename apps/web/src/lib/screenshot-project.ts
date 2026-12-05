@@ -1,24 +1,42 @@
 import { frameInsets } from './screenshot-composition';
 
 export const annotationKinds = [
-  'text',
   'arrow',
+  'line',
   'rectangle',
   'ellipse',
-  'step',
   'highlight',
   'blur',
   'pixelate',
+  'pen',
+  'text',
+  'step',
 ] as const;
 // Kinds drawn as a box sized by width and height.
 export const boxKinds: readonly Annotation['kind'][] = [
-  'arrow',
   'rectangle',
   'ellipse',
   'highlight',
   'blur',
   'pixelate',
 ];
+// Kinds drawn from (x, y) to (x + width, y + height); width and height may be negative.
+export const lineKinds: readonly Annotation['kind'][] = ['arrow', 'line'];
+export const frameKinds = [
+  'none',
+  'browser',
+  'browser-dark',
+  'desktop',
+  'desktop-dark',
+  'glass',
+  'glass-dark',
+  'outline',
+  'border',
+  'border-dark',
+  'polaroid',
+  'phone',
+  'laptop',
+] as const;
 export type Annotation = {
   id: string;
   kind: (typeof annotationKinds)[number];
@@ -29,6 +47,8 @@ export type Annotation = {
   text: string;
   color: string;
   size: number;
+  // Pen strokes: x, y pairs in canvas percent.
+  points?: number[];
 };
 export type ScreenshotDesign = {
   width: number;
@@ -39,16 +59,7 @@ export type ScreenshotDesign = {
   padding: number;
   radius: number;
   shadow: number;
-  frame:
-    | 'none'
-    | 'browser'
-    | 'browser-dark'
-    | 'desktop'
-    | 'desktop-dark'
-    | 'glass'
-    | 'polaroid'
-    | 'phone'
-    | 'laptop';
+  frame: (typeof frameKinds)[number];
   frameTitle: string;
   gradientAngle: number;
   texture: 'none' | 'grain' | 'grid' | 'dots';
@@ -57,6 +68,8 @@ export type ScreenshotDesign = {
   offsetX: number;
   offsetY: number;
   tilt: number;
+  rotateX: number;
+  rotateY: number;
   shadowColor: string;
   shadowOpacity: number;
   shadowOffset: number;
@@ -89,6 +102,8 @@ export const defaultScreenshot: ScreenshotDesign = {
   offsetX: 0,
   offsetY: 0,
   tilt: 0,
+  rotateX: 0,
+  rotateY: 0,
   shadowColor: '#000000',
   shadowOpacity: 27,
   shadowOffset: 28 / 3,
@@ -143,26 +158,18 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
     !number(v.padding, 0, Math.min(v.width, v.height) * 0.4) ||
     !number(v.radius, 0, 120) ||
     !number(v.shadow, 0, 100) ||
-    ![
-      'none',
-      'browser',
-      'browser-dark',
-      'desktop',
-      'desktop-dark',
-      'glass',
-      'polaroid',
-      'phone',
-      'laptop',
-    ].includes(v.frame) ||
+    !frameKinds.includes(v.frame) ||
     v.height - 2 * v.padding - frameInsets(v.frame).top - frameInsets(v.frame).bottom < 1 ||
     v.width - 2 * v.padding - 2 * frameInsets(v.frame).side < 1 ||
     !number(v.gradientAngle, 0, 360) ||
     !['none', 'grain', 'grid', 'dots'].includes(v.texture) ||
     !number(v.textureAmount, 0, 40) ||
-    !number(v.imageScale, 0.5, 1) ||
-    !number(v.offsetX, -30, 30) ||
-    !number(v.offsetY, -30, 30) ||
-    !number(v.tilt, -15, 15) ||
+    !number(v.imageScale, 0.3, 1.6) ||
+    !number(v.offsetX, -60, 60) ||
+    !number(v.offsetY, -60, 60) ||
+    !number(v.tilt, -45, 45) ||
+    !number(v.rotateX, -45, 45) ||
+    !number(v.rotateY, -45, 45) ||
     !color(v.shadowColor) ||
     !number(v.shadowOpacity, 0, 60) ||
     !number(v.shadowOffset, 0, 80) ||
@@ -180,7 +187,7 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
     v.crop.left + v.crop.right >= 95 ||
     v.crop.top + v.crop.bottom >= 95 ||
     !Array.isArray(v.annotations) ||
-    v.annotations.length > 40
+    v.annotations.length > 100
   )
     throw new Error('Invalid studio settings. Use a canvas up to 4096 pixels / 16 million pixels.');
   const ids = new Set<string>();
@@ -193,14 +200,24 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
       !annotationKinds.includes(a.kind) ||
       !number(a.x, 0, 100) ||
       !number(a.y, 0, 100) ||
-      !number(a.width, 1, 100) ||
-      !number(a.height, 1, 100) ||
+      !(lineKinds.includes(a.kind)
+        ? number(a.width, -100, 100) &&
+          number(a.height, -100, 100) &&
+          Math.abs(a.width) + Math.abs(a.height) >= 0.5
+        : number(a.width, 0.5, 100) && number(a.height, 0.5, 100)) ||
+      (a.points !== undefined &&
+        (a.kind !== 'pen' ||
+          !Array.isArray(a.points) ||
+          a.points.length > 1000 ||
+          a.points.length % 2 !== 0 ||
+          !a.points.every((p) => number(p, 0, 100)))) ||
+      (a.kind === 'pen' && !(a.points && a.points.length >= 4)) ||
       !number(a.size, 12, 120) ||
       !color(a.color) ||
       typeof a.text !== 'string' ||
       a.text.length > 200
     )
-      throw new Error('Invalid annotation. Use up to 40 layers and 200 characters per label.');
+      throw new Error('Invalid annotation. Use up to 100 layers and 200 characters per label.');
     ids.add(a.id);
   }
   return structuredClone(v);

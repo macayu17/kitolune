@@ -4,7 +4,8 @@ import type { ScreenshotDesign } from './screenshot-project';
 export function frameInsets(frame: ScreenshotDesign['frame']) {
   if (frame === 'phone') return { side: 16, top: 48, bottom: 24 };
   if (frame === 'laptop') return { side: 12, top: 28, bottom: 32 };
-  if (frame === 'glass') return { side: 14, top: 14, bottom: 14 };
+  if (frame === 'glass' || frame === 'glass-dark') return { side: 14, top: 14, bottom: 14 };
+  if (frame === 'border' || frame === 'border-dark') return { side: 12, top: 12, bottom: 12 };
   if (frame === 'polaroid') return { side: 18, top: 18, bottom: 58 };
   if (frame.startsWith('desktop')) return { side: 0, top: 34, bottom: 0 };
   return { side: 0, top: frame.startsWith('browser') ? 40 : 0, bottom: 0 };
@@ -27,11 +28,20 @@ export function screenshotLayout(d: ScreenshotDesign, width: number, height: num
   const screenWidth = screenHeight * ratio,
     frameWidth = screenWidth + 2 * inset.side,
     frameHeight = screenHeight + inset.top + inset.bottom;
-  const angle = (d.tilt * Math.PI) / 180,
-    c = Math.abs(Math.cos(angle)),
-    s = Math.abs(Math.sin(angle));
-  const rotatedWidth = c * frameWidth + s * frameHeight,
-    rotatedHeight = s * frameWidth + c * frameHeight;
+  const project = projector(d, frameWidth, frameHeight);
+  const corners = [
+    project(-frameWidth / 2, -frameHeight / 2),
+    project(frameWidth / 2, -frameHeight / 2),
+    project(frameWidth / 2, frameHeight / 2),
+    project(-frameWidth / 2, frameHeight / 2),
+  ];
+  const xs = corners.map((p) => p[0]),
+    ys = corners.map((p) => p[1]);
+  const rotatedWidth = Math.max(...xs) - Math.min(...xs),
+    rotatedHeight = Math.max(...ys) - Math.min(...ys);
+  // Perspective makes the projected box off-center; shift it so the frame stays centered.
+  const shiftX = -(Math.max(...xs) + Math.min(...xs)) / 2,
+    shiftY = -(Math.max(...ys) + Math.min(...ys)) / 2;
   const factor =
     Math.min(1, availableWidth / rotatedWidth, availableHeight / rotatedHeight) * d.imageScale;
   const centerX = d.width / 2 + (d.width * d.offsetX) / 100,
@@ -47,12 +57,34 @@ export function screenshotLayout(d: ScreenshotDesign, width: number, height: num
     centerX,
     centerY,
     inset,
+    project,
+    shiftX,
+    shiftY,
     bounds: {
       left: centerX - (rotatedWidth * factor) / 2,
       right: centerX + (rotatedWidth * factor) / 2,
       top: centerY - (rotatedHeight * factor) / 2,
       bottom: centerY + (rotatedHeight * factor) / 2,
     },
+  };
+}
+
+// Maps a point on the frame (relative to its center) through tilt, 3D rotation and perspective.
+export function projector(d: ScreenshotDesign, frameWidth: number, frameHeight: number) {
+  const z = (d.tilt * Math.PI) / 180,
+    x = (d.rotateX * Math.PI) / 180,
+    y = (d.rotateY * Math.PI) / 180;
+  const depth = 2.2 * Math.max(frameWidth, frameHeight);
+  return (px: number, py: number): [number, number] => {
+    const ax = px * Math.cos(z) - py * Math.sin(z),
+      ay = px * Math.sin(z) + py * Math.cos(z);
+    const by = ay * Math.cos(x),
+      bz = ay * Math.sin(x);
+    const cx = ax * Math.cos(y) + bz * Math.sin(y),
+      cz = -ax * Math.sin(y) + bz * Math.cos(y);
+    // Same axes as CSS 3D transforms (z toward the viewer), so thumbnails match exports.
+    const k = depth / (depth - cz);
+    return [cx * k, by * k];
   };
 }
 
@@ -129,6 +161,8 @@ export function fitScreenshotCanvas(a: ScreenshotAnalysis, d: ScreenshotDesign):
     offsetY: 0,
     imageScale: 1,
     tilt: 0,
+    rotateX: 0,
+    rotateY: 0,
     crop: { left: 0, top: 0, right: 0, bottom: 0 },
     turn: 0,
   };

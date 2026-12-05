@@ -16,6 +16,25 @@ async function exportBytes(page: Page) {
   for await (const chunk of await download.createReadStream()) chunks.push(Buffer.from(chunk));
   return Buffer.concat(chunks);
 }
+const frameCards: Record<string, [string, string]> = {
+  none: ['Image', 'Default'],
+  glass: ['Image', 'Glass light'],
+  polaroid: ['Image', 'Polaroid'],
+  browser: ['Browser', 'Browser light'],
+  'browser-dark': ['Browser', 'Browser dark'],
+  desktop: ['Browser', 'Window light'],
+  'desktop-dark': ['Browser', 'Window dark'],
+  phone: ['Device', 'Phone'],
+  laptop: ['Device', 'Laptop'],
+};
+async function frameCard(page: Page, frame: string) {
+  const [group, name] = frameCards[frame]!;
+  await page.getByRole('button', { name: group, exact: true }).click();
+  return page.getByRole('button', { name: `${name} frame`, exact: true });
+}
+async function tab(page: Page, name: 'Design' | 'Background' | 'Layers') {
+  await page.getByRole('tab', { name: new RegExp(`^${name}`) }).click();
+}
 async function slider(page: Page, name: string, key: string) {
   await page.getByRole('slider', { name, exact: true }).focus();
   await page.keyboard.press(key);
@@ -61,7 +80,9 @@ test('source analysis, built-in frames, finishing controls and saved projects af
   await insight.getByRole('button', { name: 'Fit canvas to screenshot', exact: true }).click();
   await expect(insight).toContainText('Original detail retained');
   await insight.getByRole('button', { name: 'Match background', exact: true }).click();
+  await tab(page, 'Background');
   await expect(page.getByRole('combobox', { name: 'Background', exact: true })).toHaveValue('mesh');
+  await tab(page, 'Design');
   await page.getByLabel('Canvas width', { exact: true }).fill('960');
   await page.getByLabel('Canvas height', { exact: true }).fill('640');
   for (const [name, frame] of [
@@ -73,26 +94,23 @@ test('source analysis, built-in frames, finishing controls and saved projects af
     ['Minimal', 'none'],
   ]) {
     await page.getByRole('button', { name: `Apply ${name} look`, exact: true }).click();
-    await expect(page.getByRole('combobox', { name: 'Window frame', exact: true })).toHaveValue(
-      frame!,
-    );
+    await expect(await frameCard(page, frame!)).toHaveAttribute('aria-pressed', 'true');
     const bytes = await exportBytes(page);
     expect(bytes.readUInt32BE(16)).toBe(960);
     expect(bytes.readUInt32BE(20)).toBe(640);
   }
   for (const frame of ['browser', 'desktop', 'desktop-dark']) {
-    await page.getByRole('combobox', { name: 'Window frame', exact: true }).selectOption(frame);
+    await (await frameCard(page, frame)).click();
     const bytes = await exportBytes(page);
     expect(bytes.readUInt32BE(16)).toBe(960);
   }
   await page.getByRole('button', { name: 'Apply Soft glass look', exact: true }).click();
-  await page.getByText('Light & texture', { exact: true }).click();
   await page.getByLabel('Frame caption', { exact: true }).fill('PRIVATE_FRAME');
   const grain = await exportBytes(page);
+  await tab(page, 'Background');
   await page.getByRole('combobox', { name: 'Surface texture', exact: true }).selectOption('grid');
   const grid = await exportBytes(page);
   expect(grid.equals(grain)).toBe(false);
-  await page.getByText('Position & angle', { exact: true }).click();
   await slider(page, 'Image horizontal position', 'End');
   await expect(insight).toContainText('outside the canvas');
   await page.getByRole('button', { name: 'Center & straighten', exact: true }).click();
@@ -109,11 +127,12 @@ test('source analysis, built-in frames, finishing controls and saved projects af
     texture: 'grid',
     frameTitle: 'PRIVATE_FRAME',
   });
-  await page.getByRole('combobox', { name: 'Window frame', exact: true }).selectOption('none');
   await page.getByRole('combobox', { name: 'Background', exact: true }).selectOption('transparent');
-  await page.getByLabel('Padding', { exact: true }).fill('0');
-  await page.getByLabel('Shadow', { exact: true }).fill('0');
-  await page.getByLabel('Corner radius', { exact: true }).fill('0');
+  await tab(page, 'Design');
+  await (await frameCard(page, 'none')).click();
+  await slider(page, 'Padding', 'Home');
+  await slider(page, 'Shadow', 'Home');
+  await slider(page, 'Corner radius', 'Home');
   await page.getByText('Image adjustments', { exact: true }).click();
   await slider(page, 'Image grayscale', 'End');
   const grayscale = await exportBytes(page);
@@ -143,9 +162,7 @@ test('source analysis, built-in frames, finishing controls and saved projects af
     .getByLabel('Open screenshot project', { exact: true })
     .setInputFiles({ name: 'enhanced.json', mimeType: 'application/json', buffer: project });
   await ready(page);
-  await expect(page.getByRole('combobox', { name: 'Window frame', exact: true })).toHaveValue(
-    'glass',
-  );
+  await expect(await frameCard(page, 'glass')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByLabel('Frame caption', { exact: true })).toHaveValue('PRIVATE_FRAME');
   await page.setViewportSize({ width: 1440, height: 950 });
   await page.evaluate(() => scrollTo(0, 0));

@@ -24,6 +24,14 @@ async function fixture(page: Page, transparent = false) {
     }, transparent),
   );
 }
+async function toMin(page: Page, label: string) {
+  const slider = page.getByRole('slider', { name: label, exact: true });
+  await slider.focus();
+  await slider.press('Home');
+}
+async function tab(page: Page, name: 'Design' | 'Background' | 'Layers') {
+  await page.getByRole('tab', { name: new RegExp(`^${name}`) }).click();
+}
 async function prepared(page: Page) {
   await expect(page.getByRole('button', { name: 'Prepare export', exact: true })).toBeEnabled();
 }
@@ -96,11 +104,14 @@ test('Screenshot Studio preserves crop/rotation pixels, exports three formats an
   await prepared(page);
   await page.getByLabel('Canvas width', { exact: true }).fill('400');
   await page.getByLabel('Canvas height', { exact: true }).fill('200');
-  await page.getByRole('combobox', { name: 'Window frame', exact: true }).selectOption('none');
-  await page.getByLabel('Padding', { exact: true }).fill('0');
-  await page.getByLabel('Corner radius', { exact: true }).fill('0');
-  await page.getByLabel('Shadow', { exact: true }).fill('0');
+  await page.getByRole('button', { name: 'Image', exact: true }).click();
+  await page.getByRole('button', { name: 'Default frame', exact: true }).click();
+  await toMin(page, 'Padding');
+  await toMin(page, 'Corner radius');
+  await toMin(page, 'Shadow');
+  await tab(page, 'Background');
   await page.getByRole('combobox', { name: 'Background', exact: true }).selectOption('transparent');
+  await tab(page, 'Design');
   const first = await pixels(page, await downloadBytes(page));
   expect(first).toMatchObject({
     width: 400,
@@ -123,7 +134,7 @@ test('Screenshot Studio preserves crop/rotation pixels, exports three formats an
   await page.getByRole('button', { name: 'Redo', exact: true }).click();
   await expect(page.getByRole('button', { name: /Rotate image/ })).toContainText('90°');
   await page.getByRole('button', { name: 'Text', exact: true }).click();
-  await page.getByRole('button', { name: 'Add text at center-left', exact: true }).click();
+  await page.getByRole('button', { name: 'Add text at center', exact: true }).click();
   await page.getByLabel('Annotation text', { exact: true }).fill('PRIVATE_LABEL');
   await page.getByLabel('Position X (%)', { exact: true }).fill('10');
   const [projectDownload] = await Promise.all([
@@ -147,6 +158,7 @@ test('Screenshot Studio preserves crop/rotation pixels, exports three formats an
   await page.getByRole('combobox', { name: 'Resolution', exact: true }).selectOption('2');
   const doubled = await pixels(page, await downloadBytes(page));
   expect([doubled.width, doubled.height]).toEqual([800, 400]);
+  await tab(page, 'Design');
   await page.getByLabel('Canvas width', { exact: true }).fill('4000');
   await page.getByLabel('Canvas height', { exact: true }).fill('4000');
   await prepared(page);
@@ -238,9 +250,9 @@ test('Screenshot Studio annotations, themes, mobile layout and clipboard refusal
     await page
       .getByRole('button', { name: 'Place arrow on canvas', exact: true })
       .click({ position: { x: 100, y: 100 } });
-    await expect(page.locator('.shot-layer-list')).toContainText('arrow');
+    await expect(page.locator('.shot-layer-list')).toContainText('Arrow');
     await page.getByRole('button', { name: 'Number', exact: true }).click();
-    await page.getByRole('button', { name: 'Add step at center-left', exact: true }).click();
+    await page.getByRole('button', { name: 'Add number at center', exact: true }).click();
     await expect(page.locator('.shot-layer-list button')).toHaveCount(2);
   }
   for (const theme of ['dark', 'light']) {

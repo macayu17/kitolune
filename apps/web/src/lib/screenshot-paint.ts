@@ -132,14 +132,15 @@ export function paintFrameBase(ctx: Context, d: ScreenshotDesign, l: Layout) {
     ctx.roundRect(2, 2, w - 4, h - 4, Math.max(1, frameRadius(d, l) - 2));
     ctx.stroke();
   }
-  if (d.frame === 'glass') {
+  if (d.frame === 'glass' || d.frame === 'glass-dark') {
+    const dark = d.frame === 'glass-dark';
     const glass = ctx.createLinearGradient(0, 0, w, h);
-    glass.addColorStop(0, '#ffffff99');
-    glass.addColorStop(0.45, '#ffffff22');
-    glass.addColorStop(1, '#ffffff66');
+    glass.addColorStop(0, dark ? '#0b0e14cc' : '#ffffff99');
+    glass.addColorStop(0.45, dark ? '#0b0e1466' : '#ffffff22');
+    glass.addColorStop(1, dark ? '#0b0e14aa' : '#ffffff66');
     ctx.fillStyle = glass;
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#ffffffcc';
+    ctx.strokeStyle = dark ? '#ffffff33' : '#ffffffcc';
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.roundRect(1, 1, w - 2, h - 2, Math.max(0, frameRadius(d, l) - 1));
@@ -147,6 +148,10 @@ export function paintFrameBase(ctx: Context, d: ScreenshotDesign, l: Layout) {
   }
   if (d.frame === 'polaroid') {
     ctx.fillStyle = '#fffcf6';
+    ctx.fillRect(0, 0, w, h);
+  }
+  if (d.frame === 'border' || d.frame === 'border-dark') {
+    ctx.fillStyle = d.frame === 'border' ? '#ffffff' : '#171b22';
     ctx.fillRect(0, 0, w, h);
   }
 }
@@ -178,6 +183,18 @@ export function paintFrameDetails(ctx: Context, d: ScreenshotDesign, l: Layout) 
       ctx.textBaseline = 'middle';
       ctx.fillText(d.frameTitle, w / 2 + 25, inset.top / 2, Math.max(1, w - 110));
     }
+  }
+  if (d.frame === 'outline') {
+    ctx.strokeStyle = '#ffffff8c';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.roundRect(1.5, 1.5, w - 3, h - 3, Math.max(0, frameRadius(d, l) - 1.5));
+    ctx.stroke();
+    ctx.strokeStyle = '#0000001f';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(3.5, 3.5, w - 7, h - 7, Math.max(0, frameRadius(d, l) - 3.5));
+    ctx.stroke();
   }
   if (d.frame === 'polaroid' && d.frameTitle) {
     ctx.fillStyle = '#404956';

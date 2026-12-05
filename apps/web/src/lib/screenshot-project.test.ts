@@ -4,6 +4,7 @@ import { canvasPresets } from './screenshot-looks';
 import {
   annotationKinds,
   defaultScreenshot,
+  frameKinds,
   parseScreenshotDesign,
   parseScreenshotProject,
   screenshotMime,
@@ -31,7 +32,7 @@ describe('screenshot projects', () => {
       { width: 4096, height: 4096 },
       { color: 'url(https://example.com)' },
       { crop: { left: 50, right: 50, top: 0, bottom: 0 } },
-      { annotations: Array(41).fill({}) },
+      { annotations: Array(101).fill({}) },
     ]) {
       expect(() => parseScreenshotDesign({ ...defaultScreenshot, ...changes })).toThrow();
     }
@@ -60,8 +61,12 @@ describe('screenshot projects', () => {
     };
     for (const kind of annotationKinds)
       expect(
-        parseScreenshotDesign({ ...defaultScreenshot, annotations: [{ ...layer, kind }] })
-          .annotations[0]!.kind,
+        parseScreenshotDesign({
+          ...defaultScreenshot,
+          annotations: [
+            { ...layer, kind, ...(kind === 'pen' ? { points: [10, 10, 30, 20] } : {}) },
+          ],
+        }).annotations[0]!.kind,
       ).toBe(kind);
     expect(() =>
       parseScreenshotDesign({ ...defaultScreenshot, annotations: [{ ...layer, kind: 'redact' }] }),
@@ -69,15 +74,7 @@ describe('screenshot projects', () => {
   });
   it('keeps every canvas preset valid with every frame', () => {
     for (const [size] of canvasPresets)
-      for (const frame of [
-        'none',
-        'browser',
-        'desktop',
-        'glass',
-        'polaroid',
-        'phone',
-        'laptop',
-      ] as const) {
+      for (const frame of frameKinds) {
         const [width, height] = size.split('x').map(Number) as [number, number];
         // Same padding cap the studio applies when a preset is chosen.
         const padding = Math.min(

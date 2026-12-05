@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkles, ScanLine, Check, RotateCcw } from 'lucide-react';
+import { Sparkles, ScanLine, Check } from 'lucide-react';
 import type { ScreenshotDesign } from '@/lib/screenshot-project';
 import type { ScreenshotAnalysis } from '@/lib/screenshot-analysis';
 import {
@@ -56,179 +56,6 @@ export function ScreenshotLooks({
         })}
       </div>
     </details>
-  );
-}
-
-export function ScreenshotFinishing({
-  design: d,
-  onChange,
-}: {
-  design: ScreenshotDesign;
-  onChange: (d: ScreenshotDesign) => void;
-}) {
-  function change(p: Partial<ScreenshotDesign>) {
-    onChange({ ...d, ...p });
-  }
-  return (
-    <>
-      <details className="shot-section">
-        <summary>Light &amp; texture</summary>
-        <Range
-          label="Gradient direction"
-          value={d.gradientAngle}
-          min={0}
-          max={360}
-          unit="°"
-          onChange={(gradientAngle) => change({ gradientAngle })}
-        />
-        <label>
-          Surface texture
-          <select
-            value={d.texture}
-            onChange={(e) => change({ texture: e.target.value as ScreenshotDesign['texture'] })}
-          >
-            <option value="none">None</option>
-            <option value="grain">Fine grain</option>
-            <option value="grid">Grid</option>
-            <option value="dots">Dots</option>
-          </select>
-        </label>
-        <Range
-          label="Texture strength"
-          value={d.textureAmount}
-          min={0}
-          max={40}
-          unit="%"
-          onChange={(textureAmount) => change({ textureAmount })}
-        />
-        <div className="shot-pair">
-          <label>
-            Shadow color
-            <input
-              type="color"
-              value={d.shadowColor}
-              onChange={(e) => change({ shadowColor: e.target.value })}
-            />
-          </label>
-          <label>
-            Frame caption
-            <input
-              maxLength={80}
-              value={d.frameTitle}
-              placeholder="Optional"
-              onChange={(e) => change({ frameTitle: e.target.value })}
-            />
-          </label>
-        </div>
-        <small className="shot-caption-hint">Captions appear in window and paper frames.</small>
-        <Range
-          label="Shadow opacity"
-          value={d.shadowOpacity}
-          min={0}
-          max={60}
-          unit="%"
-          onChange={(shadowOpacity) => change({ shadowOpacity })}
-        />
-        <Range
-          label="Shadow distance"
-          value={d.shadowOffset}
-          min={0}
-          max={80}
-          unit="px"
-          onChange={(shadowOffset) => change({ shadowOffset })}
-        />
-        <div className="shot-shadow-presets" role="group" aria-label="Shadow presets">
-          {[
-            { name: 'None', shadow: 0, shadowOpacity: 0, shadowOffset: 0 },
-            { name: 'Close', shadow: 12, shadowOpacity: 28, shadowOffset: 5 },
-            { name: 'Soft', shadow: 40, shadowOpacity: 22, shadowOffset: 14 },
-            { name: 'Floating', shadow: 65, shadowOpacity: 30, shadowOffset: 32 },
-          ].map(({ name, ...patch }) => (
-            <button key={name} onClick={() => change(patch)}>
-              {name}
-            </button>
-          ))}
-        </div>
-      </details>
-      <details className="shot-section">
-        <summary>Position &amp; angle</summary>
-        <Range
-          label="Image scale"
-          value={Math.round(d.imageScale * 100)}
-          min={50}
-          max={100}
-          unit="%"
-          onChange={(v) => change({ imageScale: v / 100 })}
-        />
-        <Range
-          label="Image tilt"
-          value={d.tilt}
-          min={-15}
-          max={15}
-          unit="°"
-          onChange={(tilt) => change({ tilt })}
-        />
-        <Range
-          label="Image horizontal position"
-          value={d.offsetX}
-          min={-30}
-          max={30}
-          unit="%"
-          onChange={(offsetX) => change({ offsetX })}
-        />
-        <Range
-          label="Image vertical position"
-          value={d.offsetY}
-          min={-30}
-          max={30}
-          unit="%"
-          onChange={(offsetY) => change({ offsetY })}
-        />
-        <button onClick={() => change({ imageScale: 1, tilt: 0, offsetX: 0, offsetY: 0 })}>
-          <RotateCcw size={14} /> Center &amp; straighten
-        </button>
-      </details>
-      <details className="shot-section">
-        <summary>Image adjustments</summary>
-        <Range
-          label="Image brightness"
-          value={d.brightness}
-          min={50}
-          max={150}
-          unit="%"
-          onChange={(brightness) => change({ brightness })}
-        />
-        <Range
-          label="Image contrast"
-          value={d.contrast}
-          min={50}
-          max={150}
-          unit="%"
-          onChange={(contrast) => change({ contrast })}
-        />
-        <Range
-          label="Image saturation"
-          value={d.saturation}
-          min={0}
-          max={200}
-          unit="%"
-          onChange={(saturation) => change({ saturation })}
-        />
-        <Range
-          label="Image grayscale"
-          value={d.grayscale}
-          min={0}
-          max={100}
-          unit="%"
-          onChange={(grayscale) => change({ grayscale })}
-        />
-        <button
-          onClick={() => change({ brightness: 100, contrast: 100, saturation: 100, grayscale: 0 })}
-        >
-          Reset image adjustments
-        </button>
-      </details>
-    </>
   );
 }
 
@@ -329,7 +156,7 @@ export function ScreenshotInsight({
   );
 }
 
-function Range({
+export function Range({
   label,
   value,
   min,
@@ -348,10 +175,10 @@ function Range({
     <label className="shot-range">
       <span>
         {label}
-        <output>
+        <span aria-hidden>
           {Math.round(value)}
           {unit}
-        </output>
+        </span>
       </span>
       <input
         aria-label={label}
