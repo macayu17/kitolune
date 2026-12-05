@@ -2695,7 +2695,7 @@
       "reference": "developer/contrast-checker",
       "title": "Contrast Checker",
       "canonicalId": "contrast-checker",
-      "implementation": "planned",
+      "implementation": "implemented",
       "verification": "not-run",
       "evidence": [],
       "issues": []
