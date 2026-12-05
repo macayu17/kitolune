@@ -342,7 +342,7 @@ export const imageTools: ToolDefinition[] = [
     'images',
     'screenshot-studio',
     'Screenshot Studio',
-    'Frame, crop and annotate a screenshot with editable layers and local image exports.',
+    'Frame, crop, annotate, highlight and blur a screenshot with editable layers and local image exports.',
     'One still PNG, JPEG or WebP up to 20 MiB and 16 million pixels. Saved projects include the original image. Nothing is saved automatically, and covering an area is not secure redaction.',
     ['image/png', 'image/jpeg', 'image/webp'],
     ['image/png', 'image/jpeg', 'image/webp'],

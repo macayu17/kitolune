@@ -103,3 +103,21 @@ export function applyScreenshotLook(name: string, d: ScreenshotDesign): Screensh
     offsetY: 0,
   };
 }
+
+// Canvas sizes for common places a screenshot is posted.
+export const canvasPresets = [
+  ['1600x1000', 'Presentation · 8:5'],
+  ['1920x1080', 'Wide · 16:9'],
+  ['2560x1440', 'Desktop · 1440p'],
+  ['1200x630', 'Link preview · 1200×630'],
+  ['1600x900', 'X post · 16:9'],
+  ['1500x500', 'X header · 3:1'],
+  ['1200x627', 'LinkedIn post'],
+  ['1584x396', 'LinkedIn banner · 4:1'],
+  ['1080x1080', 'Instagram square · 1:1'],
+  ['1080x1350', 'Instagram portrait · 4:5'],
+  ['1080x1920', 'Story or Reel · 9:16'],
+  ['1280x720', 'YouTube thumbnail'],
+  ['1270x760', 'Product Hunt gallery'],
+  ['1600x1200', 'Dribbble shot · 4:3'],
+] as const;

@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { encode } from 'jpeg-js';
+import { canvasPresets } from './screenshot-looks';
 import {
+  annotationKinds,
   defaultScreenshot,
   parseScreenshotDesign,
   parseScreenshotProject,
@@ -44,5 +46,47 @@ describe('screenshot projects', () => {
       ).toThrow();
     expect(() => parseScreenshotProject(JSON.stringify({ version: 2 }))).toThrow();
     expect(() => screenshotMime(new TextEncoder().encode('<svg/>'))).toThrow();
+  });
+  it('accepts every annotation kind and rejects unknown ones', () => {
+    const layer = {
+      id: 'a',
+      x: 10,
+      y: 10,
+      width: 20,
+      height: 10,
+      text: '',
+      color: '#324378',
+      size: 48,
+    };
+    for (const kind of annotationKinds)
+      expect(
+        parseScreenshotDesign({ ...defaultScreenshot, annotations: [{ ...layer, kind }] })
+          .annotations[0]!.kind,
+      ).toBe(kind);
+    expect(() =>
+      parseScreenshotDesign({ ...defaultScreenshot, annotations: [{ ...layer, kind: 'redact' }] }),
+    ).toThrow();
+  });
+  it('keeps every canvas preset valid with every frame', () => {
+    for (const [size] of canvasPresets)
+      for (const frame of [
+        'none',
+        'browser',
+        'desktop',
+        'glass',
+        'polaroid',
+        'phone',
+        'laptop',
+      ] as const) {
+        const [width, height] = size.split('x').map(Number) as [number, number];
+        // Same padding cap the studio applies when a preset is chosen.
+        const padding = Math.min(
+          defaultScreenshot.padding,
+          Math.floor(Math.min(width, height) * 0.25),
+        );
+        expect(() =>
+          parseScreenshotDesign({ ...defaultScreenshot, width, height, frame, padding }),
+        ).not.toThrow();
+      }
   });
 });

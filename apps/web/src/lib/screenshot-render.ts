@@ -154,6 +154,27 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
       if (a.kind === 'rectangle') {
         ctx.strokeRect(ax, ay, aw, ah);
       }
+      if (a.kind === 'ellipse') {
+        ctx.beginPath();
+        ctx.ellipse(ax + aw / 2, ay + ah / 2, aw / 2, ah / 2, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      if (a.kind === 'highlight') {
+        ctx.globalAlpha = 0.38;
+        ctx.globalCompositeOperation = 'multiply';
+        ctx.fillRect(ax, ay, aw, ah);
+      }
+      if (a.kind === 'blur' || a.kind === 'pixelate')
+        obscure(
+          canvas,
+          ctx,
+          ax * scale,
+          ay * scale,
+          aw * scale,
+          ah * scale,
+          a.size * scale,
+          a.kind,
+        );
       if (a.kind === 'arrow') {
         ctx.beginPath();
         ctx.moveTo(ax, ay);
@@ -209,4 +230,42 @@ export async function renderScreenshot(value: unknown): Promise<ImageResult> {
   } finally {
     bitmap.close();
   }
+}
+
+// Hides a region of what is already drawn. Built from scaling, not ctx.filter, so it cannot
+// silently do nothing in a browser without canvas filters.
+export function obscure(
+  canvas: OffscreenCanvas,
+  ctx: OffscreenCanvasRenderingContext2D,
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  strength: number,
+  kind: 'blur' | 'pixelate',
+) {
+  const left = Math.max(0, Math.floor(x)),
+    top = Math.max(0, Math.floor(y));
+  const w = Math.min(canvas.width, Math.ceil(x + width)) - left,
+    h = Math.min(canvas.height, Math.ceil(y + height)) - top;
+  if (w < 1 || h < 1) return;
+  const block = Math.max(2, Math.round(kind === 'blur' ? strength / 3 : strength / 2));
+  const small = new OffscreenCanvas(
+    Math.max(1, Math.round(w / block)),
+    Math.max(1, Math.round(h / block)),
+  );
+  const s = small.getContext('2d');
+  if (!s) throw new Error('This browser could not hide that area.');
+  s.imageSmoothingEnabled = true;
+  s.imageSmoothingQuality = 'high';
+  s.drawImage(canvas, left, top, w, h, 0, 0, small.width, small.height);
+  ctx.save();
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.imageSmoothingEnabled = kind === 'blur';
+  ctx.imageSmoothingQuality = 'high';
+  ctx.clearRect(left, top, w, h);
+  ctx.drawImage(small, 0, 0, small.width, small.height, left, top, w, h);
+  ctx.restore();
 }

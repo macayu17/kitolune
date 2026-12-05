@@ -23,13 +23,27 @@ import {
   parseScreenshotDesign,
   parseScreenshotProject,
   screenshotMime,
+  annotationKinds,
+  boxKinds,
   type Annotation,
   type ScreenshotDesign,
 } from '@/lib/screenshot-project';
 import './screenshot-studio.css';
 import { ScreenshotLooks, ScreenshotFinishing, ScreenshotInsight } from './screenshot-finishing';
-import { screenshotBackgrounds } from '@/lib/screenshot-looks';
+import { canvasPresets, screenshotBackgrounds } from '@/lib/screenshot-looks';
 import type { ScreenshotAnalysis } from '@/lib/screenshot-analysis';
+
+const kindLabels: Record<Annotation['kind'], string> = {
+  text: 'Text',
+  arrow: 'Arrow',
+  rectangle: 'Box',
+  ellipse: 'Circle',
+  step: 'Number',
+  highlight: 'Highlight',
+  blur: 'Blur',
+  pixelate: 'Pixelate',
+};
+const hides = (kind: Annotation['kind']) => kind === 'blur' || kind === 'pixelate';
 
 type History = { past: ScreenshotDesign[]; current: ScreenshotDesign; future: ScreenshotDesign[] };
 const initialHistory = (): History => ({
@@ -358,9 +372,11 @@ export function ScreenshotStudio() {
           text:
             kind === 'step'
               ? String(d.annotations.filter((a) => a.kind === 'step').length + 1)
-              : 'Your label',
-          color: '#324378',
-          size: kind === 'text' ? 40 : 26,
+              : kind === 'text'
+                ? 'Your label'
+                : '',
+          color: kind === 'highlight' ? '#ffd43b' : '#324378',
+          size: kind === 'text' ? 40 : hides(kind) ? 48 : 26,
         },
       ],
     });
@@ -464,15 +480,7 @@ export function ScreenshotStudio() {
               Canvas preset
               <select
                 value={
-                  [
-                    '1600x1000',
-                    '1920x1080',
-                    '1080x1080',
-                    '1080x1350',
-                    '1080x1920',
-                    '1200x630',
-                    '2560x1440',
-                  ].includes(`${d.width}x${d.height}`)
+                  canvasPresets.some(([size]) => size === `${d.width}x${d.height}`)
                     ? `${d.width}x${d.height}`
                     : ''
                 }
@@ -484,13 +492,11 @@ export function ScreenshotStudio() {
                 <option value="" disabled>
                   Custom size
                 </option>
-                <option value="1600x1000">Presentation · 8:5</option>
-                <option value="1920x1080">Wide · 16:9</option>
-                <option value="1080x1080">Square · 1:1</option>
-                <option value="1080x1350">Portrait · 4:5</option>
-                <option value="1080x1920">Story · 9:16</option>
-                <option value="1200x630">Social card · 1.91:1</option>
-                <option value="2560x1440">Desktop · 1440p</option>
+                {canvasPresets.map(([size, name]) => (
+                  <option key={size} value={size}>
+                    {name}
+                  </option>
+                ))}
               </select>
             </label>
             <div className="shot-pair">
@@ -720,7 +726,7 @@ export function ScreenshotStudio() {
             <ScreenshotInsight analysis={analysis} design={d} scale={scale} onChange={commit} />
             <h2 className="shot-annotation-heading">Annotations</h2>
             <div className="shot-annotation-tools">
-              {(['text', 'arrow', 'rectangle', 'step'] as const).map((kind) => (
+              {annotationKinds.map((kind) => (
                 <button
                   key={kind}
                   aria-pressed={mode === kind}
@@ -728,13 +734,21 @@ export function ScreenshotStudio() {
                     setMode(mode === kind ? 'select' : kind);
                   }}
                 >
-                  {kind === 'step' ? 'Number' : kind[0]!.toUpperCase() + kind.slice(1)}
+                  {kindLabels[kind]}
                 </button>
               ))}
             </div>
             <p>Pick a tool and click the canvas, or add at the default position.</p>
+            {mode !== 'select' && hides(mode) ? (
+              <p className="shot-layer-hint">
+                Blur and pixelate hide details visually. They are not secure redaction: strong
+                settings help, but do not rely on them for passwords or secrets.
+              </p>
+            ) : null}
             {mode !== 'select' ? (
-              <button onClick={() => addAnnotation(mode)}>Add {mode} at center-left</button>
+              <button onClick={() => addAnnotation(mode)}>
+                Add {kindLabels[mode].toLowerCase()} at center-left
+              </button>
             ) : null}
             <div
               className="shot-layer-list"
@@ -749,13 +763,13 @@ export function ScreenshotStudio() {
                   onClick={() => setSelected(row.id)}
                 >
                   <span>{String(i + 1).padStart(2, '0')}</span>{' '}
-                  {row.kind === 'text' ? row.text || 'Text' : row.kind}
+                  {row.kind === 'text' ? row.text || 'Text' : kindLabels[row.kind]}
                 </button>
               ))}
             </div>
             {a ? (
               <div className="shot-layer-settings">
-                <strong>Edit {a.kind}</strong>
+                <strong>Edit {kindLabels[a.kind].toLowerCase()}</strong>
                 {a.kind === 'text' || a.kind === 'step' ? (
                   <label>
                     Annotation text
@@ -766,14 +780,16 @@ export function ScreenshotStudio() {
                     />
                   </label>
                 ) : null}
-                <label>
-                  Annotation color
-                  <input
-                    type="color"
-                    value={a.color}
-                    onChange={(e) => updateAnnotation({ color: e.target.value })}
-                  />
-                </label>
+                {hides(a.kind) ? null : (
+                  <label>
+                    Annotation color
+                    <input
+                      type="color"
+                      value={a.color}
+                      onChange={(e) => updateAnnotation({ color: e.target.value })}
+                    />
+                  </label>
+                )}
                 <div className="shot-pair">
                   <NumberField
                     label="Position X (%)"
@@ -790,14 +806,16 @@ export function ScreenshotStudio() {
                     onChange={(v) => updateAnnotation({ y: v })}
                   />
                 </div>
-                <NumberField
-                  label="Annotation size"
-                  value={a.size}
-                  min={12}
-                  max={120}
-                  onChange={(v) => updateAnnotation({ size: v })}
-                />
-                {a.kind === 'arrow' || a.kind === 'rectangle' ? (
+                {a.kind === 'highlight' ? null : (
+                  <NumberField
+                    label={hides(a.kind) ? `${kindLabels[a.kind]} strength` : 'Annotation size'}
+                    value={a.size}
+                    min={12}
+                    max={120}
+                    onChange={(v) => updateAnnotation({ size: v })}
+                  />
+                )}
+                {boxKinds.includes(a.kind) ? (
                   <div className="shot-pair">
                     <NumberField
                       label="Width (%)"

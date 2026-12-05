@@ -1,8 +1,27 @@
 import { frameInsets } from './screenshot-composition';
 
+export const annotationKinds = [
+  'text',
+  'arrow',
+  'rectangle',
+  'ellipse',
+  'step',
+  'highlight',
+  'blur',
+  'pixelate',
+] as const;
+// Kinds drawn as a box sized by width and height.
+export const boxKinds: readonly Annotation['kind'][] = [
+  'arrow',
+  'rectangle',
+  'ellipse',
+  'highlight',
+  'blur',
+  'pixelate',
+];
 export type Annotation = {
   id: string;
-  kind: 'text' | 'arrow' | 'rectangle' | 'step';
+  kind: (typeof annotationKinds)[number];
   x: number;
   y: number;
   width: number;
@@ -171,7 +190,7 @@ export function parseScreenshotDesign(value: unknown): ScreenshotDesign {
       typeof a.id !== 'string' ||
       a.id.length > 80 ||
       ids.has(a.id) ||
-      !['text', 'arrow', 'rectangle', 'step'].includes(a.kind) ||
+      !annotationKinds.includes(a.kind) ||
       !number(a.x, 0, 100) ||
       !number(a.y, 0, 100) ||
       !number(a.width, 1, 100) ||
